@@ -1,0 +1,19 @@
+{
+  "command": "/home/zalibhai/miniforge3/envs/modality/bin/modality -v get regional-frac --zarr-path /expanse/lustre/projects/csd940/zalibhai/biomodal/evoC-run/output/duet-1.6.0_evoC_Bap1_run_6bp/sample_outputs/zarr_store/CG/evoC_Bap1_run.genome.GRCm38_primary_assembly.dedup.CG.zarrz --sample-sheet /expanse/lustre/projects/csd940/zalibhai/biomodal/modality/metadata.tsv --bedfile /expanse/lustre/projects/csd940/zalibhai/biomodal/modality/mm10/gencode.vM25.mouse.promoters.annotation.bed.gz --fields mc hmc --min-coverage 10 --order-by-group condition --output-dir /expanse/lustre/projects/csd940/zalibhai/biomodal/modality/outputs_CG/Results/gencode.vM25.mouse.promoters.annotation",
+  "modality_version": "1.0.0",
+  "output_files": [
+    "/expanse/lustre/projects/csd940/zalibhai/biomodal/modality/outputs_CG/Results/gencode.vM25.mouse.promoters.annotation/Extract_20261008_100228/Extract_mc_regional-frac_20261008_100228.tsv.gz",
+    "/expanse/lustre/projects/csd940/zalibhai/biomodal/modality/outputs_CG/Results/gencode.vM25.mouse.promoters.annotation/Extract_20261008_100228/Extract_hmc_regional-frac_20261008_100228.tsv.gz",
+    "/expanse/lustre/projects/csd940/zalibhai/biomodal/modality/outputs_CG/Results/gencode.vM25.mouse.promoters.annotation/Extract_20261008_100228/hmc-mc_regional-frac_extract_report_20261008_100228.json",
+    "/expanse/lustre/projects/csd940/zalibhai/biomodal/modality/outputs_CG/Results/gencode.vM25.mouse.promoters.annotation/Extract_20261008_100228/hmc-mc_regional-frac_extract_report_20261008_100228.html"
+  ],
+  "system_info": {
+    "architecture": "x86_64",
+    "os": "Linux",
+    "platform": "Linux-4.18.0-513.24.1.el8_9.x86_64-x86_64-with-glibc2.28",
+    "python_version": "3.11.14 | packaged by conda-forge | (main, Oct 22 2025, 22:46:25) [GCC 14.3.0]"
+  },
+  "timestamp": "2026-10-08T10:01:33.788792",
+  "user": "zalibhai",
+  "working_directory": "/expanse/lustre/projects/csd940/zalibhai/biomodal/modality"
+}

@@ -1,0 +1,17 @@
+{
+  "command": "/home/zalibhai/miniforge3/envs/modality/bin/modality -v dmr plot --dmr-results /expanse/lustre/projects/csd940/zalibhai/biomodal/modality/outputs_CG/Results/gencode.vM25.mouse.cpg_shores.annotation/DMR_20261008_101136/DMR_hmc_control__mutant_20261008_101136.bed --output-dir /expanse/lustre/projects/csd940/zalibhai/biomodal/modality/outputs_CG/Results/gencode.vM25.mouse.cpg_shores.annotation",
+  "modality_version": "1.0.0",
+  "output_files": [
+    "/expanse/lustre/projects/csd940/zalibhai/biomodal/modality/outputs_CG/Results/gencode.vM25.mouse.cpg_shores.annotation/DMR_Report_20261008_101918/DMR_Report_hmc_control__mutant.dmr.volcano_20261008_101918.html",
+    "/expanse/lustre/projects/csd940/zalibhai/biomodal/modality/outputs_CG/Results/gencode.vM25.mouse.cpg_shores.annotation/DMR_Report_20261008_101918/DMR_Report_hmc_control__mutant.dmr.volcano_20261008_101918.html"
+  ],
+  "system_info": {
+    "architecture": "x86_64",
+    "os": "Linux",
+    "platform": "Linux-4.18.0-513.24.1.el8_9.x86_64-x86_64-with-glibc2.28",
+    "python_version": "3.11.14 | packaged by conda-forge | (main, Oct 22 2025, 22:46:25) [GCC 14.3.0]"
+  },
+  "timestamp": "2026-10-08T10:19:18.050554",
+  "user": "zalibhai",
+  "working_directory": "/expanse/lustre/projects/csd940/zalibhai/biomodal/modality"
+}

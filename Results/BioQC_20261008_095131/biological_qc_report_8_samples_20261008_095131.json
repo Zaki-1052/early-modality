@@ -1,0 +1,526 @@
+{
+  "schema_version": "1.0.0",
+  "zarr_summary": {
+    "reference_genome": "GRCm38",
+    "data_type": "6-base (duet multiomics solution evoC)",
+    "context": "CG",
+    "num_samples": 8,
+    "num_contexts": 21908008,
+    "sample_ids": [
+      "evoC-Bap1-P12-ctrl-M-1",
+      "evoC-Bap1-P12-ctrl-M-2",
+      "evoC-Bap1-P12-ctrl-F-1",
+      "evoC-Bap1-P12-ctrl-F-2",
+      "evoC-Bap1-P12-mut-M-1",
+      "evoC-Bap1-P12-mut-M-2",
+      "evoC-Bap1-P12-mut-F-1",
+      "evoC-Bap1-P12-mut-F-2"
+    ],
+    "group_info": null,
+    "grouped_on": null,
+    "num_groups": null
+  },
+  "sample_coverages": [
+    {
+      "sample_id": "evoC-Bap1-P12-ctrl-M-1",
+      "mean_coverage": 30.153342147766242,
+      "group": "control"
+    },
+    {
+      "sample_id": "evoC-Bap1-P12-ctrl-M-2",
+      "mean_coverage": 16.853710159317085,
+      "group": "control"
+    },
+    {
+      "sample_id": "evoC-Bap1-P12-ctrl-F-1",
+      "mean_coverage": 17.140694078621845,
+      "group": "control"
+    },
+    {
+      "sample_id": "evoC-Bap1-P12-ctrl-F-2",
+      "mean_coverage": 20.4356265069832,
+      "group": "control"
+    },
+    {
+      "sample_id": "evoC-Bap1-P12-mut-M-1",
+      "mean_coverage": 19.40092166298278,
+      "group": "mutant"
+    },
+    {
+      "sample_id": "evoC-Bap1-P12-mut-M-2",
+      "mean_coverage": 18.273114926742767,
+      "group": "mutant"
+    },
+    {
+      "sample_id": "evoC-Bap1-P12-mut-F-1",
+      "mean_coverage": 20.47405756835583,
+      "group": "mutant"
+    },
+    {
+      "sample_id": "evoC-Bap1-P12-mut-F-2",
+      "mean_coverage": 20.918243502558518,
+      "group": "mutant"
+    }
+  ],
+  "correlation_data": [
+    {
+      "correlation_matrix": {
+        "index": [
+          "evoC-Bap1-P12-ctrl-F-1",
+          "evoC-Bap1-P12-ctrl-F-2",
+          "evoC-Bap1-P12-ctrl-M-1",
+          "evoC-Bap1-P12-ctrl-M-2",
+          "evoC-Bap1-P12-mut-F-1",
+          "evoC-Bap1-P12-mut-F-2",
+          "evoC-Bap1-P12-mut-M-1",
+          "evoC-Bap1-P12-mut-M-2"
+        ],
+        "columns": [
+          "evoC-Bap1-P12-ctrl-F-1",
+          "evoC-Bap1-P12-ctrl-F-2",
+          "evoC-Bap1-P12-ctrl-M-1",
+          "evoC-Bap1-P12-ctrl-M-2",
+          "evoC-Bap1-P12-mut-F-1",
+          "evoC-Bap1-P12-mut-F-2",
+          "evoC-Bap1-P12-mut-M-1",
+          "evoC-Bap1-P12-mut-M-2"
+        ],
+        "data": [
+          [
+            0.9999993390129992,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null
+          ],
+          [
+            0.8934195267840029,
+            1.0000002706256566,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null
+          ],
+          [
+            0.9057906161135107,
+            0.9174500869278647,
+            0.999999757804663,
+            null,
+            null,
+            null,
+            null,
+            null
+          ],
+          [
+            0.8793115707371649,
+            0.8907076647488007,
+            0.9094573310940437,
+            1.0000004935842002,
+            null,
+            null,
+            null,
+            null
+          ],
+          [
+            0.8903526583058429,
+            0.9011033477930913,
+            0.9143095075693066,
+            0.8872514344853228,
+            0.9999994199542314,
+            null,
+            null,
+            null
+          ],
+          [
+            0.8924389613443032,
+            0.9041123127856419,
+            0.9164322121269772,
+            0.8895580675344362,
+            0.9033454460756186,
+            0.9999994107939709,
+            null,
+            null
+          ],
+          [
+            0.8844429517757629,
+            0.8953483837663997,
+            0.9150353416118833,
+            0.8875280007731838,
+            0.8957360974173428,
+            0.8975924364249308,
+            0.99999980638334,
+            null
+          ],
+          [
+            0.8799987440723049,
+            0.8910428750450664,
+            0.9098697228128071,
+            0.8828834518823182,
+            0.8905957153665568,
+            0.8929569878676706,
+            0.8912948110004097,
+            0.9999996012922079
+          ]
+        ]
+      },
+      "methylation_type": "5mC",
+      "title": "5mC Sample Correlation Heatmap"
+    },
+    {
+      "correlation_matrix": {
+        "index": [
+          "evoC-Bap1-P12-ctrl-F-1",
+          "evoC-Bap1-P12-ctrl-F-2",
+          "evoC-Bap1-P12-ctrl-M-1",
+          "evoC-Bap1-P12-ctrl-M-2",
+          "evoC-Bap1-P12-mut-F-1",
+          "evoC-Bap1-P12-mut-F-2",
+          "evoC-Bap1-P12-mut-M-1",
+          "evoC-Bap1-P12-mut-M-2"
+        ],
+        "columns": [
+          "evoC-Bap1-P12-ctrl-F-1",
+          "evoC-Bap1-P12-ctrl-F-2",
+          "evoC-Bap1-P12-ctrl-M-1",
+          "evoC-Bap1-P12-ctrl-M-2",
+          "evoC-Bap1-P12-mut-F-1",
+          "evoC-Bap1-P12-mut-F-2",
+          "evoC-Bap1-P12-mut-M-1",
+          "evoC-Bap1-P12-mut-M-2"
+        ],
+        "data": [
+          [
+            1.0000007264621282,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null
+          ],
+          [
+            0.4123700755995535,
+            0.9999989556027101,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null
+          ],
+          [
+            0.45479982184099443,
+            0.4859151247096586,
+            0.9999996112533444,
+            null,
+            null,
+            null,
+            null,
+            null
+          ],
+          [
+            0.3818075710384847,
+            0.40876745598855796,
+            0.45319982347491833,
+            0.9999996833610791,
+            null,
+            null,
+            null,
+            null
+          ],
+          [
+            0.39423795853824145,
+            0.42136132616126204,
+            0.46519320671464437,
+            0.3910706099437606,
+            1.0000006049270884,
+            null,
+            null,
+            null
+          ],
+          [
+            0.40776401010837815,
+            0.4359031429553768,
+            0.4806427310447366,
+            0.40399473156665927,
+            0.42777071961980506,
+            1.0000001585725988,
+            null,
+            null
+          ],
+          [
+            0.3968028719267087,
+            0.42399144389333554,
+            0.4711637064803024,
+            0.3956447902183508,
+            0.4160191687119779,
+            0.43041608701755696,
+            1.0000002044591931,
+            null
+          ],
+          [
+            0.3886942464669755,
+            0.41593065262504014,
+            0.4617857340252433,
+            0.38801666272536406,
+            0.4076758590415882,
+            0.4221649967731462,
+            0.41424790524052824,
+            1.0000004157731062
+          ]
+        ]
+      },
+      "methylation_type": "5hmC",
+      "title": "5hmC Sample Correlation Heatmap"
+    }
+  ],
+  "pca_data": [
+    {
+      "title": "5mC PCA",
+      "methylation_type": "5mC",
+      "sample_ids": [
+        "evoC-Bap1-P12-ctrl-F-1",
+        "evoC-Bap1-P12-ctrl-F-2",
+        "evoC-Bap1-P12-ctrl-M-1",
+        "evoC-Bap1-P12-ctrl-M-2",
+        "evoC-Bap1-P12-mut-F-1",
+        "evoC-Bap1-P12-mut-F-2",
+        "evoC-Bap1-P12-mut-M-1",
+        "evoC-Bap1-P12-mut-M-2"
+      ],
+      "pca_object": {
+        "type": "SmallSpacePCAObject",
+        "n_components": 3,
+        "explained_variance_ratio": [
+          0.17465620071325388,
+          0.16375553125323142,
+          0.15144013558561978
+        ],
+        "singular_values": []
+      },
+      "dataframe": {
+        "index": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7
+        ],
+        "columns": [
+          "PC1",
+          "PC2",
+          "sample_id"
+        ],
+        "data": [
+          [
+            301.33849743574723,
+            132.24900930693357,
+            "evoC-Bap1-P12-ctrl-F-1"
+          ],
+          [
+            88.13054829133938,
+            16.150219853033168,
+            "evoC-Bap1-P12-ctrl-F-2"
+          ],
+          [
+            -31.837070024162713,
+            2.2550077046513484,
+            "evoC-Bap1-P12-ctrl-M-1"
+          ],
+          [
+            -247.07734309901994,
+            325.9711475956945,
+            "evoC-Bap1-P12-ctrl-M-2"
+          ],
+          [
+            83.21201433533726,
+            -67.43072834320805,
+            "evoC-Bap1-P12-mut-F-1"
+          ],
+          [
+            75.90571608945058,
+            -60.667432690100746,
+            "evoC-Bap1-P12-mut-F-2"
+          ],
+          [
+            -108.92592074033958,
+            -124.88467095476943,
+            "evoC-Bap1-P12-mut-M-1"
+          ],
+          [
+            -160.74635024747394,
+            -223.64244202266124,
+            "evoC-Bap1-P12-mut-M-2"
+          ]
+        ]
+      },
+      "explained_variance_ratio": [
+        0.17465620071325388,
+        0.16375553125323142,
+        0.15144013558561978
+      ]
+    },
+    {
+      "title": "5hmC PCA",
+      "methylation_type": "5hmC",
+      "sample_ids": [
+        "evoC-Bap1-P12-ctrl-F-1",
+        "evoC-Bap1-P12-ctrl-F-2",
+        "evoC-Bap1-P12-ctrl-M-1",
+        "evoC-Bap1-P12-ctrl-M-2",
+        "evoC-Bap1-P12-mut-F-1",
+        "evoC-Bap1-P12-mut-F-2",
+        "evoC-Bap1-P12-mut-M-1",
+        "evoC-Bap1-P12-mut-M-2"
+      ],
+      "pca_object": {
+        "type": "SmallSpacePCAObject",
+        "n_components": 3,
+        "explained_variance_ratio": [
+          0.16683445834010113,
+          0.16567762660364174,
+          0.15604113834698957
+        ],
+        "singular_values": []
+      },
+      "dataframe": {
+        "index": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7
+        ],
+        "columns": [
+          "PC1",
+          "PC2",
+          "sample_id"
+        ],
+        "data": [
+          [
+            -35.75527299611842,
+            -218.63187923807627,
+            "evoC-Bap1-P12-ctrl-F-1"
+          ],
+          [
+            -2.7869842152357345,
+            -9.299145993142648,
+            "evoC-Bap1-P12-ctrl-F-2"
+          ],
+          [
+            -0.7296237916576173,
+            -1.3668915452024628,
+            "evoC-Bap1-P12-ctrl-M-1"
+          ],
+          [
+            -203.41787757553374,
+            114.13765290508017,
+            "evoC-Bap1-P12-ctrl-M-2"
+          ],
+          [
+            16.215700728900728,
+            0.20528506827184256,
+            "evoC-Bap1-P12-mut-F-1"
+          ],
+          [
+            21.661758774459603,
+            2.796726416998811,
+            "evoC-Bap1-P12-mut-F-2"
+          ],
+          [
+            48.39491645173602,
+            20.680396096475356,
+            "evoC-Bap1-P12-mut-M-1"
+          ],
+          [
+            156.41738290721693,
+            91.47797723273486,
+            "evoC-Bap1-P12-mut-M-2"
+          ]
+        ]
+      },
+      "explained_variance_ratio": [
+        0.16683445834010113,
+        0.16567762660364174,
+        0.15604113834698957
+      ]
+    }
+  ],
+  "sample_sheet": {
+    "columns": [
+      "condition",
+      "sex",
+      "batch"
+    ],
+    "sample_data": {
+      "evoC-Bap1-P12-ctrl-M-1": {
+        "condition": "control",
+        "sex": "male",
+        "batch": 3
+      },
+      "evoC-Bap1-P12-ctrl-M-2": {
+        "condition": "control",
+        "sex": "male",
+        "batch": 3
+      },
+      "evoC-Bap1-P12-ctrl-F-1": {
+        "condition": "control",
+        "sex": "female",
+        "batch": 3
+      },
+      "evoC-Bap1-P12-ctrl-F-2": {
+        "condition": "control",
+        "sex": "female",
+        "batch": 3
+      },
+      "evoC-Bap1-P12-mut-M-1": {
+        "condition": "mutant",
+        "sex": "male",
+        "batch": 3
+      },
+      "evoC-Bap1-P12-mut-M-2": {
+        "condition": "mutant",
+        "sex": "male",
+        "batch": 3
+      },
+      "evoC-Bap1-P12-mut-F-1": {
+        "condition": "mutant",
+        "sex": "female",
+        "batch": 3
+      },
+      "evoC-Bap1-P12-mut-F-2": {
+        "condition": "mutant",
+        "sex": "female",
+        "batch": 3
+      }
+    }
+  },
+  "provenance": {
+    "command": "/home/zalibhai/miniforge3/envs/modality/bin/modality -v biological-qc --zarr-path /expanse/lustre/projects/csd940/zalibhai/biomodal/evoC-run/output/duet-1.6.0_evoC_Bap1_run_6bp/sample_outputs/zarr_store/CG/evoC_Bap1_run.genome.GRCm38_primary_assembly.dedup.CG.zarrz --sample-sheet /expanse/lustre/projects/csd940/zalibhai/biomodal/modality/metadata.tsv --order-by-group condition --output-dir /expanse/lustre/projects/csd940/zalibhai/biomodal/modality/outputs_CG/Results",
+    "timestamp": "2026-10-08T09:50:22.211267",
+    "working_directory": "/expanse/lustre/projects/csd940/zalibhai/biomodal/modality",
+    "modality_version": "1.0.0",
+    "user": "zalibhai",
+    "output_files": [
+      "/expanse/lustre/projects/csd940/zalibhai/biomodal/modality/outputs_CG/Results/BioQC_20261008_095131/biological_qc_report_8_samples_20261008_095131.html"
+    ],
+    "system_info": {
+      "python_version": "3.11.14 | packaged by conda-forge | (main, Oct 22 2025, 22:46:25) [GCC 14.3.0]",
+      "platform": "Linux-4.18.0-513.24.1.el8_9.x86_64-x86_64-with-glibc2.28",
+      "os": "Linux",
+      "architecture": "x86_64"
+    }
+  }
+}
