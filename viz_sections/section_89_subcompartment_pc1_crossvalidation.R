@@ -16,7 +16,7 @@
 # Run from downstream/ directory:
 #   Rscript scripts/viz_sections/section_89_subcompartment_pc1_crossvalidation.R
 
-source("scripts/viz_sections/_shared_config.R")
+source("viz_sections/_shared_config.R")
 
 # =============================================================================
 # SECTION 89: SUBCOMPARTMENT PC1 CROSS-VALIDATION
@@ -44,7 +44,7 @@ fmt_p <- function(p) {
 
 # ---- Load CALDER2 subcompartment labels (100kb) -----------------------------
 
-SUBCMPT_PATH <- file.path(REPO_ROOT, "ML/cmpts/outputs/calder2/late/250402_subcompartment_labels_100kb.tsv")
+SUBCMPT_PATH <- file.path(REPO_ROOT, "ML/cmpts/outputs/calder2/early/250831_subcompartment_labels_100kb.tsv")
 
 if (!file.exists(SUBCMPT_PATH)) {
   stop("CALDER2 subcompartment file not found: ", SUBCMPT_PATH)
@@ -60,7 +60,7 @@ cat(sprintf("  Subcompartments: A.1=%d, A.2=%d, B.1=%d, B.2=%d\n",
 
 # ---- Load Homer PC1 eigenvalues (25kb) --------------------------------------
 
-PC1_PATH <- file.path(REPO_ROOT, "tads/tad-pc-analysis/output/compartment_analysis/compartment_all_annotated.tsv")
+PC1_PATH <- file.path(REPO_ROOT, "tads/tad-pc-analysis/output/compartment_analysis_early/compartment_all_annotated.tsv")
 
 if (!file.exists(PC1_PATH)) {
   stop("Homer PC1 annotated file not found: ", PC1_PATH)

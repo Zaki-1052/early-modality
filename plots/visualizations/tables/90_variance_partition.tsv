@@ -1,0 +1,9 @@
+outcome	component	fraction
+Predicting Δ5mC	PC1 unique	0.0103258577461929
+Predicting Δ5mC	Other modality unique	0.0889057911202271
+Predicting Δ5mC	Shared	0.00435643453543832
+Predicting Δ5mC	Unexplained	0.896411916598142
+Predicting Δ5hmC	PC1 unique	0.000780101822787191
+Predicting Δ5hmC	Other modality unique	0.0898525355426268
+Predicting Δ5hmC	Shared	0.00340969011303814
+Predicting Δ5hmC	Unexplained	0.905957672521548

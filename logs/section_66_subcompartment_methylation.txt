@@ -1,0 +1,103 @@
+
+================================================================================
+BIOMODAL DUET evoC DIFFERENTIAL METHYLATION VISUALIZATION
+================================================================================
+Date: 2026-10-08 21:59:48 
+Base directory: /Users/zakiralibhai/early-modality 
+Output directory: /Users/zakiralibhai/early-modality/plots/visualizations 
+
+Loading required packages...
+Loaded multi_format_output.R - Functions available:
+  - save_multiformat_ggplot(plot, base_path, width, height, dpi)
+  - save_multiformat_base(plot_expr, base_path, width, height, dpi)
+  - save_multiformat_pheatmap(pheatmap_call, base_path, width, height, dpi)
+Packages loaded successfully.
+
+================================================================================
+LOADING DATA
+================================================================================
+
+Loading gene body mC DMRs...
+  Loaded 20994 rows, deduplicated to 20972 unique genes
+Loading gene body hmC DMRs...
+  Loaded 20994 rows, deduplicated to 20972 unique genes
+Loading Biological QC data...
+  Loaded QC data successfully
+Loading upstream sequencing metrics...
+  WARNING: Upstream CSV not found, skipping QC plots
+
+Loading regional DMR data for comparison...
+  Gene bodies: 5080 significant / 20972 total (24.2%)
+  CpG islands: 155 significant / 7626 total (2.0%)
+  CpG shores: 2038 significant / 32416 total (6.3%)
+  CpG shelves: 722 significant / 29064 total (2.5%)
+  Promoters: 240 significant / 20286 total (1.2%)
+  TSS regions: 36 significant / 12999 total (0.3%)
+
+Data loading complete.
+
+Dominant pattern: mC decreases (4549 vs 531), hmC increases (252 vs 2516)
+Coordinated pattern: mC decreases + hmC increases
+Mechanism: active TET-mediated conversion of 5mC to 5hmC
+
+================================================================================
+SECTION 66: METHYLATION STRATIFIED BY CHROMATIN COMPARTMENT
+================================================================================
+
+Loading CALDER2 subcompartment labels (early/P12 timepoint)...
+  23844 bins with labels (A.1=7635, A.2=4489, B.1=3687, B.2=8033)
+
+Assigning subcompartment to gene bodies by midpoint overlap...
+  5mC: 19894 / 20972 genes assigned (94.9%)
+
+  Per-subcompartment gene counts (5mC):
+    A.1: 10875 total, 3223 sig (29.6%), 320 hyper, 2903 hypo
+    A.2: 3459 total, 935 sig (27.0%), 108 hyper, 827 hypo
+    B.1: 1830 total, 404 sig (22.1%), 40 hyper, 364 hypo
+    B.2: 3730 total, 349 sig (9.4%), 55 hyper, 294 hypo
+
+Creating Figure 66a: % significant DMRs by subcompartment...
+  Chi-squared test (subcompartment x significance): X²=631.8, df=3, p=1.32e-136
+  Saved: 66a_subcompartment_dmr_fraction/{pdf,svg,jpg}
+Creating Figure 66b: direction split by subcompartment...
+  Saved: 66b_direction_by_subcompartment/{pdf,svg,jpg}
+Creating Figure 66c: methylation levels by subcompartment...
+  5mC Wilcoxon tests per subcompartment:
+    A.1: ctrl median=0.7443, mut median=0.7380, p=0.00e+00 (n=10875)
+    A.2: ctrl median=0.7644, mut median=0.7598, p=6.05e-187 (n=3459)
+    B.1: ctrl median=0.7753, mut median=0.7716, p=1.18e-72 (n=1830)
+    B.2: ctrl median=0.7656, mut median=0.7625, p=2.75e-68 (n=3730)
+  5hmC Wilcoxon tests per subcompartment:
+    A.1: ctrl median=0.0517, mut median=0.0535, p=0.00e+00 (n=10875)
+    A.2: ctrl median=0.0439, mut median=0.0458, p=2.83e-175 (n=3459)
+    B.1: ctrl median=0.0383, mut median=0.0399, p=1.18e-110 (n=1830)
+    B.2: ctrl median=0.0194, mut median=0.0199, p=1.12e-47 (n=3730)
+  Saved: 66c_methylation_levels_by_subcompartment/{pdf,svg,jpg}
+
+Creating Figure 66d: histone mark overlay...
+  H3K27me3: 12473 peaks
+  H3K27ac: 18178 peaks
+  Gene body mark classification:
+    K27ac only (Active): 7679
+    K27me3 + K27ac (Bivalent): 1186
+    K27me3 only (Fac. Het): 2541
+    Neither: 8488
+
+  DMR significance by histone mark:
+    K27ac only (Active): 7679 total, 2444 sig (31.8%), 316 hyper, 2128 hypo
+    K27me3 + K27ac (Bivalent): 1186 total, 513 sig (43.3%), 73 hyper, 440 hypo
+    K27me3 only (Fac. Het): 2541 total, 697 sig (27.4%), 44 hyper, 653 hypo
+    Neither: 8488 total, 1257 sig (14.8%), 90 hyper, 1167 hypo
+  Saved: 66d_histone_mark_dmr_fraction/{pdf,svg,jpg}
+Creating combined Figure 66...
+  Saved: 66_subcompartment_methylation/{pdf,svg,jpg}
+
+Saving tables...
+  Saved: 66_subcompartment_dmr_summary.tsv
+  Saved: 66_histone_mark_dmr_summary.tsv
+  Saved: 66_per_gene_compartment_assignment.tsv
+  Saved: 66_subcompartment_wilcoxon.tsv
+
+================================================================================
+SECTION 66 COMPLETE
+================================================================================

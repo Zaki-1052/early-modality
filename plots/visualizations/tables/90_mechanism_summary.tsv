@@ -1,0 +1,9 @@
+test	mc_value	hmc_value	favors
+Gradient steepness (|std_beta|)	0.12117050912508	0.0647286021463876	DNMT3A recruitment
+Interaction (PC1 x modality)	NA	NA	Different slopes (sig interaction)
+Mediation proportion (TET-first)	NA	15.9615857001837	DNMT3A recruitment
+Mediation proportion (DNMT3A-first)	56.5298364499174	NA	DNMT3A recruitment
+Variance: PC1 unique for Δ5mC	1.03258577461929	NA	See values
+Variance: PC1 unique for Δ5hmC	NA	0.0780101822787191	See values
+B-cmpt median Δ5mC	-0.320524584912529	NA	See values
+B-cmpt median Δ5hmC	NA	0.125060967564816	See values

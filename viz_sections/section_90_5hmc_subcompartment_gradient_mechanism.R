@@ -16,7 +16,7 @@
 # Run from downstream/ directory:
 #   Rscript scripts/viz_sections/section_90_5hmc_subcompartment_gradient_mechanism.R
 
-source("scripts/viz_sections/_shared_config.R")
+source("viz_sections/_shared_config.R")
 
 # =============================================================================
 # SECTION 90: 5hmC SUBCOMPARTMENT + MECHANISM DIFFERENTIATION
@@ -44,7 +44,7 @@ fmt_p <- function(p) {
 
 # ---- Load CALDER2 subcompartment labels -------------------------------------
 
-SUBCMPT_PATH <- file.path(REPO_ROOT, "ML/cmpts/outputs/calder2/late/250402_subcompartment_labels_100kb.tsv")
+SUBCMPT_PATH <- file.path(REPO_ROOT, "ML/cmpts/outputs/calder2/early/250831_subcompartment_labels_100kb.tsv")
 
 if (!file.exists(SUBCMPT_PATH)) {
   stop("CALDER2 subcompartment file not found: ", SUBCMPT_PATH)
@@ -352,7 +352,7 @@ p_90e <- ggplot(combined_bar_df, aes(x = ctrl_label, y = pct_of_sig, fill = dire
   scale_y_continuous(expand = c(0, 0)) +
   labs(
     title = "5mC vs 5hmC Direction Split by Subcompartment (Side-by-Side)",
-    subtitle = "Active chromatin (A.1): 5mC gains methylation, 5hmC loses it — mirror-image gradients",
+    subtitle = sprintf("Early (P12) | Dominant: mC %s, hmC %s across subcompartments", MC_DIR_WORD, HMC_DIR_WORD),
     x = "CALDER2 Subcompartment (Control)",
     y = "% of Significant DMRs"
   ) +
@@ -375,7 +375,7 @@ cat("===========================================================================
 
 # ---- Load Homer PC1 and join to genes via Gene_Name -------------------------
 
-PC1_PATH <- file.path(REPO_ROOT, "tads/tad-pc-analysis/output/compartment_analysis/compartment_all_annotated.tsv")
+PC1_PATH <- file.path(REPO_ROOT, "tads/tad-pc-analysis/output/compartment_analysis_early/compartment_all_annotated.tsv")
 
 if (!file.exists(PC1_PATH)) {
   stop("Homer PC1 annotated file not found: ", PC1_PATH)

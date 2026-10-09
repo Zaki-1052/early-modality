@@ -5,7 +5,7 @@ Running section_01_qc_overview...
 ================================================================================
 BIOMODAL DUET evoC DIFFERENTIAL METHYLATION VISUALIZATION
 ================================================================================
-Date: 2026-10-08 21:36:30 
+Date: 2026-10-08 21:55:56 
 Base directory: /Users/zakiralibhai/early-modality 
 Output directory: /Users/zakiralibhai/early-modality/plots/visualizations 
 
@@ -60,7 +60,7 @@ Running section_02_correlation...
 ================================================================================
 BIOMODAL DUET evoC DIFFERENTIAL METHYLATION VISUALIZATION
 ================================================================================
-Date: 2026-10-08 21:36:42 
+Date: 2026-10-08 21:56:05 
 Base directory: /Users/zakiralibhai/early-modality 
 Output directory: /Users/zakiralibhai/early-modality/plots/visualizations 
 
@@ -123,7 +123,7 @@ Running section_03_dmr_statistics...
 ================================================================================
 BIOMODAL DUET evoC DIFFERENTIAL METHYLATION VISUALIZATION
 ================================================================================
-Date: 2026-10-08 21:36:54 
+Date: 2026-10-08 21:56:13 
 Base directory: /Users/zakiralibhai/early-modality 
 Output directory: /Users/zakiralibhai/early-modality/plots/visualizations 
 
@@ -183,7 +183,7 @@ Running section_04_volcano_plots...
 ================================================================================
 BIOMODAL DUET evoC DIFFERENTIAL METHYLATION VISUALIZATION
 ================================================================================
-Date: 2026-10-08 21:37:03 
+Date: 2026-10-08 21:56:22 
 Base directory: /Users/zakiralibhai/early-modality 
 Output directory: /Users/zakiralibhai/early-modality/plots/visualizations 
 
@@ -246,7 +246,7 @@ Running section_05_coordinated_changes...
 ================================================================================
 BIOMODAL DUET evoC DIFFERENTIAL METHYLATION VISUALIZATION
 ================================================================================
-Date: 2026-10-08 21:37:21 
+Date: 2026-10-08 21:56:40 
 Base directory: /Users/zakiralibhai/early-modality 
 Output directory: /Users/zakiralibhai/early-modality/plots/visualizations 
 
@@ -329,7 +329,7 @@ Running section_06_top_genes...
 ================================================================================
 BIOMODAL DUET evoC DIFFERENTIAL METHYLATION VISUALIZATION
 ================================================================================
-Date: 2026-10-08 21:37:30 
+Date: 2026-10-08 21:56:50 
 Base directory: /Users/zakiralibhai/early-modality 
 Output directory: /Users/zakiralibhai/early-modality/plots/visualizations 
 
@@ -389,7 +389,7 @@ Running section_07_effect_size...
 ================================================================================
 BIOMODAL DUET evoC DIFFERENTIAL METHYLATION VISUALIZATION
 ================================================================================
-Date: 2026-10-08 21:37:39 
+Date: 2026-10-08 21:56:58 
 Base directory: /Users/zakiralibhai/early-modality 
 Output directory: /Users/zakiralibhai/early-modality/plots/visualizations 
 
@@ -453,7 +453,7 @@ Running section_08_enrichment...
 ================================================================================
 BIOMODAL DUET evoC DIFFERENTIAL METHYLATION VISUALIZATION
 ================================================================================
-Date: 2026-10-08 21:37:47 
+Date: 2026-10-08 21:57:07 
 Base directory: /Users/zakiralibhai/early-modality 
 Output directory: /Users/zakiralibhai/early-modality/plots/visualizations 
 
@@ -532,7 +532,7 @@ Running section_09_summary...
 ================================================================================
 BIOMODAL DUET evoC DIFFERENTIAL METHYLATION VISUALIZATION
 ================================================================================
-Date: 2026-10-08 21:38:54 
+Date: 2026-10-08 21:58:12 
 Base directory: /Users/zakiralibhai/early-modality 
 Output directory: /Users/zakiralibhai/early-modality/plots/visualizations 
 
@@ -580,7 +580,7 @@ Saved summary_statistics.txt
 BIOMODAL DUET evoC DIFFERENTIAL METHYLATION ANALYSIS SUMMARY
 ================================================================================
 
-Analysis Date: 2026-10-08 21:39:01
+Analysis Date: 2026-10-08 21:58:19
 Genome: GRCm38 (mm10)
 Comparison: BAP1-KO Mutant vs Wildtype Control
 Samples: 8 (4 Control, 4 Mutant)
@@ -657,7 +657,7 @@ Running section_10_chromatin_state...
 ================================================================================
 BIOMODAL DUET evoC DIFFERENTIAL METHYLATION VISUALIZATION
 ================================================================================
-Date: 2026-10-08 21:39:01 
+Date: 2026-10-08 21:58:19 
 Base directory: /Users/zakiralibhai/early-modality 
 Output directory: /Users/zakiralibhai/early-modality/plots/visualizations 
 
@@ -784,7 +784,7 @@ Running section_10f_expanded_chip_heatmap...
 ================================================================================
 BIOMODAL DUET evoC DIFFERENTIAL METHYLATION VISUALIZATION
 ================================================================================
-Date: 2026-10-08 21:39:12 
+Date: 2026-10-08 21:58:33 
 Base directory: /Users/zakiralibhai/early-modality 
 Output directory: /Users/zakiralibhai/early-modality/plots/visualizations 
 
@@ -892,7 +892,7 @@ Running section_11_mecp2_correlation...
 ================================================================================
 BIOMODAL DUET evoC DIFFERENTIAL METHYLATION VISUALIZATION
 ================================================================================
-Date: 2026-10-08 21:39:21 
+Date: 2026-10-08 21:58:43 
 Base directory: /Users/zakiralibhai/early-modality 
 Output directory: /Users/zakiralibhai/early-modality/plots/visualizations 
 
@@ -1014,7 +1014,7 @@ Running section_14_h2ak119ub_correlation...
 ================================================================================
 BIOMODAL DUET evoC DIFFERENTIAL METHYLATION VISUALIZATION
 ================================================================================
-Date: 2026-10-08 21:39:36 
+Date: 2026-10-08 21:58:58 
 Base directory: /Users/zakiralibhai/early-modality 
 Output directory: /Users/zakiralibhai/early-modality/plots/visualizations 
 
@@ -1081,21 +1081,21 @@ Creating Figure 14b: Gained/lost K119ub overlap at DMRs...
 
 Creating Figure 14c: K119ub at coordinated genes...
   Annotating K119ub Control peaks to genes...
->> preparing features information...		 2026-10-08 21:39:44 
->> identifying nearest features...		 2026-10-08 21:39:45 
->> calculating distance from peak to TSS...	 2026-10-08 21:39:45 
->> assigning genomic annotation...		 2026-10-08 21:39:45 
->> adding gene annotation...			 2026-10-08 21:39:52 
->> assigning chromosome lengths			 2026-10-08 21:39:52 
->> done...					 2026-10-08 21:39:52 
+>> preparing features information...		 2026-10-08 21:59:07 
+>> identifying nearest features...		 2026-10-08 21:59:07 
+>> calculating distance from peak to TSS...	 2026-10-08 21:59:08 
+>> assigning genomic annotation...		 2026-10-08 21:59:08 
+>> adding gene annotation...			 2026-10-08 21:59:15 
+>> assigning chromosome lengths			 2026-10-08 21:59:15 
+>> done...					 2026-10-08 21:59:15 
   Annotating K119ub Mutant peaks to genes...
->> preparing features information...		 2026-10-08 21:39:52 
->> identifying nearest features...		 2026-10-08 21:39:52 
->> calculating distance from peak to TSS...	 2026-10-08 21:39:52 
->> assigning genomic annotation...		 2026-10-08 21:39:52 
->> adding gene annotation...			 2026-10-08 21:39:53 
->> assigning chromosome lengths			 2026-10-08 21:39:53 
->> done...					 2026-10-08 21:39:53 
+>> preparing features information...		 2026-10-08 21:59:15 
+>> identifying nearest features...		 2026-10-08 21:59:15 
+>> calculating distance from peak to TSS...	 2026-10-08 21:59:15 
+>> assigning genomic annotation...		 2026-10-08 21:59:15 
+>> adding gene annotation...			 2026-10-08 21:59:16 
+>> assigning chromosome lengths			 2026-10-08 21:59:17 
+>> done...					 2026-10-08 21:59:17 
   K119ub Control peaks mapped to 7778 unique genes
   K119ub Mutant peaks mapped to 8073 unique genes
   Wilcoxon K119ub Mut peaks at coordinated vs other: p = 1.32e-17
@@ -1161,7 +1161,7 @@ Running section_20_coordinated_rnaseq...
 ================================================================================
 BIOMODAL DUET evoC DIFFERENTIAL METHYLATION VISUALIZATION
 ================================================================================
-Date: 2026-10-08 21:39:55 
+Date: 2026-10-08 21:59:18 
 Base directory: /Users/zakiralibhai/early-modality 
 Output directory: /Users/zakiralibhai/early-modality/plots/visualizations 
 
@@ -1283,13 +1283,1000 @@ Section 20 complete.
 section_20_coordinated_rnaseq OK
 
 ========================================
+Running section_29_ab_compartment_methylation_mapping...
+========================================
+
+================================================================================
+BIOMODAL DUET evoC DIFFERENTIAL METHYLATION VISUALIZATION
+================================================================================
+Date: 2026-10-08 21:59:28 
+Base directory: /Users/zakiralibhai/early-modality 
+Output directory: /Users/zakiralibhai/early-modality/plots/visualizations 
+
+Loading required packages...
+Loaded multi_format_output.R - Functions available:
+  - save_multiformat_ggplot(plot, base_path, width, height, dpi)
+  - save_multiformat_base(plot_expr, base_path, width, height, dpi)
+  - save_multiformat_pheatmap(pheatmap_call, base_path, width, height, dpi)
+Packages loaded successfully.
+
+================================================================================
+LOADING DATA
+================================================================================
+
+Loading gene body mC DMRs...
+  Loaded 20994 rows, deduplicated to 20972 unique genes
+Loading gene body hmC DMRs...
+  Loaded 20994 rows, deduplicated to 20972 unique genes
+Loading Biological QC data...
+  Loaded QC data successfully
+Loading upstream sequencing metrics...
+  WARNING: Upstream CSV not found, skipping QC plots
+
+Loading regional DMR data for comparison...
+  Gene bodies: 5080 significant / 20972 total (24.2%)
+  CpG islands: 155 significant / 7626 total (2.0%)
+  CpG shores: 2038 significant / 32416 total (6.3%)
+  CpG shelves: 722 significant / 29064 total (2.5%)
+  Promoters: 240 significant / 20286 total (1.2%)
+  TSS regions: 36 significant / 12999 total (0.3%)
+
+Data loading complete.
+
+Dominant pattern: mC decreases (4549 vs 531), hmC increases (252 vs 2516)
+Coordinated pattern: mC decreases + hmC increases
+Mechanism: active TET-mediated conversion of 5mC to 5hmC
+
+
+================================================================================
+SECTION 29: A/B COMPARTMENT METHYLATION MAPPING
+================================================================================
+
+Validating inputs...
+  All inputs validated.
+
+================================================================================
+STEP 1: Load HOMER compartment data and assign genes
+================================================================================
+
+  Loaded 101684 genomic bins
+  PC1 columns: 3 ctrl, 3 mut
+  Difference column: ctrl vs. mut Difference
+  Adj. p-value column: ctrl vs. mut adj. p-value
+
+  Compartment assignment (control mean PC1):
+    A compartment: 47422 bins (46.6%)
+    B compartment: 54262 bins (53.4%)
+
+  Compartment shifts (FDR < 0.05, |Diff| > 0.30):
+    B to A: 5282 bins
+    A to B: 2872 bins
+    Stable: 93530 bins
+
+  After deduplication (closest bin per gene): 22055 genes
+
+  Gene matching:
+    Compartment genes: 22055 unique
+    mC DMR genes: 20972 unique
+    hmC DMR genes: 20972 unique
+    Matched (inner join): 16076 genes
+    Match rate (of DMR genes): 76.7%
+    Match rate (of compartment genes): 72.9%
+
+  Final merged dataset:
+    A compartment: 11428 genes (71.1%)
+    B compartment: 4648 genes (28.9%)
+
+================================================================================
+STEP 2: Fisher's exact tests — DMR direction x compartment enrichment
+================================================================================
+
+  mC hyper -> A enriched:
+    OR = 1.01 (95% CI: 0.82-1.25), p = 9.58e-01
+    % positive in A: 2.9%, in B: 2.8%
+    Contingency: a=328, b=132, c=11100, d=4516
+
+  mC hypo -> B enriched:
+    OR = 0.45 (95% CI: 0.41-0.49), p < 2.2e-16
+    % positive in B: 15.1%, in A: 28.5%
+    Contingency: a=702, b=3260, c=3946, d=8168
+
+  hmC hypo -> A enriched:
+    OR = 1.76 (95% CI: 1.26-2.51), p = 4.63e-04
+    % positive in A: 1.7%, in B: 0.9%
+    Contingency: a=189, b=44, c=11239, d=4604
+
+  hmC hyper -> B enriched:
+    OR = 0.95 (95% CI: 0.86-1.05), p = 3.31e-01
+    % positive in B: 13.8%, in A: 14.4%
+    Contingency: a=640, b=1643, c=4008, d=9785
+
+================================================================================
+STEP 3: Compartment shift x DMR direction overlap
+================================================================================
+
+  Genes at shifted compartments: 831
+    B to A: 336, A to B: 495
+  B->A shift -> mC hyper enriched:
+    OR = 0.61 (95% CI: 0.22-1.36), p = 3.18e-01
+    % positive in A: 1.8%, in B: 2.9%
+    Contingency: a=6, b=454, c=330, d=15286
+
+  A->B shift -> mC hypo enriched:
+    OR = 0.85 (95% CI: 0.68-1.06), p = 1.52e-01
+    % positive in A: 21.8%, in B: 24.7%
+    Contingency: a=108, b=3854, c=387, d=11727
+
+
+  Observed/Expected ratios (shift x DMR direction):
+    B to A x Hypermethylated: O=6, E=7.3, O/E=0.82
+    B to A x Hypomethylated: O=64, E=62.7, O/E=1.02
+    A to B x Hypermethylated: O=14, E=12.7, O/E=1.10
+    A to B x Hypomethylated: O=108, E=109.3, O/E=0.99
+    Stable x Hypermethylated: O=440, E=440.0, O/E=1.00
+    Stable x Hypomethylated: O=3790, E=3790.0, O/E=1.00
+
+================================================================================
+STEP 4: Generating visualizations
+================================================================================
+
+  29a: mC violin by compartment...
+  Saved: 29a_mc_violin_by_compartment/{pdf,svg,jpg}
+  29b: hmC violin by compartment...
+  Saved: 29b_hmc_violin_by_compartment/{pdf,svg,jpg}
+  29c: mC violin by compartment shift...
+  Saved: 29c_mc_violin_by_shift/{pdf,svg,jpg}
+  29d: hmC violin by compartment shift...
+  Saved: 29d_hmc_violin_by_shift/{pdf,svg,jpg}
+  29e: Stacked bar — DMR direction proportions...
+  Saved: 29e_dmr_direction_stacked_bar/{pdf,svg,jpg}
+  29f: Scatter — PC1 vs mC mod_difference...
+`geom_smooth()` using formula = 'y ~ x'
+`geom_smooth()` using formula = 'y ~ x'
+`geom_smooth()` using formula = 'y ~ x'
+  Saved: 29f_pc1_vs_mc_scatter/{pdf,svg,jpg}
+  29g: Composite summary panel...
+  Saved: 29g_composite_compartment_summary/{pdf,svg,jpg}
+
+================================================================================
+STEP 5: Exporting tables
+================================================================================
+
+  Saved: compartment_gene_assignment.tsv (16076 genes)
+  Saved: compartment_fisher_tests.tsv (6 tests)
+  Saved: compartment_methylation_summary.tsv (5 rows)
+
+================================================================================
+SECTION 29 SUMMARY: A/B COMPARTMENT METHYLATION MAPPING
+================================================================================
+
+Input: 101684 HOMER 25kb bins -> 22055 deduplicated genes -> 16076 matched to DMRs
+
+--- Compartment Distribution ---
+  A compartment: 11428 genes (71.1%)
+  B compartment: 4648 genes (28.9%)
+
+--- Key Fisher's Test Results ---
+  mC hyper -> A enriched: OR = 1.01 (0.82-1.25), p = 9.58e-01
+  mC hypo -> B enriched: OR = 0.45 (0.41-0.49), p < 2.2e-16
+  hmC hypo -> A enriched: OR = 1.76 (1.26-2.51), p = 4.63e-04
+  hmC hyper -> B enriched: OR = 0.95 (0.86-1.05), p = 3.31e-01
+
+--- Wilcoxon Tests (mC/hmC difference by compartment) ---
+  mC A vs B: p < 2.2e-16 (median A: -0.0056, B: -0.0032)
+  hmC A vs B: p = 9.19e-14 (median A: 0.0017, B: 0.0012)
+
+--- PC1 x mC Correlation ---
+  Spearman rho = -0.156, p < 2.2e-16
+
+--- Biological Interpretation ---
+  RESULT: BAP1-KO methylation changes do NOT show the expected TET-KO
+  compartment asymmetry pattern.
+  This suggests a DISTINCT BAP1-mediated pathway that does not involve
+  the same DNMT3A redistribution mechanism as TET-KO.
+
+  Plots saved to: /Users/zakiralibhai/early-modality/plots/visualizations/29_ab_compartment_methylation
+  Tables saved to: /Users/zakiralibhai/early-modality/plots/visualizations/tables
+
+Section 29 complete.
+section_29_ab_compartment_methylation_mapping OK
+
+========================================
+Running section_66_subcompartment_methylation...
+========================================
+
+================================================================================
+BIOMODAL DUET evoC DIFFERENTIAL METHYLATION VISUALIZATION
+================================================================================
+Date: 2026-10-08 21:59:48 
+Base directory: /Users/zakiralibhai/early-modality 
+Output directory: /Users/zakiralibhai/early-modality/plots/visualizations 
+
+Loading required packages...
+Loaded multi_format_output.R - Functions available:
+  - save_multiformat_ggplot(plot, base_path, width, height, dpi)
+  - save_multiformat_base(plot_expr, base_path, width, height, dpi)
+  - save_multiformat_pheatmap(pheatmap_call, base_path, width, height, dpi)
+Packages loaded successfully.
+
+================================================================================
+LOADING DATA
+================================================================================
+
+Loading gene body mC DMRs...
+  Loaded 20994 rows, deduplicated to 20972 unique genes
+Loading gene body hmC DMRs...
+  Loaded 20994 rows, deduplicated to 20972 unique genes
+Loading Biological QC data...
+  Loaded QC data successfully
+Loading upstream sequencing metrics...
+  WARNING: Upstream CSV not found, skipping QC plots
+
+Loading regional DMR data for comparison...
+  Gene bodies: 5080 significant / 20972 total (24.2%)
+  CpG islands: 155 significant / 7626 total (2.0%)
+  CpG shores: 2038 significant / 32416 total (6.3%)
+  CpG shelves: 722 significant / 29064 total (2.5%)
+  Promoters: 240 significant / 20286 total (1.2%)
+  TSS regions: 36 significant / 12999 total (0.3%)
+
+Data loading complete.
+
+Dominant pattern: mC decreases (4549 vs 531), hmC increases (252 vs 2516)
+Coordinated pattern: mC decreases + hmC increases
+Mechanism: active TET-mediated conversion of 5mC to 5hmC
+
+================================================================================
+SECTION 66: METHYLATION STRATIFIED BY CHROMATIN COMPARTMENT
+================================================================================
+
+Loading CALDER2 subcompartment labels (early/P12 timepoint)...
+  23844 bins with labels (A.1=7635, A.2=4489, B.1=3687, B.2=8033)
+
+Assigning subcompartment to gene bodies by midpoint overlap...
+  5mC: 19894 / 20972 genes assigned (94.9%)
+
+  Per-subcompartment gene counts (5mC):
+    A.1: 10875 total, 3223 sig (29.6%), 320 hyper, 2903 hypo
+    A.2: 3459 total, 935 sig (27.0%), 108 hyper, 827 hypo
+    B.1: 1830 total, 404 sig (22.1%), 40 hyper, 364 hypo
+    B.2: 3730 total, 349 sig (9.4%), 55 hyper, 294 hypo
+
+Creating Figure 66a: % significant DMRs by subcompartment...
+  Chi-squared test (subcompartment x significance): X²=631.8, df=3, p=1.32e-136
+  Saved: 66a_subcompartment_dmr_fraction/{pdf,svg,jpg}
+Creating Figure 66b: direction split by subcompartment...
+  Saved: 66b_direction_by_subcompartment/{pdf,svg,jpg}
+Creating Figure 66c: methylation levels by subcompartment...
+  5mC Wilcoxon tests per subcompartment:
+    A.1: ctrl median=0.7443, mut median=0.7380, p=0.00e+00 (n=10875)
+    A.2: ctrl median=0.7644, mut median=0.7598, p=6.05e-187 (n=3459)
+    B.1: ctrl median=0.7753, mut median=0.7716, p=1.18e-72 (n=1830)
+    B.2: ctrl median=0.7656, mut median=0.7625, p=2.75e-68 (n=3730)
+  5hmC Wilcoxon tests per subcompartment:
+    A.1: ctrl median=0.0517, mut median=0.0535, p=0.00e+00 (n=10875)
+    A.2: ctrl median=0.0439, mut median=0.0458, p=2.83e-175 (n=3459)
+    B.1: ctrl median=0.0383, mut median=0.0399, p=1.18e-110 (n=1830)
+    B.2: ctrl median=0.0194, mut median=0.0199, p=1.12e-47 (n=3730)
+  Saved: 66c_methylation_levels_by_subcompartment/{pdf,svg,jpg}
+
+Creating Figure 66d: histone mark overlay...
+  H3K27me3: 12473 peaks
+  H3K27ac: 18178 peaks
+  Gene body mark classification:
+    K27ac only (Active): 7679
+    K27me3 + K27ac (Bivalent): 1186
+    K27me3 only (Fac. Het): 2541
+    Neither: 8488
+
+  DMR significance by histone mark:
+    K27ac only (Active): 7679 total, 2444 sig (31.8%), 316 hyper, 2128 hypo
+    K27me3 + K27ac (Bivalent): 1186 total, 513 sig (43.3%), 73 hyper, 440 hypo
+    K27me3 only (Fac. Het): 2541 total, 697 sig (27.4%), 44 hyper, 653 hypo
+    Neither: 8488 total, 1257 sig (14.8%), 90 hyper, 1167 hypo
+  Saved: 66d_histone_mark_dmr_fraction/{pdf,svg,jpg}
+Creating combined Figure 66...
+  Saved: 66_subcompartment_methylation/{pdf,svg,jpg}
+
+Saving tables...
+  Saved: 66_subcompartment_dmr_summary.tsv
+  Saved: 66_histone_mark_dmr_summary.tsv
+  Saved: 66_per_gene_compartment_assignment.tsv
+  Saved: 66_subcompartment_wilcoxon.tsv
+
+================================================================================
+SECTION 66 COMPLETE
+================================================================================
+section_66_subcompartment_methylation OK
+
+========================================
+Running section_89_subcompartment_pc1_crossvalidation...
+========================================
+
+================================================================================
+BIOMODAL DUET evoC DIFFERENTIAL METHYLATION VISUALIZATION
+================================================================================
+Date: 2026-10-08 22:00:00 
+Base directory: /Users/zakiralibhai/early-modality 
+Output directory: /Users/zakiralibhai/early-modality/plots/visualizations 
+
+Loading required packages...
+Loaded multi_format_output.R - Functions available:
+  - save_multiformat_ggplot(plot, base_path, width, height, dpi)
+  - save_multiformat_base(plot_expr, base_path, width, height, dpi)
+  - save_multiformat_pheatmap(pheatmap_call, base_path, width, height, dpi)
+Packages loaded successfully.
+
+================================================================================
+LOADING DATA
+================================================================================
+
+Loading gene body mC DMRs...
+  Loaded 20994 rows, deduplicated to 20972 unique genes
+Loading gene body hmC DMRs...
+  Loaded 20994 rows, deduplicated to 20972 unique genes
+Loading Biological QC data...
+  Loaded QC data successfully
+Loading upstream sequencing metrics...
+  WARNING: Upstream CSV not found, skipping QC plots
+
+Loading regional DMR data for comparison...
+  Gene bodies: 5080 significant / 20972 total (24.2%)
+  CpG islands: 155 significant / 7626 total (2.0%)
+  CpG shores: 2038 significant / 32416 total (6.3%)
+  CpG shelves: 722 significant / 29064 total (2.5%)
+  Promoters: 240 significant / 20286 total (1.2%)
+  TSS regions: 36 significant / 12999 total (0.3%)
+
+Data loading complete.
+
+Dominant pattern: mC decreases (4549 vs 531), hmC increases (252 vs 2516)
+Coordinated pattern: mC decreases + hmC increases
+Mechanism: active TET-mediated conversion of 5mC to 5hmC
+
+================================================================================
+SECTION 89: SUBCOMPARTMENT PC1 CROSS-VALIDATION
+================================================================================
+
+Loading CALDER2 subcompartment labels...
+  23844 non-NA bins loaded
+  Subcompartments: A.1=7635, A.2=4489, B.1=3687, B.2=8033
+
+Loading Homer PC1 eigenvalues (25kb resolution)...
+  101684 bins loaded (25kb resolution)
+  ctrl_avg_PC1 range: [-1.829, 2.098]
+
+Averaging Homer 25kb bins to 100kb CALDER2 resolution...
+  Aggregated to 25532 100kb bins
+  Bins with 4 Homer sub-bins: 25288 (99.0%)
+
+Joining CALDER2 labels with Homer PC1 at 100kb...
+  Matched: 23833 / 23844 CALDER2 bins (100.0%)
+
+Creating Figure 89a: PC1 violin by subcompartment...
+  Kruskal-Wallis: chi-sq=18831.5, df=3, p < 2.2e-16
+    A.1 vs A.2: p < 2.2e-16
+    A.2 vs B.1: p < 2.2e-16
+    B.1 vs B.2: p < 2.2e-16
+  Saved: 89a_pc1_violin_by_subcompartment/{pdf,svg,jpg}
+Creating Figure 89b: continous_rank vs PC1 scatter...
+  Spearman rho (overall): 0.9133, p < 2.2e-16
+`geom_smooth()` using formula = 'y ~ x'
+`geom_smooth()` using formula = 'y ~ x'
+`geom_smooth()` using formula = 'y ~ x'
+  Saved: 89b_rank_vs_pc1_scatter/{pdf,svg,jpg}
+Creating Figure 89c: concordance heatmap...
+  Confusion matrix:
+       Homer_PC1
+CALDER2     A     B
+      A 10234  1890
+      B   830 10879
+  Accuracy: 88.6% | Cohen's kappa: 0.772
+  A: precision=92.5%, recall=84.4%
+  B: precision=85.2%, recall=92.9%
+  Saved: 89c_concordance_heatmap/{pdf,svg,jpg}
+Creating Figure 89d: continous_rank density by subcompartment...
+  KS A.1 vs A.2: D=1.000, p < 2.2e-16
+  KS A.2 vs B.1: D=1.000, p < 2.2e-16
+  KS B.1 vs B.2: D=1.000, p < 2.2e-16
+Warning messages:
+1: In ks.test.default(merged$continous_rank_ctrl[merged$ctrl_label ==  :
+  p-value will be approximate in the presence of ties
+2: In ks.test.default(merged$continous_rank_ctrl[merged$ctrl_label ==  :
+  p-value will be approximate in the presence of ties
+3: In ks.test.default(merged$continous_rank_ctrl[merged$ctrl_label ==  :
+  p-value will be approximate in the presence of ties
+  Saved: 89d_rank_density_by_subcompartment/{pdf,svg,jpg}
+Creating Figure 89e: switching concordance...
+  Switching concordance table:
+                Homer_shifted
+CALDER2_switched FALSE  TRUE
+           FALSE 18544   919
+           TRUE   3424   946
+  Fisher's OR = 5.57, p < 2.2e-16
+  Saved: 89e_switching_concordance/{pdf,svg,jpg}
+Creating combined Figure 89f...
+`geom_smooth()` using formula = 'y ~ x'
+`geom_smooth()` using formula = 'y ~ x'
+`geom_smooth()` using formula = 'y ~ x'
+  Saved: 89f_combined_crossvalidation/{pdf,svg,jpg}
+
+Saving tables...
+  Saved: 89_pc1_by_subcompartment_summary.tsv
+  Saved: 89_concordance_matrix.tsv
+  Saved: 89_pc1_rank_correlation.tsv
+Warning message:
+In data.frame(calder_switched = c(TRUE, TRUE, FALSE, FALSE), homer_shifted = c(TRUE,  :
+  row names were found from a short variable and have been discarded
+  Saved: 89_switching_concordance.tsv
+  Saved: 89_per_bin_crossvalidation.tsv (23833 bins)
+
+================================================================================
+SECTION 89 COMPLETE
+================================================================================
+section_89_subcompartment_pc1_crossvalidation OK
+
+========================================
+Running section_90_5hmc_subcompartment_gradient_mechanism...
+========================================
+
+================================================================================
+BIOMODAL DUET evoC DIFFERENTIAL METHYLATION VISUALIZATION
+================================================================================
+Date: 2026-10-08 22:00:13 
+Base directory: /Users/zakiralibhai/early-modality 
+Output directory: /Users/zakiralibhai/early-modality/plots/visualizations 
+
+Loading required packages...
+Loaded multi_format_output.R - Functions available:
+  - save_multiformat_ggplot(plot, base_path, width, height, dpi)
+  - save_multiformat_base(plot_expr, base_path, width, height, dpi)
+  - save_multiformat_pheatmap(pheatmap_call, base_path, width, height, dpi)
+Packages loaded successfully.
+
+================================================================================
+LOADING DATA
+================================================================================
+
+Loading gene body mC DMRs...
+  Loaded 20994 rows, deduplicated to 20972 unique genes
+Loading gene body hmC DMRs...
+  Loaded 20994 rows, deduplicated to 20972 unique genes
+Loading Biological QC data...
+  Loaded QC data successfully
+Loading upstream sequencing metrics...
+  WARNING: Upstream CSV not found, skipping QC plots
+
+Loading regional DMR data for comparison...
+  Gene bodies: 5080 significant / 20972 total (24.2%)
+  CpG islands: 155 significant / 7626 total (2.0%)
+  CpG shores: 2038 significant / 32416 total (6.3%)
+  CpG shelves: 722 significant / 29064 total (2.5%)
+  Promoters: 240 significant / 20286 total (1.2%)
+  TSS regions: 36 significant / 12999 total (0.3%)
+
+Data loading complete.
+
+Dominant pattern: mC decreases (4549 vs 531), hmC increases (252 vs 2516)
+Coordinated pattern: mC decreases + hmC increases
+Mechanism: active TET-mediated conversion of 5mC to 5hmC
+
+================================================================================
+SECTION 90: 5hmC SUBCOMPARTMENT + MECHANISM DIFFERENTIATION
+================================================================================
+
+Loading CALDER2 subcompartment labels...
+  23844 non-NA bins loaded
+
+Assigning subcompartments to gene bodies...
+  5mC: 19894 genes assigned to subcompartments
+  5hmC: 19894 genes assigned to subcompartments
+
+================================================================================
+PART 1: 5hmC Subcompartment DMR Analysis
+================================================================================
+
+  5hmC per-subcompartment DMR summary:
+    A.1: 10875 total, 1398 sig (12.9%), 1223 hyper, 175 hypo
+    A.2: 3459 total, 672 sig (19.4%), 627 hyper, 45 hypo
+    B.1: 1830 total, 374 sig (20.4%), 361 hyper, 13 hypo
+    B.2: 3730 total, 252 sig (6.8%), 240 hyper, 12 hypo
+
+  Chi-squared (5hmC, subcompartment x significance): X²=327.5, df=3, p < 2.2e-16
+
+Creating Figure 90a: 5hmC significant DMRs by subcompartment...
+  Saved: 90a_5hmc_subcompartment_dmr_fraction/{pdf,svg,jpg}
+Creating Figure 90b: 5hmC direction split by subcompartment...
+  Saved: 90b_5hmc_direction_by_subcompartment/{pdf,svg,jpg}
+
+================================================================================
+PART 2: 5mC vs 5hmC Gradient Comparison
+================================================================================
+
+Creating Figure 90c: gradient comparison (net direction)...
+  5mC net direction gradient: rho=0.400
+  5hmC net direction gradient: rho=0.800
+  Saved: 90c_gradient_comparison_net_direction/{pdf,svg,jpg}
+There were 12 warnings (use warnings() to see them)
+Creating Figure 90d: median effect size by subcompartment...
+  Saved: 90d_median_effect_by_subcompartment/{pdf,svg,jpg}
+Warning messages:
+1: No shared levels found between `names(values)` of the manual scale and the
+data's fill values. 
+2: No shared levels found between `names(values)` of the manual scale and the
+data's fill values. 
+3: No shared levels found between `names(values)` of the manual scale and the
+data's fill values. 
+4: No shared levels found between `names(values)` of the manual scale and the
+data's fill values. 
+5: No shared levels found between `names(values)` of the manual scale and the
+data's fill values. 
+6: No shared levels found between `names(values)` of the manual scale and the
+data's fill values. 
+7: No shared levels found between `names(values)` of the manual scale and the
+data's fill values. 
+8: No shared levels found between `names(values)` of the manual scale and the
+data's fill values. 
+9: No shared levels found between `names(values)` of the manual scale and the
+data's fill values. 
+Creating Figure 90e: combined 5mC/5hmC direction by subcompartment...
+  Saved: 90e_combined_direction_by_subcompartment/{pdf,svg,jpg}
+Warning messages:
+1: No shared levels found between `names(values)` of the manual scale and the
+data's fill values. 
+2: No shared levels found between `names(values)` of the manual scale and the
+data's fill values. 
+3: No shared levels found between `names(values)` of the manual scale and the
+data's fill values. 
+4: No shared levels found between `names(values)` of the manual scale and the
+data's fill values. 
+5: No shared levels found between `names(values)` of the manual scale and the
+data's fill values. 
+6: No shared levels found between `names(values)` of the manual scale and the
+data's fill values. 
+7: No shared levels found between `names(values)` of the manual scale and the
+data's fill values. 
+8: No shared levels found between `names(values)` of the manual scale and the
+data's fill values. 
+9: No shared levels found between `names(values)` of the manual scale and the
+data's fill values. 
+
+================================================================================
+PART 3: Continuous PC1 Regression
+================================================================================
+
+Loading Homer PC1 eigenvalues for gene-level join...
+  22055 unique genes with PC1 values
+  Matched: 16076 genes (76.7% of DMR genes)
+Creating Figure 90f: PC1 regression scatters...
+  5mC ~ PC1: beta=-0.00157, R²=0.0147, p < 2.2e-16, Spearman rho=-0.1580
+  5hmC ~ PC1: beta=0.00035, R²=0.0042, p < 2.2e-16, Spearman rho=0.0717
+`geom_smooth()` using formula = 'y ~ x'
+`geom_smooth()` using formula = 'y ~ x'
+`geom_smooth()` using formula = 'y ~ x'
+`geom_smooth()` using formula = 'y ~ x'
+`geom_smooth()` using formula = 'y ~ x'
+`geom_smooth()` using formula = 'y ~ x'
+`geom_smooth()` using formula = 'y ~ x'
+`geom_smooth()` using formula = 'y ~ x'
+`geom_smooth()` using formula = 'y ~ x'
+`geom_smooth()` using formula = 'y ~ x'
+`geom_smooth()` using formula = 'y ~ x'
+`geom_smooth()` using formula = 'y ~ x'
+  Saved: 90f_pc1_regression_scatter/{pdf,svg,jpg}
+Warning messages:
+1: In grid.Call.graphics(C_text, as.graphicsAnnot(x$label), x$x, x$y,  :
+  conversion failure on 'Δ5mC (mut − ctrl)' in 'mbcsToSbcs': for Δ (U+0394)
+2: In grid.Call.graphics(C_text, as.graphicsAnnot(x$label), x$x, x$y,  :
+  for 'Δ5mC (mut − ctrl)' in 'mbcsToSbcs': - substituted for − (U+2212)
+3: In grid.Call.graphics(C_text, as.graphicsAnnot(x$label), x$x, x$y,  :
+  conversion failure on 'Δ5hmC (mut − ctrl)' in 'mbcsToSbcs': for Δ (U+0394)
+4: In grid.Call.graphics(C_text, as.graphicsAnnot(x$label), x$x, x$y,  :
+  for 'Δ5hmC (mut − ctrl)' in 'mbcsToSbcs': - substituted for − (U+2212)
+Creating Figure 90g: gradient steepness comparison...
+  Standardized betas:
+    5mC:  std_beta = -0.1212
+    5hmC: std_beta = +0.0647
+    |5hmC| - |5mC| = -0.0564
+  Bootstrap comparison (|std_beta_hmC| - |std_beta_mC|):
+    Observed: -0.0564
+    95% CI: [-0.0755, -0.0373]
+    p = 0.0000
+  --> 5mC has STEEPER compartment gradient → consistent with DNMT3A recruitment
+
+  Interaction test (delta ~ pc1 * modality):
+    pc1:modality5hmC coefficient: 0.00192, p < 2.2e-16
+  Saved: 90g_gradient_steepness_comparison/{pdf,svg,jpg}
+Warning messages:
+1: No shared levels found between `names(values)` of the manual scale and the
+data's fill values. 
+2: No shared levels found between `names(values)` of the manual scale and the
+data's fill values. 
+3: In grid.Call.graphics(C_text, as.graphicsAnnot(x$label), x$x, x$y,  :
+  conversion failure on 'Standardized Beta (Δmethylation ~ PC1)' in 'mbcsToSbcs': for Δ (U+0394)
+4: No shared levels found between `names(values)` of the manual scale and the
+data's fill values. 
+5: No shared levels found between `names(values)` of the manual scale and the
+data's fill values. 
+6: No shared levels found between `names(values)` of the manual scale and the
+data's fill values. 
+7: No shared levels found between `names(values)` of the manual scale and the
+data's fill values. 
+
+================================================================================
+PART 4: Mechanism Differentiation (Mediation + Variance Partition)
+================================================================================
+
+Running mediation analysis (following Section 61 bootstrap pattern)...
+
+  Model 1: TET-first (PC1 -> hmC -> mC):
+    Path a (mean_ctrl_pc1 → hmc_diff):       beta = +0.000351, p < 2.2e-16
+    Path b (hmc_diff → mc_diff|mean_ctrl_pc1): beta = -0.714718, p < 2.2e-16
+    Total (c):              beta = -0.001571
+    Direct (c'):            beta = -0.001321
+    Indirect (a × b):       -0.000251
+    Proportion mediated:    16.0%
+    VIF (mediator~exposure): 1.00
+    Bootstrap 95% CI: [-0.000325, -0.000188]
+    Bootstrap p = 0.0000
+
+  Model 2: DNMT3A-first (PC1 -> mC -> hmC):
+    Path a (mean_ctrl_pc1 → mc_diff):       beta = -0.001571, p < 2.2e-16
+    Path b (mc_diff → hmc_diff|mean_ctrl_pc1): beta = -0.126246, p < 2.2e-16
+    Total (c):              beta = +0.000351
+    Direct (c'):            beta = +0.000153
+    Indirect (a × b):       0.000198
+    Proportion mediated:    56.5%
+    VIF (mediator~exposure): 1.01
+    Bootstrap 95% CI: [0.000156, 0.000244]
+    Bootstrap p = 0.0000
+
+  MEDIATION COMPARISON:
+    TET-first proportion mediated:   16.0%
+    DNMT3A-first proportion mediated: 56.5%
+  --> DNMT3A-first path shows STRONGER mediation
+  Saved: 90h_mediation_comparison/{pdf,svg,jpg}
+Warning messages:
+1: No shared levels found between `names(values)` of the manual scale and the
+data's fill values. 
+2: No shared levels found between `names(values)` of the manual scale and the
+data's fill values. 
+3: No shared levels found between `names(values)` of the manual scale and the
+data's fill values. 
+4: In grid.Call.graphics(C_text, as.graphicsAnnot(x$label), x$x, x$y,  :
+  for 'Mediation Analysis: Which Mechanism Mediates the PC1 → Methylation Link?' in 'mbcsToSbcs': -> substituted for → (U+2192)
+5: No shared levels found between `names(values)` of the manual scale and the
+data's fill values. 
+6: No shared levels found between `names(values)` of the manual scale and the
+data's fill values. 
+7: No shared levels found between `names(values)` of the manual scale and the
+data's fill values. 
+8: No shared levels found between `names(values)` of the manual scale and the
+data's fill values. 
+9: No shared levels found between `names(values)` of the manual scale and the
+data's fill values. 
+10: No shared levels found between `names(values)` of the manual scale and the
+data's fill values. 
+
+Computing variance partition...
+  Variance partition:
+    [Predicting Δ5mC] PC1 unique             0.0103 (1.0%)
+    [Predicting Δ5mC] Other modality unique  0.0889 (8.9%)
+    [Predicting Δ5mC] Shared                 0.0044 (0.4%)
+    [Predicting Δ5mC] Unexplained            0.8964 (89.6%)
+    [Predicting Δ5hmC] PC1 unique             0.0008 (0.1%)
+    [Predicting Δ5hmC] Other modality unique  0.0899 (9.0%)
+    [Predicting Δ5hmC] Shared                 0.0034 (0.3%)
+    [Predicting Δ5hmC] Unexplained            0.9060 (90.6%)
+  Saved: 90i_variance_partition/{pdf,svg,jpg}
+Warning messages:
+1: In grid.Call.graphics(C_text, as.graphicsAnnot(x$label), x$x, x$y,  :
+  conversion failure on 'Predicting Δ5hmC' in 'mbcsToSbcs': for Δ (U+0394)
+2: In grid.Call.graphics(C_text, as.graphicsAnnot(x$label), x$x, x$y,  :
+  conversion failure on 'Predicting Δ5mC' in 'mbcsToSbcs': for Δ (U+0394)
+
+================================================================================
+PART 5: B-Compartment Behavior
+================================================================================
+
+Creating Figure 90j: B-compartment behavior...
+  B-compartment genes: 3727
+    mC sig: 630 (16.9%)
+    hmC sig: 568 (15.2%)
+  B-compartment 2x2 (mC sig x hmC sig):
+       hmC_sig
+mC_sig  FALSE TRUE
+  FALSE  2799  298
+  TRUE    360  270
+  Fisher's OR = 7.04, p < 2.2e-16
+  B-compartment Wilcoxon (vs 0):
+    Δ5mC: median=-0.00321, p < 2.2e-16
+    Δ5hmC: median=0.00125, p < 2.2e-16
+  Saved: 90j_b_compartment_behavior/{pdf,svg,jpg}
+Warning messages:
+1: No shared levels found between `names(values)` of the manual scale and the
+data's fill values. 
+2: No shared levels found between `names(values)` of the manual scale and the
+data's fill values. 
+3: In grid.Call.graphics(C_text, as.graphicsAnnot(x$label), x$x, x$y,  :
+  conversion failure on 'Δ5mC' in 'mbcsToSbcs': for Δ (U+0394)
+4: In grid.Call.graphics(C_text, as.graphicsAnnot(x$label), x$x, x$y,  :
+  conversion failure on 'Δ5hmC' in 'mbcsToSbcs': for Δ (U+0394)
+5: In grid.Call.graphics(C_text, as.graphicsAnnot(x$label), x$x, x$y,  :
+  conversion failure on 'Δ5mC' in 'mbcsToSbcs': for Δ (U+0394)
+6: In grid.Call.graphics(C_text, as.graphicsAnnot(x$label), x$x, x$y,  :
+  conversion failure on 'Δ5hmC' in 'mbcsToSbcs': for Δ (U+0394)
+7: No shared levels found between `names(values)` of the manual scale and the
+data's fill values. 
+8: No shared levels found between `names(values)` of the manual scale and the
+data's fill values. 
+9: No shared levels found between `names(values)` of the manual scale and the
+data's fill values. 
+10: No shared levels found between `names(values)` of the manual scale and the
+data's fill values. 
+
+Creating combined figures...
+  Saved: 90k_descriptive_composite/{pdf,svg,jpg}
+There were 30 warnings (use warnings() to see them)
+`geom_smooth()` using formula = 'y ~ x'
+`geom_smooth()` using formula = 'y ~ x'
+`geom_smooth()` using formula = 'y ~ x'
+`geom_smooth()` using formula = 'y ~ x'
+`geom_smooth()` using formula = 'y ~ x'
+`geom_smooth()` using formula = 'y ~ x'
+`geom_smooth()` using formula = 'y ~ x'
+`geom_smooth()` using formula = 'y ~ x'
+`geom_smooth()` using formula = 'y ~ x'
+`geom_smooth()` using formula = 'y ~ x'
+`geom_smooth()` using formula = 'y ~ x'
+`geom_smooth()` using formula = 'y ~ x'
+  Saved: 90k_mechanism_composite/{pdf,svg,jpg}
+There were 33 warnings (use warnings() to see them)
+
+Saving tables...
+  Saved: 90_5hmc_subcompartment_dmr_summary.tsv
+  Saved: 90_gradient_comparison.tsv
+  Saved: 90_pc1_regression_coefficients.tsv
+  Saved: 90_gradient_steepness_bootstrap.tsv
+  Saved: 90_interaction_test.tsv
+  Saved: 90_mediation_tet_first.tsv
+  Saved: 90_mediation_dnmt3a_first.tsv
+  Saved: 90_mediation_comparison.tsv
+  Saved: 90_variance_partition.tsv
+Warning message:
+In data.frame(mc_sig = c(TRUE, TRUE, FALSE, FALSE), hmc_sig = c(TRUE,  :
+  row names were found from a short variable and have been discarded
+  Saved: 90_b_compartment_contingency.tsv
+  Saved: 90_per_gene_pc1_assignment.tsv (16076 genes)
+
+================================================================================
+MECHANISM DIFFERENTIATION SUMMARY
+================================================================================
+
+  Saved: 90_mechanism_summary.tsv
+  Gradient steepness (|std_beta|)               mC=0.1212  hmC=0.0647  → DNMT3A recruitment
+  Interaction (PC1 x modality)                  mC=NA  hmC=NA  → Different slopes (sig interaction)
+  Mediation proportion (TET-first)              mC=NA  hmC=15.9616  → DNMT3A recruitment
+  Mediation proportion (DNMT3A-first)           mC=56.5298  hmC=NA  → DNMT3A recruitment
+  Variance: PC1 unique for Δ5mC                mC=1.0326  hmC=NA  → See values
+  Variance: PC1 unique for Δ5hmC               mC=NA  hmC=0.0780  → See values
+  B-cmpt median Δ5mC                           mC=-0.3205  hmC=NA  → See values
+  B-cmpt median Δ5hmC                          mC=NA  hmC=0.1251  → See values
+
+================================================================================
+SECTION 90 COMPLETE
+================================================================================
+section_90_5hmc_subcompartment_gradient_mechanism OK
+
+========================================
+Running section_91_compartment_shift_stoichiometry...
+========================================
+
+================================================================================
+BIOMODAL DUET evoC DIFFERENTIAL METHYLATION VISUALIZATION
+================================================================================
+Date: 2026-10-08 22:02:56 
+Base directory: /Users/zakiralibhai/early-modality 
+Output directory: /Users/zakiralibhai/early-modality/plots/visualizations 
+
+Loading required packages...
+Loaded multi_format_output.R - Functions available:
+  - save_multiformat_ggplot(plot, base_path, width, height, dpi)
+  - save_multiformat_base(plot_expr, base_path, width, height, dpi)
+  - save_multiformat_pheatmap(pheatmap_call, base_path, width, height, dpi)
+Packages loaded successfully.
+
+================================================================================
+LOADING DATA
+================================================================================
+
+Loading gene body mC DMRs...
+  Loaded 20994 rows, deduplicated to 20972 unique genes
+Loading gene body hmC DMRs...
+  Loaded 20994 rows, deduplicated to 20972 unique genes
+Loading Biological QC data...
+  Loaded QC data successfully
+Loading upstream sequencing metrics...
+  WARNING: Upstream CSV not found, skipping QC plots
+
+Loading regional DMR data for comparison...
+  Gene bodies: 5080 significant / 20972 total (24.2%)
+  CpG islands: 155 significant / 7626 total (2.0%)
+  CpG shores: 2038 significant / 32416 total (6.3%)
+  CpG shelves: 722 significant / 29064 total (2.5%)
+  Promoters: 240 significant / 20286 total (1.2%)
+  TSS regions: 36 significant / 12999 total (0.3%)
+
+Data loading complete.
+
+Dominant pattern: mC decreases (4549 vs 531), hmC increases (252 vs 2516)
+Coordinated pattern: mC decreases + hmC increases
+Mechanism: active TET-mediated conversion of 5mC to 5hmC
+
+================================================================================
+SECTION 91: COMPARTMENT SHIFT STOICHIOMETRY
+================================================================================
+
+Assigning CALDER2 subcompartments to gene bodies...
+  5mC: 19894 genes, 5hmC: 19894 genes
+Loading Section 29 compartment gene assignment (Homer A/B shifts)...
+  16076 genes with shift assignments
+    B to A: 336 | Stable: 15245 | A to B: 495
+
+Joining with absolute methylation levels...
+  Matched: 16076 genes with absolute levels + shift data
+
+================================================================================
+Panel 91a: Co-Significance Overlap by Subcompartment
+================================================================================
+
+  Co-significance by subcompartment:
+    A.1: 866 / 10875 both sig (8.0%)
+    A.2: 391 / 3459 both sig (11.3%)
+    B.1: 195 / 1830 both sig (10.7%)
+    B.2: 98 / 3730 both sig (2.6%)
+  Saved: 91a_cosignificance_by_subcompartment/{pdf,svg,jpg}
+
+================================================================================
+Panel 91b: Compartment Transition Methylation
+================================================================================
+
+  Shift summary:
+    B to A      : n=336, mean Δ5mC=-0.390%, mean Δ5hmC=+0.267%, total=-0.123%, 70 sig (6 hyper / 64 hypo = 8.6%)
+    Stable      : n=15245, mean Δ5mC=-0.563%, mean Δ5hmC=+0.186%, total=-0.377%, 4230 sig (440 hyper / 3790 hypo = 10.4%)
+    A to B      : n=495, mean Δ5mC=-0.428%, mean Δ5hmC=+0.060%, total=-0.368%, 122 sig (14 hyper / 108 hypo = 11.5%)
+  Saved: 91b_compartment_transition_methylation/{pdf,svg,jpg}
+Warning messages:
+1: No shared levels found between `names(values)` of the manual scale and the
+data's fill values. 
+2: No shared levels found between `names(values)` of the manual scale and the
+data's fill values. 
+3: No shared levels found between `names(values)` of the manual scale and the
+data's fill values. 
+4: No shared levels found between `names(values)` of the manual scale and the
+data's fill values. 
+5: No shared levels found between `names(values)` of the manual scale and the
+data's fill values. 
+6: No shared levels found between `names(values)` of the manual scale and the
+data's fill values. 
+7: No shared levels found between `names(values)` of the manual scale and the
+data's fill values. 
+8: No shared levels found between `names(values)` of the manual scale and the
+data's fill values. 
+9: No shared levels found between `names(values)` of the manual scale and the
+data's fill values. 
+
+================================================================================
+Panel 91c: Stoichiometric Ratio by Shift
+================================================================================
+
+  Stoichiometric ratios (|Δ5mC|/|Δ5hmC| × 100):
+    B to A      : ratio=146.1%, total change=-0.123%
+    Stable      : ratio=302.9%, total change=-0.377%
+    A to B      : ratio=716.1%, total change=-0.368%
+    100% = perfectly stoichiometric (total modC conserved)
+  Saved: 91c_stoichiometric_ratio_by_shift/{pdf,svg,jpg}
+Warning messages:
+1: In grid.Call.graphics(C_text, as.graphicsAnnot(x$label), x$x, x$y,  :
+  conversion failure on '|Δ5mC| / |Δ5hmC| × 100 (%)' in 'mbcsToSbcs': for Δ (U+0394)
+2: In grid.Call.graphics(C_text, as.graphicsAnnot(x$label), x$x, x$y,  :
+  conversion failure on '|Δ5mC| / |Δ5hmC| × 100 (%)' in 'mbcsToSbcs': for Δ (U+0394)
+3: In grid.Call.graphics(C_text, as.graphicsAnnot(x$label), x$x, x$y,  :
+  for 'Early (P12) | A→B: 716.1% stoichiometric ratio' in 'mbcsToSbcs': -> substituted for → (U+2192)
+4: In grid.Call.graphics(C_text, as.graphicsAnnot(x$label), x$x, x$y,  :
+  conversion failure on 'Stoichiometric Ratio: |Δ5mC| / |Δ5hmC|' in 'mbcsToSbcs': for Δ (U+0394)
+5: In grid.Call.graphics(C_text, as.graphicsAnnot(x$label), x$x, x$y,  :
+  conversion failure on 'Stoichiometric Ratio: |Δ5mC| / |Δ5hmC|' in 'mbcsToSbcs': for Δ (U+0394)
+
+================================================================================
+Panel 91d: Total modC Balance Per Gene
+================================================================================
+
+  B to A: median total_diff=-0.00110, p = 5.76e-03 (n=336)
+  Stable: median total_diff=-0.00337, p < 2.2e-16 (n=15245)
+  A to B: median total_diff=-0.00393, p < 2.2e-16 (n=495)
+  Saved: 91d_total_modc_balance_by_shift/{pdf,svg,jpg}
+Warning messages:
+1: In grid.Call.graphics(C_text, as.graphicsAnnot(x$label), x$x, x$y,  :
+  conversion failure on 'Total modC Change (Δ5mC + Δ5hmC) (%)' in 'mbcsToSbcs': for Δ (U+0394)
+2: In grid.Call.graphics(C_text, as.graphicsAnnot(x$label), x$x, x$y,  :
+  conversion failure on 'Total modC Change (Δ5mC + Δ5hmC) (%)' in 'mbcsToSbcs': for Δ (U+0394)
+3: In grid.Call.graphics(C_text, as.graphicsAnnot(x$label), x$x, x$y,  :
+  conversion failure on 'Total Modified Cytosine Change (Δ5mC + Δ5hmC) Per Gene' in 'mbcsToSbcs': for Δ (U+0394)
+4: In grid.Call.graphics(C_text, as.graphicsAnnot(x$label), x$x, x$y,  :
+  conversion failure on 'Total Modified Cytosine Change (Δ5mC + Δ5hmC) Per Gene' in 'mbcsToSbcs': for Δ (U+0394)
+
+================================================================================
+Panel 91e: 5hmC Depletion vs Baseline Level
+================================================================================
+
+  Spearman(baseline hmC, Δ5hmC): rho=0.0948, p < 2.2e-16
+  Median 5hmC retention (mut/ctrl): 103.6%
+  Genes with >50% hmC retained: 15963 / 16028 (99.6%)
+  Genes with <10% hmC retained (near-complete depletion): 18 (0.1%)
+`geom_smooth()` using formula = 'y ~ x'
+`geom_smooth()` using formula = 'y ~ x'
+`geom_smooth()` using formula = 'y ~ x'
+  Saved: 91e_hmc_depletion_vs_baseline/{pdf,svg,jpg}
+Warning messages:
+1: In grid.Call.graphics(C_text, as.graphicsAnnot(x$label), x$x, x$y,  :
+  for 'higher baseline → larger loss' in 'mbcsToSbcs': -> substituted for → (U+2192)
+2: In grid.Call.graphics(C_text, as.graphicsAnnot(x$label), x$x, x$y,  :
+  conversion failure on 'Δ5hmC (Mutant − Control, %)' in 'mbcsToSbcs': for Δ (U+0394)
+3: In grid.Call.graphics(C_text, as.graphicsAnnot(x$label), x$x, x$y,  :
+  for 'Δ5hmC (Mutant − Control, %)' in 'mbcsToSbcs': - substituted for − (U+2212)
+4: In grid.Call.graphics(C_text, as.graphicsAnnot(x$label), x$x, x$y,  :
+  for 'Genes with more 5hmC substrate show larger decreases — production blocked, not active removal' in 'mbcsToSbcs': - substituted for — (U+2014)
+
+================================================================================
+Panel 91f: Residual 5hmC in Mutant by Subcompartment
+================================================================================
+
+  5hmC levels by subcompartment (median %):
+    A.1: ctrl=5.17%, mut=5.35%, Δ=+0.16%, retained=103%, p < 2.2e-16 (n=10875)
+    A.2: ctrl=4.39%, mut=4.58%, Δ=+0.18%, retained=104%, p < 2.2e-16 (n=3459)
+    B.1: ctrl=3.83%, mut=3.99%, Δ=+0.19%, retained=104%, p < 2.2e-16 (n=1830)
+    B.2: ctrl=1.94%, mut=1.99%, Δ=+0.08%, retained=103%, p < 2.2e-16 (n=3730)
+  Saved: 91f_residual_hmc_by_subcompartment/{pdf,svg,jpg}
+Warning messages:
+1: In grid.Call.graphics(C_text, as.graphicsAnnot(x$label), x$x, x$y,  :
+  conversion failure on 'Δ = +0.16%' in 'mbcsToSbcs': for Δ (U+0394)
+2: In grid.Call.graphics(C_text, as.graphicsAnnot(x$label), x$x, x$y,  :
+  conversion failure on 'Δ = +0.18%' in 'mbcsToSbcs': for Δ (U+0394)
+3: In grid.Call.graphics(C_text, as.graphicsAnnot(x$label), x$x, x$y,  :
+  conversion failure on 'Δ = +0.19%' in 'mbcsToSbcs': for Δ (U+0394)
+4: In grid.Call.graphics(C_text, as.graphicsAnnot(x$label), x$x, x$y,  :
+  conversion failure on 'Δ = +0.08%' in 'mbcsToSbcs': for Δ (U+0394)
+5: In grid.Call.graphics(C_text, as.graphicsAnnot(x$label), x$x, x$y,  :
+  for '5hmC is reduced but NOT eliminated — consistent with blocked production, not active removal' in 'mbcsToSbcs': - substituted for — (U+2014)
+
+Creating combined Figure 91g...
+`geom_smooth()` using formula = 'y ~ x'
+`geom_smooth()` using formula = 'y ~ x'
+`geom_smooth()` using formula = 'y ~ x'
+  Saved: 91g_combined_shift_stoichiometry/{pdf,svg,jpg}
+There were 27 warnings (use warnings() to see them)
+
+Saving tables...
+  Saved: 91_cosignificance_by_subcompartment.tsv
+  Saved: 91_shift_methylation_summary.tsv
+  Saved: 91_stoichiometric_ratios.tsv
+  Saved: 91_residual_hmc_levels.tsv
+  Saved: 91_per_gene_shift_stoichiometry.tsv (16076 genes)
+
+================================================================================
+SECTION 91 COMPLETE
+================================================================================
+section_91_compartment_shift_stoichiometry OK
+
+========================================
 Running section_85_qc_pca_sex...
 ========================================
 
 ================================================================================
 BIOMODAL DUET evoC DIFFERENTIAL METHYLATION VISUALIZATION
 ================================================================================
-Date: 2026-10-08 21:40:04 
+Date: 2026-10-08 22:05:23 
 Base directory: /Users/zakiralibhai/early-modality 
 Output directory: /Users/zakiralibhai/early-modality/plots/visualizations 
 
@@ -1352,7 +2339,7 @@ Running section_85b_bioqc_pca...
 ================================================================================
 BIOMODAL DUET evoC DIFFERENTIAL METHYLATION VISUALIZATION
 ================================================================================
-Date: 2026-10-08 21:40:13 
+Date: 2026-10-08 22:06:52 
 Base directory: /Users/zakiralibhai/early-modality 
 Output directory: /Users/zakiralibhai/early-modality/plots/visualizations 
 

@@ -1,0 +1,2 @@
+comparison	observed	boot_ci_lo	boot_ci_hi	boot_p	interpretation
+|std_beta_hmC| - |std_beta_mC|	-0.0564419069786926	-0.0755114174250494	-0.0372798301845397	0	5mC steeper -> DNMT3A recruitment

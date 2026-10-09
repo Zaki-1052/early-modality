@@ -23,6 +23,11 @@ SECTIONS=(
   section_11_mecp2_correlation
   section_14_h2ak119ub_correlation
   section_20_coordinated_rnaseq
+  section_29_ab_compartment_methylation_mapping
+  section_66_subcompartment_methylation
+  section_89_subcompartment_pc1_crossvalidation
+  section_90_5hmc_subcompartment_gradient_mechanism
+  section_91_compartment_shift_stoichiometry
   section_85_qc_pca_sex
   section_85b_bioqc_pca
 )

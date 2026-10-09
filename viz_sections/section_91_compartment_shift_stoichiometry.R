@@ -18,7 +18,7 @@
 # Run from downstream/ directory:
 #   Rscript scripts/viz_sections/section_91_compartment_shift_stoichiometry.R
 
-source("scripts/viz_sections/_shared_config.R")
+source("viz_sections/_shared_config.R")
 
 # =============================================================================
 # SECTION 91: COMPARTMENT SHIFT STOICHIOMETRY
@@ -48,7 +48,7 @@ fmt_p <- function(p) {
 
 # ---- Load CALDER2 subcompartment labels + assign to genes -------------------
 
-SUBCMPT_PATH <- file.path(REPO_ROOT, "ML/cmpts/outputs/calder2/late/250402_subcompartment_labels_100kb.tsv")
+SUBCMPT_PATH <- file.path(REPO_ROOT, "ML/cmpts/outputs/calder2/early/250831_subcompartment_labels_100kb.tsv")
 if (!file.exists(SUBCMPT_PATH)) stop("CALDER2 file not found: ", SUBCMPT_PATH)
 
 subcmpt <- read.table(SUBCMPT_PATH, header = TRUE, sep = "\t", stringsAsFactors = FALSE)
@@ -228,7 +228,7 @@ p_91b <- ggplot(bar_shift, aes(x = shift, y = mean_diff * 100, fill = modality))
                     name = NULL) +
   labs(
     title = "Methylation Change by Compartment Transition",
-    subtitle = "A→B genes gain 2.4× more methylation than B→A genes lose | Mirror-image 5mC/5hmC at both",
+    subtitle = "Early (P12) compartment transitions | 5mC and 5hmC change by shift direction",
     x = "Compartment Shift (Homer PC1, FDR<0.05 & |Diff|>0.30)",
     y = "Mean Methylation Change (%)"
   ) +
@@ -272,7 +272,7 @@ p_91c <- ggplot(stoich_summary, aes(x = shift, y = ratio, fill = shift)) +
            hjust = 0, vjust = -0.3, size = 3, fontface = "italic") +
   labs(
     title = "Stoichiometric Ratio: |Δ5mC| / |Δ5hmC|",
-    subtitle = "A→B: 108.7% — 91% of 5hmC loss recaptured as 5mC (near-stoichiometric redistribution)",
+    subtitle = sprintf("Early (P12) | A→B: %.1f%% stoichiometric ratio", stoich_summary$ratio[stoich_summary$shift == "A to B"]),
     x = "Compartment Shift", y = "|Δ5mC| / |Δ5hmC| × 100 (%)"
   ) +
   theme_biomodal()
@@ -318,7 +318,7 @@ p_91d <- ggplot(shift_df, aes(x = shift, y = total_diff * 100, fill = shift)) +
   coord_cartesian(ylim = c(-17, 15)) +
   labs(
     title = "Total Modified Cytosine Change (Δ5mC + Δ5hmC) Per Gene",
-    subtitle = "Centered near zero across all shifts — 5hmC loss is redistributed to 5mC, not removed",
+    subtitle = "Early (P12) | Total methylation change (mC + hmC) by compartment shift",
     x = "Compartment Shift", y = "Total modC Change (Δ5mC + Δ5hmC) (%)"
   ) +
   theme_biomodal()
@@ -465,8 +465,8 @@ p_91g <- (p_91a | p_91b) /
   (p_91e | p_91f) +
   plot_layout(heights = c(1, 1, 1)) +
   plot_annotation(
-    title = "Compartment Shift Stoichiometry: 5hmC Is Redistributed, Not Removed",
-    subtitle = "Near-stoichiometric mC/hmC balance + partial hmC retention + baseline-dependent depletion → TET impediment",
+    title = "Compartment Shift Stoichiometry (Early P12 Timepoint)",
+    subtitle = sprintf("Mechanism: %s | Dominant pattern: %s", MECHANISM_TEXT, COORD_TEXT_LABEL),
     theme = theme(
       plot.title = element_text(hjust = 0.5, face = "bold", size = 16),
       plot.subtitle = element_text(hjust = 0.5, size = 10)

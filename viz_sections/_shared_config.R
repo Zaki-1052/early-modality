@@ -160,7 +160,7 @@ H3K36ME3_FILES <- list(
 
 # Hi-C loop annotation files (from mariner pipeline)
 LOOP_FILES <- list(
-  late = file.path(REPO_ROOT, "peaks/loop_annotation_extended/late/extended_characterized_loops.tsv")
+  early = file.path(REPO_ROOT, "peaks/loop_annotation_extended/early/extended_characterized_loops.tsv")
 )
 
 # Output directory

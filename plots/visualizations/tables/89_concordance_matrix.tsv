@@ -1,0 +1,10 @@
+metric	value
+accuracy	0.88587252968573
+cohens_kappa	0.772029043831002
+precision_A	0.924981923355025
+recall_A	0.844110854503464
+precision_B	0.851985276842353
+recall_B	0.929114356477923
+n_total	23833
+n_agree	21113
+n_disagree	2720

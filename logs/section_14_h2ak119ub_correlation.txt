@@ -2,7 +2,7 @@
 ================================================================================
 BIOMODAL DUET evoC DIFFERENTIAL METHYLATION VISUALIZATION
 ================================================================================
-Date: 2026-10-08 21:39:36 
+Date: 2026-10-08 21:58:58 
 Base directory: /Users/zakiralibhai/early-modality 
 Output directory: /Users/zakiralibhai/early-modality/plots/visualizations 
 
@@ -69,21 +69,21 @@ Creating Figure 14b: Gained/lost K119ub overlap at DMRs...
 
 Creating Figure 14c: K119ub at coordinated genes...
   Annotating K119ub Control peaks to genes...
->> preparing features information...		 2026-10-08 21:39:44 
->> identifying nearest features...		 2026-10-08 21:39:45 
->> calculating distance from peak to TSS...	 2026-10-08 21:39:45 
->> assigning genomic annotation...		 2026-10-08 21:39:45 
->> adding gene annotation...			 2026-10-08 21:39:52 
->> assigning chromosome lengths			 2026-10-08 21:39:52 
->> done...					 2026-10-08 21:39:52 
+>> preparing features information...		 2026-10-08 21:59:07 
+>> identifying nearest features...		 2026-10-08 21:59:07 
+>> calculating distance from peak to TSS...	 2026-10-08 21:59:08 
+>> assigning genomic annotation...		 2026-10-08 21:59:08 
+>> adding gene annotation...			 2026-10-08 21:59:15 
+>> assigning chromosome lengths			 2026-10-08 21:59:15 
+>> done...					 2026-10-08 21:59:15 
   Annotating K119ub Mutant peaks to genes...
->> preparing features information...		 2026-10-08 21:39:52 
->> identifying nearest features...		 2026-10-08 21:39:52 
->> calculating distance from peak to TSS...	 2026-10-08 21:39:52 
->> assigning genomic annotation...		 2026-10-08 21:39:52 
->> adding gene annotation...			 2026-10-08 21:39:53 
->> assigning chromosome lengths			 2026-10-08 21:39:53 
->> done...					 2026-10-08 21:39:53 
+>> preparing features information...		 2026-10-08 21:59:15 
+>> identifying nearest features...		 2026-10-08 21:59:15 
+>> calculating distance from peak to TSS...	 2026-10-08 21:59:15 
+>> assigning genomic annotation...		 2026-10-08 21:59:15 
+>> adding gene annotation...			 2026-10-08 21:59:16 
+>> assigning chromosome lengths			 2026-10-08 21:59:17 
+>> done...					 2026-10-08 21:59:17 
   K119ub Control peaks mapped to 7778 unique genes
   K119ub Mutant peaks mapped to 8073 unique genes
   Wilcoxon K119ub Mut peaks at coordinated vs other: p = 1.32e-17

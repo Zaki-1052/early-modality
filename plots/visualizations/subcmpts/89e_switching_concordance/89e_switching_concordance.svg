@@ -1,0 +1,84 @@
+<?xml version='1.0' encoding='UTF-8' ?>
+<svg xmlns='http://www.w3.org/2000/svg' xmlns:xlink='http://www.w3.org/1999/xlink' width='720.00pt' height='504.00pt' viewBox='0 0 720.00 504.00'>
+<g class='svglite'>
+<defs>
+  <style type='text/css'><![CDATA[
+    .svglite line, .svglite polyline, .svglite polygon, .svglite path, .svglite rect, .svglite circle {
+      fill: none;
+      stroke: #000000;
+      stroke-linecap: round;
+      stroke-linejoin: round;
+      stroke-miterlimit: 10.00;
+    }
+    .svglite text {
+      white-space: pre;
+    }
+    .svglite g.glyphgroup path {
+      fill: inherit;
+      stroke: none;
+    }
+  ]]></style>
+</defs>
+<rect width='100%' height='100%' style='stroke: none; fill: #FFFFFF;'/>
+<defs>
+  <clipPath id='cpMC4wMHw3MjAuMDB8MC4wMHw1MDQuMDA='>
+    <rect x='0.00' y='0.00' width='720.00' height='504.00' />
+  </clipPath>
+</defs>
+<g clip-path='url(#cpMC4wMHw3MjAuMDB8MC4wMHw1MDQuMDA=)'>
+<rect x='0.00' y='0.00' width='720.00' height='504.00' style='stroke-width: 1.16; stroke: #FFFFFF; fill: #FFFFFF;' />
+</g>
+<defs>
+  <clipPath id='cpNTIuMTB8NzE0LjAyfDgzLjIxfDQ2OS42NQ=='>
+    <rect x='52.10' y='83.21' width='661.92' height='386.45' />
+  </clipPath>
+</defs>
+<g clip-path='url(#cpNTIuMTB8NzE0LjAyfDgzLjIxfDQ2OS42NQ==)'>
+<rect x='52.10' y='83.21' width='661.92' height='386.45' style='stroke-width: 1.16; stroke: none; fill: #FFFFFF;' />
+<polyline points='52.10,469.65 714.02,469.65 ' style='stroke-width: 1.16; stroke: #EBEBEB; stroke-linecap: butt;' />
+<polyline points='52.10,379.05 714.02,379.05 ' style='stroke-width: 1.16; stroke: #EBEBEB; stroke-linecap: butt;' />
+<polyline points='52.10,288.44 714.02,288.44 ' style='stroke-width: 1.16; stroke: #EBEBEB; stroke-linecap: butt;' />
+<polyline points='52.10,197.83 714.02,197.83 ' style='stroke-width: 1.16; stroke: #EBEBEB; stroke-linecap: butt;' />
+<polyline points='52.10,107.23 714.02,107.23 ' style='stroke-width: 1.16; stroke: #EBEBEB; stroke-linecap: butt;' />
+<polyline points='232.63,469.65 232.63,83.21 ' style='stroke-width: 1.16; stroke: #EBEBEB; stroke-linecap: butt;' />
+<polyline points='533.50,469.65 533.50,83.21 ' style='stroke-width: 1.16; stroke: #EBEBEB; stroke-linecap: butt;' />
+<rect x='435.72' y='133.61' width='90.26' height='336.04' style='stroke-width: 0.64; stroke-linecap: butt; stroke-linejoin: miter; fill: #B3B3B3;' />
+<rect x='541.02' y='407.61' width='90.26' height='62.05' style='stroke-width: 0.64; stroke-linecap: butt; stroke-linejoin: miter; fill: #D7191C;' />
+<rect x='134.84' y='453.00' width='90.26' height='16.65' style='stroke-width: 0.64; stroke-linecap: butt; stroke-linejoin: miter; fill: #B3B3B3;' />
+<rect x='240.15' y='452.51' width='90.26' height='17.14' style='stroke-width: 0.64; stroke-linecap: butt; stroke-linejoin: miter; fill: #D7191C;' />
+<text x='480.85' y='130.05' text-anchor='middle' style='font-size: 9.96px; font-family: "Arial";' textLength='27.66px' lengthAdjust='spacingAndGlyphs'>18544</text>
+<text x='586.15' y='404.04' text-anchor='middle' style='font-size: 9.96px; font-family: "Arial";' textLength='22.12px' lengthAdjust='spacingAndGlyphs'>3424</text>
+<text x='179.97' y='449.43' text-anchor='middle' style='font-size: 9.96px; font-family: "Arial";' textLength='16.59px' lengthAdjust='spacingAndGlyphs'>919</text>
+<text x='285.28' y='448.95' text-anchor='middle' style='font-size: 9.96px; font-family: "Arial";' textLength='16.59px' lengthAdjust='spacingAndGlyphs'>946</text>
+<rect x='52.10' y='83.21' width='661.92' height='386.45' style='stroke-width: 1.16; stroke: #333333;' />
+</g>
+<g clip-path='url(#cpMC4wMHw3MjAuMDB8MC4wMHw1MDQuMDA=)'>
+<text x='46.72' y='473.09' text-anchor='end' style='font-size: 9.60px;fill: #4D4D4D; font-family: "Arial";' textLength='5.33px' lengthAdjust='spacingAndGlyphs'>0</text>
+<text x='46.72' y='382.48' text-anchor='end' style='font-size: 9.60px;fill: #4D4D4D; font-family: "Arial";' textLength='21.31px' lengthAdjust='spacingAndGlyphs'>5000</text>
+<text x='46.72' y='291.87' text-anchor='end' style='font-size: 9.60px;fill: #4D4D4D; font-family: "Arial";' textLength='26.64px' lengthAdjust='spacingAndGlyphs'>10000</text>
+<text x='46.72' y='201.27' text-anchor='end' style='font-size: 9.60px;fill: #4D4D4D; font-family: "Arial";' textLength='26.64px' lengthAdjust='spacingAndGlyphs'>15000</text>
+<text x='46.72' y='110.66' text-anchor='end' style='font-size: 9.60px;fill: #4D4D4D; font-family: "Arial";' textLength='26.64px' lengthAdjust='spacingAndGlyphs'>20000</text>
+<polyline points='49.11,469.65 52.10,469.65 ' style='stroke-width: 1.16; stroke: #333333; stroke-linecap: butt;' />
+<polyline points='49.11,379.05 52.10,379.05 ' style='stroke-width: 1.16; stroke: #333333; stroke-linecap: butt;' />
+<polyline points='49.11,288.44 52.10,288.44 ' style='stroke-width: 1.16; stroke: #333333; stroke-linecap: butt;' />
+<polyline points='49.11,197.83 52.10,197.83 ' style='stroke-width: 1.16; stroke: #333333; stroke-linecap: butt;' />
+<polyline points='49.11,107.23 52.10,107.23 ' style='stroke-width: 1.16; stroke: #333333; stroke-linecap: butt;' />
+<polyline points='232.63,472.64 232.63,469.65 ' style='stroke-width: 1.16; stroke: #333333; stroke-linecap: butt;' />
+<polyline points='533.50,472.64 533.50,469.65 ' style='stroke-width: 1.16; stroke: #333333; stroke-linecap: butt;' />
+<text x='232.63' y='481.90' text-anchor='middle' style='font-size: 9.60px;fill: #4D4D4D; font-family: "Arial";' textLength='29.86px' lengthAdjust='spacingAndGlyphs'>Shifted</text>
+<text x='533.50' y='481.90' text-anchor='middle' style='font-size: 9.60px;fill: #4D4D4D; font-family: "Arial";' textLength='27.19px' lengthAdjust='spacingAndGlyphs'>Stable</text>
+<text x='383.06' y='495.50' text-anchor='middle' style='font-size: 12.00px; font-weight: bold; font-family: "Arial";' textLength='290.06px' lengthAdjust='spacingAndGlyphs'>Homer PC1 Shift Status (adj.p &lt; 0.05 &amp; |Diff| &gt; 0.30)</text>
+<text transform='translate(14.57,276.43) rotate(-90)' text-anchor='middle' style='font-size: 12.00px; font-weight: bold; font-family: "Arial";' textLength='126.67px' lengthAdjust='spacingAndGlyphs'>Number of 100kb Bins</text>
+<rect x='268.46' y='42.02' width='229.21' height='29.24' style='stroke-width: 1.16; stroke: none; fill: #FFFFFF;' />
+<text x='274.44' y='60.93' style='font-size: 12.00px; font-family: "Arial";' textLength='92.69px' lengthAdjust='spacingAndGlyphs'>CALDER2 Status</text>
+<rect x='373.10' y='47.99' width='17.28' height='17.28' style='stroke-width: 1.16; stroke: none; fill: #FFFFFF;' />
+<rect x='373.53' y='48.42' width='16.43' height='16.43' style='stroke-width: 0.64; stroke-linecap: butt; stroke-linejoin: miter; fill: #B3B3B3;' />
+<rect x='429.52' y='47.99' width='17.28' height='17.28' style='stroke-width: 1.16; stroke: none; fill: #FFFFFF;' />
+<rect x='429.95' y='48.42' width='16.43' height='16.43' style='stroke-width: 0.64; stroke-linecap: butt; stroke-linejoin: miter; fill: #D7191C;' />
+<text x='396.36' y='60.07' style='font-size: 9.60px; font-family: "Arial";' textLength='27.19px' lengthAdjust='spacingAndGlyphs'>Stable</text>
+<text x='452.78' y='60.07' style='font-size: 9.60px; font-family: "Arial";' textLength='38.91px' lengthAdjust='spacingAndGlyphs'>Switched</text>
+<text x='383.06' y='33.52' text-anchor='middle' style='font-size: 12.00px; font-family: "Arial";' textLength='394.86px' lengthAdjust='spacingAndGlyphs'>Fisher's OR = 5.57, p &lt; 2.2e-16 | Do the tools agree on which bins switch?</text>
+<text x='383.06' y='16.00' text-anchor='middle' style='font-size: 14.00px; font-weight: bold; font-family: "Arial";' textLength='396.62px' lengthAdjust='spacingAndGlyphs'>Compartment Switching Concordance: CALDER2 vs Homer</text>
+</g>
+</g>
+</svg>

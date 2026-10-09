@@ -16,7 +16,7 @@
 # Run from downstream/ directory:
 #   Rscript scripts/viz_sections/section_29_ab_compartment_methylation_mapping.R
 
-source("scripts/viz_sections/_shared_config.R")
+source("viz_sections/_shared_config.R")
 
 cat("\n")
 cat("================================================================================\n")
@@ -27,8 +27,8 @@ cat("===========================================================================
 # CONFIGURATION
 # =============================================================================
 
-# HOMER compartment file (LATE timepoint, 104,071 bins)
-COMPARTMENT_FILE <- file.path(BASE_DIR, "../../tads/tad-pc-analysis/inputs/late/diffPC/diffcompartments.txt")
+# HOMER compartment file (EARLY timepoint)
+COMPARTMENT_FILE <- file.path(REPO_ROOT, "tads/tad-pc-analysis/inputs/new/diffcompartments.txt")
 
 # Compartment shift thresholds (matching existing pipeline standard)
 SHIFT_FDR <- 0.05

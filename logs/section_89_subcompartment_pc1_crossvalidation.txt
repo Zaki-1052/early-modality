@@ -1,0 +1,122 @@
+
+================================================================================
+BIOMODAL DUET evoC DIFFERENTIAL METHYLATION VISUALIZATION
+================================================================================
+Date: 2026-10-08 22:00:00 
+Base directory: /Users/zakiralibhai/early-modality 
+Output directory: /Users/zakiralibhai/early-modality/plots/visualizations 
+
+Loading required packages...
+Loaded multi_format_output.R - Functions available:
+  - save_multiformat_ggplot(plot, base_path, width, height, dpi)
+  - save_multiformat_base(plot_expr, base_path, width, height, dpi)
+  - save_multiformat_pheatmap(pheatmap_call, base_path, width, height, dpi)
+Packages loaded successfully.
+
+================================================================================
+LOADING DATA
+================================================================================
+
+Loading gene body mC DMRs...
+  Loaded 20994 rows, deduplicated to 20972 unique genes
+Loading gene body hmC DMRs...
+  Loaded 20994 rows, deduplicated to 20972 unique genes
+Loading Biological QC data...
+  Loaded QC data successfully
+Loading upstream sequencing metrics...
+  WARNING: Upstream CSV not found, skipping QC plots
+
+Loading regional DMR data for comparison...
+  Gene bodies: 5080 significant / 20972 total (24.2%)
+  CpG islands: 155 significant / 7626 total (2.0%)
+  CpG shores: 2038 significant / 32416 total (6.3%)
+  CpG shelves: 722 significant / 29064 total (2.5%)
+  Promoters: 240 significant / 20286 total (1.2%)
+  TSS regions: 36 significant / 12999 total (0.3%)
+
+Data loading complete.
+
+Dominant pattern: mC decreases (4549 vs 531), hmC increases (252 vs 2516)
+Coordinated pattern: mC decreases + hmC increases
+Mechanism: active TET-mediated conversion of 5mC to 5hmC
+
+================================================================================
+SECTION 89: SUBCOMPARTMENT PC1 CROSS-VALIDATION
+================================================================================
+
+Loading CALDER2 subcompartment labels...
+  23844 non-NA bins loaded
+  Subcompartments: A.1=7635, A.2=4489, B.1=3687, B.2=8033
+
+Loading Homer PC1 eigenvalues (25kb resolution)...
+  101684 bins loaded (25kb resolution)
+  ctrl_avg_PC1 range: [-1.829, 2.098]
+
+Averaging Homer 25kb bins to 100kb CALDER2 resolution...
+  Aggregated to 25532 100kb bins
+  Bins with 4 Homer sub-bins: 25288 (99.0%)
+
+Joining CALDER2 labels with Homer PC1 at 100kb...
+  Matched: 23833 / 23844 CALDER2 bins (100.0%)
+
+Creating Figure 89a: PC1 violin by subcompartment...
+  Kruskal-Wallis: chi-sq=18831.5, df=3, p < 2.2e-16
+    A.1 vs A.2: p < 2.2e-16
+    A.2 vs B.1: p < 2.2e-16
+    B.1 vs B.2: p < 2.2e-16
+  Saved: 89a_pc1_violin_by_subcompartment/{pdf,svg,jpg}
+Creating Figure 89b: continous_rank vs PC1 scatter...
+  Spearman rho (overall): 0.9133, p < 2.2e-16
+`geom_smooth()` using formula = 'y ~ x'
+`geom_smooth()` using formula = 'y ~ x'
+`geom_smooth()` using formula = 'y ~ x'
+  Saved: 89b_rank_vs_pc1_scatter/{pdf,svg,jpg}
+Creating Figure 89c: concordance heatmap...
+  Confusion matrix:
+       Homer_PC1
+CALDER2     A     B
+      A 10234  1890
+      B   830 10879
+  Accuracy: 88.6% | Cohen's kappa: 0.772
+  A: precision=92.5%, recall=84.4%
+  B: precision=85.2%, recall=92.9%
+  Saved: 89c_concordance_heatmap/{pdf,svg,jpg}
+Creating Figure 89d: continous_rank density by subcompartment...
+  KS A.1 vs A.2: D=1.000, p < 2.2e-16
+  KS A.2 vs B.1: D=1.000, p < 2.2e-16
+  KS B.1 vs B.2: D=1.000, p < 2.2e-16
+Warning messages:
+1: In ks.test.default(merged$continous_rank_ctrl[merged$ctrl_label ==  :
+  p-value will be approximate in the presence of ties
+2: In ks.test.default(merged$continous_rank_ctrl[merged$ctrl_label ==  :
+  p-value will be approximate in the presence of ties
+3: In ks.test.default(merged$continous_rank_ctrl[merged$ctrl_label ==  :
+  p-value will be approximate in the presence of ties
+  Saved: 89d_rank_density_by_subcompartment/{pdf,svg,jpg}
+Creating Figure 89e: switching concordance...
+  Switching concordance table:
+                Homer_shifted
+CALDER2_switched FALSE  TRUE
+           FALSE 18544   919
+           TRUE   3424   946
+  Fisher's OR = 5.57, p < 2.2e-16
+  Saved: 89e_switching_concordance/{pdf,svg,jpg}
+Creating combined Figure 89f...
+`geom_smooth()` using formula = 'y ~ x'
+`geom_smooth()` using formula = 'y ~ x'
+`geom_smooth()` using formula = 'y ~ x'
+  Saved: 89f_combined_crossvalidation/{pdf,svg,jpg}
+
+Saving tables...
+  Saved: 89_pc1_by_subcompartment_summary.tsv
+  Saved: 89_concordance_matrix.tsv
+  Saved: 89_pc1_rank_correlation.tsv
+Warning message:
+In data.frame(calder_switched = c(TRUE, TRUE, FALSE, FALSE), homer_shifted = c(TRUE,  :
+  row names were found from a short variable and have been discarded
+  Saved: 89_switching_concordance.tsv
+  Saved: 89_per_bin_crossvalidation.tsv (23833 bins)
+
+================================================================================
+SECTION 89 COMPLETE
+================================================================================

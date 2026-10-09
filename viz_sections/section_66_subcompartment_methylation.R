@@ -14,7 +14,7 @@
 # Run from downstream/ directory:
 #   Rscript scripts/viz_sections/section_66_subcompartment_methylation.R
 
-source("scripts/viz_sections/_shared_config.R")
+source("viz_sections/_shared_config.R")
 
 # =============================================================================
 # SECTION 66: METHYLATION STRATIFIED BY CHROMATIN COMPARTMENT
@@ -26,13 +26,13 @@ cat("===========================================================================
 
 # ---- Load CALDER2 subcompartment labels --------------------------------------
 
-SUBCMPT_PATH <- file.path(REPO_ROOT, "ML/cmpts/outputs/calder2/late/250402_subcompartment_labels_100kb.tsv")
+SUBCMPT_PATH <- file.path(REPO_ROOT, "ML/cmpts/outputs/calder2/early/250831_subcompartment_labels_100kb.tsv")
 
 if (!file.exists(SUBCMPT_PATH)) {
   stop("CALDER2 subcompartment file not found: ", SUBCMPT_PATH)
 }
 
-cat("Loading CALDER2 subcompartment labels (late/adult timepoint)...\n")
+cat("Loading CALDER2 subcompartment labels (early/P12 timepoint)...\n")
 subcmpt <- read.table(SUBCMPT_PATH, header = TRUE, sep = "\t", stringsAsFactors = FALSE)
 subcmpt <- subcmpt %>% dplyr::filter(!is.na(ctrl_label) & ctrl_label != "NA")
 cat(sprintf("  %d bins with labels (A.1=%d, A.2=%d, B.1=%d, B.2=%d)\n",
@@ -168,7 +168,7 @@ p_66b <- ggplot(dir_df, aes(x = ctrl_label, y = pct, fill = direction)) +
   scale_y_continuous(expand = c(0, 0)) +
   labs(
     title = "Methylation Change Direction by Subcompartment",
-    subtitle = "A.1 (active): dominated by hypermethylation | B.2 (constit het): dominated by hypomethylation",
+    subtitle = sprintf("Early (P12) CALDER2 subcompartments | Dominant pattern: %s", COORD_TEXT_LABEL),
     x = "CALDER2 Subcompartment (Control)", y = "% of Significant DMRs"
   ) +
   theme_biomodal() +
@@ -380,7 +380,7 @@ cat("Creating combined Figure 66...\n")
 p_66_combined <- ((p_66a | p_66b) / p_66c_mc / p_66d) +
   plot_annotation(
     title = "Methylation Changes Are Compartment-Specific",
-    subtitle = "Constitutive het (B.2) is stable; active regions (A.1) show TET-blockade hypermethylation; B compartments show hypomethylation",
+    subtitle = sprintf("Early (P12) subcompartments | Mechanism: %s", MECHANISM_TEXT),
     theme = theme(
       plot.title = element_text(hjust = 0.5, face = "bold", size = 16),
       plot.subtitle = element_text(hjust = 0.5, size = 10)

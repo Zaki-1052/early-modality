@@ -1,0 +1,194 @@
+
+================================================================================
+BIOMODAL DUET evoC DIFFERENTIAL METHYLATION VISUALIZATION
+================================================================================
+Date: 2026-10-08 21:59:28 
+Base directory: /Users/zakiralibhai/early-modality 
+Output directory: /Users/zakiralibhai/early-modality/plots/visualizations 
+
+Loading required packages...
+Loaded multi_format_output.R - Functions available:
+  - save_multiformat_ggplot(plot, base_path, width, height, dpi)
+  - save_multiformat_base(plot_expr, base_path, width, height, dpi)
+  - save_multiformat_pheatmap(pheatmap_call, base_path, width, height, dpi)
+Packages loaded successfully.
+
+================================================================================
+LOADING DATA
+================================================================================
+
+Loading gene body mC DMRs...
+  Loaded 20994 rows, deduplicated to 20972 unique genes
+Loading gene body hmC DMRs...
+  Loaded 20994 rows, deduplicated to 20972 unique genes
+Loading Biological QC data...
+  Loaded QC data successfully
+Loading upstream sequencing metrics...
+  WARNING: Upstream CSV not found, skipping QC plots
+
+Loading regional DMR data for comparison...
+  Gene bodies: 5080 significant / 20972 total (24.2%)
+  CpG islands: 155 significant / 7626 total (2.0%)
+  CpG shores: 2038 significant / 32416 total (6.3%)
+  CpG shelves: 722 significant / 29064 total (2.5%)
+  Promoters: 240 significant / 20286 total (1.2%)
+  TSS regions: 36 significant / 12999 total (0.3%)
+
+Data loading complete.
+
+Dominant pattern: mC decreases (4549 vs 531), hmC increases (252 vs 2516)
+Coordinated pattern: mC decreases + hmC increases
+Mechanism: active TET-mediated conversion of 5mC to 5hmC
+
+
+================================================================================
+SECTION 29: A/B COMPARTMENT METHYLATION MAPPING
+================================================================================
+
+Validating inputs...
+  All inputs validated.
+
+================================================================================
+STEP 1: Load HOMER compartment data and assign genes
+================================================================================
+
+  Loaded 101684 genomic bins
+  PC1 columns: 3 ctrl, 3 mut
+  Difference column: ctrl vs. mut Difference
+  Adj. p-value column: ctrl vs. mut adj. p-value
+
+  Compartment assignment (control mean PC1):
+    A compartment: 47422 bins (46.6%)
+    B compartment: 54262 bins (53.4%)
+
+  Compartment shifts (FDR < 0.05, |Diff| > 0.30):
+    B to A: 5282 bins
+    A to B: 2872 bins
+    Stable: 93530 bins
+
+  After deduplication (closest bin per gene): 22055 genes
+
+  Gene matching:
+    Compartment genes: 22055 unique
+    mC DMR genes: 20972 unique
+    hmC DMR genes: 20972 unique
+    Matched (inner join): 16076 genes
+    Match rate (of DMR genes): 76.7%
+    Match rate (of compartment genes): 72.9%
+
+  Final merged dataset:
+    A compartment: 11428 genes (71.1%)
+    B compartment: 4648 genes (28.9%)
+
+================================================================================
+STEP 2: Fisher's exact tests — DMR direction x compartment enrichment
+================================================================================
+
+  mC hyper -> A enriched:
+    OR = 1.01 (95% CI: 0.82-1.25), p = 9.58e-01
+    % positive in A: 2.9%, in B: 2.8%
+    Contingency: a=328, b=132, c=11100, d=4516
+
+  mC hypo -> B enriched:
+    OR = 0.45 (95% CI: 0.41-0.49), p < 2.2e-16
+    % positive in B: 15.1%, in A: 28.5%
+    Contingency: a=702, b=3260, c=3946, d=8168
+
+  hmC hypo -> A enriched:
+    OR = 1.76 (95% CI: 1.26-2.51), p = 4.63e-04
+    % positive in A: 1.7%, in B: 0.9%
+    Contingency: a=189, b=44, c=11239, d=4604
+
+  hmC hyper -> B enriched:
+    OR = 0.95 (95% CI: 0.86-1.05), p = 3.31e-01
+    % positive in B: 13.8%, in A: 14.4%
+    Contingency: a=640, b=1643, c=4008, d=9785
+
+================================================================================
+STEP 3: Compartment shift x DMR direction overlap
+================================================================================
+
+  Genes at shifted compartments: 831
+    B to A: 336, A to B: 495
+  B->A shift -> mC hyper enriched:
+    OR = 0.61 (95% CI: 0.22-1.36), p = 3.18e-01
+    % positive in A: 1.8%, in B: 2.9%
+    Contingency: a=6, b=454, c=330, d=15286
+
+  A->B shift -> mC hypo enriched:
+    OR = 0.85 (95% CI: 0.68-1.06), p = 1.52e-01
+    % positive in A: 21.8%, in B: 24.7%
+    Contingency: a=108, b=3854, c=387, d=11727
+
+
+  Observed/Expected ratios (shift x DMR direction):
+    B to A x Hypermethylated: O=6, E=7.3, O/E=0.82
+    B to A x Hypomethylated: O=64, E=62.7, O/E=1.02
+    A to B x Hypermethylated: O=14, E=12.7, O/E=1.10
+    A to B x Hypomethylated: O=108, E=109.3, O/E=0.99
+    Stable x Hypermethylated: O=440, E=440.0, O/E=1.00
+    Stable x Hypomethylated: O=3790, E=3790.0, O/E=1.00
+
+================================================================================
+STEP 4: Generating visualizations
+================================================================================
+
+  29a: mC violin by compartment...
+  Saved: 29a_mc_violin_by_compartment/{pdf,svg,jpg}
+  29b: hmC violin by compartment...
+  Saved: 29b_hmc_violin_by_compartment/{pdf,svg,jpg}
+  29c: mC violin by compartment shift...
+  Saved: 29c_mc_violin_by_shift/{pdf,svg,jpg}
+  29d: hmC violin by compartment shift...
+  Saved: 29d_hmc_violin_by_shift/{pdf,svg,jpg}
+  29e: Stacked bar — DMR direction proportions...
+  Saved: 29e_dmr_direction_stacked_bar/{pdf,svg,jpg}
+  29f: Scatter — PC1 vs mC mod_difference...
+`geom_smooth()` using formula = 'y ~ x'
+`geom_smooth()` using formula = 'y ~ x'
+`geom_smooth()` using formula = 'y ~ x'
+  Saved: 29f_pc1_vs_mc_scatter/{pdf,svg,jpg}
+  29g: Composite summary panel...
+  Saved: 29g_composite_compartment_summary/{pdf,svg,jpg}
+
+================================================================================
+STEP 5: Exporting tables
+================================================================================
+
+  Saved: compartment_gene_assignment.tsv (16076 genes)
+  Saved: compartment_fisher_tests.tsv (6 tests)
+  Saved: compartment_methylation_summary.tsv (5 rows)
+
+================================================================================
+SECTION 29 SUMMARY: A/B COMPARTMENT METHYLATION MAPPING
+================================================================================
+
+Input: 101684 HOMER 25kb bins -> 22055 deduplicated genes -> 16076 matched to DMRs
+
+--- Compartment Distribution ---
+  A compartment: 11428 genes (71.1%)
+  B compartment: 4648 genes (28.9%)
+
+--- Key Fisher's Test Results ---
+  mC hyper -> A enriched: OR = 1.01 (0.82-1.25), p = 9.58e-01
+  mC hypo -> B enriched: OR = 0.45 (0.41-0.49), p < 2.2e-16
+  hmC hypo -> A enriched: OR = 1.76 (1.26-2.51), p = 4.63e-04
+  hmC hyper -> B enriched: OR = 0.95 (0.86-1.05), p = 3.31e-01
+
+--- Wilcoxon Tests (mC/hmC difference by compartment) ---
+  mC A vs B: p < 2.2e-16 (median A: -0.0056, B: -0.0032)
+  hmC A vs B: p = 9.19e-14 (median A: 0.0017, B: 0.0012)
+
+--- PC1 x mC Correlation ---
+  Spearman rho = -0.156, p < 2.2e-16
+
+--- Biological Interpretation ---
+  RESULT: BAP1-KO methylation changes do NOT show the expected TET-KO
+  compartment asymmetry pattern.
+  This suggests a DISTINCT BAP1-mediated pathway that does not involve
+  the same DNMT3A redistribution mechanism as TET-KO.
+
+  Plots saved to: /Users/zakiralibhai/early-modality/plots/visualizations/29_ab_compartment_methylation
+  Tables saved to: /Users/zakiralibhai/early-modality/plots/visualizations/tables
+
+Section 29 complete.
