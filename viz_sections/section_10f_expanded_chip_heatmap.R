@@ -5,7 +5,7 @@
 # Run from downstream/ directory:
 #   Rscript scripts/viz_sections/section_10f_expanded_chip_heatmap.R
 
-source("scripts/viz_sections/_shared_config.R")
+source("viz_sections/_shared_config.R")
 
 cat("================================================================================\n")
 cat("SECTION 10f: EXPANDED CHROMATIN MARK OVERLAP HEATMAP\n")
@@ -113,7 +113,7 @@ p_10f <- ggplot(heatmap_df, aes(x = Mark, y = direction, fill = Percentage)) +
                        midpoint = 50, name = "% Overlap", limits = c(0, 100)) +
   labs(
     title = "Chromatin Mark Overlap at Significant mC DMRs",
-    subtitle = sprintf("10 marks | %d significant DMRs (hyper=%d, hypo=%d)",
+    subtitle = sprintf("10 marks | %d significant DMRs (hyper=%d, hypo=%d) | H2AK119ub/ATAC/H3K36: late timepoint",
                        nrow(mc_sig), n_hyper, n_hypo),
     x = "Chromatin Mark", y = ""
   ) +

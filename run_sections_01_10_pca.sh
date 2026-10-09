@@ -19,6 +19,9 @@ SECTIONS=(
   section_08_enrichment
   section_09_summary
   section_10_chromatin_state
+  section_10f_expanded_chip_heatmap
+  section_11_mecp2_correlation
+  section_14_h2ak119ub_correlation
   section_20_coordinated_rnaseq
   section_85_qc_pca_sex
   section_85b_bioqc_pca

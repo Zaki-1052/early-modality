@@ -141,20 +141,21 @@ DIFFBIND_FILES <- list(
   k119ub = file.path(REPO_ROOT, "peaks/diffbind/K119ub_diffbind_results_summit_appended_ap.txt")
 )
 
-# H3K36me2 DiffBind results (MACS2 narrow peaks, 12 samples: 6 ctrl + 6 mut)
+# H3K36me2 DiffBind results (MACS2 narrow peaks, 12 samples: 6 ctrl + 6 mut, late timepoint)
+DOWNSTREAM_DIR <- file.path(REPO_ROOT, "biomodal/downstream")
 H3K36ME2_FILES <- list(
-  master = file.path(BASE_DIR, "peaks/03_2026_H3K36me2 files/260221_H3K36me2_macs2_narrow_diffbind_withsummits_results copy.txt"),
-  up     = file.path(BASE_DIR, "peaks/03_2026_H3K36me2 files/diffbind  - using macs2 narrow/allreps_H3K36me2_up.bed"),
-  down   = file.path(BASE_DIR, "peaks/03_2026_H3K36me2 files/diffbind  - using macs2 narrow/allreps_H3K36me2_down.bed")
+  master = file.path(DOWNSTREAM_DIR, "peaks/03_2026_H3K36me2 files/260221_H3K36me2_macs2_narrow_diffbind_withsummits_results copy.txt"),
+  up     = file.path(DOWNSTREAM_DIR, "peaks/03_2026_H3K36me2 files/diffbind  - using macs2 narrow/allreps_H3K36me2_up.bed"),
+  down   = file.path(DOWNSTREAM_DIR, "peaks/03_2026_H3K36me2 files/diffbind  - using macs2 narrow/allreps_H3K36me2_down.bed")
 )
 
-# H3K36me3 DiffBind results (SEACR stringent peaks, 12 samples: 6 ctrl + 6 mut)
+# H3K36me3 DiffBind results (SEACR stringent peaks, 12 samples: 6 ctrl + 6 mut, late timepoint)
 H3K36ME3_FILES <- list(
-  master_annotated = file.path(BASE_DIR, "peaks/03_2026_H3K36me3 files/260221_seacr_stringent_summits_diffbind_results.txt"),
-  sig_all          = file.path(BASE_DIR, "peaks/03_2026_H3K36me3 files/All Regions - DiffBind with summits/diffbind_H3K36me3_all_results.txt"),
-  sig_pc           = file.path(BASE_DIR, "peaks/03_2026_H3K36me3 files/Protein Coding Regions ONLY DiffBind/diffbind_H3K36me3_PC_results.txt"),
-  up               = file.path(BASE_DIR, "peaks/03_2026_H3K36me3 files/All Regions - DiffBind no summits/all regions H3K36me3 figures/allreps_H3K36me3_up.bed"),
-  down             = file.path(BASE_DIR, "peaks/03_2026_H3K36me3 files/All Regions - DiffBind no summits/all regions H3K36me3 figures/allreps_H3K36me3_down.bed")
+  master_annotated = file.path(DOWNSTREAM_DIR, "peaks/03_2026_H3K36me3 files/260221_seacr_stringent_summits_diffbind_results.txt"),
+  sig_all          = file.path(DOWNSTREAM_DIR, "peaks/03_2026_H3K36me3 files/All Regions - DiffBind with summits/diffbind_H3K36me3_all_results.txt"),
+  sig_pc           = file.path(DOWNSTREAM_DIR, "peaks/03_2026_H3K36me3 files/Protein Coding Regions ONLY DiffBind/diffbind_H3K36me3_PC_results.txt"),
+  up               = file.path(DOWNSTREAM_DIR, "peaks/03_2026_H3K36me3 files/All Regions - DiffBind no summits/all regions H3K36me3 figures/allreps_H3K36me3_up.bed"),
+  down             = file.path(DOWNSTREAM_DIR, "peaks/03_2026_H3K36me3 files/All Regions - DiffBind no summits/all regions H3K36me3 figures/allreps_H3K36me3_down.bed")
 )
 
 # Hi-C loop annotation files (from mariner pipeline)

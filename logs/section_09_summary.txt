@@ -2,7 +2,7 @@
 ================================================================================
 BIOMODAL DUET evoC DIFFERENTIAL METHYLATION VISUALIZATION
 ================================================================================
-Date: 2026-10-08 16:49:06 
+Date: 2026-10-08 21:11:33 
 Base directory: /Users/zakiralibhai/early-modality 
 Output directory: /Users/zakiralibhai/early-modality/plots/visualizations 
 
@@ -36,6 +36,10 @@ Loading regional DMR data for comparison...
 
 Data loading complete.
 
+Dominant pattern: mC decreases (4549 vs 531), hmC increases (252 vs 2516)
+Coordinated pattern: mC decreases + hmC increases
+Mechanism: active TET-mediated conversion of 5mC to 5hmC
+
 ================================================================================
 SECTION 9: SUMMARY STATISTICS
 ================================================================================
@@ -46,10 +50,10 @@ Saved summary_statistics.txt
 BIOMODAL DUET evoC DIFFERENTIAL METHYLATION ANALYSIS SUMMARY
 ================================================================================
 
-Analysis Date: 2026-10-08 16:49:22
+Analysis Date: 2026-10-08 21:11:41
 Genome: GRCm38 (mm10)
 Comparison: BAP1-KO Mutant vs Wildtype Control
-Samples: 4 (2 Control, 2 Mutant)
+Samples: 8 (4 Control, 4 Mutant)
 
 --------------------------------------------------------------------------------
 DIFFERENTIAL METHYLATION STATISTICS (CG Context, Gene Bodies)
@@ -74,12 +78,10 @@ COORDINATED CHANGES
 --------------------------------------------------------------------------------
 
 Genes significant in both mC and hmC: 1586
-Genes with mC↑ / hmC↓ pattern: 96 (6.1%)
+Genes with mC↓/hmC↑ pattern: 1404 (88.5%)
 
-This pattern indicates impaired TET-mediated active demethylation:
+This pattern indicates active TET-mediated conversion of 5mC to 5hmC:
   5mC → (TET1/2/3) → 5hmC → 5fC → 5caC → C (unmethylated)
-
-BAP1 loss → Increased H2AK119ub → Altered chromatin → TET access restricted
 
 --------------------------------------------------------------------------------
 TOP AFFECTED GENES (Coordinated Pattern)
@@ -87,23 +89,23 @@ TOP AFFECTED GENES (Coordinated Pattern)
 
 Gene      mC Change    hmC Change   mC q-value     hmC q-value
 ----      ---------    ----------   ----------     -----------
-Prxl2b         +5.7%         -3.0%   6.9e-05    2.1e-02
-Cnr1           +4.7%         -2.0%   1.6e-25    1.2e-09
-Tmem178        +4.4%         -1.3%   1.5e-46    3.0e-08
-Dusp5          +3.2%         -2.0%   5.0e-06    1.6e-05
-Ubl3           +3.6%         -1.6%   3.2e-24    5.9e-11
-1700086D15Rik     +2.5%         -2.1%   2.9e-03    2.2e-04
-Glce           +2.7%         -1.3%   1.5e-11    1.8e-04
+Gm6133         -6.5%         +4.3%   3.6e-04    1.2e-02
+Fhl3           -5.9%         +2.6%   1.7e-06    5.2e-04
+Shisa4         -5.4%         +3.1%   7.7e-04    1.9e-02
+Gpr84          -5.6%         +2.8%   3.1e-03    2.9e-02
+Calml3         -3.8%         +4.5%   1.3e-02    1.0e-06
+B3galt6        -5.7%         +2.4%   2.3e-06    5.0e-03
+Oxct2b         -5.5%         +2.5%   1.1e-04    2.3e-04
 
 --------------------------------------------------------------------------------
 KEY FINDINGS
 --------------------------------------------------------------------------------
 
 1. PRIMARY AFFECTED REGIONS: Gene bodies (NOT promoters or CpG islands)
-2. COORDINATED PATTERN: 5mC increase + 5hmC decrease at same loci
-3. NEURONAL GENES: Top hits include synaptic/neuronal genes (Syt1, Cntnap2, Dlgap1)
+2. COORDINATED PATTERN: mC decreases + hmC increases at same loci
+3. DOMINANT DIRECTION: mC decreases (4549 hypo vs 531 hyper)
 4. NON-CpG: No significant changes in CHG/CHH contexts
-5. MECHANISM: Consistent with blocked TET-mediated active demethylation
+5. MECHANISM: Consistent with active TET-mediated conversion of 5mC to 5hmC
 
 --------------------------------------------------------------------------------
 OUTPUT FILES

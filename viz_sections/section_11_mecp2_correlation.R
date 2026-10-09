@@ -12,7 +12,9 @@
 #   Rscript scripts/viz_sections/section_11_mecp2_correlation.R
 
 # Run from downstream/ directory
-source("scripts/viz_sections/_shared_config.R")
+source("viz_sections/_shared_config.R")
+
+COORD_CAT <- sprintf("Coordinated\n(%s%s/%s%s)", "mC", MC_DIR_ARROW, "hmC", HMC_DIR_ARROW)
 
 # =============================================================================
 # MeCP2-SPECIFIC HELPER FUNCTIONS
@@ -89,7 +91,7 @@ coordinated <- inner_join(mc_sig_coord, hmc_sig_coord, by = "gene")
 
 coordinated <- coordinated %>%
   mutate(
-    coordinated_pattern = (mc_diff > 0 & hmc_diff < 0),
+    coordinated_pattern = (sign(mc_diff) == COORD_MC_SIGN & sign(hmc_diff) == COORD_HMC_SIGN),
     combined_effect = abs(mc_diff) + abs(hmc_diff)
   ) %>%
   arrange(desc(combined_effect))
@@ -260,7 +262,7 @@ if (is.null(mecp2_annotated) || is.null(mecp2_up_gr) || is.null(mecp2_down_gr)) 
              size = 3.5, fontface = "italic") +
     labs(
       title = "MeCP2 Fold Change Distribution by DMR Direction",
-      subtitle = "Prediction: Hypermethylated DMR genes show higher MeCP2 binding (positive fold change)",
+      subtitle = "MeCP2 data: late timepoint | Methylation: P12 early",
       x = "DMR Category (5mC)", y = "MeCP2 log2 Fold Change (Mutant/Control)"
     ) +
     theme_biomodal() +
@@ -360,11 +362,11 @@ if (is.null(mecp2_annotated) || is.null(mecp2_up_gr) || is.null(mecp2_down_gr)) 
   coord_gene_list <- coordinated$gene[coordinated$coordinated_pattern]
   mecp2_gene_classified <- mecp2_gene %>%
     mutate(category = ifelse(SYMBOL %in% coord_gene_list,
-                             "Coordinated\n(mC\u2191/hmC\u2193)",
+                             COORD_CAT,
                              "All Other Genes"))
 
   wilcox_coord <- wilcox.test(
-    mecp2_gene_classified$nearest_fold[mecp2_gene_classified$category == "Coordinated\n(mC\u2191/hmC\u2193)"],
+    mecp2_gene_classified$nearest_fold[mecp2_gene_classified$category == COORD_CAT],
     mecp2_gene_classified$nearest_fold[mecp2_gene_classified$category == "All Other Genes"]
   )
   cat(sprintf("  Wilcoxon coordinated vs other: p = %.2e\n", wilcox_coord$p.value))
@@ -374,14 +376,14 @@ if (is.null(mecp2_annotated) || is.null(mecp2_up_gr) || is.null(mecp2_down_gr)) 
     geom_violin(alpha = 0.5, scale = "width") +
     geom_boxplot(width = 0.2, outlier.shape = NA, fill = "white", alpha = 0.7) +
     geom_hline(yintercept = 0, linetype = "dashed", color = "black") +
-    scale_fill_manual(values = c("Coordinated\n(mC\u2191/hmC\u2193)" = "#D95F02",
-                                 "All Other Genes" = "grey70")) +
+    scale_fill_manual(values = setNames(c("#D95F02", "grey70"),
+                                       c(COORD_CAT, "All Other Genes"))) +
     annotate("text", x = 1.5, y = max(mecp2_gene_classified$nearest_fold, na.rm = TRUE) * 0.95,
              label = sprintf("Wilcoxon p = %.2e", wilcox_coord$p.value),
              size = 3.5, fontface = "italic") +
     labs(
       title = "MeCP2 Binding at Coordinated Genes",
-      subtitle = "Genes with mC increase + hmC decrease vs all other genes",
+      subtitle = sprintf("Genes with %s vs all other genes | MeCP2: late timepoint", COORD_TEXT_LABEL),
       x = "", y = "MeCP2 log2 Fold Change\n(Mutant/Control)"
     ) +
     theme_biomodal() +
@@ -407,7 +409,7 @@ if (is.null(mecp2_annotated) || is.null(mecp2_up_gr) || is.null(mecp2_down_gr)) 
     scale_y_continuous(expand = expansion(mult = c(0, 0.35))) +
     labs(
       title = "Top 20 Coordinated Genes",
-      subtitle = "mC\u2191/hmC\u2193 genes with MeCP2 fold change annotation",
+      subtitle = sprintf("%s genes with MeCP2 fold change annotation", COORD_ARROW_LABEL),
       x = "", y = "Combined Effect (|mC| + |hmC| change, %)"
     ) +
     theme_biomodal() +
@@ -416,8 +418,8 @@ if (is.null(mecp2_annotated) || is.null(mecp2_up_gr) || is.null(mecp2_down_gr)) 
   p_11d <- p_11d_box + p_11d_bar +
     plot_layout(widths = c(1, 2)) +
     plot_annotation(
-      title = "MeCP2 Signal at Coordinated mC\u2191/hmC\u2193 Genes",
-      subtitle = "Do genes with impaired TET-mediated demethylation show increased MeCP2 occupancy?",
+      title = sprintf("MeCP2 Signal at Coordinated %s Genes", COORD_ARROW_LABEL),
+      subtitle = sprintf("MeCP2: late timepoint | Coordinated pattern: %s", MECHANISM_TEXT),
       theme = theme(
         plot.title = element_text(hjust = 0.5, face = "bold", size = 16),
         plot.subtitle = element_text(hjust = 0.5, size = 11, color = "grey40")
@@ -452,13 +454,13 @@ if (is.null(mecp2_annotated) || is.null(mecp2_up_gr) || is.null(mecp2_down_gr)) 
   # Classify genes: coordinated vs non-coordinated
   mecp2_gene_binary <- mecp2_gene_binary %>%
     mutate(gene_category = ifelse(SYMBOL %in% coord_gene_list,
-                                  "Coordinated\n(mC\u2191/hmC\u2193)",
+                                  COORD_CAT,
                                   "Non-coordinated"))
 
   # Counts for 2x2 table
-  coord_gain    <- sum(mecp2_gene_binary$gene_category == "Coordinated\n(mC\u2191/hmC\u2193)" &
+  coord_gain    <- sum(mecp2_gene_binary$gene_category == COORD_CAT &
                        mecp2_gene_binary$mecp2_sig_gain)
-  coord_no_gain <- sum(mecp2_gene_binary$gene_category == "Coordinated\n(mC\u2191/hmC\u2193)" &
+  coord_no_gain <- sum(mecp2_gene_binary$gene_category == COORD_CAT &
                        !mecp2_gene_binary$mecp2_sig_gain)
   other_gain    <- sum(mecp2_gene_binary$gene_category == "Non-coordinated" &
                        mecp2_gene_binary$mecp2_sig_gain)
@@ -482,7 +484,7 @@ if (is.null(mecp2_annotated) || is.null(mecp2_up_gr) || is.null(mecp2_down_gr)) 
 
   # Build plot data
   binary_plot_df <- data.frame(
-    gene_category = c("Coordinated\n(mC\u2191/hmC\u2193)", "Coordinated\n(mC\u2191/hmC\u2193)",
+    gene_category = c(COORD_CAT, COORD_CAT,
                        "Non-coordinated", "Non-coordinated"),
     mecp2_status = rep(c("MeCP2 Sig Gain", "No MeCP2 Sig Gain"), 2),
     count = c(coord_gain, coord_no_gain, other_gain, other_no_gain),
@@ -493,7 +495,7 @@ if (is.null(mecp2_annotated) || is.null(mecp2_up_gr) || is.null(mecp2_down_gr)) 
     mutate(percentage = 100 * count / total)
 
   binary_plot_df$gene_category <- factor(binary_plot_df$gene_category,
-                                          levels = c("Coordinated\n(mC\u2191/hmC\u2193)",
+                                          levels = c(COORD_CAT,
                                                      "Non-coordinated"))
   binary_plot_df$mecp2_status <- factor(binary_plot_df$mecp2_status,
                                          levels = c("MeCP2 Sig Gain", "No MeCP2 Sig Gain"))
@@ -503,8 +505,8 @@ if (is.null(mecp2_annotated) || is.null(mecp2_up_gr) || is.null(mecp2_down_gr)) 
     geom_bar(stat = "identity", width = 0.6, color = "black", linewidth = 0.3) +
     geom_text(aes(label = sprintf("%.1f%%\n(%d/%d)", percentage, count, total)),
               vjust = -0.3, size = 3.5) +
-    scale_fill_manual(values = c("Coordinated\n(mC\u2191/hmC\u2193)" = "#D95F02",
-                                  "Non-coordinated" = "grey70")) +
+    scale_fill_manual(values = setNames(c("#D95F02", "grey70"),
+                                       c(COORD_CAT, "Non-coordinated"))) +
     scale_y_continuous(limits = c(0, max(binary_plot_df$percentage[binary_plot_df$mecp2_status == "MeCP2 Sig Gain"]) * 1.4),
                        expand = c(0, 0)) +
     labs(
@@ -558,14 +560,14 @@ if (is.null(mecp2_annotated) || is.null(mecp2_up_gr) || is.null(mecp2_down_gr)) 
     ) %>%
     mutate(
       coord_status = case_when(
-        !is.na(coordinated_pattern) & coordinated_pattern ~ "Coordinated\n(mC\u2191/hmC\u2193)",
+        !is.na(coordinated_pattern) & coordinated_pattern ~ COORD_CAT,
         !is.na(coordinated_pattern) & !coordinated_pattern ~ "Discordant",
         TRUE ~ "mC-only"
       )
     )
 
   stratified_scatter$coord_status <- factor(stratified_scatter$coord_status,
-                                             levels = c("Coordinated\n(mC\u2191/hmC\u2193)",
+                                             levels = c(COORD_CAT,
                                                         "Discordant", "mC-only"))
 
   # Per-group Spearman correlations
@@ -598,10 +600,9 @@ if (is.null(mecp2_annotated) || is.null(mecp2_up_gr) || is.null(mecp2_down_gr)) 
   }
 
   # Color palette for coordination status
-  coord_colors <- c(
-    "Coordinated\n(mC\u2191/hmC\u2193)" = "#4DAF4A",
-    "Discordant" = "#984EA3",
-    "mC-only" = "grey60"
+  coord_colors <- setNames(
+    c("#4DAF4A", "#984EA3", "grey60"),
+    c(COORD_CAT, "Discordant", "mC-only")
   )
 
   # Build annotation label for rho values
@@ -627,7 +628,8 @@ if (is.null(mecp2_annotated) || is.null(mecp2_up_gr) || is.null(mecp2_down_gr)) 
              label = rho_labels, size = 3, hjust = 0, vjust = 1, lineheight = 1.2) +
     labs(
       title = "5mC Change vs MeCP2 Fold Change: Stratified by Coordination Status",
-      subtitle = "Prediction: Coordinated genes (mC\u2191/hmC\u2193) show stronger mC\u2192MeCP2 relationship",
+      subtitle = sprintf("Coordinated %s genes vs other DMR categories | MeCP2: late timepoint",
+                         COORD_ARROW_LABEL),
       x = "5mC Change (Mutant - Control, %)",
       y = "MeCP2 log2 Fold Change (Mutant/Control)"
     ) +

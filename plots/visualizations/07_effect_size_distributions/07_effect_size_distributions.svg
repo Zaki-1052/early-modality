@@ -418,9 +418,9 @@
 <text x='280.06' y='836.42' text-anchor='middle' style='font-size: 9.60px;fill: #4D4D4D; font-family: "Arial";' textLength='25.56px' lengthAdjust='spacingAndGlyphs'>5hmC</text>
 <text x='659.74' y='836.42' text-anchor='middle' style='font-size: 9.60px;fill: #4D4D4D; font-family: "Arial";' textLength='20.23px' lengthAdjust='spacingAndGlyphs'>5mC</text>
 <text transform='translate(20.05,658.09) rotate(-90)' text-anchor='middle' style='font-size: 12.00px; font-weight: bold; font-family: "Arial";' textLength='165.30px' lengthAdjust='spacingAndGlyphs'>Change (Mutant - Control, %)</text>
-<text x='469.90' y='483.51' text-anchor='middle' style='font-size: 12.00px; font-family: "Arial";' textLength='423.91px' lengthAdjust='spacingAndGlyphs'>5mC shifts positive (hypermethylation) | 5hmC shifts negative (hypomethylation)</text>
+<text x='469.90' y='483.51' text-anchor='middle' style='font-size: 12.00px; font-family: "Arial";' textLength='180.52px' lengthAdjust='spacingAndGlyphs'>5mC decreases | 5hmC increases</text>
 <text x='469.90' y='465.99' text-anchor='middle' style='font-size: 14.00px; font-weight: bold; font-family: "Arial";' textLength='257.45px' lengthAdjust='spacingAndGlyphs'>Effect Size Comparison: 5mC vs 5hmC</text>
-<text x='504.00' y='33.66' text-anchor='middle' style='font-size: 11.00px; font-family: "Arial";' textLength='286.31px' lengthAdjust='spacingAndGlyphs'>Significant genes show opposite directions: 5mC↑ / 5hmC↓</text>
+<text x='504.00' y='33.66' text-anchor='middle' style='font-size: 11.00px; font-family: "Arial";' textLength='286.31px' lengthAdjust='spacingAndGlyphs'>Significant genes show opposite directions: 5mC↓ / 5hmC↑</text>
 <text x='504.00' y='16.93' text-anchor='middle' style='font-size: 16.00px; font-weight: bold; font-family: "Arial";' textLength='184.16px' lengthAdjust='spacingAndGlyphs'>Effect Size Distributions</text>
 </g>
 </g>

@@ -166,7 +166,7 @@
 <text x='672.35' y='440.21' text-anchor='middle' style='font-size: 9.60px;fill: #4D4D4D; font-family: "Arial";' textLength='25.56px' lengthAdjust='spacingAndGlyphs'>5hmC</text>
 <text x='874.97' y='440.21' text-anchor='middle' style='font-size: 9.60px;fill: #4D4D4D; font-family: "Arial";' textLength='20.23px' lengthAdjust='spacingAndGlyphs'>5mC</text>
 <text transform='translate(518.57,237.73) rotate(-90)' text-anchor='middle' style='font-size: 12.00px; font-weight: bold; font-family: "Arial";' textLength='161.98px' lengthAdjust='spacingAndGlyphs'>Number of Significant DMRs</text>
-<text x='773.66' y='39.00' text-anchor='middle' style='font-size: 12.00px; font-family: "Arial";' textLength='249.86px' lengthAdjust='spacingAndGlyphs'>5hmC shows more differential genes than 5mC</text>
+<text x='773.66' y='39.00' text-anchor='middle' style='font-size: 12.00px; font-family: "Arial";' textLength='249.86px' lengthAdjust='spacingAndGlyphs'>5mC shows more differential genes than 5hmC</text>
 <text x='773.66' y='21.48' text-anchor='middle' style='font-size: 14.00px; font-weight: bold; font-family: "Arial";' textLength='218.55px' lengthAdjust='spacingAndGlyphs'>Gene Body DMRs: 5mC vs 5hmC</text>
 </g>
 </g>

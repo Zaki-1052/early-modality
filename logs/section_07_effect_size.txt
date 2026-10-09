@@ -2,7 +2,7 @@
 ================================================================================
 BIOMODAL DUET evoC DIFFERENTIAL METHYLATION VISUALIZATION
 ================================================================================
-Date: 2026-10-08 16:47:17 
+Date: 2026-10-08 21:10:18 
 Base directory: /Users/zakiralibhai/early-modality 
 Output directory: /Users/zakiralibhai/early-modality/plots/visualizations 
 
@@ -36,6 +36,10 @@ Loading regional DMR data for comparison...
 
 Data loading complete.
 
+Dominant pattern: mC decreases (4549 vs 531), hmC increases (252 vs 2516)
+Coordinated pattern: mC decreases + hmC increases
+Mechanism: active TET-mediated conversion of 5mC to 5hmC
+
 ================================================================================
 SECTION 7: EFFECT SIZE DISTRIBUTIONS
 ================================================================================
@@ -48,8 +52,8 @@ The `draw_quantiles` argument of `geom_violin()` is deprecated as of ggplot2
   Saved: 07_effect_size_distributions/{pdf,svg,jpg}
 Warning messages:
 1: In grid.Call.graphics(C_text, as.graphicsAnnot(x$label), x$x, x$y,  :
-  conversion failure on 'Significant genes show opposite directions: 5mC↑ / 5hmC↓' in 'mbcsToSbcs': for ↑ (U+2191)
+  conversion failure on 'Significant genes show opposite directions: 5mC↓ / 5hmC↑' in 'mbcsToSbcs': for ↓ (U+2193)
 2: In grid.Call.graphics(C_text, as.graphicsAnnot(x$label), x$x, x$y,  :
-  conversion failure on 'Significant genes show opposite directions: 5mC↑ / 5hmC↓' in 'mbcsToSbcs': for ↓ (U+2193)
+  conversion failure on 'Significant genes show opposite directions: 5mC↓ / 5hmC↑' in 'mbcsToSbcs': for ↑ (U+2191)
 Section 7 complete.
 

@@ -2,7 +2,7 @@
 ================================================================================
 BIOMODAL DUET evoC DIFFERENTIAL METHYLATION VISUALIZATION
 ================================================================================
-Date: 2026-10-08 16:49:59 
+Date: 2026-10-08 21:12:02 
 Base directory: /Users/zakiralibhai/early-modality 
 Output directory: /Users/zakiralibhai/early-modality/plots/visualizations 
 
@@ -35,6 +35,10 @@ Loading regional DMR data for comparison...
   TSS regions: 36 significant / 12999 total (0.3%)
 
 Data loading complete.
+
+Dominant pattern: mC decreases (4549 vs 531), hmC increases (252 vs 2516)
+Coordinated pattern: mC decreases + hmC increases
+Mechanism: active TET-mediated conversion of 5mC to 5hmC
 
 Loaded _figure_config.R - consolidated section utilities available:
   - theme_pub(base_size = 8)

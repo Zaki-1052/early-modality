@@ -17,7 +17,9 @@
 #   Rscript scripts/viz_sections/section_14_h2ak119ub_correlation.R
 
 # Run from downstream/ directory
-source("scripts/viz_sections/_shared_config.R")
+source("viz_sections/_shared_config.R")
+
+COORD_CAT <- sprintf("Coordinated\n(%s%s/%s%s)", "mC", MC_DIR_ARROW, "hmC", HMC_DIR_ARROW)
 
 # Load ChIPseeker for gene annotation of K119ub peaks (not in shared config)
 suppressPackageStartupMessages(library(ChIPseeker))
@@ -95,7 +97,7 @@ coordinated <- inner_join(mc_sig_coord, hmc_sig_coord, by = "gene")
 
 coordinated <- coordinated %>%
   mutate(
-    coordinated_pattern = (mc_diff > 0 & hmc_diff < 0),
+    coordinated_pattern = (sign(mc_diff) == COORD_MC_SIGN & sign(hmc_diff) == COORD_HMC_SIGN),
     combined_effect = abs(mc_diff) + abs(hmc_diff)
   ) %>%
   arrange(desc(combined_effect))
@@ -183,7 +185,7 @@ if (is.null(k119ub_ctrl_gr) || is.null(k119ub_mut_gr)) {
     scale_y_continuous(limits = c(0, max(overlap_14a_df$Percentage) * 1.3), expand = c(0, 0)) +
     labs(
       title = "H2AK119ub Peak Overlap at Differentially Methylated Regions",
-      subtitle = sprintf("Fisher's exact test: OR = %.2f, p = %.2e | Prediction: Hyper DMRs \u2192 higher mut overlap",
+      subtitle = sprintf("Fisher's exact test: OR = %.2f, p = %.2e | K119ub: late timepoint",
                          fisher_14a$estimate, fisher_14a$p.value),
       x = "DMR Direction (5mC)", y = "% of DMRs Overlapping K119ub Peaks"
     ) +
@@ -263,7 +265,7 @@ if (is.null(k119ub_ctrl_gr) || is.null(k119ub_mut_gr)) {
     scale_y_continuous(limits = c(0, max(overlap_14b_df$Percentage) * 1.3), expand = c(0, 0)) +
     labs(
       title = "Differential H2AK119ub Peak Overlap at DMRs",
-      subtitle = sprintf("Fisher's exact test: OR = %.2f, p = %.2e | Prediction: Hyper DMRs \u2192 K119ub Gained",
+      subtitle = sprintf("Fisher's exact test: OR = %.2f, p = %.2e | K119ub: late timepoint",
                          fisher_14b$estimate, fisher_14b$p.value),
       x = "DMR Direction (5mC)", y = "% of DMRs Overlapping Differential K119ub Peaks"
     ) +
@@ -321,12 +323,12 @@ if (is.null(k119ub_ctrl_gr) || is.null(k119ub_mut_gr)) {
   coord_gene_list <- coordinated$gene[coordinated$coordinated_pattern]
   k119ub_gene_classified <- k119ub_gene %>%
     mutate(category = ifelse(SYMBOL %in% coord_gene_list,
-                             "Coordinated\n(mC\u2191/hmC\u2193)",
+                             COORD_CAT,
                              "All Other Genes"))
 
   # Wilcoxon: mut peak count at coordinated vs all other genes
   wilcox_coord <- wilcox.test(
-    k119ub_gene_classified$n_k119ub_mut[k119ub_gene_classified$category == "Coordinated\n(mC\u2191/hmC\u2193)"],
+    k119ub_gene_classified$n_k119ub_mut[k119ub_gene_classified$category == COORD_CAT],
     k119ub_gene_classified$n_k119ub_mut[k119ub_gene_classified$category == "All Other Genes"]
   )
   cat(sprintf("  Wilcoxon K119ub Mut peaks at coordinated vs other: p = %.2e\n", wilcox_coord$p.value))
@@ -335,14 +337,14 @@ if (is.null(k119ub_ctrl_gr) || is.null(k119ub_mut_gr)) {
   p_14c_box <- ggplot(k119ub_gene_classified, aes(x = category, y = n_k119ub_mut, fill = category)) +
     geom_violin(alpha = 0.5, scale = "width") +
     geom_boxplot(width = 0.2, outlier.shape = NA, fill = "white", alpha = 0.7) +
-    scale_fill_manual(values = c("Coordinated\n(mC\u2191/hmC\u2193)" = "#756BB1",
-                                 "All Other Genes" = "grey70")) +
+    scale_fill_manual(values = setNames(c("#756BB1", "grey70"),
+                                       c(COORD_CAT, "All Other Genes"))) +
     annotate("text", x = 1.5, y = max(k119ub_gene_classified$n_k119ub_mut, na.rm = TRUE) * 0.95,
              label = sprintf("Wilcoxon p = %.2e", wilcox_coord$p.value),
              size = 3.5, fontface = "italic") +
     labs(
       title = "K119ub Mutant Peaks at Coordinated Genes",
-      subtitle = "Genes with mC\u2191 + hmC\u2193 vs all other genes",
+      subtitle = sprintf("Genes with %s vs all other genes | K119ub: late timepoint", COORD_TEXT_LABEL),
       x = "", y = "Number of K119ub Mutant Peaks per Gene"
     ) +
     theme_biomodal() +
@@ -383,7 +385,7 @@ if (is.null(k119ub_ctrl_gr) || is.null(k119ub_mut_gr)) {
     scale_y_continuous(expand = expansion(mult = c(0, 0.35))) +
     labs(
       title = "Top 20 Coordinated Genes",
-      subtitle = "mC\u2191/hmC\u2193 genes with net K119ub change annotation",
+      subtitle = sprintf("%s genes with net K119ub change annotation", COORD_ARROW_LABEL),
       x = "", y = "Combined Effect (|mC| + |hmC| change, %)"
     ) +
     theme_biomodal() +
@@ -393,7 +395,7 @@ if (is.null(k119ub_ctrl_gr) || is.null(k119ub_mut_gr)) {
     plot_layout(widths = c(1, 2)) +
     plot_annotation(
       title = "H2AK119ub Signal at Coordinated mC\u2191/hmC\u2193 Genes",
-      subtitle = "Do genes with impaired TET-mediated demethylation show increased H2AK119ub?",
+      subtitle = sprintf("K119ub: late timepoint | Coordinated pattern: %s", MECHANISM_TEXT),
       theme = theme(
         plot.title = element_text(hjust = 0.5, face = "bold", size = 16),
         plot.subtitle = element_text(hjust = 0.5, size = 11, color = "grey40")
@@ -477,7 +479,7 @@ if (is.null(k119ub_ctrl_gr) || is.null(k119ub_mut_gr)) {
              size = 3, color = "grey50") +
     labs(
       title = "5mC Change vs Net H2AK119ub Change at Significant DMRs",
-      subtitle = sprintf("Spearman \u03C1 = %.3f, p = %.2e | Prediction: Positive correlation",
+      subtitle = sprintf("Spearman \u03C1 = %.3f, p = %.2e | K119ub: late timepoint",
                          cor_test$estimate, cor_test$p.value),
       x = "5mC Change (Mutant - Control, %)",
       y = "Net K119ub Change (n_mut - n_ctrl peaks per gene)"

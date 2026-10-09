@@ -5,7 +5,7 @@ Running section_01_qc_overview...
 ================================================================================
 BIOMODAL DUET evoC DIFFERENTIAL METHYLATION VISUALIZATION
 ================================================================================
-Date: 2026-10-08 16:46:06 
+Date: 2026-10-08 21:09:05 
 Base directory: /Users/zakiralibhai/early-modality 
 Output directory: /Users/zakiralibhai/early-modality/plots/visualizations 
 
@@ -38,6 +38,10 @@ Loading regional DMR data for comparison...
   TSS regions: 36 significant / 12999 total (0.3%)
 
 Data loading complete.
+
+Dominant pattern: mC decreases (4549 vs 531), hmC increases (252 vs 2516)
+Coordinated pattern: mC decreases + hmC increases
+Mechanism: active TET-mediated conversion of 5mC to 5hmC
 
 ================================================================================
 SECTION 1: QC & DATA OVERVIEW
@@ -56,7 +60,7 @@ Running section_02_correlation...
 ================================================================================
 BIOMODAL DUET evoC DIFFERENTIAL METHYLATION VISUALIZATION
 ================================================================================
-Date: 2026-10-08 16:46:15 
+Date: 2026-10-08 21:09:12 
 Base directory: /Users/zakiralibhai/early-modality 
 Output directory: /Users/zakiralibhai/early-modality/plots/visualizations 
 
@@ -89,6 +93,10 @@ Loading regional DMR data for comparison...
   TSS regions: 36 significant / 12999 total (0.3%)
 
 Data loading complete.
+
+Dominant pattern: mC decreases (4549 vs 531), hmC increases (252 vs 2516)
+Coordinated pattern: mC decreases + hmC increases
+Mechanism: active TET-mediated conversion of 5mC to 5hmC
 
 ================================================================================
 SECTION 2: SAMPLE CORRELATION ANALYSIS
@@ -115,7 +123,7 @@ Running section_03_dmr_statistics...
 ================================================================================
 BIOMODAL DUET evoC DIFFERENTIAL METHYLATION VISUALIZATION
 ================================================================================
-Date: 2026-10-08 16:46:24 
+Date: 2026-10-08 21:09:20 
 Base directory: /Users/zakiralibhai/early-modality 
 Output directory: /Users/zakiralibhai/early-modality/plots/visualizations 
 
@@ -148,6 +156,10 @@ Loading regional DMR data for comparison...
   TSS regions: 36 significant / 12999 total (0.3%)
 
 Data loading complete.
+
+Dominant pattern: mC decreases (4549 vs 531), hmC increases (252 vs 2516)
+Coordinated pattern: mC decreases + hmC increases
+Mechanism: active TET-mediated conversion of 5mC to 5hmC
 
 ================================================================================
 SECTION 3: DMR STATISTICS BY GENOMIC REGION
@@ -171,7 +183,7 @@ Running section_04_volcano_plots...
 ================================================================================
 BIOMODAL DUET evoC DIFFERENTIAL METHYLATION VISUALIZATION
 ================================================================================
-Date: 2026-10-08 16:46:34 
+Date: 2026-10-08 21:09:35 
 Base directory: /Users/zakiralibhai/early-modality 
 Output directory: /Users/zakiralibhai/early-modality/plots/visualizations 
 
@@ -205,13 +217,21 @@ Loading regional DMR data for comparison...
 
 Data loading complete.
 
+Dominant pattern: mC decreases (4549 vs 531), hmC increases (252 vs 2516)
+Coordinated pattern: mC decreases + hmC increases
+Mechanism: active TET-mediated conversion of 5mC to 5hmC
+
 ================================================================================
 SECTION 4: VOLCANO PLOTS
 ================================================================================
 
 Creating 5mC volcano plot...
+  5mC key genes labeled (8): Arhgap26, Cdh8, Cntnap2, Dlgap1, Epha3, Mcu, Syt1, Trpm3
+  5mC top genes labeled (20): Zfp608, Bmp5, Tmem178, Syt1, Csrnp3, Fzd7, Jarid2, Diras2, Pou4f1, Epha3, Sgcz, Nfix, Ntn1, Tenm4, Galnt2l, Agap1, Shb, Dlc1, Nav1, Mtus1
   Saved: 04a_volcano_mc/{pdf,svg,jpg}
 Creating 5hmC volcano plot...
+  5hmC key genes labeled (8): Arhgap26, Cdh8, Cntnap2, Dlgap1, Mcu, Syt1, Trpm3, Zbtb20
+  5hmC top genes labeled (20): Tenm4, Zfhx3, Fgfr2, Wwox, Galnt2l, Nckap5, Dlgap2, Clstn2, Plxna4, Npas3, Atp2b1, Syt1, Hs6st3, Tmtc2, Zfp385b, E2f3, Mtus2, Dip2b, Mbnl2, Fgf5
   Saved: 04b_volcano_hmc/{pdf,svg,jpg}
 Creating combined volcano panel...
   Saved: 04_volcano_plots/{pdf,svg,jpg}
@@ -226,7 +246,7 @@ Running section_05_coordinated_changes...
 ================================================================================
 BIOMODAL DUET evoC DIFFERENTIAL METHYLATION VISUALIZATION
 ================================================================================
-Date: 2026-10-08 16:46:52 
+Date: 2026-10-08 21:09:57 
 Base directory: /Users/zakiralibhai/early-modality 
 Output directory: /Users/zakiralibhai/early-modality/plots/visualizations 
 
@@ -260,36 +280,40 @@ Loading regional DMR data for comparison...
 
 Data loading complete.
 
+Dominant pattern: mC decreases (4549 vs 531), hmC increases (252 vs 2516)
+Coordinated pattern: mC decreases + hmC increases
+Mechanism: active TET-mediated conversion of 5mC to 5hmC
+
 ================================================================================
 SECTION 5: COORDINATED CHANGES ANALYSIS (KEY INSIGHT)
 ================================================================================
 
 Identifying genes with coordinated mC/hmC changes...
   1586 genes significant in both mC and hmC
-  96 genes show coordinated mC↑/hmC↓ pattern (6.1%)
+  1404 genes show coordinated mC↓/hmC↑ pattern (88.5%)
   Saved coordinated_changes.tsv
 Creating mC vs hmC scatter plot...
   Saved: 05a_mc_hmc_scatter/{pdf,svg,jpg}
 Warning messages:
 1: In grid.Call.graphics(C_text, as.graphicsAnnot(x$label), x$x, x$y,  :
-  conversion failure on 'mC↑ / hmC↓' in 'mbcsToSbcs': for ↑ (U+2191)
+  conversion failure on 'mC↓/hmC↑' in 'mbcsToSbcs': for ↓ (U+2193)
 2: In grid.Call.graphics(C_text, as.graphicsAnnot(x$label), x$x, x$y,  :
-  conversion failure on 'mC↑ / hmC↓' in 'mbcsToSbcs': for ↓ (U+2193)
+  conversion failure on 'mC↓/hmC↑' in 'mbcsToSbcs': for ↑ (U+2191)
 3: In grid.Call.graphics(C_text, as.graphicsAnnot(x$label), x$x, x$y,  :
-  conversion failure on 'mC↑ / hmC↓' in 'mbcsToSbcs': for ↑ (U+2191)
+  conversion failure on 'mC↓/hmC↑' in 'mbcsToSbcs': for ↓ (U+2193)
 4: In grid.Call.graphics(C_text, as.graphicsAnnot(x$label), x$x, x$y,  :
-  conversion failure on 'mC↑ / hmC↓' in 'mbcsToSbcs': for ↓ (U+2193)
+  conversion failure on 'mC↓/hmC↑' in 'mbcsToSbcs': for ↑ (U+2191)
 5: In grid.Call.graphics(C_text, as.graphicsAnnot(x$label), x$x, x$y,  :
-  conversion failure on '1586 genes significant in both | 6% show mC↑/hmC↓ pattern' in 'mbcsToSbcs': for ↑ (U+2191)
+  conversion failure on '1586 genes significant in both | 89% show mC↓/hmC↑ pattern' in 'mbcsToSbcs': for ↓ (U+2193)
 6: In grid.Call.graphics(C_text, as.graphicsAnnot(x$label), x$x, x$y,  :
-  conversion failure on '1586 genes significant in both | 6% show mC↑/hmC↓ pattern' in 'mbcsToSbcs': for ↓ (U+2193)
+  conversion failure on '1586 genes significant in both | 89% show mC↓/hmC↑ pattern' in 'mbcsToSbcs': for ↑ (U+2191)
 Creating top coordinated genes bar chart...
   Saved: 05b_top_coordinated_genes/{pdf,svg,jpg}
 Warning messages:
 1: In grid.Call.graphics(C_text, as.graphicsAnnot(x$label), x$x, x$y,  :
-  conversion failure on 'Top 20 Genes with Coordinated mC↑/hmC↓ Pattern' in 'mbcsToSbcs': for ↑ (U+2191)
+  conversion failure on 'Top 20 Genes with Coordinated mC↓/hmC↑ Pattern' in 'mbcsToSbcs': for ↓ (U+2193)
 2: In grid.Call.graphics(C_text, as.graphicsAnnot(x$label), x$x, x$y,  :
-  conversion failure on 'Top 20 Genes with Coordinated mC↑/hmC↓ Pattern' in 'mbcsToSbcs': for ↓ (U+2193)
+  conversion failure on 'Top 20 Genes with Coordinated mC↓/hmC↑ Pattern' in 'mbcsToSbcs': for ↑ (U+2191)
 Creating detailed locus plots...
   Saved: 05c_syt1_detail/{pdf,svg,jpg}
   Saved: 05d_zbtb20_detail/{pdf,svg,jpg}
@@ -305,7 +329,7 @@ Running section_06_top_genes...
 ================================================================================
 BIOMODAL DUET evoC DIFFERENTIAL METHYLATION VISUALIZATION
 ================================================================================
-Date: 2026-10-08 16:47:05 
+Date: 2026-10-08 21:10:09 
 Base directory: /Users/zakiralibhai/early-modality 
 Output directory: /Users/zakiralibhai/early-modality/plots/visualizations 
 
@@ -338,6 +362,10 @@ Loading regional DMR data for comparison...
   TSS regions: 36 significant / 12999 total (0.3%)
 
 Data loading complete.
+
+Dominant pattern: mC decreases (4549 vs 531), hmC increases (252 vs 2516)
+Coordinated pattern: mC decreases + hmC increases
+Mechanism: active TET-mediated conversion of 5mC to 5hmC
 
 ================================================================================
 SECTION 6: TOP DIFFERENTIALLY METHYLATED GENES
@@ -361,7 +389,7 @@ Running section_07_effect_size...
 ================================================================================
 BIOMODAL DUET evoC DIFFERENTIAL METHYLATION VISUALIZATION
 ================================================================================
-Date: 2026-10-08 16:47:17 
+Date: 2026-10-08 21:10:18 
 Base directory: /Users/zakiralibhai/early-modality 
 Output directory: /Users/zakiralibhai/early-modality/plots/visualizations 
 
@@ -394,6 +422,10 @@ Loading regional DMR data for comparison...
   TSS regions: 36 significant / 12999 total (0.3%)
 
 Data loading complete.
+
+Dominant pattern: mC decreases (4549 vs 531), hmC increases (252 vs 2516)
+Coordinated pattern: mC decreases + hmC increases
+Mechanism: active TET-mediated conversion of 5mC to 5hmC
 
 ================================================================================
 SECTION 7: EFFECT SIZE DISTRIBUTIONS
@@ -407,9 +439,9 @@ The `draw_quantiles` argument of `geom_violin()` is deprecated as of ggplot2
   Saved: 07_effect_size_distributions/{pdf,svg,jpg}
 Warning messages:
 1: In grid.Call.graphics(C_text, as.graphicsAnnot(x$label), x$x, x$y,  :
-  conversion failure on 'Significant genes show opposite directions: 5mC↑ / 5hmC↓' in 'mbcsToSbcs': for ↑ (U+2191)
+  conversion failure on 'Significant genes show opposite directions: 5mC↓ / 5hmC↑' in 'mbcsToSbcs': for ↓ (U+2193)
 2: In grid.Call.graphics(C_text, as.graphicsAnnot(x$label), x$x, x$y,  :
-  conversion failure on 'Significant genes show opposite directions: 5mC↑ / 5hmC↓' in 'mbcsToSbcs': for ↓ (U+2193)
+  conversion failure on 'Significant genes show opposite directions: 5mC↓ / 5hmC↑' in 'mbcsToSbcs': for ↑ (U+2191)
 Section 7 complete.
 
 section_07_effect_size OK
@@ -421,7 +453,7 @@ Running section_08_enrichment...
 ================================================================================
 BIOMODAL DUET evoC DIFFERENTIAL METHYLATION VISUALIZATION
 ================================================================================
-Date: 2026-10-08 16:47:28 
+Date: 2026-10-08 21:10:26 
 Base directory: /Users/zakiralibhai/early-modality 
 Output directory: /Users/zakiralibhai/early-modality/plots/visualizations 
 
@@ -454,6 +486,10 @@ Loading regional DMR data for comparison...
   TSS regions: 36 significant / 12999 total (0.3%)
 
 Data loading complete.
+
+Dominant pattern: mC decreases (4549 vs 531), hmC increases (252 vs 2516)
+Coordinated pattern: mC decreases + hmC increases
+Mechanism: active TET-mediated conversion of 5mC to 5hmC
 
 ================================================================================
 SECTION 8: GO/KEGG ENRICHMENT ANALYSIS
@@ -496,7 +532,7 @@ Running section_09_summary...
 ================================================================================
 BIOMODAL DUET evoC DIFFERENTIAL METHYLATION VISUALIZATION
 ================================================================================
-Date: 2026-10-08 16:49:06 
+Date: 2026-10-08 21:11:33 
 Base directory: /Users/zakiralibhai/early-modality 
 Output directory: /Users/zakiralibhai/early-modality/plots/visualizations 
 
@@ -530,6 +566,10 @@ Loading regional DMR data for comparison...
 
 Data loading complete.
 
+Dominant pattern: mC decreases (4549 vs 531), hmC increases (252 vs 2516)
+Coordinated pattern: mC decreases + hmC increases
+Mechanism: active TET-mediated conversion of 5mC to 5hmC
+
 ================================================================================
 SECTION 9: SUMMARY STATISTICS
 ================================================================================
@@ -540,10 +580,10 @@ Saved summary_statistics.txt
 BIOMODAL DUET evoC DIFFERENTIAL METHYLATION ANALYSIS SUMMARY
 ================================================================================
 
-Analysis Date: 2026-10-08 16:49:22
+Analysis Date: 2026-10-08 21:11:41
 Genome: GRCm38 (mm10)
 Comparison: BAP1-KO Mutant vs Wildtype Control
-Samples: 4 (2 Control, 2 Mutant)
+Samples: 8 (4 Control, 4 Mutant)
 
 --------------------------------------------------------------------------------
 DIFFERENTIAL METHYLATION STATISTICS (CG Context, Gene Bodies)
@@ -568,12 +608,10 @@ COORDINATED CHANGES
 --------------------------------------------------------------------------------
 
 Genes significant in both mC and hmC: 1586
-Genes with mC↑ / hmC↓ pattern: 96 (6.1%)
+Genes with mC↓/hmC↑ pattern: 1404 (88.5%)
 
-This pattern indicates impaired TET-mediated active demethylation:
+This pattern indicates active TET-mediated conversion of 5mC to 5hmC:
   5mC → (TET1/2/3) → 5hmC → 5fC → 5caC → C (unmethylated)
-
-BAP1 loss → Increased H2AK119ub → Altered chromatin → TET access restricted
 
 --------------------------------------------------------------------------------
 TOP AFFECTED GENES (Coordinated Pattern)
@@ -581,23 +619,23 @@ TOP AFFECTED GENES (Coordinated Pattern)
 
 Gene      mC Change    hmC Change   mC q-value     hmC q-value
 ----      ---------    ----------   ----------     -----------
-Prxl2b         +5.7%         -3.0%   6.9e-05    2.1e-02
-Cnr1           +4.7%         -2.0%   1.6e-25    1.2e-09
-Tmem178        +4.4%         -1.3%   1.5e-46    3.0e-08
-Dusp5          +3.2%         -2.0%   5.0e-06    1.6e-05
-Ubl3           +3.6%         -1.6%   3.2e-24    5.9e-11
-1700086D15Rik     +2.5%         -2.1%   2.9e-03    2.2e-04
-Glce           +2.7%         -1.3%   1.5e-11    1.8e-04
+Gm6133         -6.5%         +4.3%   3.6e-04    1.2e-02
+Fhl3           -5.9%         +2.6%   1.7e-06    5.2e-04
+Shisa4         -5.4%         +3.1%   7.7e-04    1.9e-02
+Gpr84          -5.6%         +2.8%   3.1e-03    2.9e-02
+Calml3         -3.8%         +4.5%   1.3e-02    1.0e-06
+B3galt6        -5.7%         +2.4%   2.3e-06    5.0e-03
+Oxct2b         -5.5%         +2.5%   1.1e-04    2.3e-04
 
 --------------------------------------------------------------------------------
 KEY FINDINGS
 --------------------------------------------------------------------------------
 
 1. PRIMARY AFFECTED REGIONS: Gene bodies (NOT promoters or CpG islands)
-2. COORDINATED PATTERN: 5mC increase + 5hmC decrease at same loci
-3. NEURONAL GENES: Top hits include synaptic/neuronal genes (Syt1, Cntnap2, Dlgap1)
+2. COORDINATED PATTERN: mC decreases + hmC increases at same loci
+3. DOMINANT DIRECTION: mC decreases (4549 hypo vs 531 hyper)
 4. NON-CpG: No significant changes in CHG/CHH contexts
-5. MECHANISM: Consistent with blocked TET-mediated active demethylation
+5. MECHANISM: Consistent with active TET-mediated conversion of 5mC to 5hmC
 
 --------------------------------------------------------------------------------
 OUTPUT FILES
@@ -619,7 +657,7 @@ Running section_10_chromatin_state...
 ================================================================================
 BIOMODAL DUET evoC DIFFERENTIAL METHYLATION VISUALIZATION
 ================================================================================
-Date: 2026-10-08 16:49:23 
+Date: 2026-10-08 21:11:41 
 Base directory: /Users/zakiralibhai/early-modality 
 Output directory: /Users/zakiralibhai/early-modality/plots/visualizations 
 
@@ -652,6 +690,10 @@ Loading regional DMR data for comparison...
   TSS regions: 36 significant / 12999 total (0.3%)
 
 Data loading complete.
+
+Dominant pattern: mC decreases (4549 vs 531), hmC increases (252 vs 2516)
+Coordinated pattern: mC decreases + hmC increases
+Mechanism: active TET-mediated conversion of 5mC to 5hmC
 
 ================================================================================
 SECTION 10: HISTONE MARK CHROMATIN STATE ANALYSIS
@@ -736,13 +778,13 @@ Section 10 complete.
 section_10_chromatin_state OK
 
 ========================================
-Running section_85_qc_pca_sex...
+Running section_20_coordinated_rnaseq...
 ========================================
 
 ================================================================================
 BIOMODAL DUET evoC DIFFERENTIAL METHYLATION VISUALIZATION
 ================================================================================
-Date: 2026-10-08 16:49:59 
+Date: 2026-10-08 21:11:52 
 Base directory: /Users/zakiralibhai/early-modality 
 Output directory: /Users/zakiralibhai/early-modality/plots/visualizations 
 
@@ -775,6 +817,138 @@ Loading regional DMR data for comparison...
   TSS regions: 36 significant / 12999 total (0.3%)
 
 Data loading complete.
+
+Dominant pattern: mC decreases (4549 vs 531), hmC increases (252 vs 2516)
+Coordinated pattern: mC decreases + hmC increases
+Mechanism: active TET-mediated conversion of 5mC to 5hmC
+
+================================================================================
+SECTION 20: COORDINATED GENE RNA-seq EXPRESSION INTEGRATION
+================================================================================
+
+  RNA-seq file: /Users/zakiralibhai/early-modality/data/BAP1_WT_KO_P12_Results_5ctrl5mut (1).xlsx
+
+Recomputing coordinated mC/hmC changes...
+  1586 genes significant in both mC and hmC
+  1404 genes show coordinated mC dn/hmC up pattern (88.5%)
+
+Loading RNA-seq data...
+  Loaded 15704 genes from RNA-seq
+  Significant (padj < 0.05): 1632
+  DEG (padj < 0.05 & |log2FC| > 0.3): 1479
+
+Joining coordinated genes with RNA-seq...
+  Q4 genes with RNA-seq data: 1223 / 1404 (87.1%)
+  Other mC DMR genes with RNA-seq data: 3005
+
+Creating Figure 20a: Expression direction breakdown...
+  Fisher's (Tier 1, coord vs other): OR = 4.41, p = 4.65e-16
+  Fisher's (Tier 2, coord vs other): OR = 5.15, p = 6.22e-17
+  Saved: 20a_coordinated_expression_breakdown/{pdf,svg,jpg}
+
+Creating Figure 20b: Combined methylation effect vs log2FC...
+  Spearman rho = 0.242, p = 1.01e-17
+`geom_smooth()` using formula = 'y ~ x'
+`geom_smooth()` using formula = 'y ~ x'
+`geom_smooth()` using formula = 'y ~ x'
+  Saved: 20b_methylation_vs_expression_scatter/{pdf,svg,jpg}
+
+Creating Figure 20c: log2FC distribution comparison...
+  Wilcoxon log2FC: p = 3.05e-16
+  Median log2FC coordinated: 0.0887
+  Median log2FC other: 0.0213
+  Saved: 20c_log2fc_violin_comparison/{pdf,svg,jpg}
+
+Creating Figure 20d: mC direction x expression direction heatmap...
+  Genes significant in both mC and expression: 589
+  Contingency table:
+         
+          Expr Down Expr Up
+  mC Down       178     245
+  mC Up         161       5
+  Fisher's exact test: OR = 0.02, p = 6.03e-41
+  Saved: 20d_mc_expression_heatmap/{pdf,svg,jpg}
+
+Saving output tables...
+  Saved: coordinated_rnaseq_expression.tsv (1586 rows)
+
+================================================================================
+SECTION 20 SUMMARY
+================================================================================
+
+Coordinated mC dn/hmC up genes: 1404 total, 1223 with RNA-seq
+
+--- Tier 1 (padj < 0.05) ---
+  Up:    128 (10.5%)
+  Down:  65 (5.3%)
+  NS:    1030 (84.2%)
+  Up/Down ratio: 1.97
+
+--- Tier 2 (padj < 0.05 & |log2FC| > 0.3) ---
+  Up:    108 (8.8%)
+  Down:  61 (5.0%)
+  NS:    1054 (86.2%)
+  Up/Down ratio: 1.77
+
+--- Statistical Tests ---
+  Fisher's Tier 1 (coord vs other, Up/Down): OR = 4.41, p = 4.65e-16
+  Fisher's Tier 2 (coord vs other, Up/Down): OR = 5.15, p = 6.22e-17
+  Wilcoxon log2FC (coord vs other): p = 3.05e-16
+  Spearman combined effect vs log2FC: rho = 0.242, p = 1.01e-17
+  Fisher's mC x expression heatmap: OR = 0.02, p = 6.03e-41
+
+--- Biological Interpretation ---
+  mC dn/hmC up genes are biased toward ACTIVATION (more Up than Down)
+  Suggests: methylation changes at gene bodies may mark active transcription
+
+Section 20 complete.
+
+section_20_coordinated_rnaseq OK
+
+========================================
+Running section_85_qc_pca_sex...
+========================================
+
+================================================================================
+BIOMODAL DUET evoC DIFFERENTIAL METHYLATION VISUALIZATION
+================================================================================
+Date: 2026-10-08 21:12:02 
+Base directory: /Users/zakiralibhai/early-modality 
+Output directory: /Users/zakiralibhai/early-modality/plots/visualizations 
+
+Loading required packages...
+Loaded multi_format_output.R - Functions available:
+  - save_multiformat_ggplot(plot, base_path, width, height, dpi)
+  - save_multiformat_base(plot_expr, base_path, width, height, dpi)
+  - save_multiformat_pheatmap(pheatmap_call, base_path, width, height, dpi)
+Packages loaded successfully.
+
+================================================================================
+LOADING DATA
+================================================================================
+
+Loading gene body mC DMRs...
+  Loaded 20994 rows, deduplicated to 20972 unique genes
+Loading gene body hmC DMRs...
+  Loaded 20994 rows, deduplicated to 20972 unique genes
+Loading Biological QC data...
+  Loaded QC data successfully
+Loading upstream sequencing metrics...
+  WARNING: Upstream CSV not found, skipping QC plots
+
+Loading regional DMR data for comparison...
+  Gene bodies: 5080 significant / 20972 total (24.2%)
+  CpG islands: 155 significant / 7626 total (2.0%)
+  CpG shores: 2038 significant / 32416 total (6.3%)
+  CpG shelves: 722 significant / 29064 total (2.5%)
+  Promoters: 240 significant / 20286 total (1.2%)
+  TSS regions: 36 significant / 12999 total (0.3%)
+
+Data loading complete.
+
+Dominant pattern: mC decreases (4549 vs 531), hmC increases (252 vs 2516)
+Coordinated pattern: mC decreases + hmC increases
+Mechanism: active TET-mediated conversion of 5mC to 5hmC
 
 Loaded _figure_config.R - consolidated section utilities available:
   - theme_pub(base_size = 8)
@@ -801,7 +975,7 @@ Running section_85b_bioqc_pca...
 ================================================================================
 BIOMODAL DUET evoC DIFFERENTIAL METHYLATION VISUALIZATION
 ================================================================================
-Date: 2026-10-08 16:50:16 
+Date: 2026-10-08 21:12:11 
 Base directory: /Users/zakiralibhai/early-modality 
 Output directory: /Users/zakiralibhai/early-modality/plots/visualizations 
 
@@ -834,6 +1008,10 @@ Loading regional DMR data for comparison...
   TSS regions: 36 significant / 12999 total (0.3%)
 
 Data loading complete.
+
+Dominant pattern: mC decreases (4549 vs 531), hmC increases (252 vs 2516)
+Coordinated pattern: mC decreases + hmC increases
+Mechanism: active TET-mediated conversion of 5mC to 5hmC
 
 Loaded _figure_config.R - consolidated section utilities available:
   - theme_pub(base_size = 8)
