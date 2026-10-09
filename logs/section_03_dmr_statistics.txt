@@ -1,0 +1,51 @@
+
+================================================================================
+BIOMODAL DUET evoC DIFFERENTIAL METHYLATION VISUALIZATION
+================================================================================
+Date: 2026-10-08 16:46:24 
+Base directory: /Users/zakiralibhai/early-modality 
+Output directory: /Users/zakiralibhai/early-modality/plots/visualizations 
+
+Loading required packages...
+Loaded multi_format_output.R - Functions available:
+  - save_multiformat_ggplot(plot, base_path, width, height, dpi)
+  - save_multiformat_base(plot_expr, base_path, width, height, dpi)
+  - save_multiformat_pheatmap(pheatmap_call, base_path, width, height, dpi)
+Packages loaded successfully.
+
+================================================================================
+LOADING DATA
+================================================================================
+
+Loading gene body mC DMRs...
+  Loaded 20994 rows, deduplicated to 20972 unique genes
+Loading gene body hmC DMRs...
+  Loaded 20994 rows, deduplicated to 20972 unique genes
+Loading Biological QC data...
+  Loaded QC data successfully
+Loading upstream sequencing metrics...
+  WARNING: Upstream CSV not found, skipping QC plots
+
+Loading regional DMR data for comparison...
+  Gene bodies: 5080 significant / 20972 total (24.2%)
+  CpG islands: 155 significant / 7626 total (2.0%)
+  CpG shores: 2038 significant / 32416 total (6.3%)
+  CpG shelves: 722 significant / 29064 total (2.5%)
+  Promoters: 240 significant / 20286 total (1.2%)
+  TSS regions: 36 significant / 12999 total (0.3%)
+
+Data loading complete.
+
+================================================================================
+SECTION 3: DMR STATISTICS BY GENOMIC REGION
+================================================================================
+
+Creating region comparison bar chart...
+  Saved: 03a_dmr_by_region/{pdf,svg,jpg}
+Creating mC vs hmC comparison...
+  Skipping context comparison (upstream summary not available)
+  Saved: 03_dmr_region_statistics/{pdf,svg,jpg}
+Creating Figure 3b: Methylation direction comparison...
+  Saved: 03b_direction_comparison/{pdf,svg,jpg}
+Section 3 complete.
+

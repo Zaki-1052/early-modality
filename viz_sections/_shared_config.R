@@ -169,6 +169,9 @@ TABLES_DIR <- file.path(OUTPUT_DIR, "tables")
 # Key genes to highlight
 KEY_GENES <- c("Syt1", "Zbtb20", "Trpm3", "Epha3", "Mcu", "Cntnap2", "Lpp", "Dlgap1", "Arhgap26", "Cdh8")
 
+# Number of top significant genes to label per direction in volcano plots
+TOP_N_LABEL <- 10
+
 # Statistical thresholds
 Q_THRESHOLD <- 0.05
 

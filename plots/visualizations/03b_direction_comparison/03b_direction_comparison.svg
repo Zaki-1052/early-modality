@@ -1,0 +1,90 @@
+<?xml version='1.0' encoding='UTF-8' ?>
+<svg xmlns='http://www.w3.org/2000/svg' xmlns:xlink='http://www.w3.org/1999/xlink' width='720.00pt' height='576.00pt' viewBox='0 0 720.00 576.00'>
+<g class='svglite'>
+<defs>
+  <style type='text/css'><![CDATA[
+    .svglite line, .svglite polyline, .svglite polygon, .svglite path, .svglite rect, .svglite circle {
+      fill: none;
+      stroke: #000000;
+      stroke-linecap: round;
+      stroke-linejoin: round;
+      stroke-miterlimit: 10.00;
+    }
+    .svglite text {
+      white-space: pre;
+    }
+    .svglite g.glyphgroup path {
+      fill: inherit;
+      stroke: none;
+    }
+  ]]></style>
+</defs>
+<rect width='100%' height='100%' style='stroke: none; fill: #FFFFFF;'/>
+<defs>
+  <clipPath id='cpMC4wMHw3MjAuMDB8MC4wMHw1NzYuMDA='>
+    <rect x='0.00' y='0.00' width='720.00' height='576.00' />
+  </clipPath>
+</defs>
+<g clip-path='url(#cpMC4wMHw3MjAuMDB8MC4wMHw1NzYuMDA=)'>
+<rect x='0.00' y='0.00' width='720.00' height='576.00' style='stroke-width: 1.36; stroke: #FFFFFF; fill: #FFFFFF;' />
+</g>
+<defs>
+  <clipPath id='cpNDguMzZ8NTc3Ljc2fDQ4LjcxfDUzMy4zMw=='>
+    <rect x='48.36' y='48.71' width='529.40' height='484.61' />
+  </clipPath>
+</defs>
+<g clip-path='url(#cpNDguMzZ8NTc3Ljc2fDQ4LjcxfDUzMy4zMw==)'>
+<rect x='48.36' y='48.71' width='529.40' height='484.61' style='stroke-width: 1.36; stroke: none; fill: #FFFFFF;' />
+<polyline points='48.36,533.33 577.76,533.33 ' style='stroke-width: 1.36; stroke: #EBEBEB; stroke-linecap: butt;' />
+<polyline points='48.36,417.94 577.76,417.94 ' style='stroke-width: 1.36; stroke: #EBEBEB; stroke-linecap: butt;' />
+<polyline points='48.36,302.56 577.76,302.56 ' style='stroke-width: 1.36; stroke: #EBEBEB; stroke-linecap: butt;' />
+<polyline points='48.36,187.17 577.76,187.17 ' style='stroke-width: 1.36; stroke: #EBEBEB; stroke-linecap: butt;' />
+<polyline points='48.36,71.79 577.76,71.79 ' style='stroke-width: 1.36; stroke: #EBEBEB; stroke-linecap: butt;' />
+<polyline points='192.74,533.33 192.74,48.71 ' style='stroke-width: 1.36; stroke: #EBEBEB; stroke-linecap: butt;' />
+<polyline points='433.38,533.33 433.38,48.71 ' style='stroke-width: 1.36; stroke: #EBEBEB; stroke-linecap: butt;' />
+<rect x='108.52' y='485.08' width='84.22' height='48.24' style='stroke-width: 1.07; stroke-linecap: butt; stroke-linejoin: miter; fill: #D7191C;' />
+<rect x='192.74' y='120.03' width='84.22' height='413.29' style='stroke-width: 1.07; stroke-linecap: butt; stroke-linejoin: miter; fill: #2C7BB6;' />
+<rect x='349.15' y='113.81' width='84.22' height='419.52' style='stroke-width: 1.07; stroke-linecap: butt; stroke-linejoin: miter; fill: #D7191C;' />
+<rect x='433.38' y='491.31' width='84.22' height='42.02' style='stroke-width: 1.07; stroke-linecap: butt; stroke-linejoin: miter; fill: #2C7BB6;' />
+<text x='150.63' y='461.34' text-anchor='middle' style='font-size: 11.38px; font-weight: bold; font-family: "Arial";' textLength='32.25px' lengthAdjust='spacingAndGlyphs'>10.5%</text>
+<text x='150.63' y='477.73' text-anchor='middle' style='font-size: 11.38px; font-weight: bold; font-family: "Arial";' textLength='40.14px' lengthAdjust='spacingAndGlyphs'>(n=531)</text>
+<text x='234.85' y='96.29' text-anchor='middle' style='font-size: 11.38px; font-weight: bold; font-family: "Arial";' textLength='32.25px' lengthAdjust='spacingAndGlyphs'>89.5%</text>
+<text x='234.85' y='112.67' text-anchor='middle' style='font-size: 11.38px; font-weight: bold; font-family: "Arial";' textLength='46.47px' lengthAdjust='spacingAndGlyphs'>(n=4549)</text>
+<text x='391.26' y='90.06' text-anchor='middle' style='font-size: 11.38px; font-weight: bold; font-family: "Arial";' textLength='32.25px' lengthAdjust='spacingAndGlyphs'>90.9%</text>
+<text x='391.26' y='106.45' text-anchor='middle' style='font-size: 11.38px; font-weight: bold; font-family: "Arial";' textLength='46.47px' lengthAdjust='spacingAndGlyphs'>(n=2516)</text>
+<text x='475.49' y='467.56' text-anchor='middle' style='font-size: 11.38px; font-weight: bold; font-family: "Arial";' textLength='25.92px' lengthAdjust='spacingAndGlyphs'>9.1%</text>
+<text x='475.49' y='483.95' text-anchor='middle' style='font-size: 11.38px; font-weight: bold; font-family: "Arial";' textLength='40.14px' lengthAdjust='spacingAndGlyphs'>(n=252)</text>
+<text x='313.06' y='85.09' text-anchor='middle' style='font-size: 11.38px; font-style: italic;fill: #4D4D4D; font-family: "Arial";' textLength='181.44px' lengthAdjust='spacingAndGlyphs'>mC increases while hmC decreases</text>
+<rect x='48.36' y='48.71' width='529.40' height='484.61' style='stroke-width: 1.36; stroke: #333333;' />
+</g>
+<g clip-path='url(#cpMC4wMHw3MjAuMDB8MC4wMHw1NzYuMDA=)'>
+<text x='42.08' y='537.34' text-anchor='end' style='font-size: 11.20px;fill: #4D4D4D; font-family: "Arial";' textLength='6.22px' lengthAdjust='spacingAndGlyphs'>0</text>
+<text x='42.08' y='421.95' text-anchor='end' style='font-size: 11.20px;fill: #4D4D4D; font-family: "Arial";' textLength='12.44px' lengthAdjust='spacingAndGlyphs'>25</text>
+<text x='42.08' y='306.57' text-anchor='end' style='font-size: 11.20px;fill: #4D4D4D; font-family: "Arial";' textLength='12.44px' lengthAdjust='spacingAndGlyphs'>50</text>
+<text x='42.08' y='191.18' text-anchor='end' style='font-size: 11.20px;fill: #4D4D4D; font-family: "Arial";' textLength='12.44px' lengthAdjust='spacingAndGlyphs'>75</text>
+<text x='42.08' y='75.80' text-anchor='end' style='font-size: 11.20px;fill: #4D4D4D; font-family: "Arial";' textLength='18.66px' lengthAdjust='spacingAndGlyphs'>100</text>
+<polyline points='44.87,533.33 48.36,533.33 ' style='stroke-width: 1.36; stroke: #333333; stroke-linecap: butt;' />
+<polyline points='44.87,417.94 48.36,417.94 ' style='stroke-width: 1.36; stroke: #333333; stroke-linecap: butt;' />
+<polyline points='44.87,302.56 48.36,302.56 ' style='stroke-width: 1.36; stroke: #333333; stroke-linecap: butt;' />
+<polyline points='44.87,187.17 48.36,187.17 ' style='stroke-width: 1.36; stroke: #333333; stroke-linecap: butt;' />
+<polyline points='44.87,71.79 48.36,71.79 ' style='stroke-width: 1.36; stroke: #333333; stroke-linecap: butt;' />
+<polyline points='192.74,536.82 192.74,533.33 ' style='stroke-width: 1.36; stroke: #333333; stroke-linecap: butt;' />
+<polyline points='433.38,536.82 433.38,533.33 ' style='stroke-width: 1.36; stroke: #333333; stroke-linecap: butt;' />
+<text x='192.74' y='549.63' text-anchor='middle' style='font-size: 14.00px; font-weight: bold;fill: #4D4D4D; font-family: "Arial";' textLength='30.34px' lengthAdjust='spacingAndGlyphs'>5mC</text>
+<text x='433.38' y='549.63' text-anchor='middle' style='font-size: 14.00px; font-weight: bold;fill: #4D4D4D; font-family: "Arial";' textLength='38.89px' lengthAdjust='spacingAndGlyphs'>5hmC</text>
+<text x='313.06' y='566.08' text-anchor='middle' style='font-size: 14.00px; font-weight: bold; font-family: "Arial";' textLength='113.25px' lengthAdjust='spacingAndGlyphs'>Methylation Type</text>
+<text transform='translate(17.00,291.02) rotate(-90)' text-anchor='middle' style='font-size: 14.00px; font-weight: bold; font-family: "Arial";' textLength='237.17px' lengthAdjust='spacingAndGlyphs'>Percentage of Significant DMRs (%)</text>
+<rect x='591.70' y='249.24' width='121.32' height='83.57' style='stroke-width: 1.36; stroke: none; fill: #FFFFFF;' />
+<text x='598.68' y='267.71' style='font-size: 14.00px; font-family: "Arial";' textLength='70.00px' lengthAdjust='spacingAndGlyphs'>Direction in</text>
+<text x='598.68' y='282.83' style='font-size: 14.00px; font-family: "Arial";' textLength='107.38px' lengthAdjust='spacingAndGlyphs'>BAP1-KO Mutant</text>
+<rect x='598.68' y='291.27' width='17.28' height='17.28' style='stroke-width: 1.36; stroke: none; fill: #FFFFFF;' />
+<rect x='599.39' y='291.98' width='15.86' height='15.86' style='stroke-width: 1.07; stroke-linecap: butt; stroke-linejoin: miter; fill: #D7191C;' />
+<rect x='598.68' y='308.55' width='17.28' height='17.28' style='stroke-width: 1.36; stroke: none; fill: #FFFFFF;' />
+<rect x='599.39' y='309.26' width='15.86' height='15.86' style='stroke-width: 1.07; stroke-linecap: butt; stroke-linejoin: miter; fill: #2C7BB6;' />
+<text x='622.93' y='303.92' style='font-size: 11.20px; font-family: "Arial";' textLength='49.11px' lengthAdjust='spacingAndGlyphs'>Increased</text>
+<text x='622.93' y='321.20' style='font-size: 11.20px; font-family: "Arial";' textLength='54.08px' lengthAdjust='spacingAndGlyphs'>Decreased</text>
+<text x='313.06' y='38.79' text-anchor='middle' style='font-size: 14.00px; font-family: "Arial";' textLength='372.39px' lengthAdjust='spacingAndGlyphs'>5mC: 5080 significant genes | 5hmC: 2768 significant genes</text>
+<text x='313.06' y='18.43' text-anchor='middle' style='font-size: 16.00px; font-weight: bold; font-family: "Arial";' textLength='350.58px' lengthAdjust='spacingAndGlyphs'>Asymmetric Direction of Methylation Changes</text>
+</g>
+</g>
+</svg>

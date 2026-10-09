@@ -1,0 +1,74 @@
+
+================================================================================
+BIOMODAL DUET evoC DIFFERENTIAL METHYLATION VISUALIZATION
+================================================================================
+Date: 2026-10-08 16:46:52 
+Base directory: /Users/zakiralibhai/early-modality 
+Output directory: /Users/zakiralibhai/early-modality/plots/visualizations 
+
+Loading required packages...
+Loaded multi_format_output.R - Functions available:
+  - save_multiformat_ggplot(plot, base_path, width, height, dpi)
+  - save_multiformat_base(plot_expr, base_path, width, height, dpi)
+  - save_multiformat_pheatmap(pheatmap_call, base_path, width, height, dpi)
+Packages loaded successfully.
+
+================================================================================
+LOADING DATA
+================================================================================
+
+Loading gene body mC DMRs...
+  Loaded 20994 rows, deduplicated to 20972 unique genes
+Loading gene body hmC DMRs...
+  Loaded 20994 rows, deduplicated to 20972 unique genes
+Loading Biological QC data...
+  Loaded QC data successfully
+Loading upstream sequencing metrics...
+  WARNING: Upstream CSV not found, skipping QC plots
+
+Loading regional DMR data for comparison...
+  Gene bodies: 5080 significant / 20972 total (24.2%)
+  CpG islands: 155 significant / 7626 total (2.0%)
+  CpG shores: 2038 significant / 32416 total (6.3%)
+  CpG shelves: 722 significant / 29064 total (2.5%)
+  Promoters: 240 significant / 20286 total (1.2%)
+  TSS regions: 36 significant / 12999 total (0.3%)
+
+Data loading complete.
+
+================================================================================
+SECTION 5: COORDINATED CHANGES ANALYSIS (KEY INSIGHT)
+================================================================================
+
+Identifying genes with coordinated mC/hmC changes...
+  1586 genes significant in both mC and hmC
+  96 genes show coordinated mC↑/hmC↓ pattern (6.1%)
+  Saved coordinated_changes.tsv
+Creating mC vs hmC scatter plot...
+  Saved: 05a_mc_hmc_scatter/{pdf,svg,jpg}
+Warning messages:
+1: In grid.Call.graphics(C_text, as.graphicsAnnot(x$label), x$x, x$y,  :
+  conversion failure on 'mC↑ / hmC↓' in 'mbcsToSbcs': for ↑ (U+2191)
+2: In grid.Call.graphics(C_text, as.graphicsAnnot(x$label), x$x, x$y,  :
+  conversion failure on 'mC↑ / hmC↓' in 'mbcsToSbcs': for ↓ (U+2193)
+3: In grid.Call.graphics(C_text, as.graphicsAnnot(x$label), x$x, x$y,  :
+  conversion failure on 'mC↑ / hmC↓' in 'mbcsToSbcs': for ↑ (U+2191)
+4: In grid.Call.graphics(C_text, as.graphicsAnnot(x$label), x$x, x$y,  :
+  conversion failure on 'mC↑ / hmC↓' in 'mbcsToSbcs': for ↓ (U+2193)
+5: In grid.Call.graphics(C_text, as.graphicsAnnot(x$label), x$x, x$y,  :
+  conversion failure on '1586 genes significant in both | 6% show mC↑/hmC↓ pattern' in 'mbcsToSbcs': for ↑ (U+2191)
+6: In grid.Call.graphics(C_text, as.graphicsAnnot(x$label), x$x, x$y,  :
+  conversion failure on '1586 genes significant in both | 6% show mC↑/hmC↓ pattern' in 'mbcsToSbcs': for ↓ (U+2193)
+Creating top coordinated genes bar chart...
+  Saved: 05b_top_coordinated_genes/{pdf,svg,jpg}
+Warning messages:
+1: In grid.Call.graphics(C_text, as.graphicsAnnot(x$label), x$x, x$y,  :
+  conversion failure on 'Top 20 Genes with Coordinated mC↑/hmC↓ Pattern' in 'mbcsToSbcs': for ↑ (U+2191)
+2: In grid.Call.graphics(C_text, as.graphicsAnnot(x$label), x$x, x$y,  :
+  conversion failure on 'Top 20 Genes with Coordinated mC↑/hmC↓ Pattern' in 'mbcsToSbcs': for ↓ (U+2193)
+Creating detailed locus plots...
+  Saved: 05c_syt1_detail/{pdf,svg,jpg}
+  Saved: 05d_zbtb20_detail/{pdf,svg,jpg}
+  Saved: 05_coordinated_changes/{pdf,svg,jpg}
+Section 5 complete.
+

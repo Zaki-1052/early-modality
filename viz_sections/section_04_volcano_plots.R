@@ -13,11 +13,35 @@ cat("===========================================================================
 cat("SECTION 4: VOLCANO PLOTS\n")
 cat("================================================================================\n\n")
 
+# KEY_GENES that pass the q-value threshold in this data frame
+select_key_genes <- function(df) {
+  df$gene[df$gene %in% KEY_GENES & df$significant]
+}
+
+# Top n significant genes per direction, ranked by dmr_qvalue,
+# with abs(mod_difference) breaking ties (same ranking as section 6)
+select_top_genes <- function(df, n_per_direction) {
+  df %>%
+    dplyr::filter(significant) %>%
+    dplyr::arrange(dmr_qvalue, dplyr::desc(abs(mod_difference))) %>%
+    dplyr::group_by(direction) %>%
+    dplyr::slice_head(n = n_per_direction) %>%
+    dplyr::ungroup() %>%
+    dplyr::pull(gene)
+}
+
 # Function to create volcano plot
 create_volcano <- function(df, title, subtitle, meth_type = "5mC") {
-  # Identify genes to label
-  df$label <- ""
-  df$label[df$gene %in% KEY_GENES & df$significant] <- df$gene[df$gene %in% KEY_GENES & df$significant]
+  # Identify genes to label: KEY_GENES in bold, top genes in plain text
+  key_genes <- select_key_genes(df)
+  top_genes <- select_top_genes(df, TOP_N_LABEL)
+  cat(sprintf("  %s key genes labeled (%d): %s\n", meth_type, length(key_genes),
+              paste(key_genes, collapse = ", ")))
+  cat(sprintf("  %s top genes labeled (%d): %s\n", meth_type, length(top_genes),
+              paste(top_genes, collapse = ", ")))
+
+  df$label <- ifelse(df$gene %in% c(key_genes, top_genes), df$gene, "")
+  df$label_fontface <- ifelse(df$gene %in% key_genes, "bold", "plain")
 
   # Color based on significance and direction
   df$color_group <- case_when(
@@ -34,9 +58,9 @@ create_volcano <- function(df, title, subtitle, meth_type = "5mC") {
     geom_hline(yintercept = -log10(Q_THRESHOLD), linetype = "dashed", color = "grey40") +
     geom_vline(xintercept = 0, linetype = "solid", color = "grey40") +
     geom_text_repel(
-      aes(label = label),
+      aes(label = label, fontface = label_fontface),
       size = 3.5,
-      max.overlaps = 20,
+      max.overlaps = Inf,
       box.padding = 0.5,
       segment.color = "grey50"
     ) +
@@ -82,10 +106,12 @@ save_multiformat_ggplot(p_volcano_hmc, file.path(OUTPUT_DIR, "04b_volcano_hmc"),
 
 # Combined volcano panel
 cat("Creating combined volcano panel...\n")
+labeled_key_genes <- union(select_key_genes(mc_dmr), select_key_genes(hmc_dmr))
 p_volcano_combined <- p_volcano_mc + p_volcano_hmc +
   plot_annotation(
     title = "Differential Methylation: 5mC vs 5hmC",
-    subtitle = "Key genes labeled: Syt1, Zbtb20, Trpm3, Cntnap2",
+    subtitle = sprintf("Bold: key genes (%s) | Plain: top %d per direction by q-value",
+                       paste(labeled_key_genes, collapse = ", "), TOP_N_LABEL),
     theme = theme(plot.title = element_text(hjust = 0.5, face = "bold", size = 16),
                   plot.subtitle = element_text(hjust = 0.5))
   )
