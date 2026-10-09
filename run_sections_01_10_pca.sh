@@ -19,6 +19,7 @@ SECTIONS=(
   section_08_enrichment
   section_09_summary
   section_10_chromatin_state
+  section_20_coordinated_rnaseq
   section_85_qc_pca_sex
   section_85b_bioqc_pca
 )

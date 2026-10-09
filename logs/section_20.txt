@@ -1,0 +1,123 @@
+
+================================================================================
+BIOMODAL DUET evoC DIFFERENTIAL METHYLATION VISUALIZATION
+================================================================================
+Date: 2026-10-08 21:08:01 
+Base directory: /Users/zakiralibhai/early-modality 
+Output directory: /Users/zakiralibhai/early-modality/plots/visualizations 
+
+Loading required packages...
+Loaded multi_format_output.R - Functions available:
+  - save_multiformat_ggplot(plot, base_path, width, height, dpi)
+  - save_multiformat_base(plot_expr, base_path, width, height, dpi)
+  - save_multiformat_pheatmap(pheatmap_call, base_path, width, height, dpi)
+Packages loaded successfully.
+
+================================================================================
+LOADING DATA
+================================================================================
+
+Loading gene body mC DMRs...
+  Loaded 20994 rows, deduplicated to 20972 unique genes
+Loading gene body hmC DMRs...
+  Loaded 20994 rows, deduplicated to 20972 unique genes
+Loading Biological QC data...
+  Loaded QC data successfully
+Loading upstream sequencing metrics...
+  WARNING: Upstream CSV not found, skipping QC plots
+
+Loading regional DMR data for comparison...
+  Gene bodies: 5080 significant / 20972 total (24.2%)
+  CpG islands: 155 significant / 7626 total (2.0%)
+  CpG shores: 2038 significant / 32416 total (6.3%)
+  CpG shelves: 722 significant / 29064 total (2.5%)
+  Promoters: 240 significant / 20286 total (1.2%)
+  TSS regions: 36 significant / 12999 total (0.3%)
+
+Data loading complete.
+
+Dominant pattern: mC decreases (4549 vs 531), hmC increases (252 vs 2516)
+Coordinated pattern: mC decreases + hmC increases
+Mechanism: active TET-mediated conversion of 5mC to 5hmC
+
+================================================================================
+SECTION 20: COORDINATED GENE RNA-seq EXPRESSION INTEGRATION
+================================================================================
+
+  RNA-seq file: /Users/zakiralibhai/early-modality/data/BAP1_WT_KO_P12_Results_5ctrl5mut (1).xlsx
+
+Recomputing coordinated mC/hmC changes...
+  1586 genes significant in both mC and hmC
+  1404 genes show coordinated mC dn/hmC up pattern (88.5%)
+
+Loading RNA-seq data...
+  Loaded 15704 genes from RNA-seq
+  Significant (padj < 0.05): 1632
+  DEG (padj < 0.05 & |log2FC| > 0.3): 1479
+
+Joining coordinated genes with RNA-seq...
+  Q4 genes with RNA-seq data: 1223 / 1404 (87.1%)
+  Other mC DMR genes with RNA-seq data: 3005
+
+Creating Figure 20a: Expression direction breakdown...
+  Fisher's (Tier 1, coord vs other): OR = 4.41, p = 4.65e-16
+  Fisher's (Tier 2, coord vs other): OR = 5.15, p = 6.22e-17
+  Saved: 20a_coordinated_expression_breakdown/{pdf,svg,jpg}
+
+Creating Figure 20b: Combined methylation effect vs log2FC...
+  Spearman rho = 0.242, p = 1.01e-17
+`geom_smooth()` using formula = 'y ~ x'
+`geom_smooth()` using formula = 'y ~ x'
+`geom_smooth()` using formula = 'y ~ x'
+  Saved: 20b_methylation_vs_expression_scatter/{pdf,svg,jpg}
+
+Creating Figure 20c: log2FC distribution comparison...
+  Wilcoxon log2FC: p = 3.05e-16
+  Median log2FC coordinated: 0.0887
+  Median log2FC other: 0.0213
+  Saved: 20c_log2fc_violin_comparison/{pdf,svg,jpg}
+
+Creating Figure 20d: mC direction x expression direction heatmap...
+  Genes significant in both mC and expression: 589
+  Contingency table:
+         
+          Expr Down Expr Up
+  mC Down       178     245
+  mC Up         161       5
+  Fisher's exact test: OR = 0.02, p = 6.03e-41
+  Saved: 20d_mc_expression_heatmap/{pdf,svg,jpg}
+
+Saving output tables...
+  Saved: coordinated_rnaseq_expression.tsv (1586 rows)
+
+================================================================================
+SECTION 20 SUMMARY
+================================================================================
+
+Coordinated mC dn/hmC up genes: 1404 total, 1223 with RNA-seq
+
+--- Tier 1 (padj < 0.05) ---
+  Up:    128 (10.5%)
+  Down:  65 (5.3%)
+  NS:    1030 (84.2%)
+  Up/Down ratio: 1.97
+
+--- Tier 2 (padj < 0.05 & |log2FC| > 0.3) ---
+  Up:    108 (8.8%)
+  Down:  61 (5.0%)
+  NS:    1054 (86.2%)
+  Up/Down ratio: 1.77
+
+--- Statistical Tests ---
+  Fisher's Tier 1 (coord vs other, Up/Down): OR = 4.41, p = 4.65e-16
+  Fisher's Tier 2 (coord vs other, Up/Down): OR = 5.15, p = 6.22e-17
+  Wilcoxon log2FC (coord vs other): p = 3.05e-16
+  Spearman combined effect vs log2FC: rho = 0.242, p = 1.01e-17
+  Fisher's mC x expression heatmap: OR = 0.02, p = 6.03e-41
+
+--- Biological Interpretation ---
+  mC dn/hmC up genes are biased toward ACTIVATION (more Up than Down)
+  Suggests: methylation changes at gene bodies may mark active transcription
+
+Section 20 complete.
+

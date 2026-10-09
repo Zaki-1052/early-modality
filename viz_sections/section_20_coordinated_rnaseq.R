@@ -16,7 +16,7 @@
 #   Rscript scripts/viz_sections/section_20_coordinated_rnaseq.R
 
 # Run from downstream/ directory
-source("scripts/viz_sections/_shared_config.R")
+source("viz_sections/_shared_config.R")
 
 suppressPackageStartupMessages(library(readxl))
 
@@ -24,7 +24,13 @@ suppressPackageStartupMessages(library(readxl))
 # SECTION 20 CONFIGURATION
 # =============================================================================
 
-RNA_SEQ_FILE <- "/Users/zakiralibhai/Documents/GitHub/mariner_hi-c/tads/adult_timepoint_rna-seq-BAP1_WT_KO_v2_Results.xlsx"
+RNA_SEQ_FILE <- file.path(BASE_DIR, "data/BAP1_WT_KO_P12_Results_5ctrl5mut (1).xlsx")
+
+# Coordinated pattern label (from _shared_config.R direction detection)
+MC_DN_UP   <- if (MC_INCREASES) "up" else "dn"
+HMC_DN_UP  <- if (HMC_INCREASES) "up" else "dn"
+COORD_SHORT <- sprintf("mC %s/hmC %s", MC_DN_UP, HMC_DN_UP)
+COORD_GROUP <- sprintf("Coordinated\n(%s)", COORD_SHORT)
 
 # Two-tier expression classification thresholds
 TIER1_PADJ <- 0.05
@@ -67,7 +73,7 @@ coordinated <- inner_join(mc_sig, hmc_sig, by = "gene") %>%
       mc_diff > 0 & hmc_diff > 0 ~ "Q3: mC up/hmC up",
       mc_diff > 0 & hmc_diff < 0 ~ "Q4: mC up/hmC dn"
     ),
-    coordinated_pattern = (mc_diff > 0 & hmc_diff < 0),
+    coordinated_pattern = (sign(mc_diff) == COORD_MC_SIGN & sign(hmc_diff) == COORD_HMC_SIGN),
     combined_effect = abs(mc_diff) + abs(hmc_diff)
   ) %>%
   arrange(desc(combined_effect))
@@ -75,8 +81,8 @@ coordinated <- inner_join(mc_sig, hmc_sig, by = "gene") %>%
 n_coord_total <- nrow(coordinated)
 n_q4 <- sum(coordinated$coordinated_pattern)
 cat(sprintf("  %d genes significant in both mC and hmC\n", n_coord_total))
-cat(sprintf("  %d genes show coordinated mC up/hmC dn pattern (%.1f%%)\n",
-            n_q4, 100 * n_q4 / n_coord_total))
+cat(sprintf("  %d genes show coordinated %s pattern (%.1f%%)\n",
+            n_q4, COORD_SHORT, 100 * n_q4 / n_coord_total))
 
 # =============================================================================
 # LOAD RNA-seq DATA (all genes, not just DEGs)
@@ -157,13 +163,13 @@ build_expr_breakdown <- function(df, group_label) {
 
 cat("\nCreating Figure 20a: Expression direction breakdown...\n")
 
-bar_q4    <- build_expr_breakdown(q4_rna, "Coordinated\n(mC up/hmC dn)")
+bar_q4    <- build_expr_breakdown(q4_rna, COORD_GROUP)
 bar_other <- build_expr_breakdown(other_mc_genes, "Other mC\nDMR Genes")
 bar_all   <- build_expr_breakdown(rna_all, "All Genes")
 
 bar_df <- bind_rows(bar_q4, bar_other, bar_all) %>%
   mutate(
-    group = factor(group, levels = c("Coordinated\n(mC up/hmC dn)",
+    group = factor(group, levels = c(COORD_GROUP,
                                      "Other mC\nDMR Genes", "All Genes")),
     direction = factor(direction, levels = c("Up", "Down", "Unchanged"))
   )
@@ -215,7 +221,7 @@ p_20a <- ggplot(bar_df, aes(x = group, y = pct, fill = direction)) +
             inherit.aes = FALSE, size = 2.8, color = "grey30",
             vjust = 1, hjust = 0.5) +
   labs(
-    title = "Gene Expression Outcomes for Coordinated mC up/hmC dn Genes",
+    title = sprintf("Gene Expression Outcomes for Coordinated %s Genes", COORD_SHORT),
     subtitle = sprintf("n = %d coordinated | %d other mC DMR | %d all genes",
                        nrow(q4_rna %>% dplyr::filter(!is.na(log2FC))),
                        nrow(other_mc_genes %>% dplyr::filter(!is.na(log2FC))),
@@ -267,8 +273,8 @@ p_20b <- ggplot(scatter_data, aes(x = combined_pct, y = log2FC)) +
   scale_color_manual(values = scatter_colors, name = "Expression Status") +
   labs(
     title = "Combined Methylation Effect vs Gene Expression",
-    subtitle = sprintf("Coordinated mC up/hmC dn genes (n = %d) | Spearman rho = %.3f, p = %.2e",
-                       nrow(scatter_data), cor_test$estimate, cor_test$p.value),
+    subtitle = sprintf("Coordinated %s genes (n = %d) | Spearman rho = %.3f, p = %.2e",
+                       COORD_SHORT, nrow(scatter_data), cor_test$estimate, cor_test$p.value),
     x = "Combined Methylation Effect (|mC| + |hmC| change, %)",
     y = "RNA-seq log2FC (Mutant / Control)"
   ) +
@@ -289,13 +295,13 @@ violin_data <- bind_rows(
   q4_rna %>%
     dplyr::filter(!is.na(log2FC)) %>%
     dplyr::select(gene, log2FC) %>%
-    mutate(category = "Coordinated\n(mC up/hmC dn)"),
+    mutate(category = COORD_GROUP),
   other_mc_genes %>%
     dplyr::filter(!is.na(log2FC)) %>%
     dplyr::select(gene, log2FC) %>%
     mutate(category = "Other Significant\nmC DMR Genes")
 ) %>%
-  mutate(category = factor(category, levels = c("Coordinated\n(mC up/hmC dn)",
+  mutate(category = factor(category, levels = c(COORD_GROUP,
                                                  "Other Significant\nmC DMR Genes")))
 
 wilcox_lfc <- wilcox.test(
@@ -303,7 +309,7 @@ wilcox_lfc <- wilcox.test(
 )
 cat(sprintf("  Wilcoxon log2FC: p = %.2e\n", wilcox_lfc$p.value))
 cat(sprintf("  Median log2FC coordinated: %.4f\n",
-            median(violin_data$log2FC[violin_data$category == "Coordinated\n(mC up/hmC dn)"])))
+            median(violin_data$log2FC[violin_data$category == COORD_GROUP])))
 cat(sprintf("  Median log2FC other: %.4f\n",
             median(violin_data$log2FC[violin_data$category == "Other Significant\nmC DMR Genes"])))
 
@@ -311,8 +317,8 @@ p_20c <- ggplot(violin_data, aes(x = category, y = log2FC, fill = category)) +
   geom_hline(yintercept = 0, linetype = "dashed", color = "grey50", linewidth = 0.4) +
   geom_violin(alpha = 0.6, scale = "width") +
   geom_boxplot(width = 0.15, outlier.shape = NA, fill = "white", alpha = 0.7) +
-  scale_fill_manual(values = c("Coordinated\n(mC up/hmC dn)" = "#8E44AD",
-                                "Other Significant\nmC DMR Genes" = "grey70")) +
+  scale_fill_manual(values = setNames(c("#8E44AD", "grey70"),
+                                      c(COORD_GROUP, "Other Significant\nmC DMR Genes"))) +
   annotate("text",
            x = 1.5,
            y = max(violin_data$log2FC, na.rm = TRUE) * 0.95,
@@ -320,8 +326,8 @@ p_20c <- ggplot(violin_data, aes(x = category, y = log2FC, fill = category)) +
            size = 4, fontface = "italic") +
   labs(
     title = "RNA-seq log2FC: Coordinated vs Other DMR Genes",
-    subtitle = sprintf("Does mC up + hmC dn predict expression repression? (n = %d vs %d)",
-                       sum(violin_data$category == "Coordinated\n(mC up/hmC dn)"),
+    subtitle = sprintf("Does %s predict expression change? (n = %d vs %d)", COORD_SHORT,
+                       sum(violin_data$category == COORD_GROUP),
                        sum(violin_data$category == "Other Significant\nmC DMR Genes")),
     x = "", y = "RNA-seq log2FC (Mutant / Control)"
   ) +
@@ -460,7 +466,7 @@ cat("===========================================================================
 
 # Q4 expression breakdown
 q4_valid <- q4_rna %>% dplyr::filter(!is.na(padj) & !is.na(log2FC))
-cat(sprintf("\nCoordinated mC up/hmC dn genes (Q4): %d total, %d with RNA-seq\n",
+cat(sprintf("\nCoordinated %s genes: %d total, %d with RNA-seq\n", COORD_SHORT,
             nrow(q4_rna), nrow(q4_valid)))
 
 cat("\n--- Tier 1 (padj < 0.05) ---\n")
@@ -494,11 +500,11 @@ cat(sprintf("  Fisher's mC x expression heatmap: OR = %.2f, p = %.2e\n",
 
 cat("\n--- Biological Interpretation ---\n")
 if (t1_dn > t1_up) {
-  cat("  mC up/hmC dn genes are biased toward REPRESSION (more Down than Up)\n")
-  cat("  Consistent with: methylation gain leading to transcriptional silencing\n")
+  cat(sprintf("  %s genes are biased toward REPRESSION (more Down than Up)\n", COORD_SHORT))
+  cat("  Consistent with: methylation changes leading to transcriptional silencing\n")
 } else if (t1_up > t1_dn) {
-  cat("  mC up/hmC dn genes are biased toward ACTIVATION (more Up than Down)\n")
-  cat("  Suggests: methylation gain at gene bodies may mark active transcription\n")
+  cat(sprintf("  %s genes are biased toward ACTIVATION (more Up than Down)\n", COORD_SHORT))
+  cat("  Suggests: methylation changes at gene bodies may mark active transcription\n")
 } else {
   cat("  No clear directional bias in expression of coordinated genes\n")
 }

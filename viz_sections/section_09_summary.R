@@ -25,7 +25,7 @@ coordinated <- inner_join(mc_sig, hmc_sig, by = "gene")
 
 coordinated <- coordinated %>%
   mutate(
-    coordinated_pattern = (mc_diff > 0 & hmc_diff < 0),
+    coordinated_pattern = (sign(mc_diff) == COORD_MC_SIGN & sign(hmc_diff) == COORD_HMC_SIGN),
     combined_effect = abs(mc_diff) + abs(hmc_diff)
   ) %>%
   arrange(desc(combined_effect))
@@ -38,46 +38,60 @@ cat("===========================================================================
 cat("SECTION 9: SUMMARY STATISTICS\n")
 cat("================================================================================\n\n")
 
-# Generate summary statistics
-summary_text <- sprintf("
+# Pre-compute pieces
+n_mc_sig  <- sum(mc_dmr$significant)
+n_hmc_sig <- sum(hmc_dmr$significant)
+n_coord   <- sum(coordinated$coordinated_pattern)
+top_coord <- coordinated[coordinated$coordinated_pattern, ]
+top_genes_text <- paste(sprintf("%-10s %+8.1f%%    %+9.1f%%   %.1e    %.1e",
+                  head(top_coord$gene, 7),
+                  head(top_coord$mc_diff, 7) * 100,
+                  head(top_coord$hmc_diff, 7) * 100,
+                  head(top_coord$mc_q, 7),
+                  head(top_coord$hmc_q, 7)),
+              collapse = "\n")
+
+summary_text <- paste0("
 ================================================================================
 BIOMODAL DUET evoC DIFFERENTIAL METHYLATION ANALYSIS SUMMARY
 ================================================================================
 
-Analysis Date: %s
+Analysis Date: ", format(Sys.time(), "%Y-%m-%d %H:%M:%S"), "
 Genome: GRCm38 (mm10)
 Comparison: BAP1-KO Mutant vs Wildtype Control
-Samples: 4 (2 Control, 2 Mutant)
+Samples: ", nrow(SAMPLES), " (", sum(SAMPLES$condition == "Control"), " Control, ",
+  sum(SAMPLES$condition == "Mutant"), " Mutant)
 
 --------------------------------------------------------------------------------
 DIFFERENTIAL METHYLATION STATISTICS (CG Context, Gene Bodies)
 --------------------------------------------------------------------------------
 
 5mC (5-methylcytosine):
-  Total genes tested: %d
-  Significant (q < %.2f): %d (%.1f%%)
-  Hypermethylated: %d
-  Hypomethylated: %d
-  Mean change (significant): %+.2f%%
+  Total genes tested: ", nrow(mc_dmr), "
+  Significant (q < ", Q_THRESHOLD, "): ", n_mc_sig,
+  " (", sprintf("%.1f", 100 * n_mc_sig / nrow(mc_dmr)), "%)
+  Hypermethylated: ", MC_N_HYPER, "
+  Hypomethylated: ", MC_N_HYPO, "
+  Mean change (significant): ", sprintf("%+.2f", mean(mc_dmr$mod_difference[mc_dmr$significant]) * 100), "%
 
 5hmC (5-hydroxymethylcytosine):
-  Total genes tested: %d
-  Significant (q < %.2f): %d (%.1f%%)
-  Increased: %d
-  Decreased: %d
-  Mean change (significant): %+.2f%%
+  Total genes tested: ", nrow(hmc_dmr), "
+  Significant (q < ", Q_THRESHOLD, "): ", n_hmc_sig,
+  " (", sprintf("%.1f", 100 * n_hmc_sig / nrow(hmc_dmr)), "%)
+  Increased: ", HMC_N_HYPER, "
+  Decreased: ", HMC_N_HYPO, "
+  Mean change (significant): ", sprintf("%+.2f", mean(hmc_dmr$mod_difference[hmc_dmr$significant]) * 100), "%
 
 --------------------------------------------------------------------------------
 COORDINATED CHANGES
 --------------------------------------------------------------------------------
 
-Genes significant in both mC and hmC: %d
-Genes with mC\u2191 / hmC\u2193 pattern: %d (%.1f%%)
+Genes significant in both mC and hmC: ", nrow(coordinated), "
+Genes with ", COORD_ARROW_LABEL, " pattern: ", n_coord,
+  " (", sprintf("%.1f", 100 * n_coord / nrow(coordinated)), "%)
 
-This pattern indicates impaired TET-mediated active demethylation:
+This pattern indicates ", MECHANISM_TEXT, ":
   5mC \u2192 (TET1/2/3) \u2192 5hmC \u2192 5fC \u2192 5caC \u2192 C (unmethylated)
-
-BAP1 loss \u2192 Increased H2AK119ub \u2192 Altered chromatin \u2192 TET access restricted
 
 --------------------------------------------------------------------------------
 TOP AFFECTED GENES (Coordinated Pattern)
@@ -85,52 +99,28 @@ TOP AFFECTED GENES (Coordinated Pattern)
 
 Gene      mC Change    hmC Change   mC q-value     hmC q-value
 ----      ---------    ----------   ----------     -----------
-%s
+", top_genes_text, "
 
 --------------------------------------------------------------------------------
 KEY FINDINGS
 --------------------------------------------------------------------------------
 
 1. PRIMARY AFFECTED REGIONS: Gene bodies (NOT promoters or CpG islands)
-2. COORDINATED PATTERN: 5mC increase + 5hmC decrease at same loci
-3. NEURONAL GENES: Top hits include synaptic/neuronal genes (Syt1, Cntnap2, Dlgap1)
+2. COORDINATED PATTERN: ", COORD_TEXT_LABEL, " at same loci
+3. DOMINANT DIRECTION: mC ", MC_DIR_WORD, " (", MC_N_HYPO, " hypo vs ", MC_N_HYPER, " hyper)
 4. NON-CpG: No significant changes in CHG/CHH contexts
-5. MECHANISM: Consistent with blocked TET-mediated active demethylation
+5. MECHANISM: Consistent with ", MECHANISM_TEXT, "
 
 --------------------------------------------------------------------------------
 OUTPUT FILES
 --------------------------------------------------------------------------------
 
-Plots: %s
-Tables: %s
+Plots: ", OUTPUT_DIR, "
+Tables: ", TABLES_DIR, "
 
 Generated by: biomodal_visualizations.R
 ================================================================================
-",
-  format(Sys.time(), "%Y-%m-%d %H:%M:%S"),
-  nrow(mc_dmr), Q_THRESHOLD, sum(mc_dmr$significant),
-  100 * sum(mc_dmr$significant) / nrow(mc_dmr),
-  sum(mc_dmr$significant & mc_dmr$mod_difference > 0),
-  sum(mc_dmr$significant & mc_dmr$mod_difference < 0),
-  mean(mc_dmr$mod_difference[mc_dmr$significant]) * 100,
-  nrow(hmc_dmr), Q_THRESHOLD, sum(hmc_dmr$significant),
-  100 * sum(hmc_dmr$significant) / nrow(hmc_dmr),
-  sum(hmc_dmr$significant & hmc_dmr$mod_difference > 0),
-  sum(hmc_dmr$significant & hmc_dmr$mod_difference < 0),
-  mean(hmc_dmr$mod_difference[hmc_dmr$significant]) * 100,
-  nrow(coordinated),
-  sum(coordinated$coordinated_pattern),
-  100 * mean(coordinated$coordinated_pattern),
-  paste(sprintf("%-10s %+8.1f%%    %+9.1f%%   %.1e    %.1e",
-                head(coordinated$gene[coordinated$coordinated_pattern], 7),
-                head(coordinated$mc_diff[coordinated$coordinated_pattern], 7) * 100,
-                head(coordinated$hmc_diff[coordinated$coordinated_pattern], 7) * 100,
-                head(coordinated$mc_q[coordinated$coordinated_pattern], 7),
-                head(coordinated$hmc_q[coordinated$coordinated_pattern], 7)),
-        collapse = "\n"),
-  OUTPUT_DIR,
-  TABLES_DIR
-)
+")
 
 # Write summary file
 writeLines(summary_text, file.path(TABLES_DIR, "summary_statistics.txt"))

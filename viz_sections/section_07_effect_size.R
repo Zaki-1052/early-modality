@@ -66,7 +66,7 @@ p_violin <- ggplot(violin_data, aes(x = Type, y = Change, fill = Type)) +
   scale_fill_manual(values = COLORS$methylation) +
   labs(
     title = "Effect Size Comparison: 5mC vs 5hmC",
-    subtitle = "5mC shifts positive (hypermethylation) | 5hmC shifts negative (hypomethylation)",
+    subtitle = sprintf("5mC %s | 5hmC %s", MC_DIR_WORD, HMC_DIR_WORD),
     x = "", y = "Change (Mutant - Control, %)"
   ) +
   theme_biomodal() +
@@ -75,7 +75,8 @@ p_violin <- ggplot(violin_data, aes(x = Type, y = Change, fill = Type)) +
 p_effect_combined <- (p_hist_mc | p_hist_hmc) / p_violin +
   plot_annotation(
     title = "Effect Size Distributions",
-    subtitle = "Significant genes show opposite directions: 5mC\u2191 / 5hmC\u2193",
+    subtitle = sprintf("Significant genes show opposite directions: 5mC%s / 5hmC%s",
+                       MC_DIR_ARROW, HMC_DIR_ARROW),
     theme = theme(plot.title = element_text(hjust = 0.5, face = "bold", size = 16),
                   plot.subtitle = element_text(hjust = 0.5))
   )

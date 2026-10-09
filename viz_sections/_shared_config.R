@@ -620,3 +620,45 @@ for (region in names(region_dmrs)) {
 }
 
 cat("\nData loading complete.\n\n")
+
+# =============================================================================
+# DOMINANT DIRECTION DETECTION (data-driven)
+# =============================================================================
+
+MC_N_HYPER  <- sum(mc_dmr$significant & mc_dmr$direction == "Hypermethylated")
+MC_N_HYPO   <- sum(mc_dmr$significant & mc_dmr$direction == "Hypomethylated")
+HMC_N_HYPER <- sum(hmc_dmr$significant & hmc_dmr$direction == "Hypermethylated")
+HMC_N_HYPO  <- sum(hmc_dmr$significant & hmc_dmr$direction == "Hypomethylated")
+
+MC_INCREASES  <- MC_N_HYPER > MC_N_HYPO
+HMC_INCREASES <- HMC_N_HYPER > HMC_N_HYPO
+
+COORD_MC_SIGN  <- if (MC_INCREASES) 1L else -1L
+COORD_HMC_SIGN <- if (HMC_INCREASES) 1L else -1L
+
+MC_DIR_WORD  <- if (MC_INCREASES) "increases" else "decreases"
+HMC_DIR_WORD <- if (HMC_INCREASES) "increases" else "decreases"
+MC_DIR_ARROW  <- if (MC_INCREASES) "↑" else "↓"
+HMC_DIR_ARROW <- if (HMC_INCREASES) "↑" else "↓"
+
+COORD_ARROW_LABEL <- sprintf("mC%s/hmC%s", MC_DIR_ARROW, HMC_DIR_ARROW)
+COORD_TEXT_LABEL  <- sprintf("mC %s + hmC %s", MC_DIR_WORD, HMC_DIR_WORD)
+
+MC_VS_HMC_COMPARISON <- if (sum(mc_dmr$significant) > sum(hmc_dmr$significant)) {
+  "5mC shows more differential genes than 5hmC"
+} else {
+  "5hmC shows more differential genes than 5mC"
+}
+
+MECHANISM_TEXT <- if (!MC_INCREASES && HMC_INCREASES) {
+  "active TET-mediated conversion of 5mC to 5hmC"
+} else if (MC_INCREASES && !HMC_INCREASES) {
+  "impaired TET-mediated demethylation"
+} else {
+  "concordant methylation changes"
+}
+
+cat(sprintf("Dominant pattern: mC %s (%d vs %d), hmC %s (%d vs %d)\n",
+            MC_DIR_WORD, MC_N_HYPO, MC_N_HYPER, HMC_DIR_WORD, HMC_N_HYPO, HMC_N_HYPER))
+cat(sprintf("Coordinated pattern: %s\n", COORD_TEXT_LABEL))
+cat(sprintf("Mechanism: %s\n\n", MECHANISM_TEXT))

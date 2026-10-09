@@ -76,7 +76,7 @@ p_mc_hmc <- ggplot(mc_hmc_compare, aes(x = Type, y = Significant, fill = Type)) 
   scale_fill_manual(values = COLORS$methylation) +
   labs(
     title = "Gene Body DMRs: 5mC vs 5hmC",
-    subtitle = "5hmC shows more differential genes than 5mC",
+    subtitle = MC_VS_HMC_COMPARISON,
     x = "", y = "Number of Significant DMRs"
   ) +
   theme_biomodal() +
@@ -206,7 +206,7 @@ p_direction <- ggplot(direction_data, aes(x = Modification, y = Percentage, fill
   ) +
   # Add annotation for key finding
   annotate("text", x = 1.5, y = 98,
-           label = "mC increases while hmC decreases",
+           label = sprintf("mC %s while hmC %s", MC_DIR_WORD, HMC_DIR_WORD),
            size = 4, fontface = "italic", color = "grey30")
 
 save_multiformat_ggplot(p_direction, file.path(OUTPUT_DIR, "03b_direction_comparison"),

@@ -28,17 +28,17 @@ hmc_sig <- hmc_dmr %>%
 
 coordinated <- inner_join(mc_sig, hmc_sig, by = "gene")
 
-# Identify genes with opposite directions (mC up, hmC down)
+# Identify genes with the dominant coordinated pattern (data-driven)
 coordinated <- coordinated %>%
   mutate(
-    coordinated_pattern = (mc_diff > 0 & hmc_diff < 0),
+    coordinated_pattern = (sign(mc_diff) == COORD_MC_SIGN & sign(hmc_diff) == COORD_HMC_SIGN),
     combined_effect = abs(mc_diff) + abs(hmc_diff)
   ) %>%
   arrange(desc(combined_effect))
 
 cat(sprintf("  %d genes significant in both mC and hmC\n", nrow(coordinated)))
-cat(sprintf("  %d genes show coordinated mC\u2191/hmC\u2193 pattern (%.1f%%)\n",
-            sum(coordinated$coordinated_pattern),
+cat(sprintf("  %d genes show coordinated %s pattern (%.1f%%)\n",
+            sum(coordinated$coordinated_pattern), COORD_ARROW_LABEL,
             100 * sum(coordinated$coordinated_pattern) / nrow(coordinated)))
 
 # Save coordinated changes table
@@ -65,20 +65,27 @@ p_scatter <- ggplot(coordinated, aes(x = mc_diff * 100, y = hmc_diff * 100)) +
   ) +
   scale_color_manual(
     values = c("TRUE" = "#8E44AD", "FALSE" = "grey60"),
-    labels = c("TRUE" = "mC\u2191 / hmC\u2193", "FALSE" = "Other"),
+    labels = c("TRUE" = COORD_ARROW_LABEL, "FALSE" = "Other"),
     name = "Pattern"
   ) +
   labs(
     title = "Coordinated 5mC and 5hmC Changes",
-    subtitle = sprintf("%d genes significant in both | %.0f%% show mC\u2191/hmC\u2193 pattern",
-                       nrow(coordinated), 100 * mean(coordinated$coordinated_pattern)),
+    subtitle = sprintf("%d genes significant in both | %.0f%% show %s pattern",
+                       nrow(coordinated), 100 * mean(coordinated$coordinated_pattern),
+                       COORD_ARROW_LABEL),
     x = "5mC Change (%)",
     y = "5hmC Change (%)"
   ) +
   theme_biomodal() +
-  annotate("text", x = 15, y = -12, label = "COORDINATED\nmC\u2191 / hmC\u2193",
+  annotate("text",
+           x = COORD_MC_SIGN * 15, y = COORD_HMC_SIGN * 12,
+           label = paste0("COORDINATED\n", COORD_ARROW_LABEL),
            color = "#8E44AD", fontface = "bold", size = 4) +
-  annotate("rect", xmin = 0, xmax = 25, ymin = -20, ymax = 0,
+  annotate("rect",
+           xmin = if (COORD_MC_SIGN == 1) 0 else -25,
+           xmax = if (COORD_MC_SIGN == 1) 25 else 0,
+           ymin = if (COORD_HMC_SIGN == 1) 0 else -20,
+           ymax = if (COORD_HMC_SIGN == 1) 20 else 0,
            alpha = 0.1, fill = "#8E44AD")
 
 save_multiformat_ggplot(p_scatter, file.path(OUTPUT_DIR, "05a_mc_hmc_scatter"),
@@ -106,8 +113,8 @@ p_top_coord <- ggplot(top_coord_long, aes(x = gene, y = change_pct, fill = type)
   scale_fill_manual(values = COLORS$methylation, name = "Modification") +
   coord_flip() +
   labs(
-    title = "Top 20 Genes with Coordinated mC\u2191/hmC\u2193 Pattern",
-    subtitle = "Consistent with impaired TET-mediated demethylation",
+    title = sprintf("Top 20 Genes with Coordinated %s Pattern", COORD_ARROW_LABEL),
+    subtitle = sprintf("Consistent with %s", MECHANISM_TEXT),
     x = "", y = "Change (Mutant - Control, %)"
   ) +
   theme_biomodal()
@@ -183,7 +190,7 @@ if (length(key_plots) == 4) {
   p_key_genes <- (key_plots[[1]] | key_plots[[2]]) / (key_plots[[3]] | key_plots[[4]]) +
     plot_annotation(
       title = "Key Genes: Coordinated Methylation Changes",
-      subtitle = "5mC increase + 5hmC decrease pattern in BAP1-KO",
+      subtitle = sprintf("%s pattern in BAP1-KO", COORD_TEXT_LABEL),
       theme = theme(plot.title = element_text(hjust = 0.5, face = "bold", size = 16),
                     plot.subtitle = element_text(hjust = 0.5))
     )
