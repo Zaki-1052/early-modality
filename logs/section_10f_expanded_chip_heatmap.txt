@@ -1,0 +1,103 @@
+
+================================================================================
+BIOMODAL DUET evoC DIFFERENTIAL METHYLATION VISUALIZATION
+================================================================================
+Date: 2026-10-08 21:39:12 
+Base directory: /Users/zakiralibhai/early-modality 
+Output directory: /Users/zakiralibhai/early-modality/plots/visualizations 
+
+Loading required packages...
+Loaded multi_format_output.R - Functions available:
+  - save_multiformat_ggplot(plot, base_path, width, height, dpi)
+  - save_multiformat_base(plot_expr, base_path, width, height, dpi)
+  - save_multiformat_pheatmap(pheatmap_call, base_path, width, height, dpi)
+Packages loaded successfully.
+
+================================================================================
+LOADING DATA
+================================================================================
+
+Loading gene body mC DMRs...
+  Loaded 20994 rows, deduplicated to 20972 unique genes
+Loading gene body hmC DMRs...
+  Loaded 20994 rows, deduplicated to 20972 unique genes
+Loading Biological QC data...
+  Loaded QC data successfully
+Loading upstream sequencing metrics...
+  WARNING: Upstream CSV not found, skipping QC plots
+
+Loading regional DMR data for comparison...
+  Gene bodies: 5080 significant / 20972 total (24.2%)
+  CpG islands: 155 significant / 7626 total (2.0%)
+  CpG shores: 2038 significant / 32416 total (6.3%)
+  CpG shelves: 722 significant / 29064 total (2.5%)
+  Promoters: 240 significant / 20286 total (1.2%)
+  TSS regions: 36 significant / 12999 total (0.3%)
+
+Data loading complete.
+
+Dominant pattern: mC decreases (4549 vs 531), hmC increases (252 vs 2516)
+Coordinated pattern: mC decreases + hmC increases
+Mechanism: active TET-mediated conversion of 5mC to 5hmC
+
+================================================================================
+SECTION 10f: EXPANDED CHROMATIN MARK OVERLAP HEATMAP
+================================================================================
+
+Loading ChIP-seq / chromatin mark peak files...
+
+  Original 6 marks:
+  CTCF: 32487 peaks
+  H3K27ac: 18178 peaks
+  H3K27me3: 12473 peaks
+  H3K4me1: 93859 peaks
+  H3K4me3: 10370 peaks
+  Bivalent: 931 peaks
+
+  New marks (union of condition-specific peaks):
+  H2AK119ub ctrl: 20592 peaks
+  H2AK119ub mut: 20399 peaks
+    H2AK119ub union: 40991 peaks
+  ATAC consensus ctrl: 65799 peaks
+  ATAC consensus mut: 67581 peaks
+    ATAC union: 133380 peaks
+  H3K36me2 up: 4176 peaks
+  H3K36me2 down: 2450 peaks
+    H3K36me2 union: 6626 peaks
+  H3K36me3 up: 1465 peaks
+  H3K36me3 down: 228 peaks
+    H3K36me3 union: 1693 peaks
+
+5080 significant mC DMRs
+
+Computing overlaps:
+  CTCF        :  3180 DMRs (62.6%)
+  H3K27ac     :  3035 DMRs (59.7%)
+  H3K27me3    :  1228 DMRs (24.2%)
+  H3K4me1     :  4518 DMRs (88.9%)
+  H3K4me3     :  3361 DMRs (66.2%)
+  Bivalent    :   348 DMRs (6.9%)
+  H2AK119ub   :  2677 DMRs (52.7%)
+  ATAC        :  4616 DMRs (90.9%)
+  H3K36me2    :   703 DMRs (13.8%)
+  H3K36me3    :   456 DMRs (9.0%)
+Warning messages:
+1: In .merge_two_Seqinfo_objects(x, y) :
+  Each of the 2 combined objects has sequence levels not in the other:
+  - in 'x': chrY
+  - in 'y': chrUn_GL456392, chrUn_GL456393, chrUn_JH584304, chrUn_GL456239, chrUn_GL456366, chrUn_GL456359
+  Make sure to always combine/compare objects based on the same reference
+  genome (use suppressWarnings() to suppress this warning).
+2: In .merge_two_Seqinfo_objects(x, y) :
+  Each of the 2 combined objects has sequence levels not in the other:
+  - in 'x': chrY
+  - in 'y': chrUn_JH584304
+  Make sure to always combine/compare objects based on the same reference
+  genome (use suppressWarnings() to suppress this warning).
+
+Creating expanded chromatin mark overlap heatmap...
+  Saved: 10f_expanded_chip_heatmap/{pdf,svg,jpg}
+  Saved: 10f_expanded_chip_overlap_percentages.tsv
+
+Section 10f complete.
+

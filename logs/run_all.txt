@@ -5,7 +5,7 @@ Running section_01_qc_overview...
 ================================================================================
 BIOMODAL DUET evoC DIFFERENTIAL METHYLATION VISUALIZATION
 ================================================================================
-Date: 2026-10-08 21:09:05 
+Date: 2026-10-08 21:36:30 
 Base directory: /Users/zakiralibhai/early-modality 
 Output directory: /Users/zakiralibhai/early-modality/plots/visualizations 
 
@@ -60,7 +60,7 @@ Running section_02_correlation...
 ================================================================================
 BIOMODAL DUET evoC DIFFERENTIAL METHYLATION VISUALIZATION
 ================================================================================
-Date: 2026-10-08 21:09:12 
+Date: 2026-10-08 21:36:42 
 Base directory: /Users/zakiralibhai/early-modality 
 Output directory: /Users/zakiralibhai/early-modality/plots/visualizations 
 
@@ -123,7 +123,7 @@ Running section_03_dmr_statistics...
 ================================================================================
 BIOMODAL DUET evoC DIFFERENTIAL METHYLATION VISUALIZATION
 ================================================================================
-Date: 2026-10-08 21:09:20 
+Date: 2026-10-08 21:36:54 
 Base directory: /Users/zakiralibhai/early-modality 
 Output directory: /Users/zakiralibhai/early-modality/plots/visualizations 
 
@@ -183,7 +183,7 @@ Running section_04_volcano_plots...
 ================================================================================
 BIOMODAL DUET evoC DIFFERENTIAL METHYLATION VISUALIZATION
 ================================================================================
-Date: 2026-10-08 21:09:35 
+Date: 2026-10-08 21:37:03 
 Base directory: /Users/zakiralibhai/early-modality 
 Output directory: /Users/zakiralibhai/early-modality/plots/visualizations 
 
@@ -246,7 +246,7 @@ Running section_05_coordinated_changes...
 ================================================================================
 BIOMODAL DUET evoC DIFFERENTIAL METHYLATION VISUALIZATION
 ================================================================================
-Date: 2026-10-08 21:09:57 
+Date: 2026-10-08 21:37:21 
 Base directory: /Users/zakiralibhai/early-modality 
 Output directory: /Users/zakiralibhai/early-modality/plots/visualizations 
 
@@ -329,7 +329,7 @@ Running section_06_top_genes...
 ================================================================================
 BIOMODAL DUET evoC DIFFERENTIAL METHYLATION VISUALIZATION
 ================================================================================
-Date: 2026-10-08 21:10:09 
+Date: 2026-10-08 21:37:30 
 Base directory: /Users/zakiralibhai/early-modality 
 Output directory: /Users/zakiralibhai/early-modality/plots/visualizations 
 
@@ -389,7 +389,7 @@ Running section_07_effect_size...
 ================================================================================
 BIOMODAL DUET evoC DIFFERENTIAL METHYLATION VISUALIZATION
 ================================================================================
-Date: 2026-10-08 21:10:18 
+Date: 2026-10-08 21:37:39 
 Base directory: /Users/zakiralibhai/early-modality 
 Output directory: /Users/zakiralibhai/early-modality/plots/visualizations 
 
@@ -453,7 +453,7 @@ Running section_08_enrichment...
 ================================================================================
 BIOMODAL DUET evoC DIFFERENTIAL METHYLATION VISUALIZATION
 ================================================================================
-Date: 2026-10-08 21:10:26 
+Date: 2026-10-08 21:37:47 
 Base directory: /Users/zakiralibhai/early-modality 
 Output directory: /Users/zakiralibhai/early-modality/plots/visualizations 
 
@@ -532,7 +532,7 @@ Running section_09_summary...
 ================================================================================
 BIOMODAL DUET evoC DIFFERENTIAL METHYLATION VISUALIZATION
 ================================================================================
-Date: 2026-10-08 21:11:33 
+Date: 2026-10-08 21:38:54 
 Base directory: /Users/zakiralibhai/early-modality 
 Output directory: /Users/zakiralibhai/early-modality/plots/visualizations 
 
@@ -580,7 +580,7 @@ Saved summary_statistics.txt
 BIOMODAL DUET evoC DIFFERENTIAL METHYLATION ANALYSIS SUMMARY
 ================================================================================
 
-Analysis Date: 2026-10-08 21:11:41
+Analysis Date: 2026-10-08 21:39:01
 Genome: GRCm38 (mm10)
 Comparison: BAP1-KO Mutant vs Wildtype Control
 Samples: 8 (4 Control, 4 Mutant)
@@ -657,7 +657,7 @@ Running section_10_chromatin_state...
 ================================================================================
 BIOMODAL DUET evoC DIFFERENTIAL METHYLATION VISUALIZATION
 ================================================================================
-Date: 2026-10-08 21:11:41 
+Date: 2026-10-08 21:39:01 
 Base directory: /Users/zakiralibhai/early-modality 
 Output directory: /Users/zakiralibhai/early-modality/plots/visualizations 
 
@@ -778,13 +778,390 @@ Section 10 complete.
 section_10_chromatin_state OK
 
 ========================================
+Running section_10f_expanded_chip_heatmap...
+========================================
+
+================================================================================
+BIOMODAL DUET evoC DIFFERENTIAL METHYLATION VISUALIZATION
+================================================================================
+Date: 2026-10-08 21:39:12 
+Base directory: /Users/zakiralibhai/early-modality 
+Output directory: /Users/zakiralibhai/early-modality/plots/visualizations 
+
+Loading required packages...
+Loaded multi_format_output.R - Functions available:
+  - save_multiformat_ggplot(plot, base_path, width, height, dpi)
+  - save_multiformat_base(plot_expr, base_path, width, height, dpi)
+  - save_multiformat_pheatmap(pheatmap_call, base_path, width, height, dpi)
+Packages loaded successfully.
+
+================================================================================
+LOADING DATA
+================================================================================
+
+Loading gene body mC DMRs...
+  Loaded 20994 rows, deduplicated to 20972 unique genes
+Loading gene body hmC DMRs...
+  Loaded 20994 rows, deduplicated to 20972 unique genes
+Loading Biological QC data...
+  Loaded QC data successfully
+Loading upstream sequencing metrics...
+  WARNING: Upstream CSV not found, skipping QC plots
+
+Loading regional DMR data for comparison...
+  Gene bodies: 5080 significant / 20972 total (24.2%)
+  CpG islands: 155 significant / 7626 total (2.0%)
+  CpG shores: 2038 significant / 32416 total (6.3%)
+  CpG shelves: 722 significant / 29064 total (2.5%)
+  Promoters: 240 significant / 20286 total (1.2%)
+  TSS regions: 36 significant / 12999 total (0.3%)
+
+Data loading complete.
+
+Dominant pattern: mC decreases (4549 vs 531), hmC increases (252 vs 2516)
+Coordinated pattern: mC decreases + hmC increases
+Mechanism: active TET-mediated conversion of 5mC to 5hmC
+
+================================================================================
+SECTION 10f: EXPANDED CHROMATIN MARK OVERLAP HEATMAP
+================================================================================
+
+Loading ChIP-seq / chromatin mark peak files...
+
+  Original 6 marks:
+  CTCF: 32487 peaks
+  H3K27ac: 18178 peaks
+  H3K27me3: 12473 peaks
+  H3K4me1: 93859 peaks
+  H3K4me3: 10370 peaks
+  Bivalent: 931 peaks
+
+  New marks (union of condition-specific peaks):
+  H2AK119ub ctrl: 20592 peaks
+  H2AK119ub mut: 20399 peaks
+    H2AK119ub union: 40991 peaks
+  ATAC consensus ctrl: 65799 peaks
+  ATAC consensus mut: 67581 peaks
+    ATAC union: 133380 peaks
+  H3K36me2 up: 4176 peaks
+  H3K36me2 down: 2450 peaks
+    H3K36me2 union: 6626 peaks
+  H3K36me3 up: 1465 peaks
+  H3K36me3 down: 228 peaks
+    H3K36me3 union: 1693 peaks
+
+5080 significant mC DMRs
+
+Computing overlaps:
+  CTCF        :  3180 DMRs (62.6%)
+  H3K27ac     :  3035 DMRs (59.7%)
+  H3K27me3    :  1228 DMRs (24.2%)
+  H3K4me1     :  4518 DMRs (88.9%)
+  H3K4me3     :  3361 DMRs (66.2%)
+  Bivalent    :   348 DMRs (6.9%)
+  H2AK119ub   :  2677 DMRs (52.7%)
+  ATAC        :  4616 DMRs (90.9%)
+  H3K36me2    :   703 DMRs (13.8%)
+  H3K36me3    :   456 DMRs (9.0%)
+Warning messages:
+1: In .merge_two_Seqinfo_objects(x, y) :
+  Each of the 2 combined objects has sequence levels not in the other:
+  - in 'x': chrY
+  - in 'y': chrUn_GL456392, chrUn_GL456393, chrUn_JH584304, chrUn_GL456239, chrUn_GL456366, chrUn_GL456359
+  Make sure to always combine/compare objects based on the same reference
+  genome (use suppressWarnings() to suppress this warning).
+2: In .merge_two_Seqinfo_objects(x, y) :
+  Each of the 2 combined objects has sequence levels not in the other:
+  - in 'x': chrY
+  - in 'y': chrUn_JH584304
+  Make sure to always combine/compare objects based on the same reference
+  genome (use suppressWarnings() to suppress this warning).
+
+Creating expanded chromatin mark overlap heatmap...
+  Saved: 10f_expanded_chip_heatmap/{pdf,svg,jpg}
+  Saved: 10f_expanded_chip_overlap_percentages.tsv
+
+Section 10f complete.
+
+section_10f_expanded_chip_heatmap OK
+
+========================================
+Running section_11_mecp2_correlation...
+========================================
+
+================================================================================
+BIOMODAL DUET evoC DIFFERENTIAL METHYLATION VISUALIZATION
+================================================================================
+Date: 2026-10-08 21:39:21 
+Base directory: /Users/zakiralibhai/early-modality 
+Output directory: /Users/zakiralibhai/early-modality/plots/visualizations 
+
+Loading required packages...
+Loaded multi_format_output.R - Functions available:
+  - save_multiformat_ggplot(plot, base_path, width, height, dpi)
+  - save_multiformat_base(plot_expr, base_path, width, height, dpi)
+  - save_multiformat_pheatmap(pheatmap_call, base_path, width, height, dpi)
+Packages loaded successfully.
+
+================================================================================
+LOADING DATA
+================================================================================
+
+Loading gene body mC DMRs...
+  Loaded 20994 rows, deduplicated to 20972 unique genes
+Loading gene body hmC DMRs...
+  Loaded 20994 rows, deduplicated to 20972 unique genes
+Loading Biological QC data...
+  Loaded QC data successfully
+Loading upstream sequencing metrics...
+  WARNING: Upstream CSV not found, skipping QC plots
+
+Loading regional DMR data for comparison...
+  Gene bodies: 5080 significant / 20972 total (24.2%)
+  CpG islands: 155 significant / 7626 total (2.0%)
+  CpG shores: 2038 significant / 32416 total (6.3%)
+  CpG shelves: 722 significant / 29064 total (2.5%)
+  Promoters: 240 significant / 20286 total (1.2%)
+  TSS regions: 36 significant / 12999 total (0.3%)
+
+Data loading complete.
+
+Dominant pattern: mC decreases (4549 vs 531), hmC increases (252 vs 2516)
+Coordinated pattern: mC decreases + hmC increases
+Mechanism: active TET-mediated conversion of 5mC to 5hmC
+
+================================================================================
+SECTION 11: MeCP2 CORRELATION AT DMRs
+================================================================================
+
+Loading MeCP2 differential binding data...
+  Loaded 202650 MeCP2 peaks
+  Significant (FDR < 0.05): 7686 up, 1200 down
+  MeCP2 Up: 7686 peaks
+  MeCP2 Down: 1200 peaks
+
+Aggregating MeCP2 peaks per gene...
+  21195 unique genes with MeCP2 peaks
+
+Creating Figure 11a: MeCP2 peak overlap at DMRs...
+  Hypermethylated DMRs: 138/531 (26.0%) overlap MeCP2 Up, 32/531 (6.0%) overlap MeCP2 Down
+  Hypomethylated DMRs: 259/4549 (5.7%) overlap MeCP2 Up, 235/4549 (5.2%) overlap MeCP2 Down
+  Fisher's exact test: OR = 3.91, p = 1.13e-11
+  Saved: 11a_mecp2_overlap/{pdf,svg,jpg}
+  Saved: mecp2_dmr_overlap_summary.tsv
+
+Creating Figure 11b: MeCP2 fold change by DMR direction...
+  16931 DMR genes matched to MeCP2 data
+  Median MeCP2 fold change - Hyper: -0.013, Hypo: -0.021, NS: -0.018
+  Wilcoxon Hyper vs Hypo: p = 2.41e-04
+  Wilcoxon Hyper vs NS: p = 1.82e-02
+  Saved: 11b_mecp2_fold_by_dmr_direction/{pdf,svg,jpg}
+
+Creating Figure 11c: mC change vs MeCP2 fold change scatter...
+  Spearman rho = 0.062, p = 2.45e-05
+`geom_smooth()` using formula = 'y ~ x'
+`geom_smooth()` using formula = 'y ~ x'
+`geom_smooth()` using formula = 'y ~ x'
+  Saved: 11c_mc_vs_mecp2_scatter/{pdf,svg,jpg}
+  Saved: mecp2_gene_level_correlation.tsv
+
+Creating Figure 11d: MeCP2 at coordinated genes...
+  1352 coordinated genes matched to MeCP2 data
+  Wilcoxon coordinated vs other: p = 1.93e-03
+  Saved: 11d_mecp2_coordinated_genes/{pdf,svg,jpg}
+  Saved: mecp2_coordinated_genes.tsv
+
+Creating Figure 11h: Fisher's exact on binary MeCP2 gain...
+  Coordinated: 9/1352 (0.7%) with MeCP2 sig gain
+  Non-coordinated: 154/19843 (0.8%) with MeCP2 sig gain
+  Fisher's exact test: OR = 0.86, p = 8.71e-01
+  Saved: 11h_mecp2_binary_gain_fisher/{pdf,svg,jpg}
+  Saved: mecp2_binary_gain_coordinated_fisher.tsv
+
+Creating Figure 11i: mC vs MeCP2 scatter stratified by coordination status...
+  Coordinated
+(mC↓/hmC↑) (n=1352): rho = 0.035, p = 2.01e-01
+  Discordant (n=179): rho = -0.021, p = 7.82e-01
+  mC-only (n=3165): rho = 0.063, p = 4.23e-04
+`geom_smooth()` using formula = 'y ~ x'
+`geom_smooth()` using formula = 'y ~ x'
+`geom_smooth()` using formula = 'y ~ x'
+  Saved: 11i_mc_vs_mecp2_stratified/{pdf,svg,jpg}
+  Saved: mecp2_stratified_correlations.tsv
+
+Creating Figure 11e: Integration heatmap...
+  Contingency table:
+         
+          MeCP2 Down MeCP2 Up
+  mC Down       2945     1257
+  mC Up          314      180
+  Fisher's exact test: OR = 1.34, p = 3.26e-03
+  Saved: 11e_mecp2_integration_heatmap/{pdf,svg,jpg}
+
+================================================================================
+DELTA-RATIO REGRESSION MODELS (Figures 11f-11g)
+================================================================================
+
+Error: demethylation_ratio_all_genes.tsv not found — run Section 22 first
+In addition: There were 35 warnings (use warnings() to see them)
+Execution halted
+*** section_11_mecp2_correlation FAILED ***
+
+========================================
+Running section_14_h2ak119ub_correlation...
+========================================
+
+================================================================================
+BIOMODAL DUET evoC DIFFERENTIAL METHYLATION VISUALIZATION
+================================================================================
+Date: 2026-10-08 21:39:36 
+Base directory: /Users/zakiralibhai/early-modality 
+Output directory: /Users/zakiralibhai/early-modality/plots/visualizations 
+
+Loading required packages...
+Loaded multi_format_output.R - Functions available:
+  - save_multiformat_ggplot(plot, base_path, width, height, dpi)
+  - save_multiformat_base(plot_expr, base_path, width, height, dpi)
+  - save_multiformat_pheatmap(pheatmap_call, base_path, width, height, dpi)
+Packages loaded successfully.
+
+================================================================================
+LOADING DATA
+================================================================================
+
+Loading gene body mC DMRs...
+  Loaded 20994 rows, deduplicated to 20972 unique genes
+Loading gene body hmC DMRs...
+  Loaded 20994 rows, deduplicated to 20972 unique genes
+Loading Biological QC data...
+  Loaded QC data successfully
+Loading upstream sequencing metrics...
+  WARNING: Upstream CSV not found, skipping QC plots
+
+Loading regional DMR data for comparison...
+  Gene bodies: 5080 significant / 20972 total (24.2%)
+  CpG islands: 155 significant / 7626 total (2.0%)
+  CpG shores: 2038 significant / 32416 total (6.3%)
+  CpG shelves: 722 significant / 29064 total (2.5%)
+  Promoters: 240 significant / 20286 total (1.2%)
+  TSS regions: 36 significant / 12999 total (0.3%)
+
+Data loading complete.
+
+Dominant pattern: mC decreases (4549 vs 531), hmC increases (252 vs 2516)
+Coordinated pattern: mC decreases + hmC increases
+Mechanism: active TET-mediated conversion of 5mC to 5hmC
+
+================================================================================
+SECTION 14: H2AK119ub CORRELATION AT DMRs
+================================================================================
+
+Loading H2AK119ub condition-specific peaks...
+  K119ub Control: 20592 peaks
+  K119ub Mutant: 20399 peaks
+
+Deriving differential K119ub peaks...
+  Gained (mut-only): 6172 peaks
+  Lost (ctrl-only):  6103 peaks
+  Shared:            14227 peaks
+
+Creating Figure 14a: Condition-specific K119ub overlap at DMRs...
+  Hypermethylated DMRs: 60.3% ctrl K119ub, 65.3% mut K119ub
+  Hypomethylated DMRs: 43.9% ctrl K119ub, 44.4% mut K119ub
+  Fisher's exact test: OR = 0.93, p = 4.27e-01
+  Saved: 14a_k119ub_condition_overlap/{pdf,svg,jpg}
+  Saved: k119ub_condition_dmr_overlap_summary.tsv
+
+Creating Figure 14b: Gained/lost K119ub overlap at DMRs...
+  Hypermethylated DMRs: 194/531 (36.5%) K119ub Gained, 127/531 (23.9%) K119ub Lost
+  Hypomethylated DMRs: 779/4549 (17.1%) K119ub Gained, 980/4549 (21.5%) K119ub Lost
+  Fisher's exact test: OR = 1.92, p = 1.07e-07
+  Saved: 14b_k119ub_differential_overlap/{pdf,svg,jpg}
+  Saved: k119ub_differential_dmr_overlap_summary.tsv
+
+Creating Figure 14c: K119ub at coordinated genes...
+  Annotating K119ub Control peaks to genes...
+>> preparing features information...		 2026-10-08 21:39:44 
+>> identifying nearest features...		 2026-10-08 21:39:45 
+>> calculating distance from peak to TSS...	 2026-10-08 21:39:45 
+>> assigning genomic annotation...		 2026-10-08 21:39:45 
+>> adding gene annotation...			 2026-10-08 21:39:52 
+>> assigning chromosome lengths			 2026-10-08 21:39:52 
+>> done...					 2026-10-08 21:39:52 
+  Annotating K119ub Mutant peaks to genes...
+>> preparing features information...		 2026-10-08 21:39:52 
+>> identifying nearest features...		 2026-10-08 21:39:52 
+>> calculating distance from peak to TSS...	 2026-10-08 21:39:52 
+>> assigning genomic annotation...		 2026-10-08 21:39:52 
+>> adding gene annotation...			 2026-10-08 21:39:53 
+>> assigning chromosome lengths			 2026-10-08 21:39:53 
+>> done...					 2026-10-08 21:39:53 
+  K119ub Control peaks mapped to 7778 unique genes
+  K119ub Mutant peaks mapped to 8073 unique genes
+  Wilcoxon K119ub Mut peaks at coordinated vs other: p = 1.32e-17
+  Saved: 14c_k119ub_coordinated_genes/{pdf,svg,jpg}
+  Saved: k119ub_coordinated_genes.tsv
+
+Creating Figure 14d: mC change vs net K119ub change scatter...
+  1724 significant DMR genes with non-zero net K119ub change
+  Spearman rho = 0.268, p = 8.32e-30
+`geom_smooth()` using formula = 'y ~ x'
+`geom_smooth()` using formula = 'y ~ x'
+`geom_smooth()` using formula = 'y ~ x'
+  Saved: 14d_mc_vs_k119ub_scatter/{pdf,svg,jpg}
+  Saved: k119ub_gene_level_annotation.tsv
+
+Creating Figure 14e: Integration heatmap...
+  Contingency table:
+         
+          K119ub Gained K119ub Lost
+  mC Down           640         816
+  mC Up             179          89
+  Fisher's exact test: OR = 0.39, p = 6.87e-12
+  Saved: 14e_k119ub_integration_heatmap/{pdf,svg,jpg}
+
+================================================================================
+SECTION 14 SUMMARY
+================================================================================
+Total K119ub Control peaks: 20592
+Total K119ub Mutant peaks: 20399
+Derived differential peaks:
+  Gained (mut-only): 6172
+  Lost (ctrl-only):  6103
+  Shared:            14227
+
+Genes with K119ub Control peaks: 7778
+Genes with K119ub Mutant peaks: 8073
+Significant DMR genes with non-zero net K119ub: 1724
+Coordinated genes (mC↑/hmC↓) with K119ub data: 943
+
+Condition overlap (14a): Fisher OR = 0.93, p = 4.27e-01
+Differential overlap (14b): Fisher OR = 1.92, p = 1.07e-07
+mC vs K119ub correlation (14d): Spearman rho = 0.268, p = 8.32e-30
+K119ub Mut at coordinated vs other (14c): Wilcoxon p = 1.32e-17
+Integration (14e): Fisher OR = 0.39, p = 6.87e-12
+
+Condition-specific K119ub overlap at DMRs:
+  Hypermethylated: 60.3% ctrl, 65.3% mut
+  Hypomethylated:  43.9% ctrl, 44.4% mut
+
+Differential K119ub overlap at DMRs:
+  Hypermethylated: 36.5% gained, 23.9% lost
+  Hypomethylated:  17.1% gained, 21.5% lost
+There were 26 warnings (use warnings() to see them)
+
+Section 14 complete.
+
+section_14_h2ak119ub_correlation OK
+
+========================================
 Running section_20_coordinated_rnaseq...
 ========================================
 
 ================================================================================
 BIOMODAL DUET evoC DIFFERENTIAL METHYLATION VISUALIZATION
 ================================================================================
-Date: 2026-10-08 21:11:52 
+Date: 2026-10-08 21:39:55 
 Base directory: /Users/zakiralibhai/early-modality 
 Output directory: /Users/zakiralibhai/early-modality/plots/visualizations 
 
@@ -912,7 +1289,7 @@ Running section_85_qc_pca_sex...
 ================================================================================
 BIOMODAL DUET evoC DIFFERENTIAL METHYLATION VISUALIZATION
 ================================================================================
-Date: 2026-10-08 21:12:02 
+Date: 2026-10-08 21:40:04 
 Base directory: /Users/zakiralibhai/early-modality 
 Output directory: /Users/zakiralibhai/early-modality/plots/visualizations 
 
@@ -975,7 +1352,7 @@ Running section_85b_bioqc_pca...
 ================================================================================
 BIOMODAL DUET evoC DIFFERENTIAL METHYLATION VISUALIZATION
 ================================================================================
-Date: 2026-10-08 21:12:11 
+Date: 2026-10-08 21:40:13 
 Base directory: /Users/zakiralibhai/early-modality 
 Output directory: /Users/zakiralibhai/early-modality/plots/visualizations 
 
@@ -1032,6 +1409,6 @@ Section 85b complete.
 section_85b_bioqc_pca OK
 
 ========================================
-All sections completed successfully.
+Failed sections: section_11_mecp2_correlation
 Logs in: logs/
 Plots in: plots/visualizations/

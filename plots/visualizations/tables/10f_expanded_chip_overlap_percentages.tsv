@@ -1,0 +1,31 @@
+direction	Mark	Percentage
+All Significant	CTCF	62.5984251968504
+All Significant	H3K27ac	59.744094488189
+All Significant	H3K27me3	24.1732283464567
+All Significant	H3K4me1	88.9370078740157
+All Significant	H3K4me3	66.1614173228347
+All Significant	Bivalent	6.8503937007874
+All Significant	H2AK119ub	52.6968503937008
+All Significant	ATAC	90.8661417322835
+All Significant	H3K36me2	13.8385826771654
+All Significant	H3K36me3	8.9763779527559
+Hypermethylated	CTCF	63.0885122410546
+Hypermethylated	H3K27ac	74.0112994350282
+Hypermethylated	H3K27me3	22.2222222222222
+Hypermethylated	H3K4me1	91.5254237288136
+Hypermethylated	H3K4me3	66.6666666666667
+Hypermethylated	Bivalent	9.22787193973635
+Hypermethylated	H2AK119ub	69.8681732580038
+Hypermethylated	ATAC	89.8305084745763
+Hypermethylated	H3K36me2	26.7419962335217
+Hypermethylated	H3K36me3	12.241054613936
+Hypomethylated	CTCF	62.5412178500769
+Hypomethylated	H3K27ac	58.0786986150802
+Hypomethylated	H3K27me3	24.4009672455485
+Hypomethylated	H3K4me1	88.6348648054518
+Hypomethylated	H3K4me3	66.1024400967246
+Hypomethylated	Bivalent	6.57287315893603
+Hypomethylated	H2AK119ub	50.6924598812926
+Hypomethylated	ATAC	90.9870301165091
+Hypomethylated	H3K36me2	12.3323807430204
+Hypomethylated	H3K36me3	8.59529566937788
