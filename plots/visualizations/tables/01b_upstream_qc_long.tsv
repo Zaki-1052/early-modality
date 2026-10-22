@@ -1,0 +1,697 @@
+sample_id	id	value	name	threshold	condition	sex	short_name	passes
+evoC-Bap1-P12-ctrl-F-1	asm_low_cpg_coverage_al1_al2_count	53334	Sites with low CpG coverage at both alleles	NA	Control	Female	ctrl-F-1	NA
+evoC-Bap1-P12-ctrl-F-1	asm_low_cpg_coverage_al1_count	4936	Sites with low CpG coverage at allele 1	NA	Control	Female	ctrl-F-1	NA
+evoC-Bap1-P12-ctrl-F-1	asm_low_cpg_coverage_al2_count	104699	Sites with low CpG coverage at allele 2	NA	Control	Female	ctrl-F-1	NA
+evoC-Bap1-P12-ctrl-F-1	asm_low_meth_diff_hmc_count	62569	hmC sites with low methylation difference	NA	Control	Female	ctrl-F-1	NA
+evoC-Bap1-P12-ctrl-F-1	asm_low_meth_diff_mc_count	42538	mC sites with low methylation difference	NA	Control	Female	ctrl-F-1	NA
+evoC-Bap1-P12-ctrl-F-1	asm_low_meth_diff_modc_count	42338	modC sites with low methylation difference	NA	Control	Female	ctrl-F-1	NA
+evoC-Bap1-P12-ctrl-F-1	asm_no_cpg_coverage_al1_count	79	Sites with no CpG coverage at allele 1	NA	Control	Female	ctrl-F-1	NA
+evoC-Bap1-P12-ctrl-F-1	asm_no_cpg_coverage_al2_count	5104	Sites with no CpG coverage at allele 2	NA	Control	Female	ctrl-F-1	NA
+evoC-Bap1-P12-ctrl-F-1	asm_no_cpg_reads_count	56959	Sites with no CpG coverage at both alleles	NA	Control	Female	ctrl-F-1	NA
+evoC-Bap1-P12-ctrl-F-1	asm_no_reads_count	1137	Sites with no reads	NA	Control	Female	ctrl-F-1	NA
+evoC-Bap1-P12-ctrl-F-1	asm_pass_hmc_count	182	hmC sites passing filters	NA	Control	Female	ctrl-F-1	NA
+evoC-Bap1-P12-ctrl-F-1	asm_pass_mc_count	20213	mC sites passing filters	NA	Control	Female	ctrl-F-1	NA
+evoC-Bap1-P12-ctrl-F-1	asm_pass_modc_count	20413	modC sites passing filters	NA	Control	Female	ctrl-F-1	NA
+evoC-Bap1-P12-ctrl-F-1	bamlet_duplicate_reads_genome	220077361	Genome-mapped read duplicates	NA	Control	Female	ctrl-F-1	NA
+evoC-Bap1-P12-ctrl-F-1	bamlet_inc_duplicates_reads_genome	628500626	Genome-mapped reads (including duplicates)	NA	Control	Female	ctrl-F-1	NA
+evoC-Bap1-P12-ctrl-F-1	bamlet_mapped_bases_cigar_genome	55893565028	Genome deduplicated bases	NA	Control	Female	ctrl-F-1	NA
+evoC-Bap1-P12-ctrl-F-1	bamlet_mapped_reads_genome	408423265	Genome deduplicated reads	NA	Control	Female	ctrl-F-1	NA
+evoC-Bap1-P12-ctrl-F-1	bamlet_mean_mapped_length_genome	136.852059659236	Genome mean mapped bases per read	NA	Control	Female	ctrl-F-1	NA
+evoC-Bap1-P12-ctrl-F-1	bamlet_mean_phred_genome	34.9223291330795	Genome reads mean quality	NA	Control	Female	ctrl-F-1	NA
+evoC-Bap1-P12-ctrl-F-1	bamlet_prop_duplicated_reads_genome	0.350162516783237	Genome-mapped duplication rate	NA	Control	Female	ctrl-F-1	NA
+evoC-Bap1-P12-ctrl-F-1	cpg_cov_to_gw_cov_incl_ns	0.435788	CpG to genome-wide coverage ratio (including Ns)	NA	Control	Female	ctrl-F-1	NA
+evoC-Bap1-P12-ctrl-F-1	dqs_lambda_hmc_specificity	0.991824	Methylated lambda control hmC specificity	NA	Control	Female	ctrl-F-1	NA
+evoC-Bap1-P12-ctrl-F-1	dqs_lambda_mc_sensitivity	0.977412	Methylated lambda control mC sensitivity	0.93	Control	Female	ctrl-F-1	TRUE
+evoC-Bap1-P12-ctrl-F-1	dqs_lambda_modc_sensitivity	0.985612	Methylated lambda modC sensitivity	0.95	Control	Female	ctrl-F-1	TRUE
+evoC-Bap1-P12-ctrl-F-1	dqs_lambda_other_perc	0.0421891894623026	Non-C calls at CpG sites on fully methylated lambda control	NA	Control	Female	ctrl-F-1	NA
+evoC-Bap1-P12-ctrl-F-1	dqs_puc19_hmc_specificity	0.999635	Non-methylated pUC19 hmC specificity	NA	Control	Female	ctrl-F-1	NA
+evoC-Bap1-P12-ctrl-F-1	dqs_puc19_mc_specificity	0.999583	Non-methylated pUC19 mC specificity	NA	Control	Female	ctrl-F-1	NA
+evoC-Bap1-P12-ctrl-F-1	dqs_puc19_modc_specificity	0.999219	Non-methylated pUC19 control modC specificity	0.99	Control	Female	ctrl-F-1	TRUE
+evoC-Bap1-P12-ctrl-F-1	dqs_puc19_other_perc	0.130052541226656	Non-C calls at CpG sites on fully unmethylated pUC19 control	NA	Control	Female	ctrl-F-1	NA
+evoC-Bap1-P12-ctrl-F-1	dqs_ss_sq2hmc_percent_hmc_at_hmc	0.982858173944424	Percent hmC called as hmC on 80bp SQ2hmC mixed C/hmC short control	0.95	Control	Female	ctrl-F-1	TRUE
+evoC-Bap1-P12-ctrl-F-1	fraction_of_pipeline_input_bamlet_mapped_bases_cigar_genome	0.488409	Percent of input bases aligned to genome primary assembly	NA	Control	Female	ctrl-F-1	NA
+evoC-Bap1-P12-ctrl-F-1	fraction_of_pipeline_input_prelude_general_stats_rr_total_bases_retained	0.898125	Percentage of input bases that resolve	NA	Control	Female	ctrl-F-1	NA
+evoC-Bap1-P12-ctrl-F-1	fraction_of_pipeline_input_prelude_naive_resolve_attempted_resolve_bases	0.931453	Percentage of input bases remaining after trimming and quality filtering	NA	Control	Female	ctrl-F-1	NA
+evoC-Bap1-P12-ctrl-F-1	fraction_of_pipeline_input_prelude_naive_resolve_attempted_resolve_reads	0.992511	Percentage of input reads remaining after trimming and quality filtering	NA	Control	Female	ctrl-F-1	NA
+evoC-Bap1-P12-ctrl-F-1	gen_acc_long_ctrl_a_accuracy	0.999890385141797	Genetic accuracy lambda control A	NA	Control	Female	ctrl-F-1	NA
+evoC-Bap1-P12-ctrl-F-1	gen_acc_long_ctrl_a_qscore	39.6013057360454	Genetic accuracy lambda control Q-score A	NA	Control	Female	ctrl-F-1	NA
+evoC-Bap1-P12-ctrl-F-1	gen_acc_long_ctrl_c_accuracy	0.999598636314245	Genetic accuracy lambda control C	NA	Control	Female	ctrl-F-1	NA
+evoC-Bap1-P12-ctrl-F-1	gen_acc_long_ctrl_c_qscore	33.9646192380127	Genetic accuracy lambda control Q-score C	NA	Control	Female	ctrl-F-1	NA
+evoC-Bap1-P12-ctrl-F-1	gen_acc_long_ctrl_g_accuracy	0.999831427793958	Genetic accuracy lambda control G	NA	Control	Female	ctrl-F-1	NA
+evoC-Bap1-P12-ctrl-F-1	gen_acc_long_ctrl_g_qscore	37.7321402969744	Genetic accuracy lambda control Q-score G	NA	Control	Female	ctrl-F-1	NA
+evoC-Bap1-P12-ctrl-F-1	gen_acc_long_ctrl_overall_accuracy	0.99973606004257	Genetic accuracy lambda control	0.999	Control	Female	ctrl-F-1	TRUE
+evoC-Bap1-P12-ctrl-F-1	gen_acc_long_ctrl_overall_qscore	35.7849485768501	Genetic accuracy lambda control Q-score	NA	Control	Female	ctrl-F-1	NA
+evoC-Bap1-P12-ctrl-F-1	gen_acc_long_ctrl_t_accuracy	0.999613267635086	Genetic accuracy lambda control T	NA	Control	Female	ctrl-F-1	NA
+evoC-Bap1-P12-ctrl-F-1	gen_acc_long_ctrl_t_qscore	34.1258948110702	Genetic accuracy lambda control Q-score T	NA	Control	Female	ctrl-F-1	NA
+evoC-Bap1-P12-ctrl-F-1	modality_summary_cg_MT_c	99.9303713527851	Mitochondrial genome rate of C at CpG	NA	Control	Female	ctrl-F-1	NA
+evoC-Bap1-P12-ctrl-F-1	modality_summary_cg_autosomes_c	20.5383163272673	Autosomal chromosomes rate of C at CpG	NA	Control	Female	ctrl-F-1	NA
+evoC-Bap1-P12-ctrl-F-1	modality_summary_cg_autosomes_hmc	4.64612657090932	Autosomal chromosomes rate of hmC at CpG	NA	Control	Female	ctrl-F-1	NA
+evoC-Bap1-P12-ctrl-F-1	modality_summary_cg_autosomes_mc	74.6041852111803	Autosomal chromosomes rate of mC at CpG	NA	Control	Female	ctrl-F-1	NA
+evoC-Bap1-P12-ctrl-F-1	modality_summary_cg_autosomes_modc	79.461684	Autosomal chromosomes rate of modC at CpG	NA	Control	Female	ctrl-F-1	NA
+evoC-Bap1-P12-ctrl-F-1	modality_summary_chg_MT_c	99.9747372675829	Mitochondrial genome rate of C at CHG	NA	Control	Female	ctrl-F-1	NA
+evoC-Bap1-P12-ctrl-F-1	modality_summary_chg_autosomes_c	99.8958132629394	Autosomal chromosomes rate of C at CHG	NA	Control	Female	ctrl-F-1	NA
+evoC-Bap1-P12-ctrl-F-1	modality_summary_chg_autosomes_modc	0.101768932332982	Autosomal chromosomes rate of modC at CHG	NA	Control	Female	ctrl-F-1	NA
+evoC-Bap1-P12-ctrl-F-1	modality_summary_chh_MT_c	99.9657789488049	Mitochondrial genome rate of C at CHH	NA	Control	Female	ctrl-F-1	NA
+evoC-Bap1-P12-ctrl-F-1	modality_summary_chh_autosomes_c	99.8843860542171	Autosomal chromosomes rate of C at CHH	NA	Control	Female	ctrl-F-1	NA
+evoC-Bap1-P12-ctrl-F-1	modality_summary_chh_autosomes_modc	0.113557937461656	Autosomal chromosomes rate of modC at CHH	NA	Control	Female	ctrl-F-1	NA
+evoC-Bap1-P12-ctrl-F-1	prelude_biopython_resolve_attempted_resolve_reads	84528499	Reads to rescue via pairwise alignment	NA	Control	Female	ctrl-F-1	NA
+evoC-Bap1-P12-ctrl-F-1	prelude_biopython_resolve_attempted_resolve_reads_percentage	0.112374094459661	Percentage of reads to rescue via pairwise alignment	NA	Control	Female	ctrl-F-1	NA
+evoC-Bap1-P12-ctrl-F-1	prelude_biopython_resolve_resolved_reads	72958215	Reads rescued via pairwise alignment	NA	Control	Female	ctrl-F-1	NA
+evoC-Bap1-P12-ctrl-F-1	prelude_biopython_resolve_resolved_reads_percentage	0.863119727229511	Percentage of reads rescued via pairwise alignment	NA	Control	Female	ctrl-F-1	NA
+evoC-Bap1-P12-ctrl-F-1	prelude_general_stats_create_resolved_read_discarded	11570284	Total discarded reads in resolution	NA	Control	Female	ctrl-F-1	NA
+evoC-Bap1-P12-ctrl-F-1	prelude_general_stats_create_resolved_read_discarded_percentage	0.0153817967019751	Percentage of trimmed reads that are discarded	NA	Control	Female	ctrl-F-1	NA
+evoC-Bap1-P12-ctrl-F-1	prelude_general_stats_r1_total_bases_processed	114440185020	R1 processed bases	NA	Control	Female	ctrl-F-1	NA
+evoC-Bap1-P12-ctrl-F-1	prelude_general_stats_r2_total_bases_processed	114440185020	R2 processed bases	NA	Control	Female	ctrl-F-1	NA
+evoC-Bap1-P12-ctrl-F-1	prelude_general_stats_reads_remaining_before_compute_mm_tag_percentage	0.984618203298025	Percentage of trimmed reads that resolve	NA	Control	Female	ctrl-F-1	NA
+evoC-Bap1-P12-ctrl-F-1	prelude_general_stats_rr_total_bases_retained_percentage	0.964219547607673	Percentage of trimmed bases that resolve	NA	Control	Female	ctrl-F-1	NA
+evoC-Bap1-P12-ctrl-F-1	prelude_general_stats_total_reads_processed	757882020	Total input read pairs	NA	Control	Female	ctrl-F-1	NA
+evoC-Bap1-P12-ctrl-F-1	prelude_general_stats_total_reads_retained	740635991	Total resolved reads	NA	Control	Female	ctrl-F-1	NA
+evoC-Bap1-P12-ctrl-F-1	prelude_general_stats_total_reads_retained_percentage	0.977244441027906	Percentage of input reads that resolve	NA	Control	Female	ctrl-F-1	NA
+evoC-Bap1-P12-ctrl-F-1	prelude_hp_trim_r1_adapters_found	224810310	R1 hairpins trimmed	NA	Control	Female	ctrl-F-1	NA
+evoC-Bap1-P12-ctrl-F-1	prelude_hp_trim_r2_adapters_found	248255541	R2 hairpins trimmed	NA	Control	Female	ctrl-F-1	NA
+evoC-Bap1-P12-ctrl-F-1	prelude_naive_resolve_attempted_resolve_bases	106595616796	Bases after trimming and quality filtering	NA	Control	Female	ctrl-F-1	NA
+evoC-Bap1-P12-ctrl-F-1	prelude_naive_resolve_attempted_resolve_reads	752206275	Reads after trimming and quality filtering	NA	Control	Female	ctrl-F-1	NA
+evoC-Bap1-P12-ctrl-F-1	prelude_naive_resolve_resolved_reads	667677776	Reads that resolve naively	NA	Control	Female	ctrl-F-1	NA
+evoC-Bap1-P12-ctrl-F-1	prelude_naive_resolve_resolved_reads_percentage	0.887625905540339	Percentage of reads that resolve naively	NA	Control	Female	ctrl-F-1	NA
+evoC-Bap1-P12-ctrl-F-1	prelude_polyg_trim_r1_adapters_found	173448	R1 poly-G tails trimmed	NA	Control	Female	ctrl-F-1	NA
+evoC-Bap1-P12-ctrl-F-1	prelude_polyg_trim_r2_adapters_found	5837065	R2 poly-G tails trimmed	NA	Control	Female	ctrl-F-1	NA
+evoC-Bap1-P12-ctrl-F-1	prelude_trimming_reads_discarded	5675745	Reads discarded during trimming	NA	Control	Female	ctrl-F-1	NA
+evoC-Bap1-P12-ctrl-F-1	qlmap_mean_cov_excl_ns	20.3304066908562	Mean coverage excluding Ns	NA	Control	Female	ctrl-F-1	NA
+evoC-Bap1-P12-ctrl-F-1	qlmap_mean_cov_incl_ns	20.4634308776594	Mean coverage including Ns	NA	Control	Female	ctrl-F-1	NA
+evoC-Bap1-P12-ctrl-F-1	qlmap_perc_cov_0000	10.7	Genome percentage no coverage	NA	Control	Female	ctrl-F-1	NA
+evoC-Bap1-P12-ctrl-F-1	qlmap_perc_cov_0001	89.3	Genome percentage 1x	NA	Control	Female	ctrl-F-1	NA
+evoC-Bap1-P12-ctrl-F-1	qlmap_perc_cov_0002	88.75	Genome percentage 2x	NA	Control	Female	ctrl-F-1	NA
+evoC-Bap1-P12-ctrl-F-1	qlmap_perc_cov_0005	86.35	Genome percentage 5x	NA	Control	Female	ctrl-F-1	NA
+evoC-Bap1-P12-ctrl-F-1	qlmap_perc_cov_0010	79.1	Genome percentage 10x	NA	Control	Female	ctrl-F-1	NA
+evoC-Bap1-P12-ctrl-F-1	qlmap_perc_cov_0025	41.08	Genome percentage 25x	NA	Control	Female	ctrl-F-1	NA
+evoC-Bap1-P12-ctrl-F-1	qlmap_perc_cov_0030	25.24	Genome percentage 30x	NA	Control	Female	ctrl-F-1	NA
+evoC-Bap1-P12-ctrl-F-1	tss_coverage_bias_ratio	0.882102	TSS to non-TSS coverage ratio	NA	Control	Female	ctrl-F-1	NA
+evoC-Bap1-P12-ctrl-F-2	asm_low_cpg_coverage_al1_al2_count	40884	Sites with low CpG coverage at both alleles	NA	Control	Female	ctrl-F-2	NA
+evoC-Bap1-P12-ctrl-F-2	asm_low_cpg_coverage_al1_count	9420	Sites with low CpG coverage at allele 1	NA	Control	Female	ctrl-F-2	NA
+evoC-Bap1-P12-ctrl-F-2	asm_low_cpg_coverage_al2_count	63607	Sites with low CpG coverage at allele 2	NA	Control	Female	ctrl-F-2	NA
+evoC-Bap1-P12-ctrl-F-2	asm_low_meth_diff_hmc_count	68935	hmC sites with low methylation difference	NA	Control	Female	ctrl-F-2	NA
+evoC-Bap1-P12-ctrl-F-2	asm_low_meth_diff_mc_count	47513	mC sites with low methylation difference	NA	Control	Female	ctrl-F-2	NA
+evoC-Bap1-P12-ctrl-F-2	asm_low_meth_diff_modc_count	47165	modC sites with low methylation difference	NA	Control	Female	ctrl-F-2	NA
+evoC-Bap1-P12-ctrl-F-2	asm_no_cpg_coverage_al1_count	167	Sites with no CpG coverage at allele 1	NA	Control	Female	ctrl-F-2	NA
+evoC-Bap1-P12-ctrl-F-2	asm_no_cpg_coverage_al2_count	4661	Sites with no CpG coverage at allele 2	NA	Control	Female	ctrl-F-2	NA
+evoC-Bap1-P12-ctrl-F-2	asm_no_cpg_reads_count	44269	Sites with no CpG coverage at both alleles	NA	Control	Female	ctrl-F-2	NA
+evoC-Bap1-P12-ctrl-F-2	asm_no_reads_count	1192	Sites with no reads	NA	Control	Female	ctrl-F-2	NA
+evoC-Bap1-P12-ctrl-F-2	asm_pass_hmc_count	194	hmC sites passing filters	NA	Control	Female	ctrl-F-2	NA
+evoC-Bap1-P12-ctrl-F-2	asm_pass_mc_count	21616	mC sites passing filters	NA	Control	Female	ctrl-F-2	NA
+evoC-Bap1-P12-ctrl-F-2	asm_pass_modc_count	21964	modC sites passing filters	NA	Control	Female	ctrl-F-2	NA
+evoC-Bap1-P12-ctrl-F-2	bamlet_duplicate_reads_genome	298106843	Genome-mapped read duplicates	NA	Control	Female	ctrl-F-2	NA
+evoC-Bap1-P12-ctrl-F-2	bamlet_inc_duplicates_reads_genome	788281272	Genome-mapped reads (including duplicates)	NA	Control	Female	ctrl-F-2	NA
+evoC-Bap1-P12-ctrl-F-2	bamlet_mapped_bases_cigar_genome	66761938344	Genome deduplicated bases	NA	Control	Female	ctrl-F-2	NA
+evoC-Bap1-P12-ctrl-F-2	bamlet_mapped_reads_genome	490174429	Genome deduplicated reads	NA	Control	Female	ctrl-F-2	NA
+evoC-Bap1-P12-ctrl-F-2	bamlet_mean_mapped_length_genome	136.200369489286	Genome mean mapped bases per read	NA	Control	Female	ctrl-F-2	NA
+evoC-Bap1-P12-ctrl-F-2	bamlet_mean_phred_genome	34.9423817315612	Genome reads mean quality	NA	Control	Female	ctrl-F-2	NA
+evoC-Bap1-P12-ctrl-F-2	bamlet_prop_duplicated_reads_genome	0.378173189683492	Genome-mapped duplication rate	NA	Control	Female	ctrl-F-2	NA
+evoC-Bap1-P12-ctrl-F-2	cpg_cov_to_gw_cov_incl_ns	0.434909	CpG to genome-wide coverage ratio (including Ns)	NA	Control	Female	ctrl-F-2	NA
+evoC-Bap1-P12-ctrl-F-2	dqs_lambda_hmc_specificity	0.992126	Methylated lambda control hmC specificity	NA	Control	Female	ctrl-F-2	NA
+evoC-Bap1-P12-ctrl-F-2	dqs_lambda_mc_sensitivity	0.977929	Methylated lambda control mC sensitivity	0.93	Control	Female	ctrl-F-2	TRUE
+evoC-Bap1-P12-ctrl-F-2	dqs_lambda_modc_sensitivity	0.985826	Methylated lambda modC sensitivity	0.95	Control	Female	ctrl-F-2	TRUE
+evoC-Bap1-P12-ctrl-F-2	dqs_lambda_other_perc	0.0426018577452967	Non-C calls at CpG sites on fully methylated lambda control	NA	Control	Female	ctrl-F-2	NA
+evoC-Bap1-P12-ctrl-F-2	dqs_puc19_hmc_specificity	0.999947	Non-methylated pUC19 hmC specificity	NA	Control	Female	ctrl-F-2	NA
+evoC-Bap1-P12-ctrl-F-2	dqs_puc19_mc_specificity	0.999733	Non-methylated pUC19 mC specificity	NA	Control	Female	ctrl-F-2	NA
+evoC-Bap1-P12-ctrl-F-2	dqs_puc19_modc_specificity	0.999679	Non-methylated pUC19 control modC specificity	0.99	Control	Female	ctrl-F-2	TRUE
+evoC-Bap1-P12-ctrl-F-2	dqs_puc19_other_perc	0.0801153661272232	Non-C calls at CpG sites on fully unmethylated pUC19 control	NA	Control	Female	ctrl-F-2	NA
+evoC-Bap1-P12-ctrl-F-2	dqs_ss_sq2hmc_percent_hmc_at_hmc	0.982336473654348	Percent hmC called as hmC on 80bp SQ2hmC mixed C/hmC short control	0.95	Control	Female	ctrl-F-2	TRUE
+evoC-Bap1-P12-ctrl-F-2	fraction_of_pipeline_input_bamlet_mapped_bases_cigar_genome	0.463994	Percent of input bases aligned to genome primary assembly	NA	Control	Female	ctrl-F-2	NA
+evoC-Bap1-P12-ctrl-F-2	fraction_of_pipeline_input_prelude_general_stats_rr_total_bases_retained	0.894199	Percentage of input bases that resolve	NA	Control	Female	ctrl-F-2	NA
+evoC-Bap1-P12-ctrl-F-2	fraction_of_pipeline_input_prelude_naive_resolve_attempted_resolve_bases	0.927473	Percentage of input bases remaining after trimming and quality filtering	NA	Control	Female	ctrl-F-2	NA
+evoC-Bap1-P12-ctrl-F-2	fraction_of_pipeline_input_prelude_naive_resolve_attempted_resolve_reads	0.992488	Percentage of input reads remaining after trimming and quality filtering	NA	Control	Female	ctrl-F-2	NA
+evoC-Bap1-P12-ctrl-F-2	gen_acc_long_ctrl_a_accuracy	0.999871622832727	Genetic accuracy lambda control A	NA	Control	Female	ctrl-F-2	NA
+evoC-Bap1-P12-ctrl-F-2	gen_acc_long_ctrl_a_qscore	38.9151221154069	Genetic accuracy lambda control Q-score A	NA	Control	Female	ctrl-F-2	NA
+evoC-Bap1-P12-ctrl-F-2	gen_acc_long_ctrl_c_accuracy	0.99959803930237	Genetic accuracy lambda control C	NA	Control	Female	ctrl-F-2	NA
+evoC-Bap1-P12-ctrl-F-2	gen_acc_long_ctrl_c_qscore	33.9581640869912	Genetic accuracy lambda control Q-score C	NA	Control	Female	ctrl-F-2	NA
+evoC-Bap1-P12-ctrl-F-2	gen_acc_long_ctrl_g_accuracy	0.99983178525174	Genetic accuracy lambda control G	NA	Control	Female	ctrl-F-2	NA
+evoC-Bap1-P12-ctrl-F-2	gen_acc_long_ctrl_g_qscore	37.7413593001847	Genetic accuracy lambda control Q-score G	NA	Control	Female	ctrl-F-2	NA
+evoC-Bap1-P12-ctrl-F-2	gen_acc_long_ctrl_overall_accuracy	0.999737649071602	Genetic accuracy lambda control	0.999	Control	Female	ctrl-F-2	TRUE
+evoC-Bap1-P12-ctrl-F-2	gen_acc_long_ctrl_overall_qscore	35.8111739459656	Genetic accuracy lambda control Q-score	NA	Control	Female	ctrl-F-2	NA
+evoC-Bap1-P12-ctrl-F-2	gen_acc_long_ctrl_t_accuracy	0.99963827507854	Genetic accuracy lambda control T	NA	Control	Female	ctrl-F-2	NA
+evoC-Bap1-P12-ctrl-F-2	gen_acc_long_ctrl_t_qscore	34.416215689826	Genetic accuracy lambda control Q-score T	NA	Control	Female	ctrl-F-2	NA
+evoC-Bap1-P12-ctrl-F-2	modality_summary_cg_MT_c	99.8927445836015	Mitochondrial genome rate of C at CpG	NA	Control	Female	ctrl-F-2	NA
+evoC-Bap1-P12-ctrl-F-2	modality_summary_cg_autosomes_c	20.5287750599531	Autosomal chromosomes rate of C at CpG	NA	Control	Female	ctrl-F-2	NA
+evoC-Bap1-P12-ctrl-F-2	modality_summary_cg_autosomes_hmc	4.64592289758375	Autosomal chromosomes rate of hmC at CpG	NA	Control	Female	ctrl-F-2	NA
+evoC-Bap1-P12-ctrl-F-2	modality_summary_cg_autosomes_mc	74.6284562875861	Autosomal chromosomes rate of mC at CpG	NA	Control	Female	ctrl-F-2	NA
+evoC-Bap1-P12-ctrl-F-2	modality_summary_cg_autosomes_modc	79.471225	Autosomal chromosomes rate of modC at CpG	NA	Control	Female	ctrl-F-2	NA
+evoC-Bap1-P12-ctrl-F-2	modality_summary_chg_MT_c	99.9698139786434	Mitochondrial genome rate of C at CHG	NA	Control	Female	ctrl-F-2	NA
+evoC-Bap1-P12-ctrl-F-2	modality_summary_chg_autosomes_c	99.8960125949013	Autosomal chromosomes rate of C at CHG	NA	Control	Female	ctrl-F-2	NA
+evoC-Bap1-P12-ctrl-F-2	modality_summary_chg_autosomes_modc	0.101615389523395	Autosomal chromosomes rate of modC at CHG	NA	Control	Female	ctrl-F-2	NA
+evoC-Bap1-P12-ctrl-F-2	modality_summary_chh_MT_c	99.9705367329625	Mitochondrial genome rate of C at CHH	NA	Control	Female	ctrl-F-2	NA
+evoC-Bap1-P12-ctrl-F-2	modality_summary_chh_autosomes_c	99.8843185821579	Autosomal chromosomes rate of C at CHH	NA	Control	Female	ctrl-F-2	NA
+evoC-Bap1-P12-ctrl-F-2	modality_summary_chh_autosomes_modc	0.113671578572408	Autosomal chromosomes rate of modC at CHH	NA	Control	Female	ctrl-F-2	NA
+evoC-Bap1-P12-ctrl-F-2	prelude_biopython_resolve_attempted_resolve_reads	107228512	Reads to rescue via pairwise alignment	NA	Control	Female	ctrl-F-2	NA
+evoC-Bap1-P12-ctrl-F-2	prelude_biopython_resolve_attempted_resolve_reads_percentage	0.113382346210423	Percentage of reads to rescue via pairwise alignment	NA	Control	Female	ctrl-F-2	NA
+evoC-Bap1-P12-ctrl-F-2	prelude_biopython_resolve_resolved_reads	92871683	Reads rescued via pairwise alignment	NA	Control	Female	ctrl-F-2	NA
+evoC-Bap1-P12-ctrl-F-2	prelude_biopython_resolve_resolved_reads_percentage	0.866109967095319	Percentage of reads rescued via pairwise alignment	NA	Control	Female	ctrl-F-2	NA
+evoC-Bap1-P12-ctrl-F-2	prelude_general_stats_create_resolved_read_discarded	14356829	Total discarded reads in resolution	NA	Control	Female	ctrl-F-2	NA
+evoC-Bap1-P12-ctrl-F-2	prelude_general_stats_create_resolved_read_discarded_percentage	0.0151807660649235	Percentage of trimmed reads that are discarded	NA	Control	Female	ctrl-F-2	NA
+evoC-Bap1-P12-ctrl-F-2	prelude_general_stats_r1_total_bases_processed	143885375431	R1 processed bases	NA	Control	Female	ctrl-F-2	NA
+evoC-Bap1-P12-ctrl-F-2	prelude_general_stats_r2_total_bases_processed	143885375431	R2 processed bases	NA	Control	Female	ctrl-F-2	NA
+evoC-Bap1-P12-ctrl-F-2	prelude_general_stats_reads_remaining_before_compute_mm_tag_percentage	0.984819233935076	Percentage of trimmed reads that resolve	NA	Control	Female	ctrl-F-2	NA
+evoC-Bap1-P12-ctrl-F-2	prelude_general_stats_rr_total_bases_retained_percentage	0.96412469228672	Percentage of trimmed bases that resolve	NA	Control	Female	ctrl-F-2	NA
+evoC-Bap1-P12-ctrl-F-2	prelude_general_stats_total_reads_processed	952883281	Total input read pairs	NA	Control	Female	ctrl-F-2	NA
+evoC-Bap1-P12-ctrl-F-2	prelude_general_stats_total_reads_retained	931368106	Total resolved reads	NA	Control	Female	ctrl-F-2	NA
+evoC-Bap1-P12-ctrl-F-2	prelude_general_stats_total_reads_retained_percentage	0.977420975444736	Percentage of input reads that resolve	NA	Control	Female	ctrl-F-2	NA
+evoC-Bap1-P12-ctrl-F-2	prelude_hp_trim_r1_adapters_found	293404066	R1 hairpins trimmed	NA	Control	Female	ctrl-F-2	NA
+evoC-Bap1-P12-ctrl-F-2	prelude_hp_trim_r2_adapters_found	320783357	R2 hairpins trimmed	NA	Control	Female	ctrl-F-2	NA
+evoC-Bap1-P12-ctrl-F-2	prelude_naive_resolve_attempted_resolve_bases	133449771672	Bases after trimming and quality filtering	NA	Control	Female	ctrl-F-2	NA
+evoC-Bap1-P12-ctrl-F-2	prelude_naive_resolve_attempted_resolve_reads	945724935	Reads after trimming and quality filtering	NA	Control	Female	ctrl-F-2	NA
+evoC-Bap1-P12-ctrl-F-2	prelude_naive_resolve_resolved_reads	838496423	Reads that resolve naively	NA	Control	Female	ctrl-F-2	NA
+evoC-Bap1-P12-ctrl-F-2	prelude_naive_resolve_resolved_reads_percentage	0.886617653789577	Percentage of reads that resolve naively	NA	Control	Female	ctrl-F-2	NA
+evoC-Bap1-P12-ctrl-F-2	prelude_polyg_trim_r1_adapters_found	211974	R1 poly-G tails trimmed	NA	Control	Female	ctrl-F-2	NA
+evoC-Bap1-P12-ctrl-F-2	prelude_polyg_trim_r2_adapters_found	7348557	R2 poly-G tails trimmed	NA	Control	Female	ctrl-F-2	NA
+evoC-Bap1-P12-ctrl-F-2	prelude_trimming_reads_discarded	7158346	Reads discarded during trimming	NA	Control	Female	ctrl-F-2	NA
+evoC-Bap1-P12-ctrl-F-2	qlmap_mean_cov_excl_ns	24.2851829842085	Mean coverage excluding Ns	NA	Control	Female	ctrl-F-2	NA
+evoC-Bap1-P12-ctrl-F-2	qlmap_mean_cov_incl_ns	24.4423707789951	Mean coverage including Ns	NA	Control	Female	ctrl-F-2	NA
+evoC-Bap1-P12-ctrl-F-2	qlmap_perc_cov_0000	10.57	Genome percentage no coverage	NA	Control	Female	ctrl-F-2	NA
+evoC-Bap1-P12-ctrl-F-2	qlmap_perc_cov_0001	89.43	Genome percentage 1x	NA	Control	Female	ctrl-F-2	NA
+evoC-Bap1-P12-ctrl-F-2	qlmap_perc_cov_0002	89.03	Genome percentage 2x	NA	Control	Female	ctrl-F-2	NA
+evoC-Bap1-P12-ctrl-F-2	qlmap_perc_cov_0005	87.38	Genome percentage 5x	NA	Control	Female	ctrl-F-2	NA
+evoC-Bap1-P12-ctrl-F-2	qlmap_perc_cov_0010	82.26	Genome percentage 10x	NA	Control	Female	ctrl-F-2	NA
+evoC-Bap1-P12-ctrl-F-2	qlmap_perc_cov_0025	53.53	Genome percentage 25x	NA	Control	Female	ctrl-F-2	NA
+evoC-Bap1-P12-ctrl-F-2	qlmap_perc_cov_0030	40.72	Genome percentage 30x	NA	Control	Female	ctrl-F-2	NA
+evoC-Bap1-P12-ctrl-F-2	tss_coverage_bias_ratio	0.879851	TSS to non-TSS coverage ratio	NA	Control	Female	ctrl-F-2	NA
+evoC-Bap1-P12-ctrl-M-1	asm_low_cpg_coverage_al1_al2_count	36547	Sites with low CpG coverage at both alleles	NA	Control	Male	ctrl-M-1	NA
+evoC-Bap1-P12-ctrl-M-1	asm_low_cpg_coverage_al1_count	7832	Sites with low CpG coverage at allele 1	NA	Control	Male	ctrl-M-1	NA
+evoC-Bap1-P12-ctrl-M-1	asm_low_cpg_coverage_al2_count	81106	Sites with low CpG coverage at allele 2	NA	Control	Male	ctrl-M-1	NA
+evoC-Bap1-P12-ctrl-M-1	asm_low_meth_diff_hmc_count	132370	hmC sites with low methylation difference	NA	Control	Male	ctrl-M-1	NA
+evoC-Bap1-P12-ctrl-M-1	asm_low_meth_diff_mc_count	93483	mC sites with low methylation difference	NA	Control	Male	ctrl-M-1	NA
+evoC-Bap1-P12-ctrl-M-1	asm_low_meth_diff_modc_count	93069	modC sites with low methylation difference	NA	Control	Male	ctrl-M-1	NA
+evoC-Bap1-P12-ctrl-M-1	asm_no_cpg_coverage_al1_count	139	Sites with no CpG coverage at allele 1	NA	Control	Male	ctrl-M-1	NA
+evoC-Bap1-P12-ctrl-M-1	asm_no_cpg_coverage_al2_count	6435	Sites with no CpG coverage at allele 2	NA	Control	Male	ctrl-M-1	NA
+evoC-Bap1-P12-ctrl-M-1	asm_no_cpg_reads_count	61529	Sites with no CpG coverage at both alleles	NA	Control	Male	ctrl-M-1	NA
+evoC-Bap1-P12-ctrl-M-1	asm_no_reads_count	1229	Sites with no reads	NA	Control	Male	ctrl-M-1	NA
+evoC-Bap1-P12-ctrl-M-1	asm_pass_hmc_count	385	hmC sites passing filters	NA	Control	Male	ctrl-M-1	NA
+evoC-Bap1-P12-ctrl-M-1	asm_pass_mc_count	39272	mC sites passing filters	NA	Control	Male	ctrl-M-1	NA
+evoC-Bap1-P12-ctrl-M-1	asm_pass_modc_count	39686	modC sites passing filters	NA	Control	Male	ctrl-M-1	NA
+evoC-Bap1-P12-ctrl-M-1	bamlet_duplicate_reads_genome	463309906	Genome-mapped read duplicates	NA	Control	Male	ctrl-M-1	NA
+evoC-Bap1-P12-ctrl-M-1	bamlet_inc_duplicates_reads_genome	1173311212	Genome-mapped reads (including duplicates)	NA	Control	Male	ctrl-M-1	NA
+evoC-Bap1-P12-ctrl-M-1	bamlet_mapped_bases_cigar_genome	96382166532	Genome deduplicated bases	NA	Control	Male	ctrl-M-1	NA
+evoC-Bap1-P12-ctrl-M-1	bamlet_mapped_reads_genome	710001306	Genome deduplicated reads	NA	Control	Male	ctrl-M-1	NA
+evoC-Bap1-P12-ctrl-M-1	bamlet_mean_mapped_length_genome	135.749280624563	Genome mean mapped bases per read	NA	Control	Male	ctrl-M-1	NA
+evoC-Bap1-P12-ctrl-M-1	bamlet_mean_phred_genome	34.9409579032745	Genome reads mean quality	NA	Control	Male	ctrl-M-1	NA
+evoC-Bap1-P12-ctrl-M-1	bamlet_prop_duplicated_reads_genome	0.394873841877171	Genome-mapped duplication rate	NA	Control	Male	ctrl-M-1	NA
+evoC-Bap1-P12-ctrl-M-1	cpg_cov_to_gw_cov_incl_ns	0.443989	CpG to genome-wide coverage ratio (including Ns)	NA	Control	Male	ctrl-M-1	NA
+evoC-Bap1-P12-ctrl-M-1	dqs_lambda_hmc_specificity	0.993199	Methylated lambda control hmC specificity	NA	Control	Male	ctrl-M-1	NA
+evoC-Bap1-P12-ctrl-M-1	dqs_lambda_mc_sensitivity	0.978957	Methylated lambda control mC sensitivity	0.93	Control	Male	ctrl-M-1	TRUE
+evoC-Bap1-P12-ctrl-M-1	dqs_lambda_modc_sensitivity	0.98578	Methylated lambda modC sensitivity	0.95	Control	Male	ctrl-M-1	TRUE
+evoC-Bap1-P12-ctrl-M-1	dqs_lambda_other_perc	0.0410209433306993	Non-C calls at CpG sites on fully methylated lambda control	NA	Control	Male	ctrl-M-1	NA
+evoC-Bap1-P12-ctrl-M-1	dqs_puc19_hmc_specificity	0.999742	Non-methylated pUC19 hmC specificity	NA	Control	Male	ctrl-M-1	NA
+evoC-Bap1-P12-ctrl-M-1	dqs_puc19_mc_specificity	0.999639	Non-methylated pUC19 mC specificity	NA	Control	Male	ctrl-M-1	NA
+evoC-Bap1-P12-ctrl-M-1	dqs_puc19_modc_specificity	0.999381	Non-methylated pUC19 control modC specificity	0.99	Control	Male	ctrl-M-1	TRUE
+evoC-Bap1-P12-ctrl-M-1	dqs_puc19_other_perc	0.14416640922665	Non-C calls at CpG sites on fully unmethylated pUC19 control	NA	Control	Male	ctrl-M-1	NA
+evoC-Bap1-P12-ctrl-M-1	dqs_ss_sq2hmc_percent_hmc_at_hmc	0.982197444349554	Percent hmC called as hmC on 80bp SQ2hmC mixed C/hmC short control	0.95	Control	Male	ctrl-M-1	TRUE
+evoC-Bap1-P12-ctrl-M-1	fraction_of_pipeline_input_bamlet_mapped_bases_cigar_genome	0.447309	Percent of input bases aligned to genome primary assembly	NA	Control	Male	ctrl-M-1	NA
+evoC-Bap1-P12-ctrl-M-1	fraction_of_pipeline_input_prelude_general_stats_rr_total_bases_retained	0.888457	Percentage of input bases that resolve	NA	Control	Male	ctrl-M-1	NA
+evoC-Bap1-P12-ctrl-M-1	fraction_of_pipeline_input_prelude_naive_resolve_attempted_resolve_bases	0.926003	Percentage of input bases remaining after trimming and quality filtering	NA	Control	Male	ctrl-M-1	NA
+evoC-Bap1-P12-ctrl-M-1	fraction_of_pipeline_input_prelude_naive_resolve_attempted_resolve_reads	0.993057	Percentage of input reads remaining after trimming and quality filtering	NA	Control	Male	ctrl-M-1	NA
+evoC-Bap1-P12-ctrl-M-1	gen_acc_long_ctrl_a_accuracy	0.999875218443076	Genetic accuracy lambda control A	NA	Control	Male	ctrl-M-1	NA
+evoC-Bap1-P12-ctrl-M-1	gen_acc_long_ctrl_a_qscore	39.0384959989361	Genetic accuracy lambda control Q-score A	NA	Control	Male	ctrl-M-1	NA
+evoC-Bap1-P12-ctrl-M-1	gen_acc_long_ctrl_c_accuracy	0.999561760682168	Genetic accuracy lambda control C	NA	Control	Male	ctrl-M-1	NA
+evoC-Bap1-P12-ctrl-M-1	gen_acc_long_ctrl_c_qscore	33.5828866111675	Genetic accuracy lambda control Q-score C	NA	Control	Male	ctrl-M-1	NA
+evoC-Bap1-P12-ctrl-M-1	gen_acc_long_ctrl_g_accuracy	0.999837148808891	Genetic accuracy lambda control G	NA	Control	Male	ctrl-M-1	NA
+evoC-Bap1-P12-ctrl-M-1	gen_acc_long_ctrl_g_qscore	37.882090606174	Genetic accuracy lambda control Q-score G	NA	Control	Male	ctrl-M-1	NA
+evoC-Bap1-P12-ctrl-M-1	gen_acc_long_ctrl_overall_accuracy	0.999706818700028	Genetic accuracy lambda control	0.999	Control	Male	ctrl-M-1	TRUE
+evoC-Bap1-P12-ctrl-M-1	gen_acc_long_ctrl_overall_qscore	35.3286373382013	Genetic accuracy lambda control Q-score	NA	Control	Male	ctrl-M-1	NA
+evoC-Bap1-P12-ctrl-M-1	gen_acc_long_ctrl_t_accuracy	0.999543911822153	Genetic accuracy lambda control T	NA	Control	Male	ctrl-M-1	NA
+evoC-Bap1-P12-ctrl-M-1	gen_acc_long_ctrl_t_qscore	33.4095118485714	Genetic accuracy lambda control Q-score T	NA	Control	Male	ctrl-M-1	NA
+evoC-Bap1-P12-ctrl-M-1	modality_summary_cg_MT_c	99.8444659999331	Mitochondrial genome rate of C at CpG	NA	Control	Male	ctrl-M-1	NA
+evoC-Bap1-P12-ctrl-M-1	modality_summary_cg_autosomes_c	20.6785284204391	Autosomal chromosomes rate of C at CpG	NA	Control	Male	ctrl-M-1	NA
+evoC-Bap1-P12-ctrl-M-1	modality_summary_cg_autosomes_hmc	4.66990591606985	Autosomal chromosomes rate of hmC at CpG	NA	Control	Male	ctrl-M-1	NA
+evoC-Bap1-P12-ctrl-M-1	modality_summary_cg_autosomes_mc	74.4497747733648	Autosomal chromosomes rate of mC at CpG	NA	Control	Male	ctrl-M-1	NA
+evoC-Bap1-P12-ctrl-M-1	modality_summary_cg_autosomes_modc	79.321472	Autosomal chromosomes rate of modC at CpG	NA	Control	Male	ctrl-M-1	NA
+evoC-Bap1-P12-ctrl-M-1	modality_summary_chg_MT_c	99.9580045813184	Mitochondrial genome rate of C at CHG	NA	Control	Male	ctrl-M-1	NA
+evoC-Bap1-P12-ctrl-M-1	modality_summary_chg_autosomes_c	99.8894450081142	Autosomal chromosomes rate of C at CHG	NA	Control	Male	ctrl-M-1	NA
+evoC-Bap1-P12-ctrl-M-1	modality_summary_chg_autosomes_modc	0.108113799329949	Autosomal chromosomes rate of modC at CHG	NA	Control	Male	ctrl-M-1	NA
+evoC-Bap1-P12-ctrl-M-1	modality_summary_chh_MT_c	99.9492459088805	Mitochondrial genome rate of C at CHH	NA	Control	Male	ctrl-M-1	NA
+evoC-Bap1-P12-ctrl-M-1	modality_summary_chh_autosomes_c	99.8779067990037	Autosomal chromosomes rate of C at CHH	NA	Control	Male	ctrl-M-1	NA
+evoC-Bap1-P12-ctrl-M-1	modality_summary_chh_autosomes_modc	0.11999541380727	Autosomal chromosomes rate of modC at CHH	NA	Control	Male	ctrl-M-1	NA
+evoC-Bap1-P12-ctrl-M-1	prelude_biopython_resolve_attempted_resolve_reads	172380128	Reads to rescue via pairwise alignment	NA	Control	Male	ctrl-M-1	NA
+evoC-Bap1-P12-ctrl-M-1	prelude_biopython_resolve_attempted_resolve_reads_percentage	0.121646703456315	Percentage of reads to rescue via pairwise alignment	NA	Control	Male	ctrl-M-1	NA
+evoC-Bap1-P12-ctrl-M-1	prelude_biopython_resolve_resolved_reads	148416913	Reads rescued via pairwise alignment	NA	Control	Male	ctrl-M-1	NA
+evoC-Bap1-P12-ctrl-M-1	prelude_biopython_resolve_resolved_reads_percentage	0.8609862095009	Percentage of reads rescued via pairwise alignment	NA	Control	Male	ctrl-M-1	NA
+evoC-Bap1-P12-ctrl-M-1	prelude_general_stats_create_resolved_read_discarded	23963215	Total discarded reads in resolution	NA	Control	Male	ctrl-M-1	NA
+evoC-Bap1-P12-ctrl-M-1	prelude_general_stats_create_resolved_read_discarded_percentage	0.0169105693491823	Percentage of trimmed reads that are discarded	NA	Control	Male	ctrl-M-1	NA
+evoC-Bap1-P12-ctrl-M-1	prelude_general_stats_r1_total_bases_processed	215471294465	R1 processed bases	NA	Control	Male	ctrl-M-1	NA
+evoC-Bap1-P12-ctrl-M-1	prelude_general_stats_r2_total_bases_processed	215471294465	R2 processed bases	NA	Control	Male	ctrl-M-1	NA
+evoC-Bap1-P12-ctrl-M-1	prelude_general_stats_reads_remaining_before_compute_mm_tag_percentage	0.983089430650818	Percentage of trimmed reads that resolve	NA	Control	Male	ctrl-M-1	NA
+evoC-Bap1-P12-ctrl-M-1	prelude_general_stats_rr_total_bases_retained_percentage	0.959453611781367	Percentage of trimmed bases that resolve	NA	Control	Male	ctrl-M-1	NA
+evoC-Bap1-P12-ctrl-M-1	prelude_general_stats_total_reads_processed	1426962215	Total input read pairs	NA	Control	Male	ctrl-M-1	NA
+evoC-Bap1-P12-ctrl-M-1	prelude_general_stats_total_reads_retained	1393092267	Total resolved reads	NA	Control	Male	ctrl-M-1	NA
+evoC-Bap1-P12-ctrl-M-1	prelude_general_stats_total_reads_retained_percentage	0.97626429933185	Percentage of input reads that resolve	NA	Control	Male	ctrl-M-1	NA
+evoC-Bap1-P12-ctrl-M-1	prelude_hp_trim_r1_adapters_found	447259061	R1 hairpins trimmed	NA	Control	Male	ctrl-M-1	NA
+evoC-Bap1-P12-ctrl-M-1	prelude_hp_trim_r2_adapters_found	486854902	R2 hairpins trimmed	NA	Control	Male	ctrl-M-1	NA
+evoC-Bap1-P12-ctrl-M-1	prelude_naive_resolve_attempted_resolve_bases	199527024636	Bases after trimming and quality filtering	NA	Control	Male	ctrl-M-1	NA
+evoC-Bap1-P12-ctrl-M-1	prelude_naive_resolve_attempted_resolve_reads	1417055482	Reads after trimming and quality filtering	NA	Control	Male	ctrl-M-1	NA
+evoC-Bap1-P12-ctrl-M-1	prelude_naive_resolve_resolved_reads	1244675354	Reads that resolve naively	NA	Control	Male	ctrl-M-1	NA
+evoC-Bap1-P12-ctrl-M-1	prelude_naive_resolve_resolved_reads_percentage	0.878353296543685	Percentage of reads that resolve naively	NA	Control	Male	ctrl-M-1	NA
+evoC-Bap1-P12-ctrl-M-1	prelude_polyg_trim_r1_adapters_found	334473	R1 poly-G tails trimmed	NA	Control	Male	ctrl-M-1	NA
+evoC-Bap1-P12-ctrl-M-1	prelude_polyg_trim_r2_adapters_found	10206467	R2 poly-G tails trimmed	NA	Control	Male	ctrl-M-1	NA
+evoC-Bap1-P12-ctrl-M-1	prelude_trimming_reads_discarded	9906733	Reads discarded during trimming	NA	Control	Male	ctrl-M-1	NA
+evoC-Bap1-P12-ctrl-M-1	qlmap_mean_cov_excl_ns	35.0569643249021	Mean coverage excluding Ns	NA	Control	Male	ctrl-M-1	NA
+evoC-Bap1-P12-ctrl-M-1	qlmap_mean_cov_incl_ns	35.2869587061762	Mean coverage including Ns	NA	Control	Male	ctrl-M-1	NA
+evoC-Bap1-P12-ctrl-M-1	qlmap_perc_cov_0000	9.84	Genome percentage no coverage	NA	Control	Male	ctrl-M-1	NA
+evoC-Bap1-P12-ctrl-M-1	qlmap_perc_cov_0001	90.16	Genome percentage 1x	NA	Control	Male	ctrl-M-1	NA
+evoC-Bap1-P12-ctrl-M-1	qlmap_perc_cov_0002	89.83	Genome percentage 2x	NA	Control	Male	ctrl-M-1	NA
+evoC-Bap1-P12-ctrl-M-1	qlmap_perc_cov_0005	88.91	Genome percentage 5x	NA	Control	Male	ctrl-M-1	NA
+evoC-Bap1-P12-ctrl-M-1	qlmap_perc_cov_0010	86.51	Genome percentage 10x	NA	Control	Male	ctrl-M-1	NA
+evoC-Bap1-P12-ctrl-M-1	qlmap_perc_cov_0025	70.8	Genome percentage 25x	NA	Control	Male	ctrl-M-1	NA
+evoC-Bap1-P12-ctrl-M-1	qlmap_perc_cov_0030	63.16	Genome percentage 30x	NA	Control	Male	ctrl-M-1	NA
+evoC-Bap1-P12-ctrl-M-1	tss_coverage_bias_ratio	0.832131	TSS to non-TSS coverage ratio	NA	Control	Male	ctrl-M-1	NA
+evoC-Bap1-P12-ctrl-M-2	asm_low_cpg_coverage_al1_al2_count	47768	Sites with low CpG coverage at both alleles	NA	Control	Male	ctrl-M-2	NA
+evoC-Bap1-P12-ctrl-M-2	asm_low_cpg_coverage_al1_count	4105	Sites with low CpG coverage at allele 1	NA	Control	Male	ctrl-M-2	NA
+evoC-Bap1-P12-ctrl-M-2	asm_low_cpg_coverage_al2_count	106188	Sites with low CpG coverage at allele 2	NA	Control	Male	ctrl-M-2	NA
+evoC-Bap1-P12-ctrl-M-2	asm_low_meth_diff_hmc_count	44046	hmC sites with low methylation difference	NA	Control	Male	ctrl-M-2	NA
+evoC-Bap1-P12-ctrl-M-2	asm_low_meth_diff_mc_count	29548	mC sites with low methylation difference	NA	Control	Male	ctrl-M-2	NA
+evoC-Bap1-P12-ctrl-M-2	asm_low_meth_diff_modc_count	29437	modC sites with low methylation difference	NA	Control	Male	ctrl-M-2	NA
+evoC-Bap1-P12-ctrl-M-2	asm_no_cpg_coverage_al1_count	96	Sites with no CpG coverage at allele 1	NA	Control	Male	ctrl-M-2	NA
+evoC-Bap1-P12-ctrl-M-2	asm_no_cpg_coverage_al2_count	5396	Sites with no CpG coverage at allele 2	NA	Control	Male	ctrl-M-2	NA
+evoC-Bap1-P12-ctrl-M-2	asm_no_cpg_reads_count	51381	Sites with no CpG coverage at both alleles	NA	Control	Male	ctrl-M-2	NA
+evoC-Bap1-P12-ctrl-M-2	asm_no_reads_count	1083	Sites with no reads	NA	Control	Male	ctrl-M-2	NA
+evoC-Bap1-P12-ctrl-M-2	asm_pass_hmc_count	123	hmC sites passing filters	NA	Control	Male	ctrl-M-2	NA
+evoC-Bap1-P12-ctrl-M-2	asm_pass_mc_count	14621	mC sites passing filters	NA	Control	Male	ctrl-M-2	NA
+evoC-Bap1-P12-ctrl-M-2	asm_pass_modc_count	14732	modC sites passing filters	NA	Control	Male	ctrl-M-2	NA
+evoC-Bap1-P12-ctrl-M-2	bamlet_duplicate_reads_genome	208220686	Genome-mapped read duplicates	NA	Control	Male	ctrl-M-2	NA
+evoC-Bap1-P12-ctrl-M-2	bamlet_inc_duplicates_reads_genome	609623901	Genome-mapped reads (including duplicates)	NA	Control	Male	ctrl-M-2	NA
+evoC-Bap1-P12-ctrl-M-2	bamlet_mapped_bases_cigar_genome	54705762430	Genome deduplicated bases	NA	Control	Male	ctrl-M-2	NA
+evoC-Bap1-P12-ctrl-M-2	bamlet_mapped_reads_genome	401403215	Genome deduplicated reads	NA	Control	Male	ctrl-M-2	NA
+evoC-Bap1-P12-ctrl-M-2	bamlet_mean_mapped_length_genome	136.286308593717	Genome mean mapped bases per read	NA	Control	Male	ctrl-M-2	NA
+evoC-Bap1-P12-ctrl-M-2	bamlet_mean_phred_genome	34.9297008636353	Genome reads mean quality	NA	Control	Male	ctrl-M-2	NA
+evoC-Bap1-P12-ctrl-M-2	bamlet_prop_duplicated_reads_genome	0.341555975181491	Genome-mapped duplication rate	NA	Control	Male	ctrl-M-2	NA
+evoC-Bap1-P12-ctrl-M-2	cpg_cov_to_gw_cov_incl_ns	0.438389	CpG to genome-wide coverage ratio (including Ns)	NA	Control	Male	ctrl-M-2	NA
+evoC-Bap1-P12-ctrl-M-2	dqs_lambda_hmc_specificity	0.993199	Methylated lambda control hmC specificity	NA	Control	Male	ctrl-M-2	NA
+evoC-Bap1-P12-ctrl-M-2	dqs_lambda_mc_sensitivity	0.978486	Methylated lambda control mC sensitivity	0.93	Control	Male	ctrl-M-2	TRUE
+evoC-Bap1-P12-ctrl-M-2	dqs_lambda_modc_sensitivity	0.985312	Methylated lambda modC sensitivity	0.95	Control	Male	ctrl-M-2	TRUE
+evoC-Bap1-P12-ctrl-M-2	dqs_lambda_other_perc	0.0374976880648406	Non-C calls at CpG sites on fully methylated lambda control	NA	Control	Male	ctrl-M-2	NA
+evoC-Bap1-P12-ctrl-M-2	dqs_puc19_hmc_specificity	0.99928	Non-methylated pUC19 hmC specificity	NA	Control	Male	ctrl-M-2	NA
+evoC-Bap1-P12-ctrl-M-2	dqs_puc19_mc_specificity	0.999846	Non-methylated pUC19 mC specificity	NA	Control	Male	ctrl-M-2	NA
+evoC-Bap1-P12-ctrl-M-2	dqs_puc19_modc_specificity	0.999126	Non-methylated pUC19 control modC specificity	0.99	Control	Male	ctrl-M-2	TRUE
+evoC-Bap1-P12-ctrl-M-2	dqs_puc19_other_perc	0.0719128826792685	Non-C calls at CpG sites on fully unmethylated pUC19 control	NA	Control	Male	ctrl-M-2	NA
+evoC-Bap1-P12-ctrl-M-2	dqs_ss_sq2hmc_percent_hmc_at_hmc	0.981671007554225	Percent hmC called as hmC on 80bp SQ2hmC mixed C/hmC short control	0.95	Control	Male	ctrl-M-2	TRUE
+evoC-Bap1-P12-ctrl-M-2	fraction_of_pipeline_input_bamlet_mapped_bases_cigar_genome	0.493124	Percent of input bases aligned to genome primary assembly	NA	Control	Male	ctrl-M-2	NA
+evoC-Bap1-P12-ctrl-M-2	fraction_of_pipeline_input_prelude_general_stats_rr_total_bases_retained	0.895239	Percentage of input bases that resolve	NA	Control	Male	ctrl-M-2	NA
+evoC-Bap1-P12-ctrl-M-2	fraction_of_pipeline_input_prelude_naive_resolve_attempted_resolve_bases	0.935696	Percentage of input bases remaining after trimming and quality filtering	NA	Control	Male	ctrl-M-2	NA
+evoC-Bap1-P12-ctrl-M-2	fraction_of_pipeline_input_prelude_naive_resolve_attempted_resolve_reads	0.99415	Percentage of input reads remaining after trimming and quality filtering	NA	Control	Male	ctrl-M-2	NA
+evoC-Bap1-P12-ctrl-M-2	gen_acc_long_ctrl_a_accuracy	0.999876213442007	Genetic accuracy lambda control A	NA	Control	Male	ctrl-M-2	NA
+evoC-Bap1-P12-ctrl-M-2	gen_acc_long_ctrl_a_qscore	39.0732651287849	Genetic accuracy lambda control Q-score A	NA	Control	Male	ctrl-M-2	NA
+evoC-Bap1-P12-ctrl-M-2	gen_acc_long_ctrl_c_accuracy	0.999540642881873	Genetic accuracy lambda control C	NA	Control	Male	ctrl-M-2	NA
+evoC-Bap1-P12-ctrl-M-2	gen_acc_long_ctrl_c_qscore	33.3784954947628	Genetic accuracy lambda control Q-score C	NA	Control	Male	ctrl-M-2	NA
+evoC-Bap1-P12-ctrl-M-2	gen_acc_long_ctrl_g_accuracy	0.999829209372231	Genetic accuracy lambda control G	NA	Control	Male	ctrl-M-2	NA
+evoC-Bap1-P12-ctrl-M-2	gen_acc_long_ctrl_g_qscore	37.6753596514423	Genetic accuracy lambda control Q-score G	NA	Control	Male	ctrl-M-2	NA
+evoC-Bap1-P12-ctrl-M-2	gen_acc_long_ctrl_overall_accuracy	0.999699002617717	Genetic accuracy lambda control	0.999	Control	Male	ctrl-M-2	TRUE
+evoC-Bap1-P12-ctrl-M-2	gen_acc_long_ctrl_overall_qscore	35.2143728136681	Genetic accuracy lambda control Q-score	NA	Control	Male	ctrl-M-2	NA
+evoC-Bap1-P12-ctrl-M-2	gen_acc_long_ctrl_t_accuracy	0.999538986662553	Genetic accuracy lambda control T	NA	Control	Male	ctrl-M-2	NA
+evoC-Bap1-P12-ctrl-M-2	gen_acc_long_ctrl_t_qscore	33.36286509977	Genetic accuracy lambda control Q-score T	NA	Control	Male	ctrl-M-2	NA
+evoC-Bap1-P12-ctrl-M-2	modality_summary_cg_MT_c	99.9203517796399	Mitochondrial genome rate of C at CpG	NA	Control	Male	ctrl-M-2	NA
+evoC-Bap1-P12-ctrl-M-2	modality_summary_cg_autosomes_c	20.3216446256911	Autosomal chromosomes rate of C at CpG	NA	Control	Male	ctrl-M-2	NA
+evoC-Bap1-P12-ctrl-M-2	modality_summary_cg_autosomes_hmc	4.63321485387469	Autosomal chromosomes rate of hmC at CpG	NA	Control	Male	ctrl-M-2	NA
+evoC-Bap1-P12-ctrl-M-2	modality_summary_cg_autosomes_mc	74.824572586468	Autosomal chromosomes rate of mC at CpG	NA	Control	Male	ctrl-M-2	NA
+evoC-Bap1-P12-ctrl-M-2	modality_summary_cg_autosomes_modc	79.678355	Autosomal chromosomes rate of modC at CpG	NA	Control	Male	ctrl-M-2	NA
+evoC-Bap1-P12-ctrl-M-2	modality_summary_chg_MT_c	99.9481898022367	Mitochondrial genome rate of C at CHG	NA	Control	Male	ctrl-M-2	NA
+evoC-Bap1-P12-ctrl-M-2	modality_summary_chg_autosomes_c	99.8753589396078	Autosomal chromosomes rate of C at CHG	NA	Control	Male	ctrl-M-2	NA
+evoC-Bap1-P12-ctrl-M-2	modality_summary_chg_autosomes_modc	0.122211172839353	Autosomal chromosomes rate of modC at CHG	NA	Control	Male	ctrl-M-2	NA
+evoC-Bap1-P12-ctrl-M-2	modality_summary_chh_MT_c	99.9497997240035	Mitochondrial genome rate of C at CHH	NA	Control	Male	ctrl-M-2	NA
+evoC-Bap1-P12-ctrl-M-2	modality_summary_chh_autosomes_c	99.8643512972522	Autosomal chromosomes rate of C at CHH	NA	Control	Male	ctrl-M-2	NA
+evoC-Bap1-P12-ctrl-M-2	modality_summary_chh_autosomes_modc	0.13359711881426	Autosomal chromosomes rate of modC at CHH	NA	Control	Male	ctrl-M-2	NA
+evoC-Bap1-P12-ctrl-M-2	prelude_biopython_resolve_attempted_resolve_reads	97516841	Reads to rescue via pairwise alignment	NA	Control	Male	ctrl-M-2	NA
+evoC-Bap1-P12-ctrl-M-2	prelude_biopython_resolve_attempted_resolve_reads_percentage	0.133514313978521	Percentage of reads to rescue via pairwise alignment	NA	Control	Male	ctrl-M-2	NA
+evoC-Bap1-P12-ctrl-M-2	prelude_biopython_resolve_resolved_reads	85587761	Reads rescued via pairwise alignment	NA	Control	Male	ctrl-M-2	NA
+evoC-Bap1-P12-ctrl-M-2	prelude_biopython_resolve_resolved_reads_percentage	0.877671591104966	Percentage of reads rescued via pairwise alignment	NA	Control	Male	ctrl-M-2	NA
+evoC-Bap1-P12-ctrl-M-2	prelude_general_stats_create_resolved_read_discarded	11929080	Total discarded reads in resolution	NA	Control	Male	ctrl-M-2	NA
+evoC-Bap1-P12-ctrl-M-2	prelude_general_stats_create_resolved_read_discarded_percentage	0.0163325935937045	Percentage of trimmed reads that are discarded	NA	Control	Male	ctrl-M-2	NA
+evoC-Bap1-P12-ctrl-M-2	prelude_general_stats_r1_total_bases_processed	110937064748	R1 processed bases	NA	Control	Male	ctrl-M-2	NA
+evoC-Bap1-P12-ctrl-M-2	prelude_general_stats_r2_total_bases_processed	110937064748	R2 processed bases	NA	Control	Male	ctrl-M-2	NA
+evoC-Bap1-P12-ctrl-M-2	prelude_general_stats_reads_remaining_before_compute_mm_tag_percentage	0.983667406406296	Percentage of trimmed reads that resolve	NA	Control	Male	ctrl-M-2	NA
+evoC-Bap1-P12-ctrl-M-2	prelude_general_stats_rr_total_bases_retained_percentage	0.956763325544588	Percentage of trimmed bases that resolve	NA	Control	Male	ctrl-M-2	NA
+evoC-Bap1-P12-ctrl-M-2	prelude_general_stats_total_reads_processed	734682548	Total input read pairs	NA	Control	Male	ctrl-M-2	NA
+evoC-Bap1-P12-ctrl-M-2	prelude_general_stats_total_reads_retained	718455836	Total resolved reads	NA	Control	Male	ctrl-M-2	NA
+evoC-Bap1-P12-ctrl-M-2	prelude_general_stats_total_reads_retained_percentage	0.977913301405929	Percentage of input reads that resolve	NA	Control	Male	ctrl-M-2	NA
+evoC-Bap1-P12-ctrl-M-2	prelude_hp_trim_r1_adapters_found	203061246	R1 hairpins trimmed	NA	Control	Male	ctrl-M-2	NA
+evoC-Bap1-P12-ctrl-M-2	prelude_hp_trim_r2_adapters_found	227584223	R2 hairpins trimmed	NA	Control	Male	ctrl-M-2	NA
+evoC-Bap1-P12-ctrl-M-2	prelude_naive_resolve_attempted_resolve_bases	103803349391	Bases after trimming and quality filtering	NA	Control	Male	ctrl-M-2	NA
+evoC-Bap1-P12-ctrl-M-2	prelude_naive_resolve_attempted_resolve_reads	730384916	Reads after trimming and quality filtering	NA	Control	Male	ctrl-M-2	NA
+evoC-Bap1-P12-ctrl-M-2	prelude_naive_resolve_resolved_reads	632868075	Reads that resolve naively	NA	Control	Male	ctrl-M-2	NA
+evoC-Bap1-P12-ctrl-M-2	prelude_naive_resolve_resolved_reads_percentage	0.866485686021479	Percentage of reads that resolve naively	NA	Control	Male	ctrl-M-2	NA
+evoC-Bap1-P12-ctrl-M-2	prelude_polyg_trim_r1_adapters_found	168493	R1 poly-G tails trimmed	NA	Control	Male	ctrl-M-2	NA
+evoC-Bap1-P12-ctrl-M-2	prelude_polyg_trim_r2_adapters_found	4467196	R2 poly-G tails trimmed	NA	Control	Male	ctrl-M-2	NA
+evoC-Bap1-P12-ctrl-M-2	prelude_trimming_reads_discarded	4297632	Reads discarded during trimming	NA	Control	Male	ctrl-M-2	NA
+evoC-Bap1-P12-ctrl-M-2	qlmap_mean_cov_excl_ns	19.8946000622437	Mean coverage excluding Ns	NA	Control	Male	ctrl-M-2	NA
+evoC-Bap1-P12-ctrl-M-2	qlmap_mean_cov_incl_ns	20.0283798158295	Mean coverage including Ns	NA	Control	Male	ctrl-M-2	NA
+evoC-Bap1-P12-ctrl-M-2	qlmap_perc_cov_0000	10.13	Genome percentage no coverage	NA	Control	Male	ctrl-M-2	NA
+evoC-Bap1-P12-ctrl-M-2	qlmap_perc_cov_0001	89.87	Genome percentage 1x	NA	Control	Male	ctrl-M-2	NA
+evoC-Bap1-P12-ctrl-M-2	qlmap_perc_cov_0002	89.25	Genome percentage 2x	NA	Control	Male	ctrl-M-2	NA
+evoC-Bap1-P12-ctrl-M-2	qlmap_perc_cov_0005	86.62	Genome percentage 5x	NA	Control	Male	ctrl-M-2	NA
+evoC-Bap1-P12-ctrl-M-2	qlmap_perc_cov_0010	78.47	Genome percentage 10x	NA	Control	Male	ctrl-M-2	NA
+evoC-Bap1-P12-ctrl-M-2	qlmap_perc_cov_0025	38.62	Genome percentage 25x	NA	Control	Male	ctrl-M-2	NA
+evoC-Bap1-P12-ctrl-M-2	qlmap_perc_cov_0030	23.99	Genome percentage 30x	NA	Control	Male	ctrl-M-2	NA
+evoC-Bap1-P12-ctrl-M-2	tss_coverage_bias_ratio	0.883364	TSS to non-TSS coverage ratio	NA	Control	Male	ctrl-M-2	NA
+evoC-Bap1-P12-mut-F-1	asm_low_cpg_coverage_al1_al2_count	58295	Sites with low CpG coverage at both alleles	NA	Mutant	Female	mut-F-1	NA
+evoC-Bap1-P12-mut-F-1	asm_low_cpg_coverage_al1_count	13879	Sites with low CpG coverage at allele 1	NA	Mutant	Female	mut-F-1	NA
+evoC-Bap1-P12-mut-F-1	asm_low_cpg_coverage_al2_count	76500	Sites with low CpG coverage at allele 2	NA	Mutant	Female	mut-F-1	NA
+evoC-Bap1-P12-mut-F-1	asm_low_meth_diff_hmc_count	120970	hmC sites with low methylation difference	NA	Mutant	Female	mut-F-1	NA
+evoC-Bap1-P12-mut-F-1	asm_low_meth_diff_mc_count	84725	mC sites with low methylation difference	NA	Mutant	Female	mut-F-1	NA
+evoC-Bap1-P12-mut-F-1	asm_low_meth_diff_modc_count	84207	modC sites with low methylation difference	NA	Mutant	Female	mut-F-1	NA
+evoC-Bap1-P12-mut-F-1	asm_no_cpg_coverage_al1_count	267	Sites with no CpG coverage at allele 1	NA	Mutant	Female	mut-F-1	NA
+evoC-Bap1-P12-mut-F-1	asm_no_cpg_coverage_al2_count	5167	Sites with no CpG coverage at allele 2	NA	Mutant	Female	mut-F-1	NA
+evoC-Bap1-P12-mut-F-1	asm_no_cpg_reads_count	64757	Sites with no CpG coverage at both alleles	NA	Mutant	Female	mut-F-1	NA
+evoC-Bap1-P12-mut-F-1	asm_no_reads_count	1232	Sites with no reads	NA	Mutant	Female	mut-F-1	NA
+evoC-Bap1-P12-mut-F-1	asm_pass_hmc_count	298	hmC sites passing filters	NA	Mutant	Female	mut-F-1	NA
+evoC-Bap1-P12-mut-F-1	asm_pass_mc_count	36543	mC sites passing filters	NA	Mutant	Female	mut-F-1	NA
+evoC-Bap1-P12-mut-F-1	asm_pass_modc_count	37061	modC sites passing filters	NA	Mutant	Female	mut-F-1	NA
+evoC-Bap1-P12-mut-F-1	bamlet_duplicate_reads_genome	279463413	Genome-mapped read duplicates	NA	Mutant	Female	mut-F-1	NA
+evoC-Bap1-P12-mut-F-1	bamlet_inc_duplicates_reads_genome	769758300	Genome-mapped reads (including duplicates)	NA	Mutant	Female	mut-F-1	NA
+evoC-Bap1-P12-mut-F-1	bamlet_mapped_bases_cigar_genome	67394938844	Genome deduplicated bases	NA	Mutant	Female	mut-F-1	NA
+evoC-Bap1-P12-mut-F-1	bamlet_mapped_reads_genome	490294887	Genome deduplicated reads	NA	Mutant	Female	mut-F-1	NA
+evoC-Bap1-P12-mut-F-1	bamlet_mean_mapped_length_genome	137.457967910646	Genome mean mapped bases per read	NA	Mutant	Female	mut-F-1	NA
+evoC-Bap1-P12-mut-F-1	bamlet_mean_phred_genome	34.8894025693346	Genome reads mean quality	NA	Mutant	Female	mut-F-1	NA
+evoC-Bap1-P12-mut-F-1	bamlet_prop_duplicated_reads_genome	0.363053458468717	Genome-mapped duplication rate	NA	Mutant	Female	mut-F-1	NA
+evoC-Bap1-P12-mut-F-1	cpg_cov_to_gw_cov_incl_ns	0.432604	CpG to genome-wide coverage ratio (including Ns)	NA	Mutant	Female	mut-F-1	NA
+evoC-Bap1-P12-mut-F-1	dqs_lambda_hmc_specificity	0.990913	Methylated lambda control hmC specificity	NA	Mutant	Female	mut-F-1	NA
+evoC-Bap1-P12-mut-F-1	dqs_lambda_mc_sensitivity	0.976612	Methylated lambda control mC sensitivity	0.93	Mutant	Female	mut-F-1	TRUE
+evoC-Bap1-P12-mut-F-1	dqs_lambda_modc_sensitivity	0.985722	Methylated lambda modC sensitivity	0.95	Mutant	Female	mut-F-1	TRUE
+evoC-Bap1-P12-mut-F-1	dqs_lambda_other_perc	0.0424143885763913	Non-C calls at CpG sites on fully methylated lambda control	NA	Mutant	Female	mut-F-1	NA
+evoC-Bap1-P12-mut-F-1	dqs_puc19_hmc_specificity	0.999578	Non-methylated pUC19 hmC specificity	NA	Mutant	Female	mut-F-1	NA
+evoC-Bap1-P12-mut-F-1	dqs_puc19_mc_specificity	0.998416	Non-methylated pUC19 mC specificity	NA	Mutant	Female	mut-F-1	NA
+evoC-Bap1-P12-mut-F-1	dqs_puc19_modc_specificity	0.997994	Non-methylated pUC19 control modC specificity	0.99	Mutant	Female	mut-F-1	TRUE
+evoC-Bap1-P12-mut-F-1	dqs_puc19_other_perc	0.126542233470421	Non-C calls at CpG sites on fully unmethylated pUC19 control	NA	Mutant	Female	mut-F-1	NA
+evoC-Bap1-P12-mut-F-1	dqs_ss_sq2hmc_percent_hmc_at_hmc	0.983522890507495	Percent hmC called as hmC on 80bp SQ2hmC mixed C/hmC short control	0.95	Mutant	Female	mut-F-1	TRUE
+evoC-Bap1-P12-mut-F-1	fraction_of_pipeline_input_bamlet_mapped_bases_cigar_genome	0.478736	Percent of input bases aligned to genome primary assembly	NA	Mutant	Female	mut-F-1	NA
+evoC-Bap1-P12-mut-F-1	fraction_of_pipeline_input_prelude_general_stats_rr_total_bases_retained	0.898607	Percentage of input bases that resolve	NA	Mutant	Female	mut-F-1	NA
+evoC-Bap1-P12-mut-F-1	fraction_of_pipeline_input_prelude_naive_resolve_attempted_resolve_bases	0.931317	Percentage of input bases remaining after trimming and quality filtering	NA	Mutant	Female	mut-F-1	NA
+evoC-Bap1-P12-mut-F-1	fraction_of_pipeline_input_prelude_naive_resolve_attempted_resolve_reads	0.992044	Percentage of input reads remaining after trimming and quality filtering	NA	Mutant	Female	mut-F-1	NA
+evoC-Bap1-P12-mut-F-1	gen_acc_long_ctrl_a_accuracy	0.999884220802989	Genetic accuracy lambda control A	NA	Mutant	Female	mut-F-1	NA
+evoC-Bap1-P12-mut-F-1	gen_acc_long_ctrl_a_qscore	39.3636946681707	Genetic accuracy lambda control Q-score A	NA	Mutant	Female	mut-F-1	NA
+evoC-Bap1-P12-mut-F-1	gen_acc_long_ctrl_c_accuracy	0.999629271119812	Genetic accuracy lambda control C	NA	Mutant	Female	mut-F-1	NA
+evoC-Bap1-P12-mut-F-1	gen_acc_long_ctrl_c_qscore	34.3094358063439	Genetic accuracy lambda control Q-score C	NA	Mutant	Female	mut-F-1	NA
+evoC-Bap1-P12-mut-F-1	gen_acc_long_ctrl_g_accuracy	0.999825637261065	Genetic accuracy lambda control G	NA	Mutant	Female	mut-F-1	NA
+evoC-Bap1-P12-mut-F-1	gen_acc_long_ctrl_g_qscore	37.5854631758988	Genetic accuracy lambda control Q-score G	NA	Mutant	Female	mut-F-1	NA
+evoC-Bap1-P12-mut-F-1	gen_acc_long_ctrl_overall_accuracy	0.999739461728873	Genetic accuracy lambda control	0.999	Mutant	Female	mut-F-1	TRUE
+evoC-Bap1-P12-mut-F-1	gen_acc_long_ctrl_overall_qscore	35.8412847306125	Genetic accuracy lambda control Q-score	NA	Mutant	Female	mut-F-1	NA
+evoC-Bap1-P12-mut-F-1	gen_acc_long_ctrl_t_accuracy	0.999610565221311	Genetic accuracy lambda control T	NA	Mutant	Female	mut-F-1	NA
+evoC-Bap1-P12-mut-F-1	gen_acc_long_ctrl_t_qscore	34.0956526617407	Genetic accuracy lambda control Q-score T	NA	Mutant	Female	mut-F-1	NA
+evoC-Bap1-P12-mut-F-1	modality_summary_cg_MT_c	99.909113442948	Mitochondrial genome rate of C at CpG	NA	Mutant	Female	mut-F-1	NA
+evoC-Bap1-P12-mut-F-1	modality_summary_cg_autosomes_c	20.4665499758155	Autosomal chromosomes rate of C at CpG	NA	Mutant	Female	mut-F-1	NA
+evoC-Bap1-P12-mut-F-1	modality_summary_cg_autosomes_hmc	4.63539227988096	Autosomal chromosomes rate of hmC at CpG	NA	Mutant	Female	mut-F-1	NA
+evoC-Bap1-P12-mut-F-1	modality_summary_cg_autosomes_mc	74.6990446162063	Autosomal chromosomes rate of mC at CpG	NA	Mutant	Female	mut-F-1	NA
+evoC-Bap1-P12-mut-F-1	modality_summary_cg_autosomes_modc	79.53345	Autosomal chromosomes rate of modC at CpG	NA	Mutant	Female	mut-F-1	NA
+evoC-Bap1-P12-mut-F-1	modality_summary_chg_MT_c	99.9622802826464	Mitochondrial genome rate of C at CHG	NA	Mutant	Female	mut-F-1	NA
+evoC-Bap1-P12-mut-F-1	modality_summary_chg_autosomes_c	99.8937305389733	Autosomal chromosomes rate of C at CHG	NA	Mutant	Female	mut-F-1	NA
+evoC-Bap1-P12-mut-F-1	modality_summary_chg_autosomes_modc	0.103276173420856	Autosomal chromosomes rate of modC at CHG	NA	Mutant	Female	mut-F-1	NA
+evoC-Bap1-P12-mut-F-1	modality_summary_chh_MT_c	99.9631715181914	Mitochondrial genome rate of C at CHH	NA	Mutant	Female	mut-F-1	NA
+evoC-Bap1-P12-mut-F-1	modality_summary_chh_autosomes_c	99.882898681958	Autosomal chromosomes rate of C at CHH	NA	Mutant	Female	mut-F-1	NA
+evoC-Bap1-P12-mut-F-1	modality_summary_chh_autosomes_modc	0.114600628261881	Autosomal chromosomes rate of modC at CHH	NA	Mutant	Female	mut-F-1	NA
+evoC-Bap1-P12-mut-F-1	prelude_biopython_resolve_attempted_resolve_reads	101774727	Reads to rescue via pairwise alignment	NA	Mutant	Female	mut-F-1	NA
+evoC-Bap1-P12-mut-F-1	prelude_biopython_resolve_attempted_resolve_reads_percentage	0.110041020212773	Percentage of reads to rescue via pairwise alignment	NA	Mutant	Female	mut-F-1	NA
+evoC-Bap1-P12-mut-F-1	prelude_biopython_resolve_resolved_reads	87341532	Reads rescued via pairwise alignment	NA	Mutant	Female	mut-F-1	NA
+evoC-Bap1-P12-mut-F-1	prelude_biopython_resolve_resolved_reads_percentage	0.858184881203366	Percentage of reads rescued via pairwise alignment	NA	Mutant	Female	mut-F-1	NA
+evoC-Bap1-P12-mut-F-1	prelude_general_stats_create_resolved_read_discarded	14433195	Total discarded reads in resolution	NA	Mutant	Female	mut-F-1	NA
+evoC-Bap1-P12-mut-F-1	prelude_general_stats_create_resolved_read_discarded_percentage	0.0156054803539772	Percentage of trimmed reads that are discarded	NA	Mutant	Female	mut-F-1	NA
+evoC-Bap1-P12-mut-F-1	prelude_general_stats_r1_total_bases_processed	140776877351	R1 processed bases	NA	Mutant	Female	mut-F-1	NA
+evoC-Bap1-P12-mut-F-1	prelude_general_stats_r2_total_bases_processed	140776877351	R2 processed bases	NA	Mutant	Female	mut-F-1	NA
+evoC-Bap1-P12-mut-F-1	prelude_general_stats_reads_remaining_before_compute_mm_tag_percentage	0.984394519646023	Percentage of trimmed reads that resolve	NA	Mutant	Female	mut-F-1	NA
+evoC-Bap1-P12-mut-F-1	prelude_general_stats_rr_total_bases_retained_percentage	0.964877851353489	Percentage of trimmed bases that resolve	NA	Mutant	Female	mut-F-1	NA
+evoC-Bap1-P12-mut-F-1	prelude_general_stats_total_reads_processed	932297201	Total input read pairs	NA	Mutant	Female	mut-F-1	NA
+evoC-Bap1-P12-mut-F-1	prelude_general_stats_total_reads_retained	910446698	Total resolved reads	NA	Mutant	Female	mut-F-1	NA
+evoC-Bap1-P12-mut-F-1	prelude_general_stats_total_reads_retained_percentage	0.976562728090825	Percentage of input reads that resolve	NA	Mutant	Female	mut-F-1	NA
+evoC-Bap1-P12-mut-F-1	prelude_hp_trim_r1_adapters_found	277246639	R1 hairpins trimmed	NA	Mutant	Female	mut-F-1	NA
+evoC-Bap1-P12-mut-F-1	prelude_hp_trim_r2_adapters_found	306480658	R2 hairpins trimmed	NA	Mutant	Female	mut-F-1	NA
+evoC-Bap1-P12-mut-F-1	prelude_naive_resolve_attempted_resolve_bases	131107874360	Bases after trimming and quality filtering	NA	Mutant	Female	mut-F-1	NA
+evoC-Bap1-P12-mut-F-1	prelude_naive_resolve_attempted_resolve_reads	924879893	Reads after trimming and quality filtering	NA	Mutant	Female	mut-F-1	NA
+evoC-Bap1-P12-mut-F-1	prelude_naive_resolve_resolved_reads	823105166	Reads that resolve naively	NA	Mutant	Female	mut-F-1	NA
+evoC-Bap1-P12-mut-F-1	prelude_naive_resolve_resolved_reads_percentage	0.889958979787227	Percentage of reads that resolve naively	NA	Mutant	Female	mut-F-1	NA
+evoC-Bap1-P12-mut-F-1	prelude_polyg_trim_r1_adapters_found	208317	R1 poly-G tails trimmed	NA	Mutant	Female	mut-F-1	NA
+evoC-Bap1-P12-mut-F-1	prelude_polyg_trim_r2_adapters_found	7633365	R2 poly-G tails trimmed	NA	Mutant	Female	mut-F-1	NA
+evoC-Bap1-P12-mut-F-1	prelude_trimming_reads_discarded	7417308	Reads discarded during trimming	NA	Mutant	Female	mut-F-1	NA
+evoC-Bap1-P12-mut-F-1	qlmap_mean_cov_excl_ns	24.5116948830421	Mean coverage excluding Ns	NA	Mutant	Female	mut-F-1	NA
+evoC-Bap1-P12-mut-F-1	qlmap_mean_cov_incl_ns	24.6742351612881	Mean coverage including Ns	NA	Mutant	Female	mut-F-1	NA
+evoC-Bap1-P12-mut-F-1	qlmap_perc_cov_0000	10.59	Genome percentage no coverage	NA	Mutant	Female	mut-F-1	NA
+evoC-Bap1-P12-mut-F-1	qlmap_perc_cov_0001	89.41	Genome percentage 1x	NA	Mutant	Female	mut-F-1	NA
+evoC-Bap1-P12-mut-F-1	qlmap_perc_cov_0002	88.99	Genome percentage 2x	NA	Mutant	Female	mut-F-1	NA
+evoC-Bap1-P12-mut-F-1	qlmap_perc_cov_0005	87.31	Genome percentage 5x	NA	Mutant	Female	mut-F-1	NA
+evoC-Bap1-P12-mut-F-1	qlmap_perc_cov_0010	82.17	Genome percentage 10x	NA	Mutant	Female	mut-F-1	NA
+evoC-Bap1-P12-mut-F-1	qlmap_perc_cov_0025	53.96	Genome percentage 25x	NA	Mutant	Female	mut-F-1	NA
+evoC-Bap1-P12-mut-F-1	qlmap_perc_cov_0030	41.52	Genome percentage 30x	NA	Mutant	Female	mut-F-1	NA
+evoC-Bap1-P12-mut-F-1	tss_coverage_bias_ratio	0.880343	TSS to non-TSS coverage ratio	NA	Mutant	Female	mut-F-1	NA
+evoC-Bap1-P12-mut-F-2	asm_low_cpg_coverage_al1_al2_count	46011	Sites with low CpG coverage at both alleles	NA	Mutant	Female	mut-F-2	NA
+evoC-Bap1-P12-mut-F-2	asm_low_cpg_coverage_al1_count	5409	Sites with low CpG coverage at allele 1	NA	Mutant	Female	mut-F-2	NA
+evoC-Bap1-P12-mut-F-2	asm_low_cpg_coverage_al2_count	71876	Sites with low CpG coverage at allele 2	NA	Mutant	Female	mut-F-2	NA
+evoC-Bap1-P12-mut-F-2	asm_low_meth_diff_hmc_count	93811	hmC sites with low methylation difference	NA	Mutant	Female	mut-F-2	NA
+evoC-Bap1-P12-mut-F-2	asm_low_meth_diff_mc_count	65106	mC sites with low methylation difference	NA	Mutant	Female	mut-F-2	NA
+evoC-Bap1-P12-mut-F-2	asm_low_meth_diff_modc_count	64742	modC sites with low methylation difference	NA	Mutant	Female	mut-F-2	NA
+evoC-Bap1-P12-mut-F-2	asm_no_cpg_coverage_al1_count	87	Sites with no CpG coverage at allele 1	NA	Mutant	Female	mut-F-2	NA
+evoC-Bap1-P12-mut-F-2	asm_no_cpg_coverage_al2_count	4968	Sites with no CpG coverage at allele 2	NA	Mutant	Female	mut-F-2	NA
+evoC-Bap1-P12-mut-F-2	asm_no_cpg_reads_count	55009	Sites with no CpG coverage at both alleles	NA	Mutant	Female	mut-F-2	NA
+evoC-Bap1-P12-mut-F-2	asm_no_reads_count	1204	Sites with no reads	NA	Mutant	Female	mut-F-2	NA
+evoC-Bap1-P12-mut-F-2	asm_pass_hmc_count	242	hmC sites passing filters	NA	Mutant	Female	mut-F-2	NA
+evoC-Bap1-P12-mut-F-2	asm_pass_mc_count	28947	mC sites passing filters	NA	Mutant	Female	mut-F-2	NA
+evoC-Bap1-P12-mut-F-2	asm_pass_modc_count	29311	modC sites passing filters	NA	Mutant	Female	mut-F-2	NA
+evoC-Bap1-P12-mut-F-2	bamlet_duplicate_reads_genome	295663399	Genome-mapped read duplicates	NA	Mutant	Female	mut-F-2	NA
+evoC-Bap1-P12-mut-F-2	bamlet_inc_duplicates_reads_genome	796754588	Genome-mapped reads (including duplicates)	NA	Mutant	Female	mut-F-2	NA
+evoC-Bap1-P12-mut-F-2	bamlet_mapped_bases_cigar_genome	68611100308	Genome deduplicated bases	NA	Mutant	Female	mut-F-2	NA
+evoC-Bap1-P12-mut-F-2	bamlet_mapped_reads_genome	501091189	Genome deduplicated reads	NA	Mutant	Female	mut-F-2	NA
+evoC-Bap1-P12-mut-F-2	bamlet_mean_mapped_length_genome	136.923382039352	Genome mean mapped bases per read	NA	Mutant	Female	mut-F-2	NA
+evoC-Bap1-P12-mut-F-2	bamlet_mean_phred_genome	34.8953276976938	Genome reads mean quality	NA	Mutant	Female	mut-F-2	NA
+evoC-Bap1-P12-mut-F-2	bamlet_prop_duplicated_reads_genome	0.371084651978182	Genome-mapped duplication rate	NA	Mutant	Female	mut-F-2	NA
+evoC-Bap1-P12-mut-F-2	cpg_cov_to_gw_cov_incl_ns	0.433961	CpG to genome-wide coverage ratio (including Ns)	NA	Mutant	Female	mut-F-2	NA
+evoC-Bap1-P12-mut-F-2	dqs_lambda_hmc_specificity	0.990702	Methylated lambda control hmC specificity	NA	Mutant	Female	mut-F-2	NA
+evoC-Bap1-P12-mut-F-2	dqs_lambda_mc_sensitivity	0.976426	Methylated lambda control mC sensitivity	0.93	Mutant	Female	mut-F-2	TRUE
+evoC-Bap1-P12-mut-F-2	dqs_lambda_modc_sensitivity	0.985749	Methylated lambda modC sensitivity	0.95	Mutant	Female	mut-F-2	TRUE
+evoC-Bap1-P12-mut-F-2	dqs_lambda_other_perc	0.0493454102409531	Non-C calls at CpG sites on fully methylated lambda control	NA	Mutant	Female	mut-F-2	NA
+evoC-Bap1-P12-mut-F-2	dqs_puc19_hmc_specificity	0.999842	Non-methylated pUC19 hmC specificity	NA	Mutant	Female	mut-F-2	NA
+evoC-Bap1-P12-mut-F-2	dqs_puc19_mc_specificity	0.998998	Non-methylated pUC19 mC specificity	NA	Mutant	Female	mut-F-2	NA
+evoC-Bap1-P12-mut-F-2	dqs_puc19_modc_specificity	0.99884	Non-methylated pUC19 control modC specificity	0.99	Mutant	Female	mut-F-2	TRUE
+evoC-Bap1-P12-mut-F-2	dqs_puc19_other_perc	0.131641303775473	Non-C calls at CpG sites on fully unmethylated pUC19 control	NA	Mutant	Female	mut-F-2	NA
+evoC-Bap1-P12-mut-F-2	dqs_ss_sq2hmc_percent_hmc_at_hmc	0.98427045338105	Percent hmC called as hmC on 80bp SQ2hmC mixed C/hmC short control	0.95	Mutant	Female	mut-F-2	TRUE
+evoC-Bap1-P12-mut-F-2	fraction_of_pipeline_input_bamlet_mapped_bases_cigar_genome	0.471897	Percent of input bases aligned to genome primary assembly	NA	Mutant	Female	mut-F-2	NA
+evoC-Bap1-P12-mut-F-2	fraction_of_pipeline_input_prelude_general_stats_rr_total_bases_retained	0.895675	Percentage of input bases that resolve	NA	Mutant	Female	mut-F-2	NA
+evoC-Bap1-P12-mut-F-2	fraction_of_pipeline_input_prelude_naive_resolve_attempted_resolve_bases	0.930668	Percentage of input bases remaining after trimming and quality filtering	NA	Mutant	Female	mut-F-2	NA
+evoC-Bap1-P12-mut-F-2	fraction_of_pipeline_input_prelude_naive_resolve_attempted_resolve_reads	0.991162	Percentage of input reads remaining after trimming and quality filtering	NA	Mutant	Female	mut-F-2	NA
+evoC-Bap1-P12-mut-F-2	gen_acc_long_ctrl_a_accuracy	0.999867354813814	Genetic accuracy lambda control A	NA	Mutant	Female	mut-F-2	NA
+evoC-Bap1-P12-mut-F-2	gen_acc_long_ctrl_a_qscore	38.7730850633722	Genetic accuracy lambda control Q-score A	NA	Mutant	Female	mut-F-2	NA
+evoC-Bap1-P12-mut-F-2	gen_acc_long_ctrl_c_accuracy	0.999600824825557	Genetic accuracy lambda control C	NA	Mutant	Female	mut-F-2	NA
+evoC-Bap1-P12-mut-F-2	gen_acc_long_ctrl_c_qscore	33.9883647624659	Genetic accuracy lambda control Q-score C	NA	Mutant	Female	mut-F-2	NA
+evoC-Bap1-P12-mut-F-2	gen_acc_long_ctrl_g_accuracy	0.999840280700331	Genetic accuracy lambda control G	NA	Mutant	Female	mut-F-2	NA
+evoC-Bap1-P12-mut-F-2	gen_acc_long_ctrl_g_qscore	37.9664260275157	Genetic accuracy lambda control Q-score G	NA	Mutant	Female	mut-F-2	NA
+evoC-Bap1-P12-mut-F-2	gen_acc_long_ctrl_overall_accuracy	0.999720256126642	Genetic accuracy lambda control	0.999	Mutant	Female	mut-F-2	TRUE
+evoC-Bap1-P12-mut-F-2	gen_acc_long_ctrl_overall_qscore	35.5323941613482	Genetic accuracy lambda control Q-score	NA	Mutant	Female	mut-F-2	NA
+evoC-Bap1-P12-mut-F-2	gen_acc_long_ctrl_t_accuracy	0.99956508366733	Genetic accuracy lambda control T	NA	Mutant	Female	mut-F-2	NA
+evoC-Bap1-P12-mut-F-2	gen_acc_long_ctrl_t_qscore	33.6159428271103	Genetic accuracy lambda control Q-score T	NA	Mutant	Female	mut-F-2	NA
+evoC-Bap1-P12-mut-F-2	modality_summary_cg_MT_c	99.9041623291859	Mitochondrial genome rate of C at CpG	NA	Mutant	Female	mut-F-2	NA
+evoC-Bap1-P12-mut-F-2	modality_summary_cg_autosomes_c	20.8331242757616	Autosomal chromosomes rate of C at CpG	NA	Mutant	Female	mut-F-2	NA
+evoC-Bap1-P12-mut-F-2	modality_summary_cg_autosomes_hmc	4.91257014935833	Autosomal chromosomes rate of hmC at CpG	NA	Mutant	Female	mut-F-2	NA
+evoC-Bap1-P12-mut-F-2	modality_summary_cg_autosomes_mc	74.0497027862234	Autosomal chromosomes rate of mC at CpG	NA	Mutant	Female	mut-F-2	NA
+evoC-Bap1-P12-mut-F-2	modality_summary_cg_autosomes_modc	79.166876	Autosomal chromosomes rate of modC at CpG	NA	Mutant	Female	mut-F-2	NA
+evoC-Bap1-P12-mut-F-2	modality_summary_chg_MT_c	99.9546913347178	Mitochondrial genome rate of C at CHG	NA	Mutant	Female	mut-F-2	NA
+evoC-Bap1-P12-mut-F-2	modality_summary_chg_autosomes_c	99.8914960047767	Autosomal chromosomes rate of C at CHG	NA	Mutant	Female	mut-F-2	NA
+evoC-Bap1-P12-mut-F-2	modality_summary_chg_autosomes_modc	0.105930127952331	Autosomal chromosomes rate of modC at CHG	NA	Mutant	Female	mut-F-2	NA
+evoC-Bap1-P12-mut-F-2	modality_summary_chh_MT_c	99.9560943177684	Mitochondrial genome rate of C at CHH	NA	Mutant	Female	mut-F-2	NA
+evoC-Bap1-P12-mut-F-2	modality_summary_chh_autosomes_c	99.8789226963861	Autosomal chromosomes rate of C at CHH	NA	Mutant	Female	mut-F-2	NA
+evoC-Bap1-P12-mut-F-2	modality_summary_chh_autosomes_modc	0.118943373045639	Autosomal chromosomes rate of modC at CHH	NA	Mutant	Female	mut-F-2	NA
+evoC-Bap1-P12-mut-F-2	prelude_biopython_resolve_attempted_resolve_reads	109174375	Reads to rescue via pairwise alignment	NA	Mutant	Female	mut-F-2	NA
+evoC-Bap1-P12-mut-F-2	prelude_biopython_resolve_attempted_resolve_reads_percentage	0.114394666711664	Percentage of reads to rescue via pairwise alignment	NA	Mutant	Female	mut-F-2	NA
+evoC-Bap1-P12-mut-F-2	prelude_biopython_resolve_resolved_reads	93904169	Reads rescued via pairwise alignment	NA	Mutant	Female	mut-F-2	NA
+evoC-Bap1-P12-mut-F-2	prelude_biopython_resolve_resolved_reads_percentage	0.860130126689528	Percentage of reads rescued via pairwise alignment	NA	Mutant	Female	mut-F-2	NA
+evoC-Bap1-P12-mut-F-2	prelude_general_stats_create_resolved_read_discarded	15270206	Total discarded reads in resolution	NA	Mutant	Female	mut-F-2	NA
+evoC-Bap1-P12-mut-F-2	prelude_general_stats_create_resolved_read_discarded_percentage	0.0160003675403542	Percentage of trimmed reads that are discarded	NA	Mutant	Female	mut-F-2	NA
+evoC-Bap1-P12-mut-F-2	prelude_general_stats_r1_total_bases_processed	145394309371	R1 processed bases	NA	Mutant	Female	mut-F-2	NA
+evoC-Bap1-P12-mut-F-2	prelude_general_stats_r2_total_bases_processed	145394309371	R2 processed bases	NA	Mutant	Female	mut-F-2	NA
+evoC-Bap1-P12-mut-F-2	prelude_general_stats_reads_remaining_before_compute_mm_tag_percentage	0.983999632459646	Percentage of trimmed reads that resolve	NA	Mutant	Female	mut-F-2	NA
+evoC-Bap1-P12-mut-F-2	prelude_general_stats_rr_total_bases_retained_percentage	0.962399993361855	Percentage of trimmed bases that resolve	NA	Mutant	Female	mut-F-2	NA
+evoC-Bap1-P12-mut-F-2	prelude_general_stats_total_reads_processed	962876221	Total input read pairs	NA	Mutant	Female	mut-F-2	NA
+evoC-Bap1-P12-mut-F-2	prelude_general_stats_total_reads_retained	939095746	Total resolved reads	NA	Mutant	Female	mut-F-2	NA
+evoC-Bap1-P12-mut-F-2	prelude_general_stats_total_reads_retained_percentage	0.975302666655011	Percentage of input reads that resolve	NA	Mutant	Female	mut-F-2	NA
+evoC-Bap1-P12-mut-F-2	prelude_hp_trim_r1_adapters_found	279522493	R1 hairpins trimmed	NA	Mutant	Female	mut-F-2	NA
+evoC-Bap1-P12-mut-F-2	prelude_hp_trim_r2_adapters_found	310094384	R2 hairpins trimmed	NA	Mutant	Female	mut-F-2	NA
+evoC-Bap1-P12-mut-F-2	prelude_naive_resolve_attempted_resolve_bases	135313836297	Bases after trimming and quality filtering	NA	Mutant	Female	mut-F-2	NA
+evoC-Bap1-P12-mut-F-2	prelude_naive_resolve_attempted_resolve_reads	954365952	Reads after trimming and quality filtering	NA	Mutant	Female	mut-F-2	NA
+evoC-Bap1-P12-mut-F-2	prelude_naive_resolve_resolved_reads	845191577	Reads that resolve naively	NA	Mutant	Female	mut-F-2	NA
+evoC-Bap1-P12-mut-F-2	prelude_naive_resolve_resolved_reads_percentage	0.885605333288336	Percentage of reads that resolve naively	NA	Mutant	Female	mut-F-2	NA
+evoC-Bap1-P12-mut-F-2	prelude_polyg_trim_r1_adapters_found	214423	R1 poly-G tails trimmed	NA	Mutant	Female	mut-F-2	NA
+evoC-Bap1-P12-mut-F-2	prelude_polyg_trim_r2_adapters_found	8733973	R2 poly-G tails trimmed	NA	Mutant	Female	mut-F-2	NA
+evoC-Bap1-P12-mut-F-2	prelude_trimming_reads_discarded	8510269	Reads discarded during trimming	NA	Mutant	Female	mut-F-2	NA
+evoC-Bap1-P12-mut-F-2	qlmap_mean_cov_excl_ns	24.9517977067787	Mean coverage excluding Ns	NA	Mutant	Female	mut-F-2	NA
+evoC-Bap1-P12-mut-F-2	qlmap_mean_cov_incl_ns	25.1195780644514	Mean coverage including Ns	NA	Mutant	Female	mut-F-2	NA
+evoC-Bap1-P12-mut-F-2	qlmap_perc_cov_0000	10.61	Genome percentage no coverage	NA	Mutant	Female	mut-F-2	NA
+evoC-Bap1-P12-mut-F-2	qlmap_perc_cov_0001	89.39	Genome percentage 1x	NA	Mutant	Female	mut-F-2	NA
+evoC-Bap1-P12-mut-F-2	qlmap_perc_cov_0002	88.97	Genome percentage 2x	NA	Mutant	Female	mut-F-2	NA
+evoC-Bap1-P12-mut-F-2	qlmap_perc_cov_0005	87.45	Genome percentage 5x	NA	Mutant	Female	mut-F-2	NA
+evoC-Bap1-P12-mut-F-2	qlmap_perc_cov_0010	82.84	Genome percentage 10x	NA	Mutant	Female	mut-F-2	NA
+evoC-Bap1-P12-mut-F-2	qlmap_perc_cov_0025	55.24	Genome percentage 25x	NA	Mutant	Female	mut-F-2	NA
+evoC-Bap1-P12-mut-F-2	qlmap_perc_cov_0030	42.75	Genome percentage 30x	NA	Mutant	Female	mut-F-2	NA
+evoC-Bap1-P12-mut-F-2	tss_coverage_bias_ratio	0.881925	TSS to non-TSS coverage ratio	NA	Mutant	Female	mut-F-2	NA
+evoC-Bap1-P12-mut-M-1	asm_low_cpg_coverage_al1_al2_count	66509	Sites with low CpG coverage at both alleles	NA	Mutant	Male	mut-M-1	NA
+evoC-Bap1-P12-mut-M-1	asm_low_cpg_coverage_al1_count	25386	Sites with low CpG coverage at allele 1	NA	Mutant	Male	mut-M-1	NA
+evoC-Bap1-P12-mut-M-1	asm_low_cpg_coverage_al2_count	71199	Sites with low CpG coverage at allele 2	NA	Mutant	Male	mut-M-1	NA
+evoC-Bap1-P12-mut-M-1	asm_low_meth_diff_hmc_count	126609	hmC sites with low methylation difference	NA	Mutant	Male	mut-M-1	NA
+evoC-Bap1-P12-mut-M-1	asm_low_meth_diff_mc_count	88338	mC sites with low methylation difference	NA	Mutant	Male	mut-M-1	NA
+evoC-Bap1-P12-mut-M-1	asm_low_meth_diff_modc_count	87842	modC sites with low methylation difference	NA	Mutant	Male	mut-M-1	NA
+evoC-Bap1-P12-mut-M-1	asm_no_cpg_coverage_al1_count	402	Sites with no CpG coverage at allele 1	NA	Mutant	Male	mut-M-1	NA
+evoC-Bap1-P12-mut-M-1	asm_no_cpg_coverage_al2_count	4879	Sites with no CpG coverage at allele 2	NA	Mutant	Male	mut-M-1	NA
+evoC-Bap1-P12-mut-M-1	asm_no_cpg_reads_count	70194	Sites with no CpG coverage at both alleles	NA	Mutant	Male	mut-M-1	NA
+evoC-Bap1-P12-mut-M-1	asm_no_reads_count	1260	Sites with no reads	NA	Mutant	Male	mut-M-1	NA
+evoC-Bap1-P12-mut-M-1	asm_pass_hmc_count	421	hmC sites passing filters	NA	Mutant	Male	mut-M-1	NA
+evoC-Bap1-P12-mut-M-1	asm_pass_mc_count	38692	mC sites passing filters	NA	Mutant	Male	mut-M-1	NA
+evoC-Bap1-P12-mut-M-1	asm_pass_modc_count	39188	modC sites passing filters	NA	Mutant	Male	mut-M-1	NA
+evoC-Bap1-P12-mut-M-1	bamlet_duplicate_reads_genome	260690013	Genome-mapped read duplicates	NA	Mutant	Male	mut-M-1	NA
+evoC-Bap1-P12-mut-M-1	bamlet_inc_duplicates_reads_genome	720151816	Genome-mapped reads (including duplicates)	NA	Mutant	Male	mut-M-1	NA
+evoC-Bap1-P12-mut-M-1	bamlet_mapped_bases_cigar_genome	63023829903	Genome deduplicated bases	NA	Mutant	Male	mut-M-1	NA
+evoC-Bap1-P12-mut-M-1	bamlet_mapped_reads_genome	459461803	Genome deduplicated reads	NA	Mutant	Male	mut-M-1	NA
+evoC-Bap1-P12-mut-M-1	bamlet_mean_mapped_length_genome	137.168812492124	Genome mean mapped bases per read	NA	Mutant	Male	mut-M-1	NA
+evoC-Bap1-P12-mut-M-1	bamlet_mean_phred_genome	34.9378185532198	Genome reads mean quality	NA	Mutant	Male	mut-M-1	NA
+evoC-Bap1-P12-mut-M-1	bamlet_prop_duplicated_reads_genome	0.361993134236573	Genome-mapped duplication rate	NA	Mutant	Male	mut-M-1	NA
+evoC-Bap1-P12-mut-M-1	cpg_cov_to_gw_cov_incl_ns	0.437944	CpG to genome-wide coverage ratio (including Ns)	NA	Mutant	Male	mut-M-1	NA
+evoC-Bap1-P12-mut-M-1	dqs_lambda_hmc_specificity	0.993304	Methylated lambda control hmC specificity	NA	Mutant	Male	mut-M-1	NA
+evoC-Bap1-P12-mut-M-1	dqs_lambda_mc_sensitivity	0.978928	Methylated lambda control mC sensitivity	0.93	Mutant	Male	mut-M-1	TRUE
+evoC-Bap1-P12-mut-M-1	dqs_lambda_modc_sensitivity	0.985645	Methylated lambda modC sensitivity	0.95	Mutant	Male	mut-M-1	TRUE
+evoC-Bap1-P12-mut-M-1	dqs_lambda_other_perc	0.0409905976225453	Non-C calls at CpG sites on fully methylated lambda control	NA	Mutant	Male	mut-M-1	NA
+evoC-Bap1-P12-mut-M-1	dqs_puc19_hmc_specificity	0.999786	Non-methylated pUC19 hmC specificity	NA	Mutant	Male	mut-M-1	NA
+evoC-Bap1-P12-mut-M-1	dqs_puc19_mc_specificity	0.998342	Non-methylated pUC19 mC specificity	NA	Mutant	Male	mut-M-1	NA
+evoC-Bap1-P12-mut-M-1	dqs_puc19_modc_specificity	0.998128	Non-methylated pUC19 control modC specificity	0.99	Mutant	Male	mut-M-1	TRUE
+evoC-Bap1-P12-mut-M-1	dqs_puc19_other_perc	0.0908216689817288	Non-C calls at CpG sites on fully unmethylated pUC19 control	NA	Mutant	Male	mut-M-1	NA
+evoC-Bap1-P12-mut-M-1	dqs_ss_sq2hmc_percent_hmc_at_hmc	0.981771909394839	Percent hmC called as hmC on 80bp SQ2hmC mixed C/hmC short control	0.95	Mutant	Male	mut-M-1	TRUE
+evoC-Bap1-P12-mut-M-1	fraction_of_pipeline_input_bamlet_mapped_bases_cigar_genome	0.473706	Percent of input bases aligned to genome primary assembly	NA	Mutant	Male	mut-M-1	NA
+evoC-Bap1-P12-mut-M-1	fraction_of_pipeline_input_prelude_general_stats_rr_total_bases_retained	0.900992	Percentage of input bases that resolve	NA	Mutant	Male	mut-M-1	NA
+evoC-Bap1-P12-mut-M-1	fraction_of_pipeline_input_prelude_naive_resolve_attempted_resolve_bases	0.932958	Percentage of input bases remaining after trimming and quality filtering	NA	Mutant	Male	mut-M-1	NA
+evoC-Bap1-P12-mut-M-1	fraction_of_pipeline_input_prelude_naive_resolve_attempted_resolve_reads	0.993676	Percentage of input reads remaining after trimming and quality filtering	NA	Mutant	Male	mut-M-1	NA
+evoC-Bap1-P12-mut-M-1	gen_acc_long_ctrl_a_accuracy	0.999895948903652	Genetic accuracy lambda control A	NA	Mutant	Male	mut-M-1	NA
+evoC-Bap1-P12-mut-M-1	gen_acc_long_ctrl_a_qscore	39.8275333942882	Genetic accuracy lambda control Q-score A	NA	Mutant	Male	mut-M-1	NA
+evoC-Bap1-P12-mut-M-1	gen_acc_long_ctrl_c_accuracy	0.9996104436576	Genetic accuracy lambda control C	NA	Mutant	Male	mut-M-1	NA
+evoC-Bap1-P12-mut-M-1	gen_acc_long_ctrl_c_qscore	34.0942972047174	Genetic accuracy lambda control Q-score C	NA	Mutant	Male	mut-M-1	NA
+evoC-Bap1-P12-mut-M-1	gen_acc_long_ctrl_g_accuracy	0.999840869221762	Genetic accuracy lambda control G	NA	Mutant	Male	mut-M-1	NA
+evoC-Bap1-P12-mut-M-1	gen_acc_long_ctrl_g_qscore	37.9824581327432	Genetic accuracy lambda control Q-score G	NA	Mutant	Male	mut-M-1	NA
+evoC-Bap1-P12-mut-M-1	gen_acc_long_ctrl_overall_accuracy	0.999740358019713	Genetic accuracy lambda control	0.999	Mutant	Male	mut-M-1	TRUE
+evoC-Bap1-P12-mut-M-1	gen_acc_long_ctrl_overall_qscore	35.8562508716873	Genetic accuracy lambda control Q-score	NA	Mutant	Male	mut-M-1	NA
+evoC-Bap1-P12-mut-M-1	gen_acc_long_ctrl_t_accuracy	0.999604843642584	Genetic accuracy lambda control T	NA	Mutant	Male	mut-M-1	NA
+evoC-Bap1-P12-mut-M-1	gen_acc_long_ctrl_t_qscore	34.0323102658419	Genetic accuracy lambda control Q-score T	NA	Mutant	Male	mut-M-1	NA
+evoC-Bap1-P12-mut-M-1	modality_summary_cg_MT_c	99.9034491943002	Mitochondrial genome rate of C at CpG	NA	Mutant	Male	mut-M-1	NA
+evoC-Bap1-P12-mut-M-1	modality_summary_cg_autosomes_c	20.7002325239345	Autosomal chromosomes rate of C at CpG	NA	Mutant	Male	mut-M-1	NA
+evoC-Bap1-P12-mut-M-1	modality_summary_cg_autosomes_hmc	4.93775800941711	Autosomal chromosomes rate of hmC at CpG	NA	Mutant	Male	mut-M-1	NA
+evoC-Bap1-P12-mut-M-1	modality_summary_cg_autosomes_mc	74.1561028948246	Autosomal chromosomes rate of mC at CpG	NA	Mutant	Male	mut-M-1	NA
+evoC-Bap1-P12-mut-M-1	modality_summary_cg_autosomes_modc	79.299767	Autosomal chromosomes rate of modC at CpG	NA	Mutant	Male	mut-M-1	NA
+evoC-Bap1-P12-mut-M-1	modality_summary_chg_MT_c	99.9543604761724	Mitochondrial genome rate of C at CHG	NA	Mutant	Male	mut-M-1	NA
+evoC-Bap1-P12-mut-M-1	modality_summary_chg_autosomes_c	99.8905561718801	Autosomal chromosomes rate of C at CHG	NA	Mutant	Male	mut-M-1	NA
+evoC-Bap1-P12-mut-M-1	modality_summary_chg_autosomes_modc	0.106048858049164	Autosomal chromosomes rate of modC at CHG	NA	Mutant	Male	mut-M-1	NA
+evoC-Bap1-P12-mut-M-1	modality_summary_chh_MT_c	99.9571975575197	Mitochondrial genome rate of C at CHH	NA	Mutant	Male	mut-M-1	NA
+evoC-Bap1-P12-mut-M-1	modality_summary_chh_autosomes_c	99.8772373347403	Autosomal chromosomes rate of C at CHH	NA	Mutant	Male	mut-M-1	NA
+evoC-Bap1-P12-mut-M-1	modality_summary_chh_autosomes_modc	0.119903614553967	Autosomal chromosomes rate of modC at CHH	NA	Mutant	Male	mut-M-1	NA
+evoC-Bap1-P12-mut-M-1	prelude_biopython_resolve_attempted_resolve_reads	96457671	Reads to rescue via pairwise alignment	NA	Mutant	Male	mut-M-1	NA
+evoC-Bap1-P12-mut-M-1	prelude_biopython_resolve_attempted_resolve_reads_percentage	0.110172413241901	Percentage of reads to rescue via pairwise alignment	NA	Mutant	Male	mut-M-1	NA
+evoC-Bap1-P12-mut-M-1	prelude_biopython_resolve_resolved_reads	83761213	Reads rescued via pairwise alignment	NA	Mutant	Male	mut-M-1	NA
+evoC-Bap1-P12-mut-M-1	prelude_biopython_resolve_resolved_reads_percentage	0.868372749742216	Percentage of reads rescued via pairwise alignment	NA	Mutant	Male	mut-M-1	NA
+evoC-Bap1-P12-mut-M-1	prelude_general_stats_create_resolved_read_discarded	12696458	Total discarded reads in resolution	NA	Mutant	Male	mut-M-1	NA
+evoC-Bap1-P12-mut-M-1	prelude_general_stats_create_resolved_read_discarded_percentage	0.0145016918092957	Percentage of trimmed reads that are discarded	NA	Mutant	Male	mut-M-1	NA
+evoC-Bap1-P12-mut-M-1	prelude_general_stats_r1_total_bases_processed	133044260367	R1 processed bases	NA	Mutant	Male	mut-M-1	NA
+evoC-Bap1-P12-mut-M-1	prelude_general_stats_r2_total_bases_processed	133044260367	R2 processed bases	NA	Mutant	Male	mut-M-1	NA
+evoC-Bap1-P12-mut-M-1	prelude_general_stats_reads_remaining_before_compute_mm_tag_percentage	0.985498308190704	Percentage of trimmed reads that resolve	NA	Mutant	Male	mut-M-1	NA
+evoC-Bap1-P12-mut-M-1	prelude_general_stats_rr_total_bases_retained_percentage	0.965736833179726	Percentage of trimmed bases that resolve	NA	Mutant	Male	mut-M-1	NA
+evoC-Bap1-P12-mut-M-1	prelude_general_stats_total_reads_processed	881087817	Total input read pairs	NA	Mutant	Male	mut-M-1	NA
+evoC-Bap1-P12-mut-M-1	prelude_general_stats_total_reads_retained	862819183	Total resolved reads	NA	Mutant	Male	mut-M-1	NA
+evoC-Bap1-P12-mut-M-1	prelude_general_stats_total_reads_retained_percentage	0.979265819311629	Percentage of input reads that resolve	NA	Mutant	Male	mut-M-1	NA
+evoC-Bap1-P12-mut-M-1	prelude_hp_trim_r1_adapters_found	261206026	R1 hairpins trimmed	NA	Mutant	Male	mut-M-1	NA
+evoC-Bap1-P12-mut-M-1	prelude_hp_trim_r2_adapters_found	288617005	R2 hairpins trimmed	NA	Mutant	Male	mut-M-1	NA
+evoC-Bap1-P12-mut-M-1	prelude_naive_resolve_attempted_resolve_bases	124124664492	Bases after trimming and quality filtering	NA	Mutant	Male	mut-M-1	NA
+evoC-Bap1-P12-mut-M-1	prelude_naive_resolve_attempted_resolve_reads	875515641	Reads after trimming and quality filtering	NA	Mutant	Male	mut-M-1	NA
+evoC-Bap1-P12-mut-M-1	prelude_naive_resolve_resolved_reads	779057970	Reads that resolve naively	NA	Mutant	Male	mut-M-1	NA
+evoC-Bap1-P12-mut-M-1	prelude_naive_resolve_resolved_reads_percentage	0.889827586758099	Percentage of reads that resolve naively	NA	Mutant	Male	mut-M-1	NA
+evoC-Bap1-P12-mut-M-1	prelude_polyg_trim_r1_adapters_found	198991	R1 poly-G tails trimmed	NA	Mutant	Male	mut-M-1	NA
+evoC-Bap1-P12-mut-M-1	prelude_polyg_trim_r2_adapters_found	5746277	R2 poly-G tails trimmed	NA	Mutant	Male	mut-M-1	NA
+evoC-Bap1-P12-mut-M-1	prelude_trimming_reads_discarded	5572176	Reads discarded during trimming	NA	Mutant	Male	mut-M-1	NA
+evoC-Bap1-P12-mut-M-1	qlmap_mean_cov_excl_ns	22.9248210696106	Mean coverage excluding Ns	NA	Mutant	Male	mut-M-1	NA
+evoC-Bap1-P12-mut-M-1	qlmap_mean_cov_incl_ns	23.0739428163279	Mean coverage including Ns	NA	Mutant	Male	mut-M-1	NA
+evoC-Bap1-P12-mut-M-1	qlmap_perc_cov_0000	10.06	Genome percentage no coverage	NA	Mutant	Male	mut-M-1	NA
+evoC-Bap1-P12-mut-M-1	qlmap_perc_cov_0001	89.94	Genome percentage 1x	NA	Mutant	Male	mut-M-1	NA
+evoC-Bap1-P12-mut-M-1	qlmap_perc_cov_0002	89.41	Genome percentage 2x	NA	Mutant	Male	mut-M-1	NA
+evoC-Bap1-P12-mut-M-1	qlmap_perc_cov_0005	87.38	Genome percentage 5x	NA	Mutant	Male	mut-M-1	NA
+evoC-Bap1-P12-mut-M-1	qlmap_perc_cov_0010	81.29	Genome percentage 10x	NA	Mutant	Male	mut-M-1	NA
+evoC-Bap1-P12-mut-M-1	qlmap_perc_cov_0025	48.56	Genome percentage 25x	NA	Mutant	Male	mut-M-1	NA
+evoC-Bap1-P12-mut-M-1	qlmap_perc_cov_0030	35.63	Genome percentage 30x	NA	Mutant	Male	mut-M-1	NA
+evoC-Bap1-P12-mut-M-1	tss_coverage_bias_ratio	0.881529	TSS to non-TSS coverage ratio	NA	Mutant	Male	mut-M-1	NA
+evoC-Bap1-P12-mut-M-2	asm_low_cpg_coverage_al1_al2_count	66662	Sites with low CpG coverage at both alleles	NA	Mutant	Male	mut-M-2	NA
+evoC-Bap1-P12-mut-M-2	asm_low_cpg_coverage_al1_count	16633	Sites with low CpG coverage at allele 1	NA	Mutant	Male	mut-M-2	NA
+evoC-Bap1-P12-mut-M-2	asm_low_cpg_coverage_al2_count	67847	Sites with low CpG coverage at allele 2	NA	Mutant	Male	mut-M-2	NA
+evoC-Bap1-P12-mut-M-2	asm_low_meth_diff_hmc_count	114153	hmC sites with low methylation difference	NA	Mutant	Male	mut-M-2	NA
+evoC-Bap1-P12-mut-M-2	asm_low_meth_diff_mc_count	78904	mC sites with low methylation difference	NA	Mutant	Male	mut-M-2	NA
+evoC-Bap1-P12-mut-M-2	asm_low_meth_diff_modc_count	78450	modC sites with low methylation difference	NA	Mutant	Male	mut-M-2	NA
+evoC-Bap1-P12-mut-M-2	asm_no_cpg_coverage_al1_count	172	Sites with no CpG coverage at allele 1	NA	Mutant	Male	mut-M-2	NA
+evoC-Bap1-P12-mut-M-2	asm_no_cpg_coverage_al2_count	4482	Sites with no CpG coverage at allele 2	NA	Mutant	Male	mut-M-2	NA
+evoC-Bap1-P12-mut-M-2	asm_no_cpg_reads_count	65703	Sites with no CpG coverage at both alleles	NA	Mutant	Male	mut-M-2	NA
+evoC-Bap1-P12-mut-M-2	asm_no_reads_count	1128	Sites with no reads	NA	Mutant	Male	mut-M-2	NA
+evoC-Bap1-P12-mut-M-2	asm_pass_hmc_count	370	hmC sites passing filters	NA	Mutant	Male	mut-M-2	NA
+evoC-Bap1-P12-mut-M-2	asm_pass_mc_count	35619	mC sites passing filters	NA	Mutant	Male	mut-M-2	NA
+evoC-Bap1-P12-mut-M-2	asm_pass_modc_count	36073	modC sites passing filters	NA	Mutant	Male	mut-M-2	NA
+evoC-Bap1-P12-mut-M-2	bamlet_duplicate_reads_genome	255423906	Genome-mapped read duplicates	NA	Mutant	Male	mut-M-2	NA
+evoC-Bap1-P12-mut-M-2	bamlet_inc_duplicates_reads_genome	691163272	Genome-mapped reads (including duplicates)	NA	Mutant	Male	mut-M-2	NA
+evoC-Bap1-P12-mut-M-2	bamlet_mapped_bases_cigar_genome	59282647717	Genome deduplicated bases	NA	Mutant	Male	mut-M-2	NA
+evoC-Bap1-P12-mut-M-2	bamlet_mapped_reads_genome	435739366	Genome deduplicated reads	NA	Mutant	Male	mut-M-2	NA
+evoC-Bap1-P12-mut-M-2	bamlet_mean_mapped_length_genome	136.050704486957	Genome mean mapped bases per read	NA	Mutant	Male	mut-M-2	NA
+evoC-Bap1-P12-mut-M-2	bamlet_mean_phred_genome	34.9537871631834	Genome reads mean quality	NA	Mutant	Male	mut-M-2	NA
+evoC-Bap1-P12-mut-M-2	bamlet_prop_duplicated_reads_genome	0.369556538010023	Genome-mapped duplication rate	NA	Mutant	Male	mut-M-2	NA
+evoC-Bap1-P12-mut-M-2	cpg_cov_to_gw_cov_incl_ns	0.43745	CpG to genome-wide coverage ratio (including Ns)	NA	Mutant	Male	mut-M-2	NA
+evoC-Bap1-P12-mut-M-2	dqs_lambda_hmc_specificity	0.992621	Methylated lambda control hmC specificity	NA	Mutant	Male	mut-M-2	NA
+evoC-Bap1-P12-mut-M-2	dqs_lambda_mc_sensitivity	0.977845	Methylated lambda control mC sensitivity	0.93	Mutant	Male	mut-M-2	TRUE
+evoC-Bap1-P12-mut-M-2	dqs_lambda_modc_sensitivity	0.985247	Methylated lambda modC sensitivity	0.95	Mutant	Male	mut-M-2	TRUE
+evoC-Bap1-P12-mut-M-2	dqs_lambda_other_perc	0.0349521940100044	Non-C calls at CpG sites on fully methylated lambda control	NA	Mutant	Male	mut-M-2	NA
+evoC-Bap1-P12-mut-M-2	dqs_puc19_hmc_specificity	0.999348	Non-methylated pUC19 hmC specificity	NA	Mutant	Male	mut-M-2	NA
+evoC-Bap1-P12-mut-M-2	dqs_puc19_mc_specificity	0.997936	Non-methylated pUC19 mC specificity	NA	Mutant	Male	mut-M-2	NA
+evoC-Bap1-P12-mut-M-2	dqs_puc19_modc_specificity	0.997285	Non-methylated pUC19 control modC specificity	0.99	Mutant	Male	mut-M-2	TRUE
+evoC-Bap1-P12-mut-M-2	dqs_puc19_other_perc	0.119331742243437	Non-C calls at CpG sites on fully unmethylated pUC19 control	NA	Mutant	Male	mut-M-2	NA
+evoC-Bap1-P12-mut-M-2	dqs_ss_sq2hmc_percent_hmc_at_hmc	0.982236915355562	Percent hmC called as hmC on 80bp SQ2hmC mixed C/hmC short control	0.95	Mutant	Male	mut-M-2	TRUE
+evoC-Bap1-P12-mut-M-2	fraction_of_pipeline_input_bamlet_mapped_bases_cigar_genome	0.462956	Percent of input bases aligned to genome primary assembly	NA	Mutant	Male	mut-M-2	NA
+evoC-Bap1-P12-mut-M-2	fraction_of_pipeline_input_prelude_general_stats_rr_total_bases_retained	0.89356	Percentage of input bases that resolve	NA	Mutant	Male	mut-M-2	NA
+evoC-Bap1-P12-mut-M-2	fraction_of_pipeline_input_prelude_naive_resolve_attempted_resolve_bases	0.927974	Percentage of input bases remaining after trimming and quality filtering	NA	Mutant	Male	mut-M-2	NA
+evoC-Bap1-P12-mut-M-2	fraction_of_pipeline_input_prelude_naive_resolve_attempted_resolve_reads	0.993078	Percentage of input reads remaining after trimming and quality filtering	NA	Mutant	Male	mut-M-2	NA
+evoC-Bap1-P12-mut-M-2	gen_acc_long_ctrl_a_accuracy	0.999872095398647	Genetic accuracy lambda control A	NA	Mutant	Male	mut-M-2	NA
+evoC-Bap1-P12-mut-M-2	gen_acc_long_ctrl_a_qscore	38.9311383154763	Genetic accuracy lambda control Q-score A	NA	Mutant	Male	mut-M-2	NA
+evoC-Bap1-P12-mut-M-2	gen_acc_long_ctrl_c_accuracy	0.999638781453291	Genetic accuracy lambda control C	NA	Mutant	Male	mut-M-2	NA
+evoC-Bap1-P12-mut-M-2	gen_acc_long_ctrl_c_qscore	34.4222995900514	Genetic accuracy lambda control Q-score C	NA	Mutant	Male	mut-M-2	NA
+evoC-Bap1-P12-mut-M-2	gen_acc_long_ctrl_g_accuracy	0.999823408444874	Genetic accuracy lambda control G	NA	Mutant	Male	mut-M-2	NA
+evoC-Bap1-P12-mut-M-2	gen_acc_long_ctrl_g_qscore	37.5303006887789	Genetic accuracy lambda control Q-score G	NA	Mutant	Male	mut-M-2	NA
+evoC-Bap1-P12-mut-M-2	gen_acc_long_ctrl_overall_accuracy	0.999724495912387	Genetic accuracy lambda control	0.999	Mutant	Male	mut-M-2	TRUE
+evoC-Bap1-P12-mut-M-2	gen_acc_long_ctrl_overall_qscore	35.5987195320184	Genetic accuracy lambda control Q-score	NA	Mutant	Male	mut-M-2	NA
+evoC-Bap1-P12-mut-M-2	gen_acc_long_ctrl_t_accuracy	0.999559640642635	Genetic accuracy lambda control T	NA	Mutant	Male	mut-M-2	NA
+evoC-Bap1-P12-mut-M-2	gen_acc_long_ctrl_t_qscore	33.5619277073272	Genetic accuracy lambda control Q-score T	NA	Mutant	Male	mut-M-2	NA
+evoC-Bap1-P12-mut-M-2	modality_summary_cg_MT_c	99.8646105075455	Mitochondrial genome rate of C at CpG	NA	Mutant	Male	mut-M-2	NA
+evoC-Bap1-P12-mut-M-2	modality_summary_cg_autosomes_c	20.366284122768	Autosomal chromosomes rate of C at CpG	NA	Mutant	Male	mut-M-2	NA
+evoC-Bap1-P12-mut-M-2	modality_summary_cg_autosomes_hmc	4.8949080646241	Autosomal chromosomes rate of hmC at CpG	NA	Mutant	Male	mut-M-2	NA
+evoC-Bap1-P12-mut-M-2	modality_summary_cg_autosomes_mc	74.5406181399706	Autosomal chromosomes rate of mC at CpG	NA	Mutant	Male	mut-M-2	NA
+evoC-Bap1-P12-mut-M-2	modality_summary_cg_autosomes_modc	79.633716	Autosomal chromosomes rate of modC at CpG	NA	Mutant	Male	mut-M-2	NA
+evoC-Bap1-P12-mut-M-2	modality_summary_chg_MT_c	99.9647838609466	Mitochondrial genome rate of C at CHG	NA	Mutant	Male	mut-M-2	NA
+evoC-Bap1-P12-mut-M-2	modality_summary_chg_autosomes_c	99.8848770524804	Autosomal chromosomes rate of C at CHG	NA	Mutant	Male	mut-M-2	NA
+evoC-Bap1-P12-mut-M-2	modality_summary_chg_autosomes_modc	0.111980496815314	Autosomal chromosomes rate of modC at CHG	NA	Mutant	Male	mut-M-2	NA
+evoC-Bap1-P12-mut-M-2	modality_summary_chh_MT_c	99.9606896047005	Mitochondrial genome rate of C at CHH	NA	Mutant	Male	mut-M-2	NA
+evoC-Bap1-P12-mut-M-2	modality_summary_chh_autosomes_c	99.8706115683732	Autosomal chromosomes rate of C at CHH	NA	Mutant	Male	mut-M-2	NA
+evoC-Bap1-P12-mut-M-2	modality_summary_chh_autosomes_modc	0.126734130839989	Autosomal chromosomes rate of modC at CHH	NA	Mutant	Male	mut-M-2	NA
+evoC-Bap1-P12-mut-M-2	prelude_biopython_resolve_attempted_resolve_reads	97279916	Reads to rescue via pairwise alignment	NA	Mutant	Male	mut-M-2	NA
+evoC-Bap1-P12-mut-M-2	prelude_biopython_resolve_attempted_resolve_reads_percentage	0.115512504691839	Percentage of reads to rescue via pairwise alignment	NA	Mutant	Male	mut-M-2	NA
+evoC-Bap1-P12-mut-M-2	prelude_biopython_resolve_resolved_reads	84006666	Reads rescued via pairwise alignment	NA	Mutant	Male	mut-M-2	NA
+evoC-Bap1-P12-mut-M-2	prelude_biopython_resolve_resolved_reads_percentage	0.863556111623287	Percentage of reads rescued via pairwise alignment	NA	Mutant	Male	mut-M-2	NA
+evoC-Bap1-P12-mut-M-2	prelude_general_stats_create_resolved_read_discarded	13273250	Total discarded reads in resolution	NA	Mutant	Male	mut-M-2	NA
+evoC-Bap1-P12-mut-M-2	prelude_general_stats_create_resolved_read_discarded_percentage	0.0157609752962878	Percentage of trimmed reads that are discarded	NA	Mutant	Male	mut-M-2	NA
+evoC-Bap1-P12-mut-M-2	prelude_general_stats_r1_total_bases_processed	128052390476	R1 processed bases	NA	Mutant	Male	mut-M-2	NA
+evoC-Bap1-P12-mut-M-2	prelude_general_stats_r2_total_bases_processed	128052390476	R2 processed bases	NA	Mutant	Male	mut-M-2	NA
+evoC-Bap1-P12-mut-M-2	prelude_general_stats_reads_remaining_before_compute_mm_tag_percentage	0.984239024703712	Percentage of trimmed reads that resolve	NA	Mutant	Male	mut-M-2	NA
+evoC-Bap1-P12-mut-M-2	prelude_general_stats_rr_total_bases_retained_percentage	0.962914948939347	Percentage of trimmed bases that resolve	NA	Mutant	Male	mut-M-2	NA
+evoC-Bap1-P12-mut-M-2	prelude_general_stats_total_reads_processed	848029076	Total input read pairs	NA	Mutant	Male	mut-M-2	NA
+evoC-Bap1-P12-mut-M-2	prelude_general_stats_total_reads_retained	828885928	Total resolved reads	NA	Mutant	Male	mut-M-2	NA
+evoC-Bap1-P12-mut-M-2	prelude_general_stats_total_reads_retained_percentage	0.97742630701969	Percentage of input reads that resolve	NA	Mutant	Male	mut-M-2	NA
+evoC-Bap1-P12-mut-M-2	prelude_hp_trim_r1_adapters_found	262614608	R1 hairpins trimmed	NA	Mutant	Male	mut-M-2	NA
+evoC-Bap1-P12-mut-M-2	prelude_hp_trim_r2_adapters_found	287113735	R2 hairpins trimmed	NA	Mutant	Male	mut-M-2	NA
+evoC-Bap1-P12-mut-M-2	prelude_naive_resolve_attempted_resolve_bases	118829330821	Bases after trimming and quality filtering	NA	Mutant	Male	mut-M-2	NA
+evoC-Bap1-P12-mut-M-2	prelude_naive_resolve_attempted_resolve_reads	842159178	Reads after trimming and quality filtering	NA	Mutant	Male	mut-M-2	NA
+evoC-Bap1-P12-mut-M-2	prelude_naive_resolve_resolved_reads	744879262	Reads that resolve naively	NA	Mutant	Male	mut-M-2	NA
+evoC-Bap1-P12-mut-M-2	prelude_naive_resolve_resolved_reads_percentage	0.884487495308161	Percentage of reads that resolve naively	NA	Mutant	Male	mut-M-2	NA
+evoC-Bap1-P12-mut-M-2	prelude_polyg_trim_r1_adapters_found	189447	R1 poly-G tails trimmed	NA	Mutant	Male	mut-M-2	NA
+evoC-Bap1-P12-mut-M-2	prelude_polyg_trim_r2_adapters_found	6000677	R2 poly-G tails trimmed	NA	Mutant	Male	mut-M-2	NA
+evoC-Bap1-P12-mut-M-2	prelude_trimming_reads_discarded	5869898	Reads discarded during trimming	NA	Mutant	Male	mut-M-2	NA
+evoC-Bap1-P12-mut-M-2	qlmap_mean_cov_excl_ns	21.5644734687569	Mean coverage excluding Ns	NA	Mutant	Male	mut-M-2	NA
+evoC-Bap1-P12-mut-M-2	qlmap_mean_cov_incl_ns	21.7041471167954	Mean coverage including Ns	NA	Mutant	Male	mut-M-2	NA
+evoC-Bap1-P12-mut-M-2	qlmap_perc_cov_0000	10.08	Genome percentage no coverage	NA	Mutant	Male	mut-M-2	NA
+evoC-Bap1-P12-mut-M-2	qlmap_perc_cov_0001	89.92	Genome percentage 1x	NA	Mutant	Male	mut-M-2	NA
+evoC-Bap1-P12-mut-M-2	qlmap_perc_cov_0002	89.34	Genome percentage 2x	NA	Mutant	Male	mut-M-2	NA
+evoC-Bap1-P12-mut-M-2	qlmap_perc_cov_0005	86.96	Genome percentage 5x	NA	Mutant	Male	mut-M-2	NA
+evoC-Bap1-P12-mut-M-2	qlmap_perc_cov_0010	79.84	Genome percentage 10x	NA	Mutant	Male	mut-M-2	NA
+evoC-Bap1-P12-mut-M-2	qlmap_perc_cov_0025	44.41	Genome percentage 25x	NA	Mutant	Male	mut-M-2	NA
+evoC-Bap1-P12-mut-M-2	qlmap_perc_cov_0030	30.9	Genome percentage 30x	NA	Mutant	Male	mut-M-2	NA
+evoC-Bap1-P12-mut-M-2	tss_coverage_bias_ratio	0.878267	TSS to non-TSS coverage ratio	NA	Mutant	Male	mut-M-2	NA

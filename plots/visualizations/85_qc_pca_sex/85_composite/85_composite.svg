@@ -81,14 +81,14 @@
 <polygon points='317.02,60.87 321.38,68.42 312.66,68.42 ' style='stroke-width: 1.13; stroke: none; fill: #B2182B;' />
 <circle cx='268.28' cy='176.51' r='3.23' style='stroke-width: 1.13; stroke: none; fill: #B2182B;' />
 <circle cx='453.27' cy='310.95' r='3.23' style='stroke-width: 1.13; stroke: none; fill: #B2182B;' />
-<text x='182.23' y='177.58' text-anchor='middle' style='font-size: 6.26px;fill: #2166AC; font-family: "Arial";' textLength='21.16px' lengthAdjust='spacingAndGlyphs'>ctrl-M-1</text>
-<text x='54.74' y='80.34' text-anchor='middle' style='font-size: 6.26px;fill: #2166AC; font-family: "Arial";' textLength='21.16px' lengthAdjust='spacingAndGlyphs'>ctrl-M-2</text>
-<text x='191.30' y='382.59' text-anchor='middle' style='font-size: 6.26px;fill: #2166AC; font-family: "Arial";' textLength='19.77px' lengthAdjust='spacingAndGlyphs'>ctrl-F-1</text>
-<text x='151.91' y='337.74' text-anchor='middle' style='font-size: 6.26px;fill: #2166AC; font-family: "Arial";' textLength='19.77px' lengthAdjust='spacingAndGlyphs'>ctrl-F-2</text>
-<text x='432.65' y='111.54' text-anchor='middle' style='font-size: 6.26px;fill: #B2182B; font-family: "Arial";' textLength='23.23px' lengthAdjust='spacingAndGlyphs'>mut-M-1</text>
-<text x='325.49' y='61.27' text-anchor='middle' style='font-size: 6.26px;fill: #B2182B; font-family: "Arial";' textLength='23.23px' lengthAdjust='spacingAndGlyphs'>mut-M-2</text>
-<text x='260.01' y='185.60' text-anchor='middle' style='font-size: 6.26px;fill: #B2182B; font-family: "Arial";' textLength='21.84px' lengthAdjust='spacingAndGlyphs'>mut-F-1</text>
-<text x='444.80' y='320.08' text-anchor='middle' style='font-size: 6.26px;fill: #B2182B; font-family: "Arial";' textLength='21.84px' lengthAdjust='spacingAndGlyphs'>mut-F-2</text>
+<text x='165.58' y='191.26' text-anchor='middle' style='font-size: 6.26px;fill: #2166AC; font-family: "Arial";' textLength='21.16px' lengthAdjust='spacingAndGlyphs'>ctrl-M-1</text>
+<text x='68.55' y='66.56' text-anchor='middle' style='font-size: 6.26px;fill: #2166AC; font-family: "Arial";' textLength='21.16px' lengthAdjust='spacingAndGlyphs'>ctrl-M-2</text>
+<text x='191.16' y='382.68' text-anchor='middle' style='font-size: 6.26px;fill: #2166AC; font-family: "Arial";' textLength='19.77px' lengthAdjust='spacingAndGlyphs'>ctrl-F-1</text>
+<text x='151.80' y='337.72' text-anchor='middle' style='font-size: 6.26px;fill: #2166AC; font-family: "Arial";' textLength='19.77px' lengthAdjust='spacingAndGlyphs'>ctrl-F-2</text>
+<text x='416.13' y='125.21' text-anchor='middle' style='font-size: 6.26px;fill: #B2182B; font-family: "Arial";' textLength='23.23px' lengthAdjust='spacingAndGlyphs'>mut-M-1</text>
+<text x='325.46' y='61.16' text-anchor='middle' style='font-size: 6.26px;fill: #B2182B; font-family: "Arial";' textLength='23.23px' lengthAdjust='spacingAndGlyphs'>mut-M-2</text>
+<text x='276.58' y='171.89' text-anchor='middle' style='font-size: 6.26px;fill: #B2182B; font-family: "Arial";' textLength='21.84px' lengthAdjust='spacingAndGlyphs'>mut-F-1</text>
+<text x='458.31' y='306.32' text-anchor='middle' style='font-size: 6.26px;fill: #B2182B; font-family: "Arial";' textLength='21.84px' lengthAdjust='spacingAndGlyphs'>mut-F-2</text>
 <rect x='40.47' y='49.83' width='432.46' height='353.60' style='stroke-width: 1.07;' />
 </g>
 <g clip-path='url(#cpMC4wMHwxMDA4LjAwfDAuMDB8NDMyLjAw)'>
@@ -138,14 +138,14 @@
 <polygon points='855.40,303.19 859.75,310.73 851.04,310.73 ' style='stroke-width: 1.13; stroke: none; fill: #B2182B;' />
 <circle cx='557.31' cy='65.90' r='3.23' style='stroke-width: 1.13; stroke: none; fill: #B2182B;' />
 <circle cx='817.32' cy='236.95' r='3.23' style='stroke-width: 1.13; stroke: none; fill: #B2182B;' />
-<text x='589.23' y='358.10' text-anchor='middle' style='font-size: 6.26px;fill: #2166AC; font-family: "Arial";' textLength='21.16px' lengthAdjust='spacingAndGlyphs'>ctrl-M-1</text>
-<text x='554.47' y='391.23' text-anchor='middle' style='font-size: 6.26px;fill: #2166AC; font-family: "Arial";' textLength='21.16px' lengthAdjust='spacingAndGlyphs'>ctrl-M-2</text>
-<text x='526.86' y='381.40' text-anchor='middle' style='font-size: 6.26px;fill: #2166AC; font-family: "Arial";' textLength='19.77px' lengthAdjust='spacingAndGlyphs'>ctrl-F-1</text>
-<text x='526.88' y='366.77' text-anchor='middle' style='font-size: 6.26px;fill: #2166AC; font-family: "Arial";' textLength='19.77px' lengthAdjust='spacingAndGlyphs'>ctrl-F-2</text>
-<text x='917.57' y='372.38' text-anchor='middle' style='font-size: 6.26px;fill: #B2182B; font-family: "Arial";' textLength='23.23px' lengthAdjust='spacingAndGlyphs'>mut-M-1</text>
-<text x='847.03' y='317.33' text-anchor='middle' style='font-size: 6.26px;fill: #B2182B; font-family: "Arial";' textLength='23.23px' lengthAdjust='spacingAndGlyphs'>mut-M-2</text>
-<text x='565.81' y='61.24' text-anchor='middle' style='font-size: 6.26px;fill: #B2182B; font-family: "Arial";' textLength='21.84px' lengthAdjust='spacingAndGlyphs'>mut-F-1</text>
-<text x='808.92' y='246.08' text-anchor='middle' style='font-size: 6.26px;fill: #B2182B; font-family: "Arial";' textLength='21.84px' lengthAdjust='spacingAndGlyphs'>mut-F-2</text>
+<text x='572.42' y='371.81' text-anchor='middle' style='font-size: 6.26px;fill: #2166AC; font-family: "Arial";' textLength='21.16px' lengthAdjust='spacingAndGlyphs'>ctrl-M-1</text>
+<text x='544.94' y='382.64' text-anchor='middle' style='font-size: 6.26px;fill: #2166AC; font-family: "Arial";' textLength='21.16px' lengthAdjust='spacingAndGlyphs'>ctrl-M-2</text>
+<text x='526.89' y='367.57' text-anchor='middle' style='font-size: 6.26px;fill: #2166AC; font-family: "Arial";' textLength='19.77px' lengthAdjust='spacingAndGlyphs'>ctrl-F-1</text>
+<text x='543.51' y='353.06' text-anchor='middle' style='font-size: 6.26px;fill: #2166AC; font-family: "Arial";' textLength='19.77px' lengthAdjust='spacingAndGlyphs'>ctrl-F-2</text>
+<text x='930.56' y='358.43' text-anchor='middle' style='font-size: 6.26px;fill: #B2182B; font-family: "Arial";' textLength='23.23px' lengthAdjust='spacingAndGlyphs'>mut-M-1</text>
+<text x='863.98' y='303.51' text-anchor='middle' style='font-size: 6.26px;fill: #B2182B; font-family: "Arial";' textLength='23.23px' lengthAdjust='spacingAndGlyphs'>mut-M-2</text>
+<text x='548.88' y='75.09' text-anchor='middle' style='font-size: 6.26px;fill: #B2182B; font-family: "Arial";' textLength='21.84px' lengthAdjust='spacingAndGlyphs'>mut-F-1</text>
+<text x='808.84' y='246.09' text-anchor='middle' style='font-size: 6.26px;fill: #B2182B; font-family: "Arial";' textLength='21.84px' lengthAdjust='spacingAndGlyphs'>mut-F-2</text>
 <rect x='513.32' y='49.83' width='432.46' height='353.60' style='stroke-width: 1.07;' />
 </g>
 <g clip-path='url(#cpMC4wMHwxMDA4LjAwfDAuMDB8NDMyLjAw)'>

@@ -1,0 +1,79 @@
+<?xml version='1.0' encoding='UTF-8' ?>
+<svg xmlns='http://www.w3.org/2000/svg' xmlns:xlink='http://www.w3.org/1999/xlink' width='720.00pt' height='720.00pt' viewBox='0 0 720.00 720.00'>
+<g class='svglite'>
+<defs>
+  <style type='text/css'><![CDATA[
+    .svglite line, .svglite polyline, .svglite polygon, .svglite path, .svglite rect, .svglite circle {
+      fill: none;
+      stroke: #000000;
+      stroke-linecap: round;
+      stroke-linejoin: round;
+      stroke-miterlimit: 10.00;
+    }
+    .svglite text {
+      white-space: pre;
+    }
+    .svglite g.glyphgroup path {
+      fill: inherit;
+      stroke: none;
+    }
+  ]]></style>
+</defs>
+<rect width='100%' height='100%' style='stroke: none; fill: #FFFFFF;'/>
+<defs>
+  <clipPath id='cpMC4wMHw3MjAuMDB8MC4wMHw3MjAuMDA='>
+    <rect x='0.00' y='0.00' width='720.00' height='720.00' />
+  </clipPath>
+</defs>
+<g clip-path='url(#cpMC4wMHw3MjAuMDB8MC4wMHw3MjAuMDA=)'>
+<rect x='0.00' y='0.00' width='720.00' height='720.00' style='stroke-width: 1.07; stroke: #FFFFFF; fill: #FFFFFF;' />
+</g>
+<defs>
+  <clipPath id='cpMTMxLjEzfDYxOC41MHwzOC44NXw2ODQuNjI='>
+    <rect x='131.13' y='38.85' width='487.37' height='645.76' />
+  </clipPath>
+</defs>
+<g clip-path='url(#cpMTMxLjEzfDYxOC41MHwzOC44NXw2ODQuNjI=)'>
+<rect x='131.13' y='38.85' width='487.37' height='645.76' style='stroke-width: 1.07; stroke: none; fill: #FFFFFF;' />
+<polyline points='230.96,684.62 230.96,38.85 ' style='stroke-width: 0.53; stroke: #EBEBEB; stroke-linecap: butt;' />
+<polyline points='352.80,684.62 352.80,38.85 ' style='stroke-width: 0.53; stroke: #EBEBEB; stroke-linecap: butt;' />
+<polyline points='474.64,684.62 474.64,38.85 ' style='stroke-width: 0.53; stroke: #EBEBEB; stroke-linecap: butt;' />
+<polyline points='596.49,684.62 596.49,38.85 ' style='stroke-width: 0.53; stroke: #EBEBEB; stroke-linecap: butt;' />
+<polyline points='131.13,361.73 618.50,361.73 ' style='stroke-width: 1.07; stroke: #EBEBEB; stroke-linecap: butt;' />
+<polyline points='170.04,684.62 170.04,38.85 ' style='stroke-width: 1.07; stroke: #EBEBEB; stroke-linecap: butt;' />
+<polyline points='291.88,684.62 291.88,38.85 ' style='stroke-width: 1.07; stroke: #EBEBEB; stroke-linecap: butt;' />
+<polyline points='413.72,684.62 413.72,38.85 ' style='stroke-width: 1.07; stroke: #EBEBEB; stroke-linecap: butt;' />
+<polyline points='535.56,684.62 535.56,38.85 ' style='stroke-width: 1.07; stroke: #EBEBEB; stroke-linecap: butt;' />
+<circle cx='374.81' cy='361.73' r='7.33' style='stroke-width: 0.71; fill: #A3758E;' />
+<rect x='131.13' y='38.85' width='487.37' height='645.76' style='stroke-width: 1.07; stroke: #333333;' />
+</g>
+<g clip-path='url(#cpMC4wMHw3MjAuMDB8MC4wMHw3MjAuMDA=)'>
+<text x='126.20' y='353.07' text-anchor='end' style='font-size: 12.00px; font-family: "Arial";' textLength='104.05px' lengthAdjust='spacingAndGlyphs'>Glycosaminoglycan</text>
+<text x='126.20' y='366.03' text-anchor='end' style='font-size: 12.00px; font-family: "Arial";' textLength='120.72px' lengthAdjust='spacingAndGlyphs'>biosynthesis - heparan</text>
+<text x='126.20' y='378.99' text-anchor='end' style='font-size: 12.00px; font-family: "Arial";' textLength='85.36px' lengthAdjust='spacingAndGlyphs'>sulfate / heparin</text>
+<polyline points='128.39,361.73 131.13,361.73 ' style='stroke-width: 1.07; stroke: #333333; stroke-linecap: butt;' />
+<polyline points='170.04,687.36 170.04,684.62 ' style='stroke-width: 1.07; stroke: #333333; stroke-linecap: butt;' />
+<polyline points='291.88,687.36 291.88,684.62 ' style='stroke-width: 1.07; stroke: #333333; stroke-linecap: butt;' />
+<polyline points='413.72,687.36 413.72,684.62 ' style='stroke-width: 1.07; stroke: #333333; stroke-linecap: butt;' />
+<polyline points='535.56,687.36 535.56,684.62 ' style='stroke-width: 1.07; stroke: #333333; stroke-linecap: butt;' />
+<text x='170.04' y='698.14' text-anchor='middle' style='font-size: 12.00px; font-family: "Arial";' textLength='30.02px' lengthAdjust='spacingAndGlyphs'>0.000</text>
+<text x='291.88' y='698.14' text-anchor='middle' style='font-size: 12.00px; font-family: "Arial";' textLength='30.02px' lengthAdjust='spacingAndGlyphs'>0.025</text>
+<text x='413.72' y='698.14' text-anchor='middle' style='font-size: 12.00px; font-family: "Arial";' textLength='30.02px' lengthAdjust='spacingAndGlyphs'>0.050</text>
+<text x='535.56' y='698.14' text-anchor='middle' style='font-size: 12.00px; font-family: "Arial";' textLength='30.02px' lengthAdjust='spacingAndGlyphs'>0.075</text>
+<text x='374.81' y='712.00' text-anchor='middle' style='font-size: 12.00px; font-family: "Arial";' textLength='57.36px' lengthAdjust='spacingAndGlyphs'>GeneRatio</text>
+<rect x='629.46' y='277.16' width='85.06' height='113.03' style='stroke-width: 1.07; stroke: none; fill: #FFFFFF;' />
+<text x='634.94' y='291.67' style='font-size: 11.00px; font-family: "Arial";' textLength='38.56px' lengthAdjust='spacingAndGlyphs'>p.adjust</text>
+<image width='17.28' height='86.40' x='634.94' y='298.31' preserveAspectRatio='none' xlink:href='data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAEAAAEsCAYAAAACUNnVAAAAHUlEQVQ4jWNYXNr3n4mBgYFhlBglRolRYpQYLgQAVrME/CStlkQAAAAASUVORK5CYII='/>
+<polyline points='648.76,341.51 652.22,341.51 ' style='stroke-width: 0.38; stroke: #FFFFFF; stroke-linecap: butt;' />
+<polyline points='638.39,341.51 634.94,341.51 ' style='stroke-width: 0.38; stroke: #FFFFFF; stroke-linecap: butt;' />
+<text x='657.70' y='344.66' style='font-size: 8.80px; font-family: "Arial";' textLength='51.34px' lengthAdjust='spacingAndGlyphs'>0.005015642</text>
+<rect x='629.46' y='401.15' width='40.33' height='45.16' style='stroke-width: 1.07; stroke: none; fill: #FFFFFF;' />
+<text x='634.94' y='415.67' style='font-size: 11.00px; font-family: "Arial";' textLength='29.38px' lengthAdjust='spacingAndGlyphs'>Count</text>
+<rect x='634.94' y='422.30' width='18.53' height='18.53' style='stroke-width: 1.07; stroke: none; fill: #FFFFFF;' />
+<circle cx='644.20' cy='431.57' r='7.33' style='stroke-width: 0.71;' />
+<text x='658.94' y='434.72' style='font-size: 8.80px; font-family: "Arial";' textLength='4.89px' lengthAdjust='spacingAndGlyphs'>5</text>
+<text x='374.81' y='31.05' text-anchor='middle' style='font-size: 11.00px; font-family: "Arial";' textLength='273.98px' lengthAdjust='spacingAndGlyphs'>n = 252 genes | universe: hmc-tested genes (n = 20972)</text>
+<text x='374.81' y='14.93' text-anchor='middle' style='font-size: 13.20px; font-weight: bold; font-family: "Arial";' textLength='194.16px' lengthAdjust='spacingAndGlyphs'>KEGG: 5hmC decreased genes</text>
+</g>
+</g>
+</svg>

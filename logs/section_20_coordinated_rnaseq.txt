@@ -2,7 +2,7 @@
 ================================================================================
 BIOMODAL DUET evoC DIFFERENTIAL METHYLATION VISUALIZATION
 ================================================================================
-Date: 2026-10-08 21:59:18 
+Date: 2026-10-13 15:55:31 
 Base directory: /Users/zakiralibhai/early-modality 
 Output directory: /Users/zakiralibhai/early-modality/plots/visualizations 
 
@@ -24,7 +24,7 @@ Loading gene body hmC DMRs...
 Loading Biological QC data...
   Loaded QC data successfully
 Loading upstream sequencing metrics...
-  WARNING: Upstream CSV not found, skipping QC plots
+  Loaded 8 samples
 
 Loading regional DMR data for comparison...
   Gene bodies: 5080 significant / 20972 total (24.2%)
@@ -38,7 +38,15 @@ Data loading complete.
 
 Dominant pattern: mC decreases (4549 vs 531), hmC increases (252 vs 2516)
 Coordinated pattern: mC decreases + hmC increases
-Mechanism: active TET-mediated conversion of 5mC to 5hmC
+
+Direction gene sets:
+  mc_hypo         4549 genes
+  mc_hyper        531 genes
+  hmc_hyper       2516 genes
+  hmc_hypo        252 genes
+  coord_dominant  1404 genes
+  coord_opposite  96 genes
+KEY_GENES_P12 (top 10 mC↓/hmC↑ by -log10(mC q) + -log10(hmC q)): Tenm4, Sgcz, Galnt2l, Ntn1, Fgfr2, Zfhx3, Agap1, Pard3, Wwox, Shb
 
 ================================================================================
 SECTION 20: COORDINATED GENE RNA-seq EXPRESSION INTEGRATION
@@ -56,7 +64,7 @@ Loading RNA-seq data...
   DEG (padj < 0.05 & |log2FC| > 0.3): 1479
 
 Joining coordinated genes with RNA-seq...
-  Q4 genes with RNA-seq data: 1223 / 1404 (87.1%)
+  Coordinated genes with RNA-seq data: 1223 / 1404 (87.1%)
   Other mC DMR genes with RNA-seq data: 3005
 
 Creating Figure 20a: Expression direction breakdown...
@@ -115,9 +123,8 @@ Coordinated mC dn/hmC up genes: 1404 total, 1223 with RNA-seq
   Spearman combined effect vs log2FC: rho = 0.242, p = 1.01e-17
   Fisher's mC x expression heatmap: OR = 0.02, p = 6.03e-41
 
---- Biological Interpretation ---
-  mC dn/hmC up genes are biased toward ACTIVATION (more Up than Down)
-  Suggests: methylation changes at gene bodies may mark active transcription
+--- Expression direction (Tier 1) ---
+  mC dn/hmC up genes: more Up than Down (128 vs 65)
 
 Section 20 complete.
 

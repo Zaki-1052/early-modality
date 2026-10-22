@@ -2518,7 +2518,7 @@
 <text x='996.74' y='83.99' style='font-size: 9.60px; font-family: "Arial";' textLength='69.27px' lengthAdjust='spacingAndGlyphs'>Hypomethylated</text>
 <text x='927.89' y='57.45' text-anchor='middle' style='font-size: 12.00px; font-family: "Arial";' textLength='172.39px' lengthAdjust='spacingAndGlyphs'>Significant DMRs only (q &lt; 0.05)</text>
 <text x='927.89' y='39.93' text-anchor='middle' style='font-size: 14.00px; font-weight: bold; font-family: "Arial";' textLength='384.92px' lengthAdjust='spacingAndGlyphs'>mC DMR Direction Proportions by Compartment and Shift</text>
-<text x='576.00' y='15.50' text-anchor='middle' style='font-size: 14.00px; font-weight: bold; font-family: "Arial";' textLength='480.56px' lengthAdjust='spacingAndGlyphs'>A/B Compartment Methylation Mapping: BAP1-KO vs TET-KO Prediction</text>
+<text x='576.00' y='15.50' text-anchor='middle' style='font-size: 14.00px; font-weight: bold; font-family: "Arial";' textLength='512.47px' lengthAdjust='spacingAndGlyphs'>A/B Compartment Methylation Mapping: BAP1-KO (Early P12 Compartments)</text>
 </g>
 </g>
 </svg>

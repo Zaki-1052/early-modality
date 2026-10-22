@@ -146,7 +146,7 @@ p_89a <- ggplot(merged, aes(x = ctrl_label, y = mean_ctrl_pc1, fill = ctrl_label
   scale_x_discrete(labels = SUBCMPT_LABELS) +
   labs(
     title = "Homer PC1 Eigenvalue by CALDER2 Subcompartment",
-    subtitle = sprintf("Clear ordering validates subcompartment calls | Kruskal-Wallis %s",
+    subtitle = sprintf("Homer PC1 score per 100 kb bin by CALDER2 label | Kruskal-Wallis %s",
                         fmt_p(kw_test$p.value)),
     x = "CALDER2 Subcompartment (Control)",
     y = "Mean Homer PC1 Eigenvalue (Control)"
@@ -182,7 +182,7 @@ p_89b <- ggplot(merged, aes(x = continous_rank_ctrl, y = mean_ctrl_pc1,
            hjust = 0, size = 4, fontface = "italic") +
   labs(
     title = "CALDER2 Continuous Rank vs Homer PC1 Eigenvalue",
-    subtitle = "Two independent tools show strong agreement on compartment identity",
+    subtitle = "CALDER2 continuous rank vs Homer PC1 score per 100 kb bin",
     x = "CALDER2 Continuous Domain Rank (Control)",
     y = "Mean Homer PC1 Eigenvalue (Control, averaged to 100kb)"
   ) +
@@ -280,7 +280,7 @@ p_89d <- ggplot(merged, aes(x = continous_rank_ctrl, fill = ctrl_label, color = 
   scale_color_manual(values = SUBCMPT_COLORS, name = "Subcompartment") +
   labs(
     title = "CALDER2 Continuous Domain Rank Distribution by Subcompartment",
-    subtitle = "Rank separation validates the 4-way classification (all KS p < 2.2e-16)",
+    subtitle = "CALDER2 rank density per subcompartment label (adjacent-label KS tests in log)",
     x = "CALDER2 Continuous Domain Rank (Control)",
     y = "Density"
   ) +
@@ -345,7 +345,7 @@ p_89f <- (p_89a | p_89b) / (p_89c | p_89d) / p_89e +
   plot_layout(heights = c(1, 1, 0.8)) +
   plot_annotation(
     title = "Cross-Validation: CALDER2 Subcompartments vs Homer PC1 Eigenvalues",
-    subtitle = "Two independent compartment-calling methods show strong agreement",
+    subtitle = "CALDER2 vs Homer: PC1 by label, rank vs PC1, A/B concordance, rank density, switching",
     theme = theme(
       plot.title = element_text(hjust = 0.5, face = "bold", size = 16),
       plot.subtitle = element_text(hjust = 0.5, size = 10)
@@ -415,10 +415,12 @@ write.table(rank_cor_results,
 cat("  Saved: 89_pc1_rank_correlation.tsv\n")
 
 # Switching concordance
+# as.data.frame(table) labels each count from the table's dimnames
+switch_counts <- as.data.frame(switch_table, stringsAsFactors = FALSE)
 switch_stats <- data.frame(
-  calder_switched = c(TRUE, TRUE, FALSE, FALSE),
-  homer_shifted = c(TRUE, FALSE, TRUE, FALSE),
-  count = as.vector(switch_table),
+  calder_switched = as.logical(switch_counts$CALDER2_switched),
+  homer_shifted = as.logical(switch_counts$Homer_shifted),
+  count = switch_counts$Freq,
   fisher_or = fisher_switch$estimate,
   fisher_p = fisher_switch$p.value,
   stringsAsFactors = FALSE

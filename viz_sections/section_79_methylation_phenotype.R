@@ -1,52 +1,36 @@
-# scripts/viz_sections/section_79_methylation_phenotype.R
+# viz_sections/section_79_methylation_phenotype.R
 # =============================================================================
-# FIGURE 1: The Coordinated Gene-Body Methylation Phenotype  (paper R2 + R3)
+# Section 79: gene-body methylation phenotype composite (panels A-E)
 #
-# Question: What is the DNA-methylation phenotype in BAP1-KO cerebellum?
-# Answer:   A coordinated, reciprocal gene-body 5mC-up / 5hmC-down shift with a
-#           flat total modified-cytosine pool -- the signature of a blocked
-#           TET-mediated active-demethylation pathway -- concentrated in active
-#           chromatin and reproducible across replicates and sexes.
+# Panels:
+#   A  Sec 64  Per-sample global autosomal CpG 5mC / 5hmC / modC, condition
+#              mean bars; delta and Cohen's d from 64_statistics.tsv. Samples
+#              are not paired (section 64 records no pairing), so no lines join them.
+#   B  Sec 03  % significant 5mC DMRs in each of the 6 region classes of region_dmrs.
+#   C  Sec 04  Dual 5mC | 5hmC volcano (mod_difference x 100 vs -log10 q),
+#              KEY_GENES_P12 labelled, Q_THRESHOLD dashed.
+#   D  Sec 05  mC-vs-hmC quadrant scatter of coordinated_changes.tsv; the
+#              dominant quadrant (COORD_MC_SIGN / COORD_HMC_SIGN) is coloured first.
+#   E  Sec 07  Effect-size densities of significant 5mC vs 5hmC DMRs, with
+#              dashed lines at the medians.
 #
-# Panels (per approved master plan):
-#   A  Sec 64  Paired dot-line global bulk shift (5mC / 5hmC / modC), lines
-#              connect matched ctrl/mut samples; Cohen's d annotated.
-#   B  Sec 03  Horizontal % significant-DMR bar across 6 region classes
-#              (gene bodies 51.4% >> promoters 8.3%) from pre-loaded region_dmrs.
-#   C  Sec 04  Dual 5mC | 5hmC volcano (mod_difference % vs -log10 q) with
-#              KEY_GENES labelled and the FDR threshold dashed.
-#   D  Sec 05  mC-vs-hmC quadrant scatter (coordinated_changes.tsv); the
-#              coordinated mC-up/hmC-down quadrant (Q4 = 6,589, 78.7%) highlighted.
-#   E  Sec 07  Mirror-image effect-size densities of significant 5mC vs 5hmC,
-#              vertical dashed lines at the (live-computed) medians.
-#   F  Sec 42  Side-by-side 5mC | 5hmC PCA of per-sample gene-body fractions;
-#              PC1 = condition, PC2 = sex (R3 sex-difference claim).
-#   G  Sec 46  Gviz genome-browser at the Syt1 locus (chr10:108,747,000-
-#              108,812,000): merged 5mC/5hmC ctrl+mut and H2AK119ub ctrl+mut
-#              signal DataTracks + gene-model track. Rendered via base graphics.
+# Inputs:
+#   - From _shared_config.R: mc_dmr, hmc_dmr, region_dmrs, KEY_GENES_P12,
+#     COLORS, Q_THRESHOLD, COORD_* variables
+#   - Tables (TABLES_DIR): 64_global_methylation_summary.tsv, 64_statistics.tsv
+#     (section 64), coordinated_changes.tsv (section 05)
 #
-# Data sources (all run-specific access via _shared_config.R objects/paths):
-#   - Pre-loaded objects: mc_dmr, hmc_dmr (deduped by gene), region_dmrs,
-#     SAMPLES, KEY_GENES, COLORS, Q_THRESHOLD
-#   - Tables: 64_global_methylation_summary.tsv, 64_statistics.tsv,
-#             coordinated_changes.tsv
-#   - Per-sample fractions: EXTRACT_PATHS$mc_regional_frac / $hmc_regional_frac
-#   - BigWigs: METHYLATION_BIGWIGS (cg_mc/hmc ctrl/mut), HISTONE_BIGWIGS (k119ub)
+# mod_difference, mc_diff and hmc_diff are multiplied by 100 for the percent
+# axes of panels C, D and E. Panel A uses the section 64 percentages as they are.
 #
-# Units note (VERIFIED on disk): mod_difference / mc_diff / hmc_diff are
-# FRACTIONS on [-1, 1] (e.g. Syt1 = 0.1731 == "+17.3%"). They are multiplied by
-# 100 for percent-axis display in panels C/D/E. The Section-64 summary table is
-# ALREADY in percent and is used as-is in panel A.
+# Output: plots/visualizations/79_methylation_phenotype/ (PDF + SVG + JPG)
 #
-# Output: plots/figures/figure1_methylation_phenotype/  (PDF + SVG + JPG)
-#         plus the standalone Gviz sub-panel
-#         plots/figures/figure1G_syt1_browser/          (PDF + SVG + JPG)
+# Run from the repo root:
+#   Rscript viz_sections/section_79_methylation_phenotype.R
 # =============================================================================
 
-# --- Universal sourcing contract: _shared_config.R first, then _figure_config.R
-# Both resolve relative to getwd() == downstream/.
-source("scripts/viz_sections/_shared_config.R")
-source("scripts/viz_sections/_figure_config.R")
+source("viz_sections/_shared_config.R")
+source("viz_sections/_figure_config.R")
 
 SEC79_DIR <- file.path(OUTPUT_DIR, "79_methylation_phenotype")
 dir.create(SEC79_DIR, recursive = TRUE, showWarnings = FALSE)
@@ -69,13 +53,13 @@ suppressPackageStartupMessages({
 
 cat("\n")
 cat("================================================================================\n")
-cat("FIGURE 1: Coordinated Gene-Body Methylation Phenotype (R2 + R3)\n")
+cat("SECTION 79: GENE-BODY METHYLATION PHENOTYPE COMPOSITE (PANELS A-E)\n")
 cat("================================================================================\n\n")
 
-# Fail loudly if the load-bearing pre-loaded objects are absent.
 stopifnot(
   exists("mc_dmr"), exists("hmc_dmr"), exists("region_dmrs"),
-  exists("SAMPLES"), exists("KEY_GENES"), exists("COLORS"),
+  exists("SAMPLES"), exists("KEY_GENES_P12"), exists("COLORS"),
+  exists("COORD_MC_SIGN"), exists("COORD_HMC_SIGN"), exists("COORD_ARROW_LABEL"),
   !is.null(mc_dmr), !is.null(hmc_dmr)
 )
 
@@ -86,10 +70,10 @@ HYPER_COL <- COLORS$direction[["Hypermethylated"]]
 HYPO_COL  <- COLORS$direction[["Hypomethylated"]]
 
 # =============================================================================
-# PANEL A -- Section 64: paired global bulk-methylation shift
+# PANEL A -- Section 64: global methylation per sample
 # =============================================================================
-# Per-sample autosomal CG percentages (already in %) + paired t-test Cohen's d.
-cat("Panel A: global methylation shift (Section 64)...\n")
+# Per-sample autosomal CG percentages (already in %) + delta and Cohen's d.
+cat("Panel A: global methylation per sample (Section 64)...\n")
 
 global_summary <- read_table_tsv("64_global_methylation_summary.tsv")
 global_stats   <- read_table_tsv("64_statistics.tsv")
@@ -104,12 +88,10 @@ if (!all(c("modality", "delta_mean", "cohens_d") %in% colnames(global_stats))) {
   stop("Panel A: 64_statistics.tsv missing modality/delta_mean/cohens_d columns.")
 }
 
-# Long form: one row per (sample, modality). Pair key = sex+batch links the
-# matched control/mutant samples so the connecting line is biologically honest.
+# Long form: one row per (sample, modality)
 global_long <- global_summary %>%
   dplyr::transmute(
     sample_id, condition, sex, batch,
-    pair = paste(sex, batch, sep = "_"),
     `5mC`  = `5mC_pct`,
     `5hmC` = `5hmC_pct`,
     modC   = `modC_pct`
@@ -135,7 +117,6 @@ stats_lab <- global_stats %>%
   )
 
 panel_a <- ggplot(global_long, aes(x = condition, y = pct)) +
-  geom_line(aes(group = pair), colour = "grey60", linewidth = 0.3) +
   geom_crossbar(
     data = global_means,
     aes(x = condition, y = mean_pct, ymin = mean_pct, ymax = mean_pct,
@@ -152,7 +133,7 @@ panel_a <- ggplot(global_long, aes(x = condition, y = pct)) +
   scale_colour_manual(values = COLORS$condition, name = "Condition") +
   scale_shape_manual(values = c("Female" = 16, "Male" = 17), name = "Sex") +
   labs(
-    title = "Global CpG methylation shift",
+    title = "Global CpG methylation",
     x = NULL, y = "Autosomal CpG (%)"
   ) +
   theme_pub() +
@@ -161,10 +142,9 @@ panel_a <- ggplot(global_long, aes(x = condition, y = pct)) +
 # =============================================================================
 # PANEL B -- Section 03: % significant DMRs by region class
 # =============================================================================
-# Replicates region_dmrs semantics exactly: sum(significant) / nrow per region.
-# NOTE: "Gene bodies" is deduped-by-gene (per-gene), the other five regions are
-# raw per-feature counts (this is the established Section 03 / region_dmrs
-# behaviour; the relative dominance of gene bodies is the message).
+# sum(significant) / nrow for each region_dmrs entry ("Gene bodies" = mc_dmr,
+# one row per gene; the other five are the regional mC DMR BEDs, one row per
+# coordinate set after dedup_by_coordinates in _shared_config.R).
 cat("Panel B: %-significant DMRs by region (Section 03 / region_dmrs)...\n")
 
 region_order <- c("Gene bodies", "CpG shores", "CpG shelves",
@@ -184,7 +164,7 @@ region_rows <- lapply(region_order, function(rn) {
 region_df <- do.call(rbind, region_rows)
 region_df$pct <- 100 * region_df$n_sig / region_df$n_total
 region_df$region <- factor(region_df$region, levels = rev(region_order))
-# Region class fill: gene bodies highlighted as the dominant class.
+# Gene bodies drawn in the 5mC colour, other regions grey
 region_df$is_genebody <- region_df$region == "Gene bodies"
 
 panel_b <- ggplot(region_df, aes(x = pct, y = region, fill = is_genebody)) +
@@ -203,7 +183,7 @@ panel_b <- ggplot(region_df, aes(x = pct, y = region, fill = is_genebody)) +
 # =============================================================================
 # PANEL C -- Section 04: dual 5mC | 5hmC volcano
 # =============================================================================
-# Pre-loaded deduped mc_dmr / hmc_dmr. mod_difference is a FRACTION -> x100.
+# mc_dmr / hmc_dmr from _shared_config.R; mod_difference x 100 for the % axis.
 cat("Panel C: dual volcano (Section 04)...\n")
 
 build_volcano_df <- function(dmr, meth_label) {
@@ -228,9 +208,9 @@ volc_df$methylation <- factor(volc_df$methylation, levels = c("5mC", "5hmC"))
 n_sig_mc  <- sum(mc_dmr$significant,  na.rm = TRUE)
 n_sig_hmc <- sum(hmc_dmr$significant, na.rm = TRUE)
 
-# KEY_GENES labels (one row per gene per facet, only if present & significant).
+# KEY_GENES_P12 labels (one row per gene per facet, only if present & significant).
 key_label_df <- volc_df %>%
-  dplyr::filter(gene %in% KEY_GENES, significant) %>%
+  dplyr::filter(gene %in% KEY_GENES_P12, significant) %>%
   dplyr::group_by(methylation, gene) %>%
   dplyr::slice_max(neg_log10_q, n = 1, with_ties = FALSE) %>%
   dplyr::ungroup()
@@ -276,8 +256,9 @@ panel_c <- ggplot(volc_df, aes(x = diff_pct, y = neg_log10_q, colour = status)) 
 # =============================================================================
 # PANEL D -- Section 05: mC-vs-hmC quadrant scatter
 # =============================================================================
-# coordinated_changes.tsv: co-significant genes (both modalities). mc_diff /
-# hmc_diff are FRACTIONS -> x100. Coordinated = mC-up & hmC-down (Q4).
+# coordinated_changes.tsv (section 05): genes significant for both marks.
+# mc_diff / hmc_diff x 100 for the % axes. coordinated_pattern = the dominant
+# quadrant (COORD_MC_SIGN / COORD_HMC_SIGN).
 cat("Panel D: coordinated quadrant scatter (Section 05)...\n")
 
 coord <- read_table_tsv("coordinated_changes.tsv")
@@ -289,30 +270,36 @@ if (!all(required_coord_cols %in% colnames(coord))) {
 
 coord$mc_pct  <- coord$mc_diff  * 100
 coord$hmc_pct <- coord$hmc_diff * 100
-# Quadrant assignment (sign-based); Q4 = mC up / hmC down = the TET-block class.
-coord$quadrant <- dplyr::case_when(
-  coord$mc_diff > 0 & coord$hmc_diff < 0 ~ "mC up / hmC down",
-  coord$mc_diff > 0 & coord$hmc_diff > 0 ~ "mC up / hmC up",
-  coord$mc_diff < 0 & coord$hmc_diff > 0 ~ "mC down / hmC up",
-  TRUE                                   ~ "mC down / hmC down"
-)
-coord$quadrant <- factor(coord$quadrant, levels = c(
-  "mC up / hmC down", "mC down / hmC up", "mC up / hmC up", "mC down / hmC down"))
+# Quadrant label from the signs of mc_diff and hmc_diff
+quadrant_label <- function(mc_sign, hmc_sign) {
+  sprintf("mC %s / hmC %s", ifelse(mc_sign > 0, "up", "down"), ifelse(hmc_sign > 0, "up", "down"))
+}
+stopifnot("coordinated_changes.tsv has a zero mc_diff or hmc_diff" =
+            all(coord$mc_diff != 0 & coord$hmc_diff != 0))
+coord$quadrant <- quadrant_label(sign(coord$mc_diff), sign(coord$hmc_diff))
 
-n_coord_true  <- sum(coord$coordinated_pattern, na.rm = TRUE)
+DOMINANT_QUADRANT <- quadrant_label(COORD_MC_SIGN, COORD_HMC_SIGN)
+OPPOSITE_QUADRANT <- quadrant_label(-COORD_MC_SIGN, -COORD_HMC_SIGN)
+SAME_SIGN_QUADRANTS <- c(quadrant_label(1, 1), quadrant_label(-1, -1))
+coord$quadrant <- factor(coord$quadrant, levels = c(
+  DOMINANT_QUADRANT, OPPOSITE_QUADRANT, SAME_SIGN_QUADRANTS))
+stopifnot(identical(coord$coordinated_pattern, coord$quadrant == DOMINANT_QUADRANT))
+
+n_coord_true  <- sum(coord$coordinated_pattern)
 n_coord_total <- nrow(coord)
 pct_coord     <- 100 * n_coord_true / n_coord_total
 
-quadrant_colors <- c(
-  "mC up / hmC down"  = HYPER_COL,   # the coordinated TET-block quadrant
-  "mC down / hmC up"  = HYPO_COL,
-  "mC up / hmC up"    = "grey55",
-  "mC down / hmC down"= "grey75"
-)
+# Dominant quadrant in the colour of its mC direction, opposite in the other
+quadrant_colors <- setNames(
+  c(if (COORD_MC_SIGN > 0) HYPER_COL else HYPO_COL,
+    if (COORD_MC_SIGN > 0) HYPO_COL else HYPER_COL,
+    "grey55", "grey75"),
+  c(DOMINANT_QUADRANT, OPPOSITE_QUADRANT, SAME_SIGN_QUADRANTS))
 
-coord_key <- coord %>% dplyr::filter(gene %in% KEY_GENES)
+coord_key <- coord %>% dplyr::filter(gene %in% KEY_GENES_P12)
 
-coord_annot <- sprintf("Coordinated mC up / hmC down\n%s of %s (%.1f%%)",
+coord_annot <- sprintf("Coordinated %s\n%s of %s (%.1f%%)",
+                       DOMINANT_QUADRANT,
                        format(n_coord_true, big.mark = ","),
                        format(n_coord_total, big.mark = ","), pct_coord)
 
@@ -379,37 +366,7 @@ panel_e <- ggplot(eff_df, aes(x = diff_pct, fill = methylation, colour = methyla
   theme_pub()
 
 # =============================================================================
-# PANEL F -- Syt1 genome browser via pub_browser.R
-# =============================================================================
-# Uses the lab's publication-quality karyoploteR browser instead of Gviz.
-# The existing YAML config at poster/pub_browser/syt1_pawr_methylation.yaml
-# specifies mC + hmC + H2AK119ub tracks at the Syt1 locus.
-cat("Panel F: Syt1 genome-browser track via pub_browser.R...\n")
-
-pub_browser_script <- file.path(REPO_ROOT, "poster/pub_browser/pub_browser.R")
-syt1_yaml <- file.path(REPO_ROOT, "poster/pub_browser/syt1_pawr_methylation.yaml")
-syt1_output <- file.path(SEC79_DIR, "79f_syt1_browser")
-
-if (!file.exists(pub_browser_script)) {
-  warning("pub_browser.R not found at: ", pub_browser_script,
-          "\n  Skipping Syt1 browser panel.")
-} else if (!file.exists(syt1_yaml)) {
-  warning("Syt1 YAML config not found at: ", syt1_yaml,
-          "\n  Skipping Syt1 browser panel.")
-} else {
-  cat("  Calling pub_browser.R with Syt1 YAML config...\n")
-  browser_status <- system2(
-    "Rscript",
-    args = c(shQuote(pub_browser_script),
-             "--config", shQuote(syt1_yaml),
-             "--output", shQuote(syt1_output)),
-    stdout = TRUE, stderr = TRUE
-  )
-  cat("  Saved: 79f_syt1_browser/{pdf,svg,png,jpg}\n")
-}
-
-# =============================================================================
-# COMPOSE -- 5 ggplot panels (A-E); browser track saved separately
+# COMPOSE -- 5 ggplot panels (A-E)
 # =============================================================================
 cat("Composing Section 79 (5-panel patchwork)...\n")
 
@@ -423,7 +380,8 @@ sec79_composite <- panel_a + panel_b + panel_c + panel_d + panel_e +
 sec79_composite <- sec79_composite +
   patchwork::plot_annotation(
     tag_levels = "A",
-    title = "Section 79: Coordinated gene-body 5mC up / 5hmC down phenotype in BAP1-KO cerebellum",
+    title = sprintf("Section 79: gene-body 5mC / 5hmC changes in BAP1-KO cerebellum (dominant pattern %s)",
+                    COORD_ARROW_LABEL),
     theme = theme(plot.title = element_text(face = "bold", size = 11, hjust = 0))
   )
 
@@ -445,8 +403,12 @@ cat(sprintf("  Panel B: gene bodies %.1f%% vs promoters %.1f%% significant\n",
             region_df$pct[region_df$region == "Promoters"]))
 cat(sprintf("  Panel C: %s 5mC / %s 5hmC significant\n",
             format(n_sig_mc, big.mark = ","), format(n_sig_hmc, big.mark = ",")))
-cat(sprintf("  Panel D: %s coordinated (%.1f%%)\n",
-            format(n_coord_true, big.mark = ","), pct_coord))
+cat(sprintf("  Panel D: %s of %s genes in %s (%.1f%%)\n",
+            format(n_coord_true, big.mark = ","), format(n_coord_total, big.mark = ","),
+            DOMINANT_QUADRANT, pct_coord))
+cat("  Panel D quadrant counts:\n")
+for (q in levels(coord$quadrant)) {
+  cat(sprintf("    %s: %d\n", q, sum(coord$quadrant == q)))
+}
 cat(sprintf("  Panel E: median 5mC %+.2f%% / 5hmC %+.2f%%\n", median_mc, median_hmc))
-cat("  Panel F: Syt1 browser (separate output).\n")
 cat("================================================================================\n")

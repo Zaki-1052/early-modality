@@ -2,7 +2,7 @@
 ================================================================================
 BIOMODAL DUET evoC DIFFERENTIAL METHYLATION VISUALIZATION
 ================================================================================
-Date: 2026-10-08 21:57:07 
+Date: 2026-10-13 02:14:23 
 Base directory: /Users/zakiralibhai/early-modality 
 Output directory: /Users/zakiralibhai/early-modality/plots/visualizations 
 
@@ -24,7 +24,7 @@ Loading gene body hmC DMRs...
 Loading Biological QC data...
   Loaded QC data successfully
 Loading upstream sequencing metrics...
-  WARNING: Upstream CSV not found, skipping QC plots
+  Loaded 8 samples
 
 Loading regional DMR data for comparison...
   Gene bodies: 5080 significant / 20972 total (24.2%)
@@ -38,37 +38,148 @@ Data loading complete.
 
 Dominant pattern: mC decreases (4549 vs 531), hmC increases (252 vs 2516)
 Coordinated pattern: mC decreases + hmC increases
-Mechanism: active TET-mediated conversion of 5mC to 5hmC
+
+Direction gene sets:
+  mc_hypo         4549 genes
+  mc_hyper        531 genes
+  hmc_hyper       2516 genes
+  hmc_hypo        252 genes
+  coord_dominant  1404 genes
+  coord_opposite  96 genes
+KEY_GENES_P12 (top 10 mC↓/hmC↑ by -log10(mC q) + -log10(hmC q)): Tenm4, Sgcz, Galnt2l, Ntn1, Fgfr2, Zfhx3, Agap1, Pard3, Wwox, Shb
 
 ================================================================================
 SECTION 8: GO/KEGG ENRICHMENT ANALYSIS
 ================================================================================
 
-Running enrichment on 531 hypermethylated genes...
+Universes (tested genes):
 'select()' returned 1:1 mapping between keys and columns
-  Converted 515 genes to Entrez IDs
-Running GO Biological Process enrichment...
-  Saved: 08a_enrichment_go_bp/{pdf,svg,jpg}
-  Saved GO BP results
-Running GO Cellular Component enrichment...
-  Saved: 08b_enrichment_go_cc/{pdf,svg,jpg}
-  Saved GO CC results
-Running GO Molecular Function enrichment...
-  Saved: 08c_enrichment_go_mf/{pdf,svg,jpg}
-  Saved GO MF results
-Running KEGG pathway enrichment...
+  universe mc: 18840 / 20972 symbols converted to Entrez IDs (89.8%)
+'select()' returned 1:1 mapping between keys and columns
+  universe hmc: 18840 / 20972 symbols converted to Entrez IDs (89.8%)
+'select()' returned 1:1 mapping between keys and columns
+  universe both: 18840 / 20972 symbols converted to Entrez IDs (89.8%)
+Running GO/KEGG enrichment per direction gene set...
+
+--- mc_hypo (5mC decreased genes) ---
+'select()' returned 1:1 mapping between keys and columns
+  mc_hypo: 4369 / 4549 symbols converted to Entrez IDs (96.0%)
+    mc_hypo go_bp: 6332 terms tested, 797 pass cutoff
+  Saved: 08_mc_hypo_go_bp/{pdf,svg,jpg}
+    mc_hypo go_cc: 760 terms tested, 155 pass cutoff
+  Saved: 08_mc_hypo_go_cc/{pdf,svg,jpg}
+    mc_hypo go_mf: 1360 terms tested, 145 pass cutoff
+  Saved: 08_mc_hypo_go_mf/{pdf,svg,jpg}
 Reading KEGG annotation online: "https://rest.kegg.jp/link/mmu/pathway"...
 Reading KEGG annotation online: "https://rest.kegg.jp/list/pathway/mmu"...
-  Saved: 08d_enrichment_kegg/{pdf,svg,jpg}
-  Saved KEGG results
+    mc_hypo kegg: 349 terms tested, 22 pass cutoff
+  Saved: 08_mc_hypo_kegg/{pdf,svg,jpg}
+
+--- mc_hyper (5mC increased genes) ---
+'select()' returned 1:1 mapping between keys and columns
+  mc_hyper: 515 / 531 symbols converted to Entrez IDs (97.0%)
+    mc_hyper go_bp: 4121 terms tested, 10 pass cutoff
+  Saved: 08_mc_hyper_go_bp/{pdf,svg,jpg}
+    mc_hyper go_cc: 413 terms tested, 19 pass cutoff
+  Saved: 08_mc_hyper_go_cc/{pdf,svg,jpg}
+    mc_hyper go_mf: 697 terms tested, 0 pass cutoff
+    mc_hyper go_mf: no terms pass cutoff; table saved, no plot
+    mc_hyper kegg: 276 terms tested, 2 pass cutoff
+  Saved: 08_mc_hyper_kegg/{pdf,svg,jpg}
+
+--- hmc_hyper (5hmC increased genes) ---
+'select()' returned 1:1 mapping between keys and columns
+  hmc_hyper: 2433 / 2516 symbols converted to Entrez IDs (96.7%)
+    hmc_hyper go_bp: 6089 terms tested, 634 pass cutoff
+  Saved: 08_hmc_hyper_go_bp/{pdf,svg,jpg}
+    hmc_hyper go_cc: 663 terms tested, 92 pass cutoff
+  Saved: 08_hmc_hyper_go_cc/{pdf,svg,jpg}
+    hmc_hyper go_mf: 1280 terms tested, 125 pass cutoff
+  Saved: 08_hmc_hyper_go_mf/{pdf,svg,jpg}
+    hmc_hyper kegg: 345 terms tested, 19 pass cutoff
+  Saved: 08_hmc_hyper_kegg/{pdf,svg,jpg}
+
+--- hmc_hypo (5hmC decreased genes) ---
+'select()' returned 1:1 mapping between keys and columns
+  hmc_hypo: 245 / 252 symbols converted to Entrez IDs (97.2%)
+    hmc_hypo go_bp: 3125 terms tested, 113 pass cutoff
+  Saved: 08_hmc_hypo_go_bp/{pdf,svg,jpg}
+    hmc_hypo go_cc: 338 terms tested, 31 pass cutoff
+  Saved: 08_hmc_hypo_go_cc/{pdf,svg,jpg}
+    hmc_hypo go_mf: 599 terms tested, 4 pass cutoff
+  Saved: 08_hmc_hypo_go_mf/{pdf,svg,jpg}
+    hmc_hypo kegg: 214 terms tested, 1 pass cutoff
+  Saved: 08_hmc_hypo_kegg/{pdf,svg,jpg}
+
+--- coord_dominant (Coordinated mC↓/hmC↑ genes) ---
+'select()' returned 1:1 mapping between keys and columns
+  coord_dominant: 1365 / 1404 symbols converted to Entrez IDs (97.2%)
+    coord_dominant go_bp: 5516 terms tested, 437 pass cutoff
+  Saved: 08_coord_dominant_go_bp/{pdf,svg,jpg}
+    coord_dominant go_cc: 608 terms tested, 91 pass cutoff
+  Saved: 08_coord_dominant_go_cc/{pdf,svg,jpg}
+    coord_dominant go_mf: 1109 terms tested, 125 pass cutoff
+  Saved: 08_coord_dominant_go_mf/{pdf,svg,jpg}
+    coord_dominant kegg: 328 terms tested, 14 pass cutoff
+  Saved: 08_coord_dominant_kegg/{pdf,svg,jpg}
+
+--- coord_opposite (Opposite-quadrant mC↑/hmC↓ genes) ---
+'select()' returned 1:1 mapping between keys and columns
+  coord_opposite: 96 / 96 symbols converted to Entrez IDs (100.0%)
+    coord_opposite go_bp: 2135 terms tested, 38 pass cutoff
+  Saved: 08_coord_opposite_go_bp/{pdf,svg,jpg}
+    coord_opposite go_cc: 192 terms tested, 26 pass cutoff
+  Saved: 08_coord_opposite_go_cc/{pdf,svg,jpg}
+    coord_opposite go_mf: 357 terms tested, 0 pass cutoff
+    coord_opposite go_mf: no terms pass cutoff; table saved, no plot
+    coord_opposite kegg: 133 terms tested, 0 pass cutoff
+    coord_opposite kegg: no terms pass cutoff; table saved, no plot
+
+Running compareCluster across all direction gene sets...
+  compareCluster go_bp: 2029 significant rows across sets
+  Saved: 08_compare_sets_go_bp/{pdf,svg,jpg}
+  compareCluster kegg: 58 significant rows across sets
+  Saved: 08_compare_sets_kegg/{pdf,svg,jpg}
 Warning message:
-In bitr(hyper_genes, fromType = "SYMBOL", toType = "ENTREZID", OrgDb = org.Mm.eg.db) :
-  3.01% of input gene IDs are fail to map...
+`aes_string()` was deprecated in ggplot2 3.0.0.
+ℹ Please use tidy evaluation idioms with `aes()`.
+ℹ See also `vignette("ggplot2-in-packages")` for more information.
+ℹ The deprecated feature was likely used in the enrichplot package.
+  Please report the issue at
+  <https://github.com/GuangchuangYu/enrichplot/issues>. 
 
 ================================================================================
 DELTA-RATIO DECILE ENRICHMENT (Figures 08e-08h)
 ================================================================================
 
-  demethylation_ratio_all_genes.tsv not found (run Section 22 first) — skipping delta-ratio enrichment
+Loaded 20902 genes with delta_ratio values
+Top decile (D10, highest delta_ratio): 2091 genes
+  delta_ratio range: [0.011, 1.000]
+Bottom decile (D1, lowest delta_ratio): 2091 genes
+  delta_ratio range: [-0.600, -0.004]
+'select()' returned 1:1 mapping between keys and columns
+'select()' returned 1:1 mapping between keys and columns
+  D10 converted: 1943 / 2091 genes
+  D1 converted: 1782 / 2091 genes
+'select()' returned 1:1 mapping between keys and columns
+  delta-ratio universe: 18778 / 20902 symbols converted to Entrez IDs (89.8%)
+
+Creating Figure 08e: compareCluster GO BP...
+  Saved: 08e_enrichment_delta_ratio_compare_go_bp/{pdf,svg,jpg}
+  Saved GO BP compareCluster results
+Creating Figure 08f: compareCluster KEGG...
+  Saved: 08f_enrichment_delta_ratio_compare_kegg/{pdf,svg,jpg}
+  Saved KEGG compareCluster results
+Creating Figure 08g: GO BP for top decile (D10)...
+  Saved: 08g_enrichment_delta_ratio_top_decile_go_bp/{pdf,svg,jpg}
+  Saved D10 GO BP results
+Creating Figure 08h: GO BP for bottom decile (D1)...
+  Saved: 08h_enrichment_delta_ratio_bottom_decile_go_bp/{pdf,svg,jpg}
+  Saved D1 GO BP results
+Warning messages:
+1: In bitr(top_decile_genes, fromType = "SYMBOL", toType = "ENTREZID",  :
+  7.08% of input gene IDs are fail to map...
+2: In bitr(bottom_decile_genes, fromType = "SYMBOL", toType = "ENTREZID",  :
+  14.78% of input gene IDs are fail to map...
 Section 8 complete.
 

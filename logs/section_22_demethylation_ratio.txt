@@ -1,0 +1,241 @@
+
+================================================================================
+BIOMODAL DUET evoC DIFFERENTIAL METHYLATION VISUALIZATION
+================================================================================
+Date: 2026-10-13 02:13:53 
+Base directory: /Users/zakiralibhai/early-modality 
+Output directory: /Users/zakiralibhai/early-modality/plots/visualizations 
+
+Loading required packages...
+Loaded multi_format_output.R - Functions available:
+  - save_multiformat_ggplot(plot, base_path, width, height, dpi)
+  - save_multiformat_base(plot_expr, base_path, width, height, dpi)
+  - save_multiformat_pheatmap(pheatmap_call, base_path, width, height, dpi)
+Packages loaded successfully.
+
+================================================================================
+LOADING DATA
+================================================================================
+
+Loading gene body mC DMRs...
+  Loaded 20994 rows, deduplicated to 20972 unique genes
+Loading gene body hmC DMRs...
+  Loaded 20994 rows, deduplicated to 20972 unique genes
+Loading Biological QC data...
+  Loaded QC data successfully
+Loading upstream sequencing metrics...
+  Loaded 8 samples
+
+Loading regional DMR data for comparison...
+  Gene bodies: 5080 significant / 20972 total (24.2%)
+  CpG islands: 155 significant / 7626 total (2.0%)
+  CpG shores: 2038 significant / 32416 total (6.3%)
+  CpG shelves: 722 significant / 29064 total (2.5%)
+  Promoters: 240 significant / 20286 total (1.2%)
+  TSS regions: 36 significant / 12999 total (0.3%)
+
+Data loading complete.
+
+Dominant pattern: mC decreases (4549 vs 531), hmC increases (252 vs 2516)
+Coordinated pattern: mC decreases + hmC increases
+
+Direction gene sets:
+  mc_hypo         4549 genes
+  mc_hyper        531 genes
+  hmc_hyper       2516 genes
+  hmc_hypo        252 genes
+  coord_dominant  1404 genes
+  coord_opposite  96 genes
+KEY_GENES_P12 (top 10 mC↓/hmC↑ by -log10(mC q) + -log10(hmC q)): Tenm4, Sgcz, Galnt2l, Ntn1, Fgfr2, Zfhx3, Agap1, Pard3, Wwox, Shb
+
+Delta-ratio dominant direction (from mC↓/hmC↑): increased
+
+========================================================================
+SECTION 22: 5hmC/(5mC+5hmC) DEMETHYLATION RATIO
+========================================================================
+
+Validating inputs...
+  All inputs validated.
+
+--- Loading per-sample feature extraction data ---
+  mC extract: 21673 genes x 13 columns
+  hmC extract: 21673 genes x 13 columns
+  Joined: 21650 genes x 8 samples with both mC and hmC data
+  Excluded 704 genes with NA values (20946 retained)
+
+--- Computing group-level demethylation ratios ---
+  Inner-joined mc_dmr (20972) + hmc_dmr (20972) = 20972 genes
+  Filtered 70 genes (near-zero denominators or non-finite ratios)
+  Valid ratio data: 20902 genes
+  DMR status breakdown:
+    Both mC+hmC DMR: 1586 genes
+    mC DMR only: 3494 genes
+    hmC DMR only: 1182 genes
+    Not DMR: 14640 genes
+
+--- Computing per-sample demethylation ratios ---
+  Valid per-sample ratios: 20825 genes
+  Per-sample median ratios:
+    ctrl-F-1: 0.0546
+    ctrl-M-1: 0.0554
+    mut-F-1: 0.0545
+    mut-M-1: 0.0592
+    ctrl-F-2: 0.0543
+    ctrl-M-2: 0.0550
+    mut-F-2: 0.0577
+    mut-M-2: 0.0581
+
+--- Annotating chromatin states ---
+  CTCF: 32487 peaks
+  H3K27ac: 18178 peaks
+  H3K27me3: 12473 peaks
+  H3K4me1: 93859 peaks
+  H3K4me3: 10370 peaks
+  Bivalent: 931 peaks
+Warning messages:
+1: In .merge_two_Seqinfo_objects(x, y) :
+  Each of the 2 combined objects has sequence levels not in the other:
+  - in 'x': chrY
+  - in 'y': chrUn_GL456392, chrUn_GL456393, chrUn_JH584304, chrUn_GL456239, chrUn_GL456366, chrUn_GL456359
+  Make sure to always combine/compare objects based on the same reference
+  genome (use suppressWarnings() to suppress this warning).
+2: In .merge_two_Seqinfo_objects(x, y) :
+  Each of the 2 combined objects has sequence levels not in the other:
+  - in 'x': chrY
+  - in 'y': chrUn_JH584304
+  Make sure to always combine/compare objects based on the same reference
+  genome (use suppressWarnings() to suppress this warning).
+3: In .merge_two_Seqinfo_objects(x, y) :
+  Each of the 2 combined objects has sequence levels not in the other:
+  - in 'x': chrY
+  - in 'y': chrUn_GL456392, chrUn_GL456393, chrUn_JH584304, chrUn_GL456239, chrUn_GL456366, chrUn_GL456359
+  Make sure to always combine/compare objects based on the same reference
+  genome (use suppressWarnings() to suppress this warning).
+4: In .merge_two_Seqinfo_objects(x, y) :
+  Each of the 2 combined objects has sequence levels not in the other:
+  - in 'x': chrY
+  - in 'y': chrUn_JH584304
+  Make sure to always combine/compare objects based on the same reference
+  genome (use suppressWarnings() to suppress this warning).
+  Genes with a body window beyond TSS + 2000 bp: 19799 (94.7%)
+  Chromatin state breakdown:
+    Active_Promoter: 8876 genes
+    Repressed_Promoter: 2494 genes
+    Bivalent_Promoter: 487 genes
+    Polycomb: 588 genes
+    Active_Enhancer: 944 genes
+    Poised_Enhancer: 1693 genes
+    Unmarked: 5820 genes
+
+--- Core statistical tests ---
+  Wilcoxon signed-rank (paired): p < 2.2e-16
+  Wilcoxon (delta vs 0): p < 2.2e-16
+  Cliff's delta: -0.3966 (medium)
+  Genes with decreased ratio: 30.1%
+  Genes with increased ratio: 69.7%
+Warning message:
+In cor.test.default(ratio_data$delta_ratio, ratio_data$mc_diff,  :
+  Cannot compute exact p-value with ties
+Warning message:
+In cor.test.default(ratio_data$delta_ratio, ratio_data$hmc_diff,  :
+  Cannot compute exact p-value with ties
+  Spearman rho (delta-ratio vs mc_diff): -0.449 (p < 2.2e-16)
+  Spearman rho (delta-ratio vs hmc_diff): 0.953 (p < 2.2e-16)
+
+--- Figure 22a: WT demethylation ratio density ---
+  Saved: 22a_wt_ratio_density/{pdf,svg,jpg}
+--- Figure 22b: WT vs KO ratio comparison ---
+  Saved: 22b_wt_vs_ko_ratio/{pdf,svg,jpg}
+--- Figure 22c: Delta-ratio distribution ---
+  Saved: 22c_delta_ratio_histogram/{pdf,svg,jpg}
+--- Figure 22d: Delta-ratio vs methylation changes ---
+`geom_smooth()` using formula = 'y ~ x'
+`geom_smooth()` using formula = 'y ~ x'
+`geom_smooth()` using formula = 'y ~ x'
+`geom_smooth()` using formula = 'y ~ x'
+`geom_smooth()` using formula = 'y ~ x'
+`geom_smooth()` using formula = 'y ~ x'
+  Saved: 22d_delta_ratio_vs_diff/{pdf,svg,jpg}
+--- Figure 22e: Delta-ratio by DMR status ---
+  Kruskal-Wallis: p < 2.2e-16
+  Saved: 22e_delta_ratio_by_dmr_status/{pdf,svg,jpg}
+--- Figure 22f: Delta-ratio by chromatin state ---
+  Per-state Wilcoxon vs 0 (BH-corrected):
+    Active_Promoter: median=0.0016, n=8876, padj=p < 2.2e-16
+    Repressed_Promoter: median=0.0049, n=2494, padj=p < 2.2e-16
+    Bivalent_Promoter: median=0.0026, n=487, padj=p < 2.2e-16
+    Polycomb: median=0.0043, n=588, padj=p < 2.2e-16
+    Active_Enhancer: median=0.0029, n=944, padj=p < 2.2e-16
+    Poised_Enhancer: median=0.0032, n=1693, padj=p < 2.2e-16
+    Unmarked: median=0.0011, n=5820, padj=p < 2.2e-16
+  Saved: 22f_delta_ratio_by_chromatin_state/{pdf,svg,jpg}
+--- Figure 22g: Top 30 genes by most increased delta-ratio ---
+Warning message:
+Vectorized input to `element_text()` is not officially supported.
+ℹ Results may be unexpected or may change in future versions of ggplot2. 
+  Saved: 22g_top30_increased_ratio/{pdf,svg,jpg}
+--- Figure 22h: Per-sample ratio distributions ---
+  Saved: 22h_per_sample_ratio/{pdf,svg,jpg}
+
+--- Exporting tables ---
+  Saved demethylation_ratio_all_genes.tsv (20902 rows)
+  Saved demethylation_ratio_per_sample.tsv (20825 rows)
+  Saved demethylation_ratio_top_genes.tsv (50 rows)
+  Saved demethylation_ratio_by_chromatin_state.tsv (7 rows)
+
+========================================================================
+SECTION 22 SUMMARY: DEMETHYLATION RATIO
+========================================================================
+
+Total genes in mc_dmr: 20972
+Total genes in hmc_dmr: 20972
+Valid ratio data: 20902 genes
+
+Group-level ratio statistics:
+  WT median ratio:  0.0549
+  KO median ratio:  0.0574
+  Delta median:     0.0021
+  Paired Wilcoxon:  p < 2.2e-16
+  Cliff's delta:    -0.3966 (medium)
+  % decreased:      30.1%
+  % increased:      69.7%
+  % in dominant direction (increased): 69.7%
+
+Correlations:
+  delta-ratio vs mc_diff:  rho=-0.449 (p < 2.2e-16)
+  delta-ratio vs hmc_diff: rho=0.953 (p < 2.2e-16)
+
+Top 5 genes (most increased ratio):
+  1. Six5: delta=1.0000 (WT=0.0000, KO=1.0000) [Repressed_Promoter]
+  2. Cnfn: delta=0.5089 (WT=0.0000, KO=0.5089) [Active_Enhancer]
+  3. Gm28919: delta=0.5042 (WT=0.0094, KO=0.5136) [Unmarked]
+  4. Gsx1: delta=0.3628 (WT=0.0000, KO=0.3628) [Repressed_Promoter]
+  5. Bmyc: delta=0.3579 (WT=0.1491, KO=0.5070) [Active_Promoter]
+
+Per-chromatin-state median delta-ratios:
+  Active_Promoter: 0.0016 (n=8876, ***)
+  Repressed_Promoter: 0.0049 (n=2494, ***)
+  Bivalent_Promoter: 0.0026 (n=487, ***)
+  Polycomb: 0.0043 (n=588, ***)
+  Active_Enhancer: 0.0029 (n=944, ***)
+  Poised_Enhancer: 0.0032 (n=1693, ***)
+  Unmarked: 0.0011 (n=5820, ***)
+
+Per-sample analysis (20825 genes):
+  ctrl-F-1: median ratio = 0.0546
+  ctrl-M-1: median ratio = 0.0554
+  mut-F-1: median ratio = 0.0545
+  mut-M-1: median ratio = 0.0592
+  ctrl-F-2: median ratio = 0.0543
+  ctrl-M-2: median ratio = 0.0550
+  mut-F-2: median ratio = 0.0577
+  mut-M-2: median ratio = 0.0581
+
+Delta-ratio column exported in demethylation_ratio_all_genes.tsv
+(read by sections 08 and 11).
+
+--- Output files ---
+  Figures: /Users/zakiralibhai/early-modality/plots/visualizations/22{a-h}_*/
+  Tables:  /Users/zakiralibhai/early-modality/plots/visualizations/tables/demethylation_ratio_*.tsv (4 files)
+
+=== Section 22 complete ===

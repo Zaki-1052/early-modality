@@ -2,7 +2,7 @@
 ================================================================================
 BIOMODAL DUET evoC DIFFERENTIAL METHYLATION VISUALIZATION
 ================================================================================
-Date: 2026-10-08 21:56:22 
+Date: 2026-10-13 02:12:51 
 Base directory: /Users/zakiralibhai/early-modality 
 Output directory: /Users/zakiralibhai/early-modality/plots/visualizations 
 
@@ -24,7 +24,7 @@ Loading gene body hmC DMRs...
 Loading Biological QC data...
   Loaded QC data successfully
 Loading upstream sequencing metrics...
-  WARNING: Upstream CSV not found, skipping QC plots
+  Loaded 8 samples
 
 Loading regional DMR data for comparison...
   Gene bodies: 5080 significant / 20972 total (24.2%)
@@ -38,18 +38,26 @@ Data loading complete.
 
 Dominant pattern: mC decreases (4549 vs 531), hmC increases (252 vs 2516)
 Coordinated pattern: mC decreases + hmC increases
-Mechanism: active TET-mediated conversion of 5mC to 5hmC
+
+Direction gene sets:
+  mc_hypo         4549 genes
+  mc_hyper        531 genes
+  hmc_hyper       2516 genes
+  hmc_hypo        252 genes
+  coord_dominant  1404 genes
+  coord_opposite  96 genes
+KEY_GENES_P12 (top 10 mC↓/hmC↑ by -log10(mC q) + -log10(hmC q)): Tenm4, Sgcz, Galnt2l, Ntn1, Fgfr2, Zfhx3, Agap1, Pard3, Wwox, Shb
 
 ================================================================================
 SECTION 4: VOLCANO PLOTS
 ================================================================================
 
 Creating 5mC volcano plot...
-  5mC key genes labeled (8): Arhgap26, Cdh8, Cntnap2, Dlgap1, Epha3, Mcu, Syt1, Trpm3
+  5mC key genes labeled (10): Agap1, Fgfr2, Galnt2l, Ntn1, Pard3, Sgcz, Shb, Tenm4, Wwox, Zfhx3
   5mC top genes labeled (20): Zfp608, Bmp5, Tmem178, Syt1, Csrnp3, Fzd7, Jarid2, Diras2, Pou4f1, Epha3, Sgcz, Nfix, Ntn1, Tenm4, Galnt2l, Agap1, Shb, Dlc1, Nav1, Mtus1
   Saved: 04a_volcano_mc/{pdf,svg,jpg}
 Creating 5hmC volcano plot...
-  5hmC key genes labeled (8): Arhgap26, Cdh8, Cntnap2, Dlgap1, Mcu, Syt1, Trpm3, Zbtb20
+  5hmC key genes labeled (10): Agap1, Fgfr2, Galnt2l, Ntn1, Pard3, Sgcz, Shb, Tenm4, Wwox, Zfhx3
   5hmC top genes labeled (20): Tenm4, Zfhx3, Fgfr2, Wwox, Galnt2l, Nckap5, Dlgap2, Clstn2, Plxna4, Npas3, Atp2b1, Syt1, Hs6st3, Tmtc2, Zfp385b, E2f3, Mtus2, Dip2b, Mbnl2, Fgf5
   Saved: 04b_volcano_hmc/{pdf,svg,jpg}
 Creating combined volcano panel...

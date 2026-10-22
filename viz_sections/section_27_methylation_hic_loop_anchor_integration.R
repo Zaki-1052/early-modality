@@ -1,28 +1,27 @@
-# biomodal/downstream/scripts/viz_sections/section_27_methylation_hic_loop_anchor_integration.R
-# Section 27: Methylation x Hi-C Loop Anchor Integration
-# Tests whether genes at differential loop anchors are enriched for the
-# coordinated mC-up/hmC-down pattern, and whether methylation direction
-# associates with loop direction (lost vs gained).
+# viz_sections/section_27_methylation_hic_loop_anchor_integration.R
+# Section 27: Methylation x Hi-C Loop Anchor Integration (27a, 27b, 27d)
+# Tests whether genes at early differential loop anchors differ from other
+# genes in the coordinated sign pattern (COORD_MC_SIGN / COORD_HMC_SIGN) and in
+# significant mC change in the dominant direction, by loop direction
+# (lost = down_in_mutant, gained = up_in_mutant).
 #
-# Central premise: BAP1-KO -> H2AK119ub accumulation -> TET blockade ->
-#   mC up / hmC down at genes whose 3D contacts are disrupted.
-#   Loop anchors mark regulatory hubs, so anchor-associated genes should
-#   show stronger coordinated methylation changes.
+# Inputs:
+#   - LOOP_FILES$early_characterized: 165 early differential loops
+#   - tables/demethylation_ratio_all_genes.tsv (section 22): delta_ratio
+#   - mc_dmr, hmc_dmr (from _shared_config.R)
+#   Anchors are linked to genes two ways: GREAT-style regulatory domains
+#   (TxDb mm10) and the loop file's anchor nearest-gene Entrez IDs.
 #
 # Sub-analyses:
-#   27a: Coordinated gene enrichment at loop anchors
+#   27a: Coordinated sign pattern at loop anchors vs other genes
 #   27b: Stratification by loop direction (lost vs gained)
-#   27c: K119ub-loop-methylation convergence
-#   27d: Logistic regression (loop features -> hypermethylation)
-#   27e: Shared anchor methylation profile
+#   27d: Logistic and linear models of anchor-gene pairs
+# 27c (H2AK119ub) and 27e (shared anchors) need P12 data that do not exist.
 #
-# Run from downstream/ directory:
-#   Rscript scripts/viz_sections/section_27_methylation_hic_loop_anchor_integration.R
+# Run from the repo root:
+#   Rscript viz_sections/section_27_methylation_hic_loop_anchor_integration.R
 
-source("scripts/viz_sections/_shared_config.R")
-
-# ChIPseeker for K119ub gene annotation in 27c
-suppressPackageStartupMessages(library(ChIPseeker))
+source("viz_sections/_shared_config.R")
 
 cat("\n")
 cat("================================================================================\n")
@@ -34,18 +33,15 @@ cat("===========================================================================
 # =============================================================================
 
 # Input file paths
-LOOPS_FILE <- file.path(BASE_DIR, "../../outputs/250402-late_outputs/merged_loops/characterized_loops.tsv")
+LOOPS_FILE <- LOOP_FILES$early_characterized
 RATIO_FILE <- file.path(TABLES_DIR, "demethylation_ratio_all_genes.tsv")
-SHARED_ANCHORS_FILE <- file.path(BASE_DIR, "../../output/shared_anchor_analysis/late/tables/shared_anchors.tsv")
-SHARED_ANCHOR_GENES_FILE <- file.path(BASE_DIR, "../../output/shared_anchor_analysis/late/tables/shared_anchor_genes.tsv")
 
 # Validate all inputs exist
 stopifnot("Loops file not found" = file.exists(LOOPS_FILE))
 stopifnot("Delta-ratio file not found" = file.exists(RATIO_FILE))
-stopifnot("Shared anchors file not found" = file.exists(SHARED_ANCHORS_FILE))
-stopifnot("Shared anchor genes file not found" = file.exists(SHARED_ANCHOR_GENES_FILE))
-stopifnot("K119ub ctrl peaks not found" = file.exists(K119UB_FILES$ctrl))
-stopifnot("K119ub mut peaks not found" = file.exists(K119UB_FILES$mut))
+
+# Dominant mC direction (COORD_MC_SIGN), used for the 27b/27d outcome
+MC_DOMINANT_WORD <- if (COORD_MC_SIGN > 0) "increase" else "decrease"
 
 # GREAT-style regulatory domain parameters
 GREAT_UPSTREAM <- 5000       # 5kb upstream of TSS
@@ -152,18 +148,6 @@ associate_anchors_to_genes <- function(anchor_gr, gene_domains_gr) {
   return(anchor_gene_df)
 }
 
-#' Derive differential peaks (gained/lost) from condition-specific peak sets
-#' Reused from section_14
-derive_differential_peaks <- function(ctrl_gr, mut_gr) {
-  mut_hits <- countOverlaps(mut_gr, ctrl_gr)
-  ctrl_hits <- countOverlaps(ctrl_gr, mut_gr)
-  list(
-    gained = mut_gr[mut_hits == 0],
-    lost = ctrl_gr[ctrl_hits == 0],
-    shared = mut_gr[mut_hits > 0]
-  )
-}
-
 # =============================================================================
 # DATA LOADING
 # =============================================================================
@@ -172,25 +156,15 @@ cat("--- Loading data ---\n")
 
 # 1. Differential loops
 loops <- read.table(LOOPS_FILE, header = TRUE, sep = "\t", stringsAsFactors = FALSE)
-cat(sprintf("  Loops: %d total\n", nrow(loops)))
+cat(sprintf("  Loops: %d total (%s)\n", nrow(loops), LOOPS_FILE))
+stopifnot("Loops file has a direction other than down_in_mutant / up_in_mutant" =
+            all(loops$direction %in% c("down_in_mutant", "up_in_mutant")))
+cat(sprintf("    down_in_mutant (lost): %d, up_in_mutant (gained): %d\n",
+            sum(loops$direction == "down_in_mutant"), sum(loops$direction == "up_in_mutant")))
 
 # 2. Delta-ratio per gene
 ratio_df <- read.table(RATIO_FILE, header = TRUE, sep = "\t", stringsAsFactors = FALSE)
 cat(sprintf("  Delta-ratio genes: %d\n", nrow(ratio_df)))
-
-# 3. Shared anchors
-shared_anchors <- read.table(SHARED_ANCHORS_FILE, header = TRUE, sep = "\t", stringsAsFactors = FALSE)
-shared_anchor_genes <- read.table(SHARED_ANCHOR_GENES_FILE, header = TRUE, sep = "\t", stringsAsFactors = FALSE)
-cat(sprintf("  Shared anchors: %d, shared anchor genes: %d\n",
-            nrow(shared_anchors), nrow(shared_anchor_genes)))
-
-# 4. K119ub peaks
-cat("  Loading K119ub peaks...\n")
-k119ub_ctrl_gr <- load_chip_peaks(K119UB_FILES$ctrl, "K119ub ctrl")
-k119ub_mut_gr <- load_chip_peaks(K119UB_FILES$mut, "K119ub mut")
-k119ub_diff <- derive_differential_peaks(k119ub_ctrl_gr, k119ub_mut_gr)
-cat(sprintf("    K119ub: %d gained, %d lost, %d shared\n",
-            length(k119ub_diff$gained), length(k119ub_diff$lost), length(k119ub_diff$shared)))
 
 # =============================================================================
 # ENTREZ -> SYMBOL MAPPING (centralized, computed once)
@@ -242,12 +216,15 @@ hmc_all <- hmc_dmr %>%
 # Merge mC and hmC for all genes (inner join: genes tested in both)
 gene_methylation <- dplyr::inner_join(mc_all, hmc_all, by = "gene")
 
-# Define coordinated pattern: mC up AND hmC down (significant in at least mC)
+# coordinated: signs match the dominant pattern (COORD_MC_SIGN / COORD_HMC_SIGN),
+#   any significance
+# coordinated_sig: coordinated and mC significant
+# is_mc_dominant: mC significant, change in the COORD_MC_SIGN direction
 gene_methylation <- gene_methylation %>%
   dplyr::mutate(
-    coordinated = (mc_diff > 0 & hmc_diff < 0),
-    coordinated_sig = (mc_sig & mc_diff > 0 & hmc_diff < 0),
-    is_hyper = (mc_sig & mc_diff > 0)
+    coordinated = (sign(mc_diff) == COORD_MC_SIGN & sign(hmc_diff) == COORD_HMC_SIGN),
+    coordinated_sig = (mc_sig & coordinated),
+    is_mc_dominant = (mc_sig & sign(mc_diff) == COORD_MC_SIGN)
   )
 
 # Add delta_ratio from ratio_df
@@ -258,11 +235,12 @@ gene_methylation <- gene_methylation %>%
   )
 
 cat(sprintf("  Total genes in methylation universe: %d\n", nrow(gene_methylation)))
-cat(sprintf("  Coordinated (mC up/hmC down, any significance): %d (%.1f%%)\n",
-            sum(gene_methylation$coordinated),
+cat(sprintf("  Coordinated (%s signs, any significance): %d (%.1f%%)\n",
+            COORD_ARROW_LABEL, sum(gene_methylation$coordinated),
             100 * mean(gene_methylation$coordinated)))
 cat(sprintf("  Coordinated + mC significant: %d\n", sum(gene_methylation$coordinated_sig)))
-cat(sprintf("  Hypermethylated (mC sig, mc_diff > 0): %d\n", sum(gene_methylation$is_hyper)))
+cat(sprintf("  mC significant %s (is_mc_dominant): %d\n",
+            MC_DOMINANT_WORD, sum(gene_methylation$is_mc_dominant)))
 
 # =============================================================================
 # BUILD GREAT-STYLE GENE REGULATORY DOMAINS
@@ -431,11 +409,11 @@ p_27a <- ggplot(plot_data_27a, aes(x = Method, y = Pct_coordinated, fill = Group
   geom_col(position = position_dodge(width = 0.7), width = 0.6) +
   scale_fill_manual(values = c("Loop anchor genes" = "#4575b4", "Background" = "grey70")) +
   labs(
-    title = "Coordinated mC-up / hmC-down Pattern at Loop Anchors",
+    title = sprintf("Coordinated %s Sign Pattern at Early Loop Anchors", COORD_ARROW_LABEL),
     subtitle = sprintf("GREAT: OR=%.2f, %s | Nearest: OR=%.2f, %s",
                        res_great$odds_ratio, fmt_p(res_great$p_value),
                        res_nearest$odds_ratio, fmt_p(res_nearest$p_value)),
-    x = "Association method", y = "% genes with coordinated pattern",
+    x = "Association method", y = "% genes with coordinated signs (any significance)",
     fill = NULL
   ) +
   theme_biomodal() +
@@ -468,32 +446,36 @@ gained_genes_in_universe <- intersect(gained_genes, gene_methylation$gene)
 cat(sprintf("  Lost-loop anchor genes in universe: %d\n", length(lost_genes_in_universe)))
 cat(sprintf("  Gained-loop anchor genes in universe: %d\n", length(gained_genes_in_universe)))
 
-# 27b test 1: Fisher's — hypermethylated enrichment at lost vs gained
+# 27b test 1: Fisher's — significant mC change in the dominant direction
+# (is_mc_dominant) at lost vs gained vs neither. A gene at both lost and gained
+# anchors counts in both groups.
 gene_methylation$at_lost <- gene_methylation$gene %in% lost_genes_in_universe
 gene_methylation$at_gained <- gene_methylation$gene %in% gained_genes_in_universe
 gene_methylation$at_neither <- !gene_methylation$at_lost & !gene_methylation$at_gained
+cat(sprintf("  Genes at both lost and gained anchors: %d\n",
+            sum(gene_methylation$at_lost & gene_methylation$at_gained)))
 
-# Hypermethylated rates
-hyper_lost <- sum(gene_methylation$at_lost & gene_methylation$is_hyper)
-not_hyper_lost <- sum(gene_methylation$at_lost & !gene_methylation$is_hyper)
-hyper_gained <- sum(gene_methylation$at_gained & gene_methylation$is_hyper)
-not_hyper_gained <- sum(gene_methylation$at_gained & !gene_methylation$is_hyper)
-hyper_bg <- sum(gene_methylation$at_neither & gene_methylation$is_hyper)
-not_hyper_bg <- sum(gene_methylation$at_neither & !gene_methylation$is_hyper)
+# Rates of is_mc_dominant
+mcdom_lost <- sum(gene_methylation$at_lost & gene_methylation$is_mc_dominant)
+not_mcdom_lost <- sum(gene_methylation$at_lost & !gene_methylation$is_mc_dominant)
+mcdom_gained <- sum(gene_methylation$at_gained & gene_methylation$is_mc_dominant)
+not_mcdom_gained <- sum(gene_methylation$at_gained & !gene_methylation$is_mc_dominant)
+mcdom_bg <- sum(gene_methylation$at_neither & gene_methylation$is_mc_dominant)
+not_mcdom_bg <- sum(gene_methylation$at_neither & !gene_methylation$is_mc_dominant)
 
-pct_hyper_lost <- 100 * hyper_lost / (hyper_lost + not_hyper_lost)
-pct_hyper_gained <- 100 * hyper_gained / (hyper_gained + not_hyper_gained)
-pct_hyper_bg <- 100 * hyper_bg / (hyper_bg + not_hyper_bg)
+pct_mcdom_lost <- 100 * mcdom_lost / (mcdom_lost + not_mcdom_lost)
+pct_mcdom_gained <- 100 * mcdom_gained / (mcdom_gained + not_mcdom_gained)
+pct_mcdom_bg <- 100 * mcdom_bg / (mcdom_bg + not_mcdom_bg)
 
 # Fisher: lost vs background
-fisher_lost_bg <- fisher.test(matrix(c(hyper_lost, hyper_bg, not_hyper_lost, not_hyper_bg), nrow = 2))
+fisher_lost_bg <- fisher.test(matrix(c(mcdom_lost, mcdom_bg, not_mcdom_lost, not_mcdom_bg), nrow = 2))
 # Fisher: gained vs background
-fisher_gained_bg <- fisher.test(matrix(c(hyper_gained, hyper_bg, not_hyper_gained, not_hyper_bg), nrow = 2))
+fisher_gained_bg <- fisher.test(matrix(c(mcdom_gained, mcdom_bg, not_mcdom_gained, not_mcdom_bg), nrow = 2))
 # Fisher: lost vs gained
-fisher_lost_gained <- fisher.test(matrix(c(hyper_lost, hyper_gained, not_hyper_lost, not_hyper_gained), nrow = 2))
+fisher_lost_gained <- fisher.test(matrix(c(mcdom_lost, mcdom_gained, not_mcdom_lost, not_mcdom_gained), nrow = 2))
 
-cat(sprintf("  %% hypermethylated: Lost=%.1f%%, Gained=%.1f%%, Background=%.1f%%\n",
-            pct_hyper_lost, pct_hyper_gained, pct_hyper_bg))
+cat(sprintf("  %% mC significant %s: Lost=%.1f%%, Gained=%.1f%%, Background=%.1f%%\n",
+            MC_DOMINANT_WORD, pct_mcdom_lost, pct_mcdom_gained, pct_mcdom_bg))
 cat(sprintf("  Lost vs BG: OR=%.2f, %s\n", fisher_lost_bg$estimate, fmt_p(fisher_lost_bg$p.value)))
 cat(sprintf("  Gained vs BG: OR=%.2f, %s\n", fisher_gained_bg$estimate, fmt_p(fisher_gained_bg$p.value)))
 cat(sprintf("  Lost vs Gained: OR=%.2f, %s\n", fisher_lost_gained$estimate, fmt_p(fisher_lost_gained$p.value)))
@@ -504,9 +486,11 @@ mc_diff_gained <- gene_methylation$mc_diff[gene_methylation$at_gained]
 mc_diff_bg <- gene_methylation$mc_diff[gene_methylation$at_neither]
 wilcox_mc_lost_gained <- wilcox.test(mc_diff_lost, mc_diff_gained)
 wilcox_mc_lost_bg <- wilcox.test(mc_diff_lost, mc_diff_bg)
+wilcox_mc_gained_bg <- wilcox.test(mc_diff_gained, mc_diff_bg)
 
 cat(sprintf("  mc_diff Wilcoxon (lost vs gained): %s\n", fmt_p(wilcox_mc_lost_gained$p.value)))
 cat(sprintf("  mc_diff Wilcoxon (lost vs bg): %s\n", fmt_p(wilcox_mc_lost_bg$p.value)))
+cat(sprintf("  mc_diff Wilcoxon (gained vs bg): %s\n", fmt_p(wilcox_mc_gained_bg$p.value)))
 
 # 27b test 3: Wilcoxon on delta_ratio by loop direction
 dr_lost <- gene_methylation$delta_ratio[gene_methylation$at_lost & !is.na(gene_methylation$delta_ratio)]
@@ -514,20 +498,25 @@ dr_gained <- gene_methylation$delta_ratio[gene_methylation$at_gained & !is.na(ge
 dr_bg <- gene_methylation$delta_ratio[gene_methylation$at_neither & !is.na(gene_methylation$delta_ratio)]
 wilcox_dr_lost_gained <- wilcox.test(dr_lost, dr_gained)
 wilcox_dr_lost_bg <- wilcox.test(dr_lost, dr_bg)
+wilcox_dr_gained_bg <- wilcox.test(dr_gained, dr_bg)
 
 cat(sprintf("  delta_ratio median: Lost=%.4f, Gained=%.4f, BG=%.4f\n",
             median(dr_lost), median(dr_gained), median(dr_bg)))
 cat(sprintf("  delta_ratio Wilcoxon (lost vs gained): %s\n", fmt_p(wilcox_dr_lost_gained$p.value)))
+cat(sprintf("  delta_ratio Wilcoxon (lost vs bg): %s\n", fmt_p(wilcox_dr_lost_bg$p.value)))
+cat(sprintf("  delta_ratio Wilcoxon (gained vs bg): %s\n", fmt_p(wilcox_dr_gained_bg$p.value)))
 
 # Export direction table
 direction_table <- data.frame(
   comparison = c("Lost_vs_BG", "Gained_vs_BG", "Lost_vs_Gained"),
-  pct_hyper_group1 = c(pct_hyper_lost, pct_hyper_gained, pct_hyper_lost),
-  pct_hyper_group2 = c(pct_hyper_bg, pct_hyper_bg, pct_hyper_gained),
+  pct_mc_dominant_group1 = c(pct_mcdom_lost, pct_mcdom_gained, pct_mcdom_lost),
+  pct_mc_dominant_group2 = c(pct_mcdom_bg, pct_mcdom_bg, pct_mcdom_gained),
   fisher_or = c(fisher_lost_bg$estimate, fisher_gained_bg$estimate, fisher_lost_gained$estimate),
   fisher_p = c(fisher_lost_bg$p.value, fisher_gained_bg$p.value, fisher_lost_gained$p.value),
-  wilcox_mc_diff_p = c(wilcox_mc_lost_bg$p.value, NA, wilcox_mc_lost_gained$p.value),
-  wilcox_delta_ratio_p = c(wilcox_dr_lost_bg$p.value, NA, wilcox_dr_lost_gained$p.value),
+  wilcox_mc_diff_p = c(wilcox_mc_lost_bg$p.value, wilcox_mc_gained_bg$p.value,
+                       wilcox_mc_lost_gained$p.value),
+  wilcox_delta_ratio_p = c(wilcox_dr_lost_bg$p.value, wilcox_dr_gained_bg$p.value,
+                           wilcox_dr_lost_gained$p.value),
   median_delta_ratio_group1 = c(median(dr_lost), median(dr_gained), median(dr_lost)),
   median_delta_ratio_group2 = c(median(dr_bg), median(dr_bg), median(dr_gained)),
   n_group1 = c(length(lost_genes_in_universe), length(gained_genes_in_universe), length(lost_genes_in_universe)),
@@ -539,27 +528,27 @@ write.table(direction_table,
             sep = "\t", quote = FALSE, row.names = FALSE)
 cat("  Saved: methylation_direction_by_loop_direction.tsv\n")
 
-# Figure 27b1: Grouped bar (% hyper at lost vs gained vs background)
+# Figure 27b1: Grouped bar (% is_mc_dominant at lost vs gained vs background)
 plot_data_27b1 <- data.frame(
   Group = factor(c("Lost loops", "Gained loops", "Background"),
                  levels = c("Lost loops", "Gained loops", "Background")),
-  Pct_hyper = c(pct_hyper_lost, pct_hyper_gained, pct_hyper_bg),
+  Pct_mc_dominant = c(pct_mcdom_lost, pct_mcdom_gained, pct_mcdom_bg),
   N = c(length(lost_genes_in_universe), length(gained_genes_in_universe),
         sum(gene_methylation$at_neither)),
   stringsAsFactors = FALSE
 )
 
-p_27b1 <- ggplot(plot_data_27b1, aes(x = Group, y = Pct_hyper, fill = Group)) +
+p_27b1 <- ggplot(plot_data_27b1, aes(x = Group, y = Pct_mc_dominant, fill = Group)) +
   geom_col(width = 0.6) +
   geom_text(aes(label = sprintf("n=%d", N)), vjust = -0.5, size = 3.5) +
   scale_fill_manual(values = c("Lost loops" = "#d73027",
                                "Gained loops" = "#4575b4",
                                "Background" = "grey70")) +
   labs(
-    title = "Hypermethylation Rate by Loop Direction",
+    title = sprintf("Significant mC %s Rate by Loop Direction", tools::toTitleCase(MC_DOMINANT_WORD)),
     subtitle = sprintf("Lost vs Gained: OR=%.2f, %s",
                        fisher_lost_gained$estimate, fmt_p(fisher_lost_gained$p.value)),
-    x = NULL, y = "% genes with significant mC increase"
+    x = NULL, y = sprintf("%% genes with significant mC %s", MC_DOMINANT_WORD)
   ) +
   theme_biomodal() +
   theme(legend.position = "none")
@@ -622,167 +611,13 @@ p_27b3 <- ggplot(violin_data_dr, aes(x = Group, y = delta_ratio, fill = Group)) 
     subtitle = sprintf("Lost vs Gained: %s | Median: Lost=%.4f, Gained=%.4f, BG=%.4f",
                        fmt_p(wilcox_dr_lost_gained$p.value),
                        median(dr_lost), median(dr_gained), median(dr_bg)),
-    x = NULL, y = "Delta ratio (more negative = greater TET impairment)"
+    x = NULL, y = "delta_ratio (mutant - control 5hmC/(5mC+5hmC))"
   ) +
   theme_biomodal() +
   theme(legend.position = "none")
 
 save_multiformat_ggplot(p_27b3, file.path(SECTION_DIR, "27b_delta_ratio_violin_by_loop_direction"),
                         width = 7, height = 6)
-
-# =============================================================================
-# 27c: K119ub-LOOP-METHYLATION CONVERGENCE
-# =============================================================================
-
-cat("\n")
-cat("================================================================================\n")
-cat("27c: K119ub-LOOP-METHYLATION CONVERGENCE\n")
-cat("================================================================================\n\n")
-
-# Annotate each anchor for K119ub gained overlap
-anchor_k119ub_gained <- countOverlaps(all_anchors_gr, k119ub_diff$gained) > 0
-anchor_k119ub_lost <- countOverlaps(all_anchors_gr, k119ub_diff$lost) > 0
-
-# Build anchor-level data with K119ub status
-anchor_gene_assoc$k119ub_gained_at_anchor <- anchor_k119ub_gained[anchor_gene_assoc$anchor_idx]
-anchor_gene_assoc$k119ub_lost_at_anchor <- anchor_k119ub_lost[anchor_gene_assoc$anchor_idx]
-
-# Aggregate to gene level: gene has K119ub gained if ANY of its anchors do
-gene_k119ub <- anchor_gene_assoc %>%
-  dplyr::group_by(symbol) %>%
-  dplyr::summarise(
-    k119ub_gained = any(k119ub_gained_at_anchor),
-    k119ub_lost = any(k119ub_lost_at_anchor),
-    .groups = "drop"
-  )
-
-# Merge with gene methylation
-gene_convergence <- gene_methylation %>%
-  dplyr::inner_join(gene_k119ub, by = c("gene" = "symbol"))
-
-cat(sprintf("  Genes with anchor + K119ub data: %d\n", nrow(gene_convergence)))
-
-# Fisher's 2x2: K119ub gained x hypermethylated
-a_conv <- sum(gene_convergence$k119ub_gained & gene_convergence$is_hyper)
-b_conv <- sum(!gene_convergence$k119ub_gained & gene_convergence$is_hyper)
-c_conv <- sum(gene_convergence$k119ub_gained & !gene_convergence$is_hyper)
-d_conv <- sum(!gene_convergence$k119ub_gained & !gene_convergence$is_hyper)
-
-fisher_convergence <- fisher.test(matrix(c(a_conv, b_conv, c_conv, d_conv), nrow = 2,
-                                         dimnames = list(c("Hyper", "Not_hyper"),
-                                                         c("K119ub_gained", "No_K119ub_gained"))))
-
-cat(sprintf("  K119ub gained x Hypermethylated: OR=%.2f, %s\n",
-            fisher_convergence$estimate, fmt_p(fisher_convergence$p.value)))
-cat(sprintf("    a=%d, b=%d, c=%d, d=%d\n", a_conv, b_conv, c_conv, d_conv))
-
-# Compute O/E for 2x2 heatmap (K119ub direction x mC direction)
-k119ub_states <- c("K119ub gained", "K119ub not gained")
-mc_states <- c("Hypermethylated", "Not hypermethylated")
-
-oe_matrix <- matrix(NA, nrow = 2, ncol = 2,
-                    dimnames = list(k119ub_states, mc_states))
-count_matrix <- matrix(c(a_conv, c_conv, b_conv, d_conv), nrow = 2,
-                       dimnames = list(k119ub_states, mc_states))
-
-total_n <- sum(count_matrix)
-for (i in 1:2) {
-  for (j in 1:2) {
-    expected <- sum(count_matrix[i, ]) * sum(count_matrix[, j]) / total_n
-    oe_matrix[i, j] <- count_matrix[i, j] / expected
-  }
-}
-
-cat("  O/E matrix:\n")
-print(round(oe_matrix, 2))
-
-# Figure 27c1: O/E heatmap
-oe_df <- expand.grid(
-  K119ub = k119ub_states,
-  Methylation = mc_states,
-  stringsAsFactors = FALSE
-)
-oe_df$OE <- as.vector(oe_matrix)
-oe_df$Count <- as.vector(count_matrix)
-oe_df$Label <- sprintf("O/E=%.2f\n(n=%d)", oe_df$OE, oe_df$Count)
-
-p_27c1 <- ggplot(oe_df, aes(x = Methylation, y = K119ub, fill = OE)) +
-  geom_tile(color = "white", linewidth = 1) +
-  geom_text(aes(label = Label), size = 4) +
-  scale_fill_gradient2(low = "#2C7BB6", mid = "white", high = "#D7191C",
-                       midpoint = 1, name = "O/E ratio") +
-  labs(
-    title = "K119ub x Methylation Convergence at Loop Anchors",
-    subtitle = sprintf("Fisher's OR = %.2f, %s",
-                       fisher_convergence$estimate, fmt_p(fisher_convergence$p.value)),
-    x = "Methylation status", y = "K119ub status at anchor"
-  ) +
-  theme_biomodal() +
-  theme(panel.grid = element_blank())
-
-save_multiformat_ggplot(p_27c1, file.path(SECTION_DIR, "27c_k119ub_methylation_loop_convergence_heatmap"),
-                        width = 8, height = 6)
-
-# Triple convergence: K119ub gained + hypermethylated + loop lost
-gene_convergence$at_lost_loop <- gene_convergence$gene %in% lost_genes_in_universe
-triple_count <- sum(gene_convergence$k119ub_gained & gene_convergence$is_hyper & gene_convergence$at_lost_loop)
-double_k119ub_hyper <- sum(gene_convergence$k119ub_gained & gene_convergence$is_hyper)
-double_k119ub_lost <- sum(gene_convergence$k119ub_gained & gene_convergence$at_lost_loop)
-double_hyper_lost <- sum(gene_convergence$is_hyper & gene_convergence$at_lost_loop)
-
-cat(sprintf("\n  Triple convergence (K119ub gained + hyper + lost loop): %d genes\n", triple_count))
-cat(sprintf("  K119ub gained + hyper: %d\n", double_k119ub_hyper))
-cat(sprintf("  K119ub gained + lost loop: %d\n", double_k119ub_lost))
-cat(sprintf("  Hyper + lost loop: %d\n", double_hyper_lost))
-
-# Figure 27c2: Triple convergence bar
-convergence_bar_data <- data.frame(
-  Category = factor(
-    c("K119ub gained +\nhypermethylated +\nlost loop",
-      "K119ub gained +\nhypermethylated",
-      "K119ub gained +\nlost loop",
-      "Hypermethylated +\nlost loop"),
-    levels = c("Hypermethylated +\nlost loop",
-               "K119ub gained +\nlost loop",
-               "K119ub gained +\nhypermethylated",
-               "K119ub gained +\nhypermethylated +\nlost loop")
-  ),
-  Count = c(triple_count, double_k119ub_hyper, double_k119ub_lost, double_hyper_lost),
-  stringsAsFactors = FALSE
-)
-
-p_27c2 <- ggplot(convergence_bar_data, aes(x = Category, y = Count)) +
-  geom_col(fill = "#756BB1", width = 0.6) +
-  geom_text(aes(label = Count), vjust = -0.5, size = 4) +
-  labs(
-    title = "Multi-Layer Convergence at Loop Anchors",
-    subtitle = "Genes with overlapping epigenomic and 3D chromatin changes",
-    x = NULL, y = "Number of genes"
-  ) +
-  theme_biomodal() +
-  theme(axis.text.x = element_text(size = 9))
-
-save_multiformat_ggplot(p_27c2, file.path(SECTION_DIR, "27c_triple_convergence_summary"),
-                        width = 9, height = 6)
-
-# Export convergence table
-convergence_export <- data.frame(
-  test = "K119ub_gained_x_Hypermethylated_at_loop_anchors",
-  a = a_conv, b = b_conv, c = c_conv, d = d_conv,
-  odds_ratio = fisher_convergence$estimate,
-  p_value = fisher_convergence$p.value,
-  ci_lower = fisher_convergence$conf.int[1],
-  ci_upper = fisher_convergence$conf.int[2],
-  triple_convergence_count = triple_count,
-  double_k119ub_hyper = double_k119ub_hyper,
-  double_k119ub_lost = double_k119ub_lost,
-  double_hyper_lost = double_hyper_lost,
-  stringsAsFactors = FALSE
-)
-write.table(convergence_export,
-            file.path(TABLES_DIR, "k119ub_loop_methylation_convergence.tsv"),
-            sep = "\t", quote = FALSE, row.names = FALSE)
-cat("  Saved: k119ub_loop_methylation_convergence.tsv\n")
 
 # =============================================================================
 # 27d: LOGISTIC REGRESSION
@@ -794,10 +629,10 @@ cat("27d: LOGISTIC REGRESSION\n")
 cat("================================================================================\n\n")
 
 # Build modeling data: anchor-gene pairs from GREAT-style mapping
-# Need: is_hyper, loop_direction, loop_distance, anchor_type, distance_to_tss
+# Need: is_mc_dominant, loop_direction, loop_distance, anchor_type, distance_to_tss
 model_df <- anchor_gene_assoc %>%
   dplyr::filter(!is.na(symbol)) %>%
-  dplyr::inner_join(gene_methylation %>% dplyr::select(gene, is_hyper, mc_diff, delta_ratio),
+  dplyr::inner_join(gene_methylation %>% dplyr::select(gene, is_mc_dominant, mc_diff, delta_ratio),
                     by = c("symbol" = "gene")) %>%
   dplyr::mutate(
     loop_dir_binary = ifelse(loop_direction == "down_in_mutant", "Lost", "Gained"),
@@ -805,7 +640,9 @@ model_df <- anchor_gene_assoc %>%
   )
 
 # Compute distance to TSS for each anchor-gene pair
-# Use gene_domains_info which has TSS positions
+# Use gene_domains_info which has TSS positions. The join is by symbol; the
+# stopifnot below stops the run if a symbol has more than one TSS row.
+n_pairs_before_tss <- nrow(model_df)
 model_df <- model_df %>%
   dplyr::left_join(
     gene_domains_info %>%
@@ -819,28 +656,35 @@ model_df <- model_df %>%
     distance_to_tss = abs(anchor_midpoint - tss),
     log_dist_tss = log10(distance_to_tss + 1)
   )
+stopifnot("TSS join duplicated anchor-gene pairs (a symbol has more than one TSS row)" =
+            nrow(model_df) == n_pairs_before_tss)
 
-# Clean anchor_type for modeling (set NA to "Other")
+# anchor_type: empty/NA values become "Other". The factor levels are
+# CHROMATIN_STATE_ORDER plus "Other", so "Other" anchors stay in the models as
+# their own level. Any value outside these levels stops the run.
+cat("  anchor_type values before the factor step:\n")
+print(table(model_df$anchor_type, useNA = "ifany"))
 model_df$anchor_type[is.na(model_df$anchor_type) | model_df$anchor_type == ""] <- "Other"
-model_df$anchor_type <- factor(model_df$anchor_type, levels = CHROMATIN_STATE_ORDER)
+ANCHOR_TYPE_LEVELS <- c(CHROMATIN_STATE_ORDER, "Other")
+unknown_types <- setdiff(unique(model_df$anchor_type), ANCHOR_TYPE_LEVELS)
+if (length(unknown_types) > 0) {
+  stop("anchor_type values not in CHROMATIN_STATE_ORDER or 'Other': ",
+       paste(unknown_types, collapse = ", "))
+}
+model_df$anchor_type <- factor(model_df$anchor_type, levels = ANCHOR_TYPE_LEVELS)
+model_df$anchor_type <- droplevels(model_df$anchor_type)
 
 # Remove rows with missing outcome
-model_df <- model_df %>% dplyr::filter(!is.na(is_hyper))
+model_df <- model_df %>% dplyr::filter(!is.na(is_mc_dominant))
 
 cat(sprintf("  Modeling data: %d anchor-gene pairs\n", nrow(model_df)))
-cat(sprintf("  Hypermethylated: %d (%.1f%%)\n",
-            sum(model_df$is_hyper), 100 * mean(model_df$is_hyper)))
+cat(sprintf("  mC significant %s: %d (%.1f%%)\n", MC_DOMINANT_WORD,
+            sum(model_df$is_mc_dominant), 100 * mean(model_df$is_mc_dominant)))
 
-# Logistic model: hypermethylation ~ loop direction + distance features
-logistic_fit <- tryCatch({
-  glm(is_hyper ~ loop_dir_binary + log_loop_distance + anchor_type + log_dist_tss,
-      family = binomial, data = model_df)
-}, error = function(e) {
-  cat("  WARNING: Full logistic model failed:", e$message, "\n")
-  cat("  Falling back to reduced model (direction + distance only)\n")
-  glm(is_hyper ~ loop_dir_binary + log_loop_distance + log_dist_tss,
-      family = binomial, data = model_df)
-})
+# Logistic model: is_mc_dominant ~ loop direction + distance features + anchor_type
+logistic_fit <- glm(is_mc_dominant ~ loop_dir_binary + log_loop_distance + anchor_type + log_dist_tss,
+                    family = binomial, data = model_df)
+cat(sprintf("  Logistic model used %d of %d pairs\n", nobs(logistic_fit), nrow(model_df)))
 
 logistic_summary <- summary(logistic_fit)
 cat("\n  Logistic regression coefficients:\n")
@@ -884,9 +728,10 @@ p_27d1 <- ggplot(or_plot_df, aes(x = or, y = reorder(term_clean, or))) +
             hjust = -0.15, size = 3) +
   scale_x_log10() +
   labs(
-    title = "Logistic Regression: Predictors of Hypermethylation",
-    subtitle = sprintf("Model: is_hyper ~ loop_direction + log(loop_dist) + anchor_type + log(dist_TSS)\nAIC = %.1f",
-                       AIC(logistic_fit)),
+    title = sprintf("Logistic Regression: Significant mC %s at Early Loop Anchor Genes",
+                    tools::toTitleCase(MC_DOMINANT_WORD)),
+    subtitle = sprintf("Model: is_mc_dominant ~ loop_direction + log(loop_dist) + anchor_type + log(dist_TSS)\nAIC = %.1f, %d anchor-gene pairs",
+                       AIC(logistic_fit), nobs(logistic_fit)),
     x = "Odds Ratio (log scale)", y = NULL
   ) +
   theme_biomodal() +
@@ -898,14 +743,9 @@ save_multiformat_ggplot(p_27d1, file.path(SECTION_DIR, "27d_logistic_regression_
 # Linear model: delta_ratio ~ same predictors
 model_dr <- model_df %>% dplyr::filter(!is.na(delta_ratio))
 
-linear_fit <- tryCatch({
-  lm(delta_ratio ~ loop_dir_binary + log_loop_distance + anchor_type + log_dist_tss,
-     data = model_dr)
-}, error = function(e) {
-  cat("  WARNING: Full linear model failed:", e$message, "\n")
-  lm(delta_ratio ~ loop_dir_binary + log_loop_distance + log_dist_tss,
-     data = model_dr)
-})
+linear_fit <- lm(delta_ratio ~ loop_dir_binary + log_loop_distance + anchor_type + log_dist_tss,
+                 data = model_dr)
+cat(sprintf("  Linear model used %d of %d pairs\n", nobs(linear_fit), nrow(model_dr)))
 
 linear_summary <- summary(linear_fit)
 cat("\n  Linear model (delta_ratio) summary:\n")
@@ -964,169 +804,6 @@ save_multiformat_ggplot(p_27d2, file.path(SECTION_DIR, "27d_linear_model_coeffic
                         width = 10, height = 7)
 
 # =============================================================================
-# 27e: SHARED ANCHOR METHYLATION PROFILE
-# =============================================================================
-
-cat("\n")
-cat("================================================================================\n")
-cat("27e: SHARED ANCHOR METHYLATION PROFILE\n")
-cat("================================================================================\n\n")
-
-# GREAT-style mapping for shared anchors
-shared_anchor_gr <- GRanges(
-  seqnames = shared_anchors$chr,
-  ranges = IRanges(start = shared_anchors$start, end = shared_anchors$end),
-  anchor_id = shared_anchors$anchor_id
-)
-
-shared_anchor_gene_assoc <- associate_anchors_to_genes(shared_anchor_gr, gene_domains_gr)
-shared_anchor_gene_assoc$symbol <- domain_entrez_to_symbol[shared_anchor_gene_assoc$entrez_id]
-shared_anchor_gene_assoc <- shared_anchor_gene_assoc %>% dplyr::filter(!is.na(symbol))
-shared_great_genes <- unique(shared_anchor_gene_assoc$symbol)
-shared_great_in_universe <- intersect(shared_great_genes, gene_methylation$gene)
-
-cat(sprintf("  Shared anchors: %d\n", nrow(shared_anchors)))
-cat(sprintf("  GREAT-style genes at shared anchors: %d\n", length(shared_great_genes)))
-cat(sprintf("  In methylation universe: %d\n", length(shared_great_in_universe)))
-
-# Also use pre-computed shared anchor genes (42 genes) for validation
-pre_shared_genes <- unique(shared_anchor_genes$gene_symbol)
-pre_shared_in_universe <- intersect(pre_shared_genes, gene_methylation$gene)
-cat(sprintf("  Pre-computed shared anchor genes in universe: %d\n", length(pre_shared_in_universe)))
-
-# Three groups: shared-anchor, non-shared-anchor, background
-gene_methylation$at_shared <- gene_methylation$gene %in% shared_great_in_universe
-gene_methylation$at_nonshared <- gene_methylation$gene %in% great_anchor_genes_in_universe &
-                                  !gene_methylation$at_shared
-
-# Coordinated rates
-coord_shared <- sum(gene_methylation$at_shared & gene_methylation$coordinated)
-n_shared <- sum(gene_methylation$at_shared)
-pct_shared <- 100 * coord_shared / n_shared
-
-coord_nonshared <- sum(gene_methylation$at_nonshared & gene_methylation$coordinated)
-n_nonshared <- sum(gene_methylation$at_nonshared)
-pct_nonshared <- 100 * coord_nonshared / n_nonshared
-
-coord_bg_27e <- sum(!gene_methylation$at_shared & !gene_methylation$at_nonshared & gene_methylation$coordinated)
-n_bg_27e <- sum(!gene_methylation$at_shared & !gene_methylation$at_nonshared)
-pct_bg_27e <- 100 * coord_bg_27e / n_bg_27e
-
-cat(sprintf("  %% coordinated: Shared=%.1f%%, Non-shared anchor=%.1f%%, Background=%.1f%%\n",
-            pct_shared, pct_nonshared, pct_bg_27e))
-
-# Fisher: shared vs non-shared
-fisher_shared <- fisher.test(
-  matrix(c(coord_shared, coord_nonshared,
-           n_shared - coord_shared, n_nonshared - coord_nonshared), nrow = 2,
-         dimnames = list(c("Coordinated", "Not"), c("Shared", "Non-shared")))
-)
-# Fisher: shared vs background
-fisher_shared_bg <- fisher.test(
-  matrix(c(coord_shared, coord_bg_27e,
-           n_shared - coord_shared, n_bg_27e - coord_bg_27e), nrow = 2,
-         dimnames = list(c("Coordinated", "Not"), c("Shared", "Background")))
-)
-
-cat(sprintf("  Shared vs Non-shared: OR=%.2f, %s\n",
-            fisher_shared$estimate, fmt_p(fisher_shared$p.value)))
-cat(sprintf("  Shared vs Background: OR=%.2f, %s\n",
-            fisher_shared_bg$estimate, fmt_p(fisher_shared_bg$p.value)))
-
-# Wilcoxon on delta_ratio across 3 groups
-dr_shared <- gene_methylation$delta_ratio[gene_methylation$at_shared & !is.na(gene_methylation$delta_ratio)]
-dr_nonshared <- gene_methylation$delta_ratio[gene_methylation$at_nonshared & !is.na(gene_methylation$delta_ratio)]
-dr_bg_27e <- gene_methylation$delta_ratio[!gene_methylation$at_shared & !gene_methylation$at_nonshared &
-                                             !is.na(gene_methylation$delta_ratio)]
-
-wilcox_shared_nonshared <- wilcox.test(dr_shared, dr_nonshared)
-wilcox_shared_bg_27e <- wilcox.test(dr_shared, dr_bg_27e)
-
-cat(sprintf("  Delta-ratio median: Shared=%.4f, Non-shared=%.4f, BG=%.4f\n",
-            median(dr_shared), median(dr_nonshared), median(dr_bg_27e)))
-cat(sprintf("  Shared vs Non-shared Wilcoxon: %s\n", fmt_p(wilcox_shared_nonshared$p.value)))
-cat(sprintf("  Shared vs Background Wilcoxon: %s\n", fmt_p(wilcox_shared_bg_27e$p.value)))
-
-# Export table
-shared_table <- data.frame(
-  group = c("Shared_anchor", "Non-shared_anchor", "Background"),
-  n_genes = c(n_shared, n_nonshared, n_bg_27e),
-  n_coordinated = c(coord_shared, coord_nonshared, coord_bg_27e),
-  pct_coordinated = c(pct_shared, pct_nonshared, pct_bg_27e),
-  median_delta_ratio = c(median(dr_shared), median(dr_nonshared), median(dr_bg_27e)),
-  fisher_vs_bg_or = c(fisher_shared_bg$estimate, NA, NA),
-  fisher_vs_bg_p = c(fisher_shared_bg$p.value, NA, NA),
-  fisher_shared_vs_nonshared_or = c(fisher_shared$estimate, NA, NA),
-  fisher_shared_vs_nonshared_p = c(fisher_shared$p.value, NA, NA),
-  wilcox_vs_bg_p = c(wilcox_shared_bg_27e$p.value, NA, NA),
-  stringsAsFactors = FALSE
-)
-write.table(shared_table,
-            file.path(TABLES_DIR, "shared_anchor_methylation_profile.tsv"),
-            sep = "\t", quote = FALSE, row.names = FALSE)
-cat("  Saved: shared_anchor_methylation_profile.tsv\n")
-
-# Figure 27e1: Three-group bar chart
-plot_data_27e1 <- data.frame(
-  Group = factor(c("Shared anchors", "Non-shared anchors", "Background"),
-                 levels = c("Shared anchors", "Non-shared anchors", "Background")),
-  Pct_coordinated = c(pct_shared, pct_nonshared, pct_bg_27e),
-  N = c(n_shared, n_nonshared, n_bg_27e),
-  stringsAsFactors = FALSE
-)
-
-p_27e1 <- ggplot(plot_data_27e1, aes(x = Group, y = Pct_coordinated, fill = Group)) +
-  geom_col(width = 0.6) +
-  geom_text(aes(label = sprintf("n=%d", N)), vjust = -0.5, size = 3.5) +
-  scale_fill_manual(values = c("Shared anchors" = "#8c510a",
-                               "Non-shared anchors" = "#4575b4",
-                               "Background" = "grey70")) +
-  labs(
-    title = "Coordinated mC-up / hmC-down Rate at Shared vs Non-shared Anchors",
-    subtitle = sprintf("Shared vs BG: OR=%.2f, %s | Shared vs Non-shared: OR=%.2f, %s",
-                       fisher_shared_bg$estimate, fmt_p(fisher_shared_bg$p.value),
-                       fisher_shared$estimate, fmt_p(fisher_shared$p.value)),
-    x = NULL, y = "% genes with coordinated pattern"
-  ) +
-  theme_biomodal() +
-  theme(legend.position = "none")
-
-save_multiformat_ggplot(p_27e1, file.path(SECTION_DIR, "27e_shared_anchor_coordinated_rate"),
-                        width = 8, height = 6)
-
-# Figure 27e2: Violin + boxplot of delta_ratio across 3 groups
-violin_data_27e <- data.frame(
-  delta_ratio = c(dr_shared, dr_nonshared, dr_bg_27e),
-  Group = factor(
-    c(rep("Shared anchors", length(dr_shared)),
-      rep("Non-shared anchors", length(dr_nonshared)),
-      rep("Background", length(dr_bg_27e))),
-    levels = c("Shared anchors", "Non-shared anchors", "Background")
-  ),
-  stringsAsFactors = FALSE
-)
-
-p_27e2 <- ggplot(violin_data_27e, aes(x = Group, y = delta_ratio, fill = Group)) +
-  geom_violin(alpha = 0.5, scale = "width") +
-  geom_boxplot(width = 0.15, outlier.size = 0.5, alpha = 0.8) +
-  geom_hline(yintercept = 0, linetype = "dashed", color = "grey50") +
-  scale_fill_manual(values = c("Shared anchors" = "#8c510a",
-                               "Non-shared anchors" = "#4575b4",
-                               "Background" = "grey70")) +
-  labs(
-    title = "Delta Demethylation Ratio: Shared vs Non-shared Anchors",
-    subtitle = sprintf("Shared vs Non-shared: %s | Shared vs BG: %s",
-                       fmt_p(wilcox_shared_nonshared$p.value),
-                       fmt_p(wilcox_shared_bg_27e$p.value)),
-    x = NULL, y = "Delta ratio (more negative = greater TET impairment)"
-  ) +
-  theme_biomodal() +
-  theme(legend.position = "none")
-
-save_multiformat_ggplot(p_27e2, file.path(SECTION_DIR, "27e_shared_anchor_delta_ratio_violin"),
-                        width = 8, height = 6)
-
-# =============================================================================
 # SUMMARY
 # =============================================================================
 
@@ -1148,44 +825,29 @@ cat(sprintf("  GREAT: OR=%.2f, %s\n", res_great$odds_ratio, fmt_p(res_great$p_va
 cat(sprintf("  Nearest: OR=%.2f, %s\n", res_nearest$odds_ratio, fmt_p(res_nearest$p_value)))
 
 cat("\n27b - Direction stratification:\n")
-cat(sprintf("  Lost vs Gained hyper rate: OR=%.2f, %s\n",
+cat(sprintf("  Lost vs Gained mC significant %s rate: OR=%.2f, %s\n", MC_DOMINANT_WORD,
             fisher_lost_gained$estimate, fmt_p(fisher_lost_gained$p.value)))
 cat(sprintf("  Delta-ratio: Lost median=%.4f, Gained median=%.4f\n",
             median(dr_lost), median(dr_gained)))
-
-cat("\n27c - K119ub convergence:\n")
-cat(sprintf("  K119ub gained x hyper: OR=%.2f, %s\n",
-            fisher_convergence$estimate, fmt_p(fisher_convergence$p.value)))
-cat(sprintf("  Triple convergence: %d genes\n", triple_count))
 
 cat("\n27d - Logistic regression:\n")
 cat(sprintf("  AIC: %.1f\n", AIC(logistic_fit)))
 cat(sprintf("  Linear model R\u00b2: %.4f\n", linear_summary$r.squared))
 
-cat("\n27e - Shared anchors:\n")
-cat(sprintf("  Shared vs BG coordinated: OR=%.2f, %s\n",
-            fisher_shared_bg$estimate, fmt_p(fisher_shared_bg$p.value)))
-
 cat("\n--- Output files ---\n")
-cat("Figures (10 panels in ", SECTION_DIR, "):\n")
+cat("Figures (6 panels in ", SECTION_DIR, "):\n")
 cat("  27a_coordinated_enrichment_at_loop_anchors/\n")
 cat("  27b_mc_direction_by_loop_direction/\n")
 cat("  27b_mc_diff_violin_by_loop_direction/\n")
 cat("  27b_delta_ratio_violin_by_loop_direction/\n")
-cat("  27c_k119ub_methylation_loop_convergence_heatmap/\n")
-cat("  27c_triple_convergence_summary/\n")
 cat("  27d_logistic_regression_forest_plot/\n")
 cat("  27d_linear_model_coefficients/\n")
-cat("  27e_shared_anchor_coordinated_rate/\n")
-cat("  27e_shared_anchor_delta_ratio_violin/\n")
 cat("\nTables (in ", TABLES_DIR, "):\n")
 cat("  anchor_gene_associations_great.tsv\n")
 cat("  methylation_loop_anchor_coordinated_enrichment.tsv\n")
 cat("  methylation_direction_by_loop_direction.tsv\n")
-cat("  k119ub_loop_methylation_convergence.tsv\n")
 cat("  logistic_regression_methylation_loop.tsv\n")
 cat("  linear_model_delta_ratio_loop.tsv\n")
-cat("  shared_anchor_methylation_profile.tsv\n")
 
 cat("\n================================================================================\n")
 cat("SECTION 27 COMPLETE\n")

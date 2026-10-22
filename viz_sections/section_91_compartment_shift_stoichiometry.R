@@ -1,22 +1,16 @@
 # biomodal/downstream/scripts/viz_sections/section_91_compartment_shift_stoichiometry.R
-# Section 91: Compartment Shift Methylation + Stoichiometry + TET Consistency
-#
-# Answers three related questions about compartment transitions and 5hmC fate:
-#
-#   Q1: How many genes in each subcompartment are co-significant for 5mC and 5hmC?
-#   Q2: Are A→B and B→A transitions symmetric in methylation effect?
-#   Q3: Is 5hmC being completely removed or redistributed to 5mC? (TET consistency)
+# Section 91: Compartment Shift Methylation + Stoichiometry
 #
 #   Panel 91a: Co-significance overlap by CALDER2 subcompartment
 #   Panel 91b: Compartment transition methylation (A→B vs B→A vs Stable)
 #   Panel 91c: Stoichiometric ratio (|Δ5mC|/|Δ5hmC|) by shift category
 #   Panel 91d: Total modC balance (Δ5mC + Δ5hmC) per gene, by shift
-#   Panel 91e: 5hmC depletion vs baseline level (TET impediment prediction)
-#   Panel 91f: Residual 5hmC in mutant by subcompartment (is 5hmC removed or retained?)
+#   Panel 91e: Δ5hmC vs baseline (control) 5hmC level, Spearman correlation
+#   Panel 91f: Mutant vs control 5hmC level by subcompartment
 #   Panel 91g: Combined composite
 #
-# Run from downstream/ directory:
-#   Rscript scripts/viz_sections/section_91_compartment_shift_stoichiometry.R
+# Run from the repo root:
+#   Rscript viz_sections/section_91_compartment_shift_stoichiometry.R
 
 source("viz_sections/_shared_config.R")
 
@@ -151,8 +145,8 @@ for (sc in SUBCMPT_ORDER) {
 }
 
 OVERLAP_COLORS <- c("Both significant" = "#7B3294",
-                     "5mC only" = COLORS$methylation["5mC"],
-                     "5hmC only" = COLORS$methylation["5hmC"],
+                     "5mC only" = COLORS$methylation[["5mC"]],
+                     "5hmC only" = COLORS$methylation[["5hmC"]],
                      "Neither" = "grey80")
 
 p_91a <- ggplot(overlap_summary, aes(x = ctrl_label, y = pct, fill = overlap_cat)) +
@@ -165,7 +159,7 @@ p_91a <- ggplot(overlap_summary, aes(x = ctrl_label, y = pct, fill = overlap_cat
   scale_y_continuous(expand = c(0, 0)) +
   labs(
     title = "5mC / 5hmC Co-Significance by Subcompartment",
-    subtitle = "Co-significant fraction drops monotonically from active (56%) to heterochromatic (19%)",
+    subtitle = "Significant for both, 5mC only, 5hmC only, or neither, as % of genes per subcompartment | Early (P12)",
     x = "CALDER2 Subcompartment (Control)",
     y = "% of Genes"
   ) +
@@ -223,8 +217,8 @@ p_91b <- ggplot(bar_shift, aes(x = shift, y = mean_diff * 100, fill = modality))
   geom_text(data = shift_summary,
             aes(x = shift, y = 0, label = sprintf("n=%d", n)),
             inherit.aes = FALSE, vjust = -0.5, size = 3, fontface = "italic", color = "grey30") +
-  scale_fill_manual(values = c("Δ5mC" = COLORS$methylation["5mC"],
-                                "Δ5hmC" = COLORS$methylation["5hmC"]),
+  scale_fill_manual(values = c("Δ5mC" = COLORS$methylation[["5mC"]],
+                                "Δ5hmC" = COLORS$methylation[["5hmC"]]),
                     name = NULL) +
   labs(
     title = "Methylation Change by Compartment Transition",
@@ -327,16 +321,14 @@ save_multiformat_ggplot(p_91d,
   file.path(OUTPUT_DIR, "91d_total_modc_balance_by_shift"), width = 10, height = 7)
 
 # =============================================================================
-# PANEL 91e: 5hmC DEPLETION vs BASELINE (TET IMPEDIMENT PREDICTION)
+# PANEL 91e: Δ5hmC vs BASELINE 5hmC LEVEL
 # =============================================================================
 
 cat("\n")
 cat("================================================================================\n")
-cat("Panel 91e: 5hmC Depletion vs Baseline Level\n")
+cat("Panel 91e: Δ5hmC vs Baseline 5hmC Level\n")
 cat("================================================================================\n\n")
 
-# TET impediment predicts: higher baseline 5hmC → larger hmC decrease
-# (more substrate to deplete when production is blocked)
 hmc_baseline_cor <- cor.test(shift_df$hmc_ctrl_level, shift_df$hmc_diff,
                               method = "spearman", exact = FALSE)
 cat(sprintf("  Spearman(baseline hmC, Δ5hmC): rho=%.4f, %s\n",
@@ -352,24 +344,25 @@ cat(sprintf("  Genes with >50%% hmC retained: %d / %d (%.1f%%)\n",
             sum(shift_df$hmc_retained_pct > 50, na.rm = TRUE),
             sum(!is.na(shift_df$hmc_retained_pct)),
             100 * mean(shift_df$hmc_retained_pct > 50, na.rm = TRUE)))
-cat(sprintf("  Genes with <10%% hmC retained (near-complete depletion): %d (%.1f%%)\n",
+cat(sprintf("  Genes with <10%% hmC retained (mut/ctrl < 0.1): %d (%.1f%%)\n",
             sum(shift_df$hmc_retained_pct < 10, na.rm = TRUE),
             100 * mean(shift_df$hmc_retained_pct < 10, na.rm = TRUE)))
 
 p_91e <- ggplot(shift_df, aes(x = hmc_ctrl_level * 100, y = hmc_diff * 100)) +
-  geom_point(alpha = 0.08, size = 0.3, color = COLORS$methylation["5hmC"]) +
+  geom_point(alpha = 0.08, size = 0.3, color = COLORS$methylation[["5hmC"]]) +
   geom_smooth(method = "lm", se = TRUE, color = "black", linewidth = 0.8) +
   geom_hline(yintercept = 0, linetype = "dashed", color = "grey60") +
   annotate("text",
     x = max(shift_df$hmc_ctrl_level * 100, na.rm = TRUE) * 0.6,
     y = min(shift_df$hmc_diff * 100, na.rm = TRUE) * 0.7,
-    label = sprintf("Spearman rho = %.3f\n%s\n\nTET impediment prediction:\nhigher baseline → larger loss",
+    label = sprintf("Spearman rho = %+.3f\n%s",
                     hmc_baseline_cor$estimate,
                     fmt_p(hmc_baseline_cor$p.value)),
     hjust = 0, size = 3.5, fontface = "italic") +
   labs(
-    title = "5hmC Change vs Baseline Level: TET Impediment Consistency",
-    subtitle = "Genes with more 5hmC substrate show larger decreases — production blocked, not active removal",
+    title = "5hmC Change vs Baseline 5hmC Level",
+    subtitle = sprintf("n = %d genes | Early (P12) | Dominant 5hmC direction: %s",
+                       sum(!is.na(shift_df$hmc_diff)), HMC_DIR_WORD),
     x = "Baseline 5hmC Level (% in Control)",
     y = "Δ5hmC (Mutant − Control, %)"
   ) +
@@ -447,7 +440,7 @@ p_91f <- ggplot(level_long, aes(x = condition, y = level * 100, fill = condition
   coord_cartesian(ylim = c(0, 22)) +
   labs(
     title = "5hmC Levels: Control vs Mutant by Subcompartment",
-    subtitle = "5hmC is reduced but NOT eliminated — consistent with blocked production, not active removal",
+    subtitle = "Per-gene 5hmC level by condition | paired Wilcoxon per subcompartment | Early (P12)",
     x = NULL, y = "5hmC Level (%)"
   ) +
   theme_biomodal() +
@@ -466,7 +459,7 @@ p_91g <- (p_91a | p_91b) /
   plot_layout(heights = c(1, 1, 1)) +
   plot_annotation(
     title = "Compartment Shift Stoichiometry (Early P12 Timepoint)",
-    subtitle = sprintf("Mechanism: %s | Dominant pattern: %s", MECHANISM_TEXT, COORD_TEXT_LABEL),
+    subtitle = sprintf("Dominant pattern: %s", COORD_TEXT_LABEL),
     theme = theme(
       plot.title = element_text(hjust = 0.5, face = "bold", size = 16),
       plot.subtitle = element_text(hjust = 0.5, size = 10)

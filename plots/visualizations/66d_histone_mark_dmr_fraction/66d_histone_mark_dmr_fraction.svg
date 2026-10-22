@@ -102,7 +102,7 @@
 <rect x='406.75' y='48.42' width='16.43' height='16.43' style='stroke-width: 0.64; stroke-linecap: butt; stroke-linejoin: miter; fill: #2C7BB6;' />
 <text x='327.89' y='60.07' style='font-size: 9.60px; font-family: "Arial";' textLength='72.45px' lengthAdjust='spacingAndGlyphs'>Hypermethylated</text>
 <text x='429.58' y='60.07' style='font-size: 9.60px; font-family: "Arial";' textLength='69.27px' lengthAdjust='spacingAndGlyphs'>Hypomethylated</text>
-<text x='375.07' y='33.52' text-anchor='middle' style='font-size: 12.00px; font-family: "Arial";' textLength='433.42px' lengthAdjust='spacingAndGlyphs'>H3K27me3 (fac. het) genes mirror B.1 pattern; H3K27ac (active) genes mirror A.1</text>
+<text x='375.07' y='33.52' text-anchor='middle' style='font-size: 12.00px; font-family: "Arial";' textLength='414.83px' lengthAdjust='spacingAndGlyphs'>All assigned genes by gene-body H3K27me3 / H3K27ac overlap (early peaks)</text>
 <text x='375.07' y='16.00' text-anchor='middle' style='font-size: 14.00px; font-weight: bold; font-family: "Arial";' textLength='317.27px' lengthAdjust='spacingAndGlyphs'>Significant 5mC DMRs by Histone Mark Context</text>
 </g>
 </g>

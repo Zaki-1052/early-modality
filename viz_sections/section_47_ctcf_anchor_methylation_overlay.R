@@ -1,26 +1,30 @@
-# biomodal/downstream/scripts/viz_sections/section_47_ctcf_anchor_methylation_overlay.R
+# viz_sections/section_47_ctcf_anchor_methylation_overlay.R
 # Section 47: CTCF Anchor Methylation Overlay
-# Overlays biomodal 5mC/5hmC differential methylation onto CTCF loop anchors
-# to test whether lost CTCF loop anchors are hypermethylated -- paralleling
-# the Flavahan/Bernstein IDH glioma work (Nature 2015).
+# Regional mC/hmC DMRs (CpG islands, shores, shelves, promoters) at the anchors
+# of early differential loops whose anchor overlaps a CTCF peak
+# (LOOP_FILES$early, anchor{1,2}_CTCF_overlap). Region groups: at lost-loop
+# anchors (down_in_mutant), at gained-loop anchors (up_in_mutant), background.
+# "Dynamic" regions = CpG shores + shelves.
 #
-# Distinct from Section 27 (gene-level methylation at all anchors):
-#   This section works at the genomic region coordinate level restricted
-#   to CTCF-anchored loops. CpG islands show no signal (constitutively
-#   unmethylated); the methylation effect is in flanking dynamic regions
-#   (shores + shelves), which are the primary focus of 47c-47e.
+# The tested direction per mark is the dominant one (COORD_MC_SIGN /
+# COORD_HMC_SIGN): MC_DOM_DIR for mC, HMC_DOM_DIR for hmC.
+# Every test runs at whatever n it has; n is printed and stored with each
+# result. Loop-distance bins with no regions on one side get an NA row.
+#
+# Distinct from Section 27 (gene-level methylation at all anchors): this
+# section uses regional DMR coordinates at CTCF-anchored loops.
 #
 # Sub-analyses:
-#   47a: Methylation at CTCF loop anchors (CpG islands + dynamic regions)
+#   47a: Dominant-direction DMRs at CTCF loop anchors (CpG islands + dynamic regions)
 #   47b: Multi-region comparison (CpG islands, shores, shelves, promoters)
-#   47c: Coordinated mC-up / hmC-down at CTCF anchor dynamic CpG regions
-#   47d: Distance-stratified analysis (controlling loop length confound)
-#   47e: Methylation effect size vs loop logFC correlation
+#   47c: Coordinated sign pattern at CTCF anchor dynamic CpG regions
+#   47d: Loop-distance-stratified analysis, with a Cochran-Mantel-Haenszel test
+#   47e: Methylation change vs loop logFC correlation (CTCF at both anchors)
 #
-# Run from downstream/ directory:
-#   Rscript scripts/viz_sections/section_47_ctcf_anchor_methylation_overlay.R
+# Run from the repo root:
+#   Rscript viz_sections/section_47_ctcf_anchor_methylation_overlay.R
 
-source("scripts/viz_sections/_shared_config.R")
+source("viz_sections/_shared_config.R")
 
 cat("\n")
 cat("================================================================================\n")
@@ -44,6 +48,13 @@ ANCHOR_COLORS <- c(
 )
 
 STANDARD_CHROMS <- paste0("chr", c(1:19, "X"))
+
+# Dominant direction per mark (load_dmr_bed direction labels)
+MC_DOM_DIR  <- if (COORD_MC_SIGN > 0) "Hypermethylated" else "Hypomethylated"
+HMC_DOM_DIR <- if (COORD_HMC_SIGN > 0) "Hypermethylated" else "Hypomethylated"
+MC_DOM_LABEL  <- sprintf("mC %s", if (COORD_MC_SIGN > 0) "increase" else "decrease")
+HMC_DOM_LABEL <- sprintf("hmC %s", if (COORD_HMC_SIGN > 0) "increase" else "decrease")
+cat(sprintf("Tested directions: %s, %s\n", MC_DOM_LABEL, HMC_DOM_LABEL))
 
 # =============================================================================
 # LOCAL HELPERS
@@ -141,7 +152,7 @@ assign_anchor_groups <- function(dmr_df, lost_gr, gained_gr) {
 # =============================================================================
 
 cat("--- Validating inputs ---\n")
-stopifnot("Loop file not found" = file.exists(LOOP_FILES$late))
+stopifnot("Loop file not found" = file.exists(LOOP_FILES$early))
 stopifnot("CpG island mC DMRs not found" = file.exists(DATA_PATHS$cpg_islands_mc))
 stopifnot("CpG island hmC DMRs not found" = file.exists(DATA_PATHS$cpg_islands_hmc))
 stopifnot("CpG shores mC DMRs not found" = file.exists(DATA_PATHS$cpg_shores_mc))
@@ -158,20 +169,24 @@ cat("  All inputs validated.\n")
 
 cat("\n--- Loading data ---\n")
 
-loops <- read.table(LOOP_FILES$late, header = TRUE, sep = "\t", stringsAsFactors = FALSE)
-cat(sprintf("  Loops: %d total (%d lost, %d gained)\n",
+loops <- read.table(LOOP_FILES$early, header = TRUE, sep = "\t", stringsAsFactors = FALSE)
+stopifnot("Loops file has a direction other than down_in_mutant / up_in_mutant" =
+            all(loops$direction %in% c("down_in_mutant", "up_in_mutant")))
+cat(sprintf("  Loops: %d total (%d lost, %d gained) from %s\n",
             nrow(loops),
             sum(loops$direction == "down_in_mutant"),
-            sum(loops$direction == "up_in_mutant")))
+            sum(loops$direction == "up_in_mutant"),
+            LOOP_FILES$early))
 
-cpgi_mc <- load_dmr_bed(DATA_PATHS$cpg_islands_mc)
-cpgi_hmc <- load_dmr_bed(DATA_PATHS$cpg_islands_hmc)
-shores_mc <- load_dmr_bed(DATA_PATHS$cpg_shores_mc)
-shores_hmc <- load_dmr_bed(DATA_PATHS$cpg_shores_hmc)
-shelves_mc <- load_dmr_bed(DATA_PATHS$cpg_shelves_mc)
-shelves_hmc <- load_dmr_bed(DATA_PATHS$cpg_shelves_hmc)
-promoters_mc <- load_dmr_bed(DATA_PATHS$promoters_mc)
-promoters_hmc <- load_dmr_bed(DATA_PATHS$promoters_hmc)
+# One row per coordinate set (dedup_by_coordinates in _shared_config.R)
+cpgi_mc <- dedup_by_coordinates(load_dmr_bed(DATA_PATHS$cpg_islands_mc), "CpG islands mC")
+cpgi_hmc <- dedup_by_coordinates(load_dmr_bed(DATA_PATHS$cpg_islands_hmc), "CpG islands hmC")
+shores_mc <- dedup_by_coordinates(load_dmr_bed(DATA_PATHS$cpg_shores_mc), "CpG shores mC")
+shores_hmc <- dedup_by_coordinates(load_dmr_bed(DATA_PATHS$cpg_shores_hmc), "CpG shores hmC")
+shelves_mc <- dedup_by_coordinates(load_dmr_bed(DATA_PATHS$cpg_shelves_mc), "CpG shelves mC")
+shelves_hmc <- dedup_by_coordinates(load_dmr_bed(DATA_PATHS$cpg_shelves_hmc), "CpG shelves hmC")
+promoters_mc <- dedup_by_coordinates(load_dmr_bed(DATA_PATHS$promoters_mc), "Promoters mC")
+promoters_hmc <- dedup_by_coordinates(load_dmr_bed(DATA_PATHS$promoters_hmc), "Promoters hmC")
 
 cat(sprintf("  CpG islands: %d mC DMRs, %d hmC DMRs\n", nrow(cpgi_mc), nrow(cpgi_hmc)))
 cat(sprintf("  CpG shores:  %d mC DMRs, %d hmC DMRs\n", nrow(shores_mc), nrow(shores_hmc)))
@@ -250,21 +265,21 @@ cat("===========================================================================
 cat("47a: METHYLATION AT CTCF LOOP ANCHORS\n")
 cat("================================================================================\n\n")
 
-# --- CpG islands (null result: constitutively unmethylated) ---
-cat("  CpG Islands (expected null -- constitutively unmethylated):\n")
+# --- CpG islands ---
+cat("  CpG Islands:\n")
 lost_cpgi <- cpgi_mc %>% filter(anchor_group == "Lost CTCF anchor")
 gained_cpgi <- cpgi_mc %>% filter(anchor_group == "Gained CTCF anchor")
 
 fisher_cpgi <- run_fisher_2x2(
-  sum(lost_cpgi$significant & lost_cpgi$direction == "Hypermethylated"), nrow(lost_cpgi),
-  sum(gained_cpgi$significant & gained_cpgi$direction == "Hypermethylated"), nrow(gained_cpgi),
+  sum(lost_cpgi$significant & lost_cpgi$direction == MC_DOM_DIR), nrow(lost_cpgi),
+  sum(gained_cpgi$significant & gained_cpgi$direction == MC_DOM_DIR), nrow(gained_cpgi),
   "Lost", "Gained")
-cat(sprintf("    n=%d lost, n=%d gained; mC hyper OR=%.2f, %s\n",
-            nrow(lost_cpgi), nrow(gained_cpgi),
+cat(sprintf("    n=%d lost, n=%d gained; %s OR=%.2f, %s\n",
+            nrow(lost_cpgi), nrow(gained_cpgi), MC_DOM_LABEL,
             fisher_cpgi$odds_ratio, fmt_p(fisher_cpgi$p_value)))
 
 # --- Dynamic CpG regions (shores + shelves: the core test) ---
-cat("\n  Dynamic CpG Regions (shores + shelves -- primary analysis):\n")
+cat("\n  Dynamic CpG Regions (shores + shelves):\n")
 
 lost_dyn_mc <- dynamic_mc %>% filter(anchor_group == "Lost CTCF anchor")
 gained_dyn_mc <- dynamic_mc %>% filter(anchor_group == "Gained CTCF anchor")
@@ -276,45 +291,45 @@ cat(sprintf("    Background: %d\n", nrow(bg_dyn_mc)))
 
 fisher_47a <- list()
 
-# mC hyper: lost vs gained
+# mC dominant direction: lost vs gained
 fisher_47a[[1]] <- run_fisher_2x2(
-  sum(lost_dyn_mc$significant & lost_dyn_mc$direction == "Hypermethylated"), nrow(lost_dyn_mc),
-  sum(gained_dyn_mc$significant & gained_dyn_mc$direction == "Hypermethylated"), nrow(gained_dyn_mc),
-  "Lost_vs_Gained", "mC_hyper")
+  sum(lost_dyn_mc$significant & lost_dyn_mc$direction == MC_DOM_DIR), nrow(lost_dyn_mc),
+  sum(gained_dyn_mc$significant & gained_dyn_mc$direction == MC_DOM_DIR), nrow(gained_dyn_mc),
+  "Lost_vs_Gained", "mC_dominant")
 fisher_47a[[1]]$modality <- "mC"
 fisher_47a[[1]]$comparison <- "lost_vs_gained"
 fisher_47a[[1]]$region <- "dynamic"
 
-cat(sprintf("    mC hyper (lost vs gained): OR=%.2f [%.2f-%.2f], %s\n",
+cat(sprintf("    %s (lost vs gained): OR=%.2f [%.2f-%.2f], %s\n", MC_DOM_LABEL,
             fisher_47a[[1]]$odds_ratio, fisher_47a[[1]]$ci_lower,
             fisher_47a[[1]]$ci_upper, fmt_p(fisher_47a[[1]]$p_value)))
 
-# mC hyper: lost vs background
+# mC dominant direction: lost vs background
 fisher_47a[[2]] <- run_fisher_2x2(
-  sum(lost_dyn_mc$significant & lost_dyn_mc$direction == "Hypermethylated"), nrow(lost_dyn_mc),
-  sum(bg_dyn_mc$significant & bg_dyn_mc$direction == "Hypermethylated"), nrow(bg_dyn_mc),
-  "Lost_vs_BG", "mC_hyper")
+  sum(lost_dyn_mc$significant & lost_dyn_mc$direction == MC_DOM_DIR), nrow(lost_dyn_mc),
+  sum(bg_dyn_mc$significant & bg_dyn_mc$direction == MC_DOM_DIR), nrow(bg_dyn_mc),
+  "Lost_vs_BG", "mC_dominant")
 fisher_47a[[2]]$modality <- "mC"
 fisher_47a[[2]]$comparison <- "lost_vs_background"
 fisher_47a[[2]]$region <- "dynamic"
 
-cat(sprintf("    mC hyper (lost vs BG): OR=%.2f [%.2f-%.2f], %s\n",
+cat(sprintf("    %s (lost vs BG): OR=%.2f [%.2f-%.2f], %s\n", MC_DOM_LABEL,
             fisher_47a[[2]]$odds_ratio, fisher_47a[[2]]$ci_lower,
             fisher_47a[[2]]$ci_upper, fmt_p(fisher_47a[[2]]$p_value)))
 
-# hmC hypo: lost vs gained
+# hmC dominant direction: lost vs gained
 lost_dyn_hmc <- dynamic_hmc %>% filter(anchor_group == "Lost CTCF anchor")
 gained_dyn_hmc <- dynamic_hmc %>% filter(anchor_group == "Gained CTCF anchor")
 
 fisher_47a[[3]] <- run_fisher_2x2(
-  sum(lost_dyn_hmc$significant & lost_dyn_hmc$direction == "Hypomethylated"), nrow(lost_dyn_hmc),
-  sum(gained_dyn_hmc$significant & gained_dyn_hmc$direction == "Hypomethylated"), nrow(gained_dyn_hmc),
-  "Lost_vs_Gained", "hmC_hypo")
+  sum(lost_dyn_hmc$significant & lost_dyn_hmc$direction == HMC_DOM_DIR), nrow(lost_dyn_hmc),
+  sum(gained_dyn_hmc$significant & gained_dyn_hmc$direction == HMC_DOM_DIR), nrow(gained_dyn_hmc),
+  "Lost_vs_Gained", "hmC_dominant")
 fisher_47a[[3]]$modality <- "hmC"
 fisher_47a[[3]]$comparison <- "lost_vs_gained"
 fisher_47a[[3]]$region <- "dynamic"
 
-cat(sprintf("    hmC hypo (lost vs gained): OR=%.2f [%.2f-%.2f], %s\n",
+cat(sprintf("    %s (lost vs gained): OR=%.2f [%.2f-%.2f], %s\n", HMC_DOM_LABEL,
             fisher_47a[[3]]$odds_ratio, fisher_47a[[3]]$ci_lower,
             fisher_47a[[3]]$ci_upper, fmt_p(fisher_47a[[3]]$p_value)))
 
@@ -332,17 +347,17 @@ motif_group[unique(queryHits(findOverlaps(dynamic_mc_gr, motif_gained_gr)))] <- 
 
 fisher_47a[[4]] <- run_fisher_2x2(
   sum(dynamic_mc$significant[motif_group == "Lost"] &
-      dynamic_mc$direction[motif_group == "Lost"] == "Hypermethylated"),
+      dynamic_mc$direction[motif_group == "Lost"] == MC_DOM_DIR),
   sum(motif_group == "Lost"),
   sum(dynamic_mc$significant[motif_group == "Gained"] &
-      dynamic_mc$direction[motif_group == "Gained"] == "Hypermethylated"),
+      dynamic_mc$direction[motif_group == "Gained"] == MC_DOM_DIR),
   sum(motif_group == "Gained"),
-  "Motif_Lost_vs_Gained", "mC_hyper")
+  "Motif_Lost_vs_Gained", "mC_dominant")
 fisher_47a[[4]]$modality <- "mC_motif"
 fisher_47a[[4]]$comparison <- "lost_vs_gained_motif"
 fisher_47a[[4]]$region <- "dynamic"
 
-cat(sprintf("    Motif sensitivity (mC hyper): OR=%.2f [%.2f-%.2f], %s\n",
+cat(sprintf("    CTCF motif anchors (%s): OR=%.2f [%.2f-%.2f], %s\n", MC_DOM_LABEL,
             fisher_47a[[4]]$odds_ratio, fisher_47a[[4]]$ci_lower,
             fisher_47a[[4]]$ci_upper, fmt_p(fisher_47a[[4]]$p_value)))
 
@@ -391,7 +406,7 @@ write.table(overlay_47a, file.path(TABLES_DIR, "47a_dynamic_ctcf_anchor_methylat
 # --- Plots ---
 cat("\n  Generating plots...\n")
 
-# Plot 47a.1: Grouped bar chart of % hypermethylated (dynamic regions)
+# Plot 47a.1: Grouped bar chart of % significant mC change in the dominant direction (dynamic regions)
 bar_data <- dynamic_mc %>%
   filter(anchor_group != "Both") %>%
   mutate(anchor_group = factor(anchor_group,
@@ -399,24 +414,24 @@ bar_data <- dynamic_mc %>%
   group_by(anchor_group) %>%
   summarise(
     n = n(),
-    n_hyper = sum(significant & direction == "Hypermethylated"),
-    pct_hyper = 100 * n_hyper / n,
+    n_dom = sum(significant & direction == MC_DOM_DIR),
+    pct_dom = 100 * n_dom / n,
     .groups = "drop"
   ) %>%
-  mutate(label = sprintf("%d/%d", n_hyper, n))
+  mutate(label = sprintf("%d/%d", n_dom, n))
 
-p47a_bar <- ggplot(bar_data, aes(x = anchor_group, y = pct_hyper, fill = anchor_group)) +
+p47a_bar <- ggplot(bar_data, aes(x = anchor_group, y = pct_dom, fill = anchor_group)) +
   geom_col(width = 0.7) +
   geom_text(aes(label = label), vjust = -0.5, size = 3.5) +
   scale_fill_manual(values = ANCHOR_COLORS, guide = "none") +
   labs(x = NULL,
-       y = "% Significantly Hypermethylated (mC, q<0.05)",
-       title = "mC Hypermethylation at Dynamic CpG Regions (Shores+Shelves)",
+       y = sprintf("%% significant %s (q<0.05)", MC_DOM_LABEL),
+       title = sprintf("Significant %s at Dynamic CpG Regions (Shores+Shelves)", MC_DOM_LABEL),
        subtitle = sprintf("Fisher's OR (lost vs gained) = %.2f, %s",
                           fisher_47a[[1]]$odds_ratio,
                           fmt_p(fisher_47a[[1]]$p_value))) +
   theme_biomodal() +
-  coord_cartesian(ylim = c(0, max(bar_data$pct_hyper) * 1.2))
+  coord_cartesian(ylim = c(0, max(bar_data$pct_dom) * 1.2))
 
 save_multiformat_ggplot(p47a_bar,
                         file.path(SECTION_DIR, "47a_dynamic_mc_direction_barchart"),
@@ -513,45 +528,58 @@ for (region_name in names(region_list)) {
     gained_subset <- dmr_df %>% filter(anchor_group == "Gained CTCF anchor")
 
     if (modality == "mc") {
-      pos_direction <- "Hypermethylated"
-      test_label <- "mC_hyper"
+      pos_direction <- MC_DOM_DIR
+      test_label <- "mC_dominant"
     } else {
-      pos_direction <- "Hypomethylated"
-      test_label <- "hmC_hypo"
+      pos_direction <- HMC_DOM_DIR
+      test_label <- "hmC_dominant"
     }
 
     n_lost_pos <- sum(lost_subset$significant & lost_subset$direction == pos_direction)
     n_gained_pos <- sum(gained_subset$significant & gained_subset$direction == pos_direction)
 
-    if (nrow(lost_subset) >= 5 & nrow(gained_subset) >= 5) {
-      ft <- run_fisher_2x2(n_lost_pos, nrow(lost_subset),
-                            n_gained_pos, nrow(gained_subset),
-                            "Lost", "Gained")
-      ft$region <- region_name
-      ft$modality <- modality
-      ft$test_type <- test_label
-      fisher_47b[[idx]] <- ft
-
-      wt <- wilcox.test(lost_subset$mod_difference, gained_subset$mod_difference)
-      wilcox_47b[[idx]] <- tibble(
-        region = region_name, modality = modality,
-        lost_n = nrow(lost_subset), gained_n = nrow(gained_subset),
-        lost_median = median(lost_subset$mod_difference),
-        gained_median = median(gained_subset$mod_difference),
-        W = as.numeric(wt$statistic), p_value = wt$p.value
-      )
-
-      cat(sprintf("  %s %s: lost %d/%d (%.1f%%) vs gained %d/%d (%.1f%%), OR=%.2f, %s\n",
-                  region_name, modality,
-                  n_lost_pos, nrow(lost_subset),
-                  100 * n_lost_pos / nrow(lost_subset),
-                  n_gained_pos, nrow(gained_subset),
-                  100 * n_gained_pos / nrow(gained_subset),
-                  ft$odds_ratio, fmt_p(ft$p_value)))
-    } else {
-      cat(sprintf("  %s %s: skipped (lost n=%d, gained n=%d)\n",
-                  region_name, modality, nrow(lost_subset), nrow(gained_subset)))
+    # Every region/modality is tested at its own n (n stored in the tables).
+    # A group with no regions cannot be tested: it gets an NA row and a reason.
+    if (nrow(lost_subset) == 0 || nrow(gained_subset) == 0) {
+      reason <- sprintf("no regions (lost n=%d, gained n=%d)", nrow(lost_subset), nrow(gained_subset))
+      cat(sprintf("  %s %s: not tested, %s\n", region_name, modality, reason))
+      fisher_47b[[idx]] <- tibble(test_label = "Lost", ref_label = "Gained",
+                                  test_n = nrow(lost_subset), ref_n = nrow(gained_subset),
+                                  region = region_name, modality = modality,
+                                  test_type = test_label, not_tested_reason = reason)
+      wilcox_47b[[idx]] <- tibble(region = region_name, modality = modality,
+                                  lost_n = nrow(lost_subset), gained_n = nrow(gained_subset),
+                                  not_tested_reason = reason)
+      idx <- idx + 1
+      next
     }
+
+    ft <- run_fisher_2x2(n_lost_pos, nrow(lost_subset),
+                          n_gained_pos, nrow(gained_subset),
+                          "Lost", "Gained")
+    ft$region <- region_name
+    ft$modality <- modality
+    ft$test_type <- test_label
+    ft$not_tested_reason <- NA_character_
+    fisher_47b[[idx]] <- ft
+
+    wt <- wilcox.test(lost_subset$mod_difference, gained_subset$mod_difference)
+    wilcox_47b[[idx]] <- tibble(
+      region = region_name, modality = modality,
+      lost_n = nrow(lost_subset), gained_n = nrow(gained_subset),
+      lost_median = median(lost_subset$mod_difference),
+      gained_median = median(gained_subset$mod_difference),
+      W = as.numeric(wt$statistic), p_value = wt$p.value,
+      not_tested_reason = NA_character_
+    )
+
+    cat(sprintf("  %s %s: lost %d/%d (%.1f%%) vs gained %d/%d (%.1f%%), OR=%.2f, %s\n",
+                region_name, modality,
+                n_lost_pos, nrow(lost_subset),
+                100 * n_lost_pos / nrow(lost_subset),
+                n_gained_pos, nrow(gained_subset),
+                100 * n_gained_pos / nrow(gained_subset),
+                ft$odds_ratio, fmt_p(ft$p_value)))
     idx <- idx + 1
   }
 }
@@ -570,12 +598,13 @@ write.table(wilcox_47b_df, file.path(TABLES_DIR, "47b_multiregion_wilcoxon.tsv")
 cat("\n  Generating plots...\n")
 
 forest_data <- fisher_47b_df %>%
+  filter(is.na(not_tested_reason)) %>%
   mutate(
     log2_or = log2(odds_ratio),
     log2_ci_lower = log2(ci_lower),
     log2_ci_upper = log2(ci_upper),
     sig_label = ifelse(fdr < 0.05, "*", ""),
-    modality_label = ifelse(modality == "mc", "5mC (hyper)", "5hmC (hypo)"),
+    modality_label = ifelse(modality == "mc", MC_DOM_LABEL, HMC_DOM_LABEL),
     label = paste(region, modality_label, sep = " - ")
   ) %>%
   mutate(label = factor(label, levels = rev(label)))
@@ -590,8 +619,8 @@ p47b_forest <- ggplot(forest_data, aes(x = log2_or, y = label)) +
   scale_size_continuous(name = "-log10(FDR)", range = c(2, 6)) +
   labs(x = "log2(Odds Ratio) - Lost vs Gained CTCF Anchors",
        y = NULL,
-       title = "Methylation Enrichment at Lost CTCF Anchors",
-       subtitle = "Fisher's exact test across region types") +
+       title = "Dominant-direction DMRs: Lost vs Gained CTCF Anchors",
+       subtitle = "Fisher's exact test per region type (BH FDR across tests)") +
   theme_biomodal() +
   theme(legend.position = "right")
 
@@ -599,24 +628,26 @@ save_multiformat_ggplot(p47b_forest,
                         file.path(SECTION_DIR, "47b_multiregion_OR_forest"),
                         width = 10, height = 7)
 
-# Plot 47b.2: Heatmap of % hyper/hypo
+# Plot 47b.2: Heatmap of % significant in the dominant direction per mark
 heatmap_data <- fisher_47b_df %>%
   dplyr::select(region, modality, test_pct, ref_pct) %>%
   pivot_longer(cols = c(test_pct, ref_pct),
                names_to = "anchor", values_to = "pct") %>%
   mutate(anchor = ifelse(anchor == "test_pct", "Lost", "Gained"),
-         modality_label = ifelse(modality == "mc", "5mC hyper %", "5hmC hypo %"))
+         modality_label = ifelse(modality == "mc", paste0(MC_DOM_LABEL, " %"),
+                                 paste0(HMC_DOM_LABEL, " %")))
 
 for (region_name in names(region_list)) {
   for (modality in c("mc", "hmc")) {
     dmr_df <- region_list[[region_name]][[modality]]
     bg_df <- dmr_df %>% filter(anchor_group == "Background")
-    pos_dir <- ifelse(modality == "mc", "Hypermethylated", "Hypomethylated")
+    pos_dir <- ifelse(modality == "mc", MC_DOM_DIR, HMC_DOM_DIR)
     bg_pct <- 100 * sum(bg_df$significant & bg_df$direction == pos_dir) / nrow(bg_df)
     heatmap_data <- bind_rows(heatmap_data, tibble(
       region = region_name, modality = modality,
       anchor = "Background", pct = bg_pct,
-      modality_label = ifelse(modality == "mc", "5mC hyper %", "5hmC hypo %")
+      modality_label = ifelse(modality == "mc", paste0(MC_DOM_LABEL, " %"),
+                              paste0(HMC_DOM_LABEL, " %"))
     ))
   }
 }
@@ -642,12 +673,12 @@ save_multiformat_ggplot(p47b_heatmap,
 
 
 # =============================================================================
-# 47c: COORDINATED mC-UP / hmC-DOWN AT DYNAMIC CpG REGIONS
+# 47c: COORDINATED SIGN PATTERN (COORD_MC_SIGN / COORD_HMC_SIGN) AT DYNAMIC CpG REGIONS
 # =============================================================================
 
 cat("\n")
 cat("================================================================================\n")
-cat("47c: COORDINATED mC-UP / hmC-DOWN AT DYNAMIC CpG REGIONS\n")
+cat(sprintf("47c: COORDINATED %s AT DYNAMIC CpG REGIONS\n", COORD_ARROW_LABEL))
 cat("================================================================================\n\n")
 
 join_mc_hmc_coord <- function(mc_df, hmc_df) {
@@ -671,12 +702,12 @@ dyn_coord <- bind_rows(
 
 dyn_coord <- dyn_coord %>%
   mutate(
-    coordinated = mc_diff > 0 & hmc_diff < 0,
+    coordinated = sign(mc_diff) == COORD_MC_SIGN & sign(hmc_diff) == COORD_HMC_SIGN,
     coordinated_sig = coordinated & mc_sig
   )
 
 cat(sprintf("  Joined dynamic CpG regions: %d\n", nrow(dyn_coord)))
-cat(sprintf("  Coordinated (mC up + hmC down): %d (%.1f%%)\n",
+cat(sprintf("  Coordinated (%s signs, any significance): %d (%.1f%%)\n", COORD_ARROW_LABEL,
             sum(dyn_coord$coordinated),
             100 * sum(dyn_coord$coordinated) / nrow(dyn_coord)))
 
@@ -753,7 +784,7 @@ p47c_bar <- ggplot(coord_bar_data, aes(x = anchor_group, y = pct_coordinated, fi
   geom_text(aes(label = label), vjust = -0.5, size = 3.5) +
   scale_fill_manual(values = ANCHOR_COLORS, guide = "none") +
   labs(x = NULL,
-       y = "% with Coordinated mC-up / hmC-down",
+       y = sprintf("%% with coordinated %s signs", COORD_ARROW_LABEL),
        title = "Coordinated Methylation at Dynamic CpG Regions (Shores+Shelves)",
        subtitle = sprintf("Fisher's OR (lost vs gained) = %.2f, %s",
                           fisher_47c[[1]]$odds_ratio,
@@ -781,7 +812,8 @@ p47c_scatter <- ggplot(scatter_data, aes(x = mc_diff, y = hmc_diff, color = anch
   labs(x = "mC Modification Difference (mutant - control)",
        y = "hmC Modification Difference (mutant - control)",
        title = "mC vs hmC at Dynamic CpG Regions by CTCF Anchor Group",
-       subtitle = "Upper-left quadrant = coordinated mC-up / hmC-down (TET blockade)") +
+       subtitle = sprintf("Coordinated %s = the quadrant with mC change sign %+d and hmC change sign %+d",
+                          COORD_ARROW_LABEL, COORD_MC_SIGN, COORD_HMC_SIGN)) +
   theme_biomodal() +
   theme(legend.position = "top")
 
@@ -858,83 +890,86 @@ dyn_gained_dist <- tibble(
   slice_min(order_by = anchors_gained$loop_distance[anchor_idx], n = 1, with_ties = FALSE) %>%
   ungroup()
 
-dyn_lost_dist$mc_hyper <- dynamic_mc$significant[dyn_lost_dist$dyn_idx] &
-  dynamic_mc$direction[dyn_lost_dist$dyn_idx] == "Hypermethylated"
-dyn_gained_dist$mc_hyper <- dynamic_mc$significant[dyn_gained_dist$dyn_idx] &
-  dynamic_mc$direction[dyn_gained_dist$dyn_idx] == "Hypermethylated"
+dyn_lost_dist$mc_dom <- dynamic_mc$significant[dyn_lost_dist$dyn_idx] &
+  dynamic_mc$direction[dyn_lost_dist$dyn_idx] == MC_DOM_DIR
+dyn_gained_dist$mc_dom <- dynamic_mc$significant[dyn_gained_dist$dyn_idx] &
+  dynamic_mc$direction[dyn_gained_dist$dyn_idx] == MC_DOM_DIR
 dyn_lost_dist$mc_diff <- dynamic_mc$mod_difference[dyn_lost_dist$dyn_idx]
 dyn_gained_dist$mc_diff <- dynamic_mc$mod_difference[dyn_gained_dist$dyn_idx]
 
 strat_results <- list()
-strat_idx <- 1
 cmh_arrays <- list()
 
-cat("  Per-distance-bin Fisher's tests:\n")
+# Every bin is tested at its own n. A bin with no regions on one side cannot be
+# tested: it gets an NA row and a reason, and is left out of the CMH test.
+cat(sprintf("  Per-distance-bin Fisher's tests (%s):\n", MC_DOM_LABEL))
 for (bin in DISTANCE_LABELS) {
   lost_bin <- dyn_lost_dist %>% filter(distance_bin == bin)
   gained_bin <- dyn_gained_dist %>% filter(distance_bin == bin)
 
-  if (nrow(lost_bin) >= 5 & nrow(gained_bin) >= 5) {
-    n_lost_hyper <- sum(lost_bin$mc_hyper)
-    n_gained_hyper <- sum(gained_bin$mc_hyper)
-
-    ft <- run_fisher_2x2(n_lost_hyper, nrow(lost_bin),
-                          n_gained_hyper, nrow(gained_bin),
-                          paste0("lost_", bin), paste0("gained_", bin))
-    ft$distance_bin <- bin
-    strat_results[[strat_idx]] <- ft
-
-    cmh_arrays[[strat_idx]] <- matrix(
-      c(n_lost_hyper, nrow(lost_bin) - n_lost_hyper,
-        n_gained_hyper, nrow(gained_bin) - n_gained_hyper),
-      nrow = 2,
-      dimnames = list(c("hyper", "not_hyper"), c("lost", "gained"))
-    )
-
-    cat(sprintf("    %s: lost %d/%d (%.1f%%) vs gained %d/%d (%.1f%%), OR=%.2f, %s\n",
-                bin, n_lost_hyper, nrow(lost_bin),
-                100 * n_lost_hyper / nrow(lost_bin),
-                n_gained_hyper, nrow(gained_bin),
-                100 * n_gained_hyper / nrow(gained_bin),
-                ft$odds_ratio, fmt_p(ft$p_value)))
-
-    strat_idx <- strat_idx + 1
-  } else {
-    cat(sprintf("    %s: skipped (lost n=%d, gained n=%d)\n",
-                bin, nrow(lost_bin), nrow(gained_bin)))
+  if (nrow(lost_bin) == 0 || nrow(gained_bin) == 0) {
+    reason <- sprintf("no regions (lost n=%d, gained n=%d)", nrow(lost_bin), nrow(gained_bin))
+    cat(sprintf("    %s: not tested, %s\n", bin, reason))
+    strat_results[[bin]] <- tibble(test_label = paste0("lost_", bin), ref_label = paste0("gained_", bin),
+                                   test_n = nrow(lost_bin), ref_n = nrow(gained_bin),
+                                   distance_bin = bin, not_tested_reason = reason)
+    next
   }
+
+  n_lost_dom <- sum(lost_bin$mc_dom)
+  n_gained_dom <- sum(gained_bin$mc_dom)
+
+  ft <- run_fisher_2x2(n_lost_dom, nrow(lost_bin),
+                        n_gained_dom, nrow(gained_bin),
+                        paste0("lost_", bin), paste0("gained_", bin))
+  ft$distance_bin <- bin
+  ft$not_tested_reason <- NA_character_
+  strat_results[[bin]] <- ft
+
+  cmh_arrays[[bin]] <- matrix(
+    c(n_lost_dom, nrow(lost_bin) - n_lost_dom,
+      n_gained_dom, nrow(gained_bin) - n_gained_dom),
+    nrow = 2,
+    dimnames = list(c("mc_dom", "not_mc_dom"), c("lost", "gained"))
+  )
+
+  cat(sprintf("    %s: lost %d/%d (%.1f%%) vs gained %d/%d (%.1f%%), OR=%.2f, %s\n",
+              bin, n_lost_dom, nrow(lost_bin),
+              100 * n_lost_dom / nrow(lost_bin),
+              n_gained_dom, nrow(gained_bin),
+              100 * n_gained_dom / nrow(gained_bin),
+              ft$odds_ratio, fmt_p(ft$p_value)))
 }
 
 strat_df <- bind_rows(strat_results)
 strat_df$fdr <- p.adjust(strat_df$p_value, method = "BH")
 
+# CMH pools at least 2 strata; with fewer tested bins it is not computed
 cmh_result <- NULL
 if (length(cmh_arrays) >= 2) {
   cmh_array <- array(
     unlist(cmh_arrays),
     dim = c(2, 2, length(cmh_arrays)),
-    dimnames = list(c("hyper", "not_hyper"), c("lost", "gained"),
+    dimnames = list(c("mc_dom", "not_mc_dom"), c("lost", "gained"),
                     names(cmh_arrays))
   )
 
-  cmh_test <- tryCatch(
-    mantelhaen.test(cmh_array, correct = TRUE),
-    error = function(e) { cat("    CMH test failed:", e$message, "\n"); NULL }
+  cmh_test <- mantelhaen.test(cmh_array, correct = TRUE)
+  cmh_result <- tibble(
+    test = "Cochran-Mantel-Haenszel",
+    n_strata = length(cmh_arrays),
+    common_OR = as.numeric(cmh_test$estimate),
+    ci_lower = cmh_test$conf.int[1],
+    ci_upper = cmh_test$conf.int[2],
+    chi_sq = as.numeric(cmh_test$statistic),
+    p_value = cmh_test$p.value
   )
-
-  if (!is.null(cmh_test)) {
-    cmh_result <- tibble(
-      test = "Cochran-Mantel-Haenszel",
-      common_OR = as.numeric(cmh_test$estimate),
-      ci_lower = cmh_test$conf.int[1],
-      ci_upper = cmh_test$conf.int[2],
-      chi_sq = as.numeric(cmh_test$statistic),
-      p_value = cmh_test$p.value
-    )
-    cat(sprintf("\n  CMH test (all strata): common OR=%.2f [%.2f-%.2f], %s\n",
-                cmh_result$common_OR, cmh_result$ci_lower, cmh_result$ci_upper,
-                fmt_p(cmh_result$p_value)))
-  }
+  cat(sprintf("\n  CMH test (%d strata): common OR=%.2f [%.2f-%.2f], %s\n",
+              length(cmh_arrays), cmh_result$common_OR, cmh_result$ci_lower,
+              cmh_result$ci_upper, fmt_p(cmh_result$p_value)))
+} else {
+  cat(sprintf("\n  CMH test not computed: %d tested bin(s), CMH needs at least 2\n",
+              length(cmh_arrays)))
 }
 
 strat_output <- strat_df
@@ -948,8 +983,9 @@ write.table(strat_output, file.path(TABLES_DIR, "47d_distance_stratified_results
 # --- Plots ---
 cat("\n  Generating plots...\n")
 
-if (nrow(strat_df) > 0) {
+{
   forest_47d <- strat_df %>%
+    filter(is.na(not_tested_reason)) %>%
     mutate(
       log2_or = log2(odds_ratio),
       log2_ci_lower = log2(ci_lower),
@@ -977,10 +1013,14 @@ if (nrow(strat_df) > 0) {
     geom_point(aes(color = fdr < 0.05), size = 4, shape = 16) +
     scale_color_manual(values = c("TRUE" = "#d73027", "FALSE" = "grey60"),
                        name = "FDR < 0.05") +
-    labs(x = "log2(Odds Ratio) - mC Hyper at Lost vs Gained CTCF Anchors",
+    labs(x = sprintf("log2(Odds Ratio) - %s at Lost vs Gained CTCF Anchors", MC_DOM_LABEL),
          y = "Loop Distance Bin",
-         title = "Distance-Stratified Hypermethylation (Dynamic CpG Regions)",
-         subtitle = "Controlling for loop length confound (CMH test at bottom)") +
+         title = sprintf("Loop-Distance-Stratified %s (Dynamic CpG Regions)", MC_DOM_LABEL),
+         subtitle = sprintf("Per-bin Fisher's tests; CMH across %d tested bins at bottom; untested bins: %s",
+                            length(cmh_arrays),
+                            if (any(!is.na(strat_df$not_tested_reason))) {
+                              paste(strat_df$distance_bin[!is.na(strat_df$not_tested_reason)], collapse = ", ")
+                            } else "none")) +
     theme_biomodal()
 
   save_multiformat_ggplot(p47d_forest,
@@ -995,7 +1035,7 @@ dyn_dist_combined <- bind_rows(
   filter(!is.na(distance_bin)) %>%
   mutate(group_label = factor(group_label, levels = c("Lost", "Gained")))
 
-if (nrow(dyn_dist_combined) > 0) {
+{
   p47d_violin <- ggplot(dyn_dist_combined, aes(x = group_label, y = mc_diff, fill = group_label)) +
     geom_violin(alpha = 0.3, color = NA) +
     geom_boxplot(width = 0.2, outlier.size = 0.5, alpha = 0.8) +
@@ -1054,8 +1094,8 @@ loop_meth <- lapply(seq_len(nrow(ctcf_ctcf_loops)), function(i) {
     n_dynamic_regions = length(mc_idx),
     mean_mc_diff = if (length(mc_idx) > 0) mean(dynamic_mc$mod_difference[mc_idx]) else NA_real_,
     mean_hmc_diff = if (length(hmc_idx) > 0) mean(dynamic_hmc$mod_difference[hmc_idx]) else NA_real_,
-    any_mc_hyper = if (length(mc_idx) > 0) any(dynamic_mc$significant[mc_idx] & dynamic_mc$direction[mc_idx] == "Hypermethylated") else FALSE,
-    any_hmc_hypo = if (length(hmc_idx) > 0) any(dynamic_hmc$significant[hmc_idx] & dynamic_hmc$direction[hmc_idx] == "Hypomethylated") else FALSE
+    any_mc_dom = if (length(mc_idx) > 0) any(dynamic_mc$significant[mc_idx] & dynamic_mc$direction[mc_idx] == MC_DOM_DIR) else FALSE,
+    any_hmc_dom = if (length(hmc_idx) > 0) any(dynamic_hmc$significant[hmc_idx] & dynamic_hmc$direction[hmc_idx] == HMC_DOM_DIR) else FALSE
   )
 })
 
@@ -1069,57 +1109,35 @@ cat(sprintf("  Loops with dynamic CpG regions at anchors: %d / %d (%.1f%%)\n",
 write.table(loop_meth_df, file.path(TABLES_DIR, "47e_loop_methylation_correlation.tsv"),
             sep = "\t", quote = FALSE, row.names = FALSE)
 
-corr_results <- list()
-
-if (nrow(loop_meth_with) >= 10) {
-  mc_cor <- cor.test(loop_meth_with$mean_mc_diff, loop_meth_with$logFC,
-                     method = "spearman", exact = FALSE)
-  corr_results[[1]] <- tibble(
-    test = "mC_vs_logFC_all", rho = mc_cor$estimate,
-    p_value = mc_cor$p.value, n = nrow(loop_meth_with)
-  )
-  cat(sprintf("  Spearman (mC diff vs logFC, all): rho=%.3f, %s, n=%d\n",
-              mc_cor$estimate, fmt_p(mc_cor$p.value), nrow(loop_meth_with)))
-
-  lost_loops <- loop_meth_with %>% filter(direction == "down_in_mutant")
-  if (nrow(lost_loops) >= 10) {
-    mc_cor_lost <- cor.test(lost_loops$mean_mc_diff, lost_loops$logFC,
-                            method = "spearman", exact = FALSE)
-    corr_results[[length(corr_results) + 1]] <- tibble(
-      test = "mC_vs_logFC_lost", rho = mc_cor_lost$estimate,
-      p_value = mc_cor_lost$p.value, n = nrow(lost_loops)
-    )
-    cat(sprintf("  Spearman (mC diff vs logFC, lost only): rho=%.3f, %s, n=%d\n",
-                mc_cor_lost$estimate, fmt_p(mc_cor_lost$p.value), nrow(lost_loops)))
-  }
-
-  hmc_with <- loop_meth_with %>% filter(!is.na(mean_hmc_diff))
-  if (nrow(hmc_with) >= 10) {
-    hmc_cor <- cor.test(hmc_with$mean_hmc_diff, hmc_with$logFC,
-                        method = "spearman", exact = FALSE)
-    corr_results[[length(corr_results) + 1]] <- tibble(
-      test = "hmC_vs_logFC_all", rho = hmc_cor$estimate,
-      p_value = hmc_cor$p.value, n = nrow(hmc_with)
-    )
-    cat(sprintf("  Spearman (hmC diff vs logFC, all): rho=%.3f, %s, n=%d\n",
-                hmc_cor$estimate, fmt_p(hmc_cor$p.value), nrow(hmc_with)))
-  }
-
-  if (nrow(loop_meth_with) >= 20) {
-    partial_fit <- lm(logFC ~ mean_mc_diff + log10(loop_distance),
-                      data = loop_meth_with)
-    partial_summary <- summary(partial_fit)
-    mc_coef <- partial_summary$coefficients["mean_mc_diff", ]
-    corr_results[[length(corr_results) + 1]] <- tibble(
-      test = "partial_mC_vs_logFC_adj_distance",
-      rho = mc_coef["Estimate"],
-      p_value = mc_coef["Pr(>|t|)"],
-      n = nrow(loop_meth_with)
-    )
-    cat(sprintf("  Partial (mC diff | distance): beta=%.3f, %s\n",
-                mc_coef["Estimate"], fmt_p(mc_coef["Pr(>|t|)"])))
-  }
+# Every correlation runs at its own n; cor.test stops the run if n < 3
+spearman_row <- function(x, y, test_name) {
+  ct <- cor.test(x, y, method = "spearman", exact = FALSE)
+  cat(sprintf("  Spearman (%s): rho=%.3f, %s, n=%d\n", test_name, ct$estimate,
+              fmt_p(ct$p.value), length(x)))
+  tibble(test = test_name, rho = unname(ct$estimate), p_value = ct$p.value, n = length(x))
 }
+
+lost_loops <- loop_meth_with %>% filter(direction == "down_in_mutant")
+gained_loops <- loop_meth_with %>% filter(direction == "up_in_mutant")
+hmc_with <- loop_meth_with %>% filter(!is.na(mean_hmc_diff))
+
+corr_results <- list(
+  spearman_row(loop_meth_with$mean_mc_diff, loop_meth_with$logFC, "mC_vs_logFC_all"),
+  spearman_row(lost_loops$mean_mc_diff, lost_loops$logFC, "mC_vs_logFC_lost"),
+  spearman_row(gained_loops$mean_mc_diff, gained_loops$logFC, "mC_vs_logFC_gained"),
+  spearman_row(hmc_with$mean_hmc_diff, hmc_with$logFC, "hmC_vs_logFC_all")
+)
+
+partial_fit <- lm(logFC ~ mean_mc_diff + log10(loop_distance), data = loop_meth_with)
+mc_coef <- summary(partial_fit)$coefficients["mean_mc_diff", ]
+corr_results[[length(corr_results) + 1]] <- tibble(
+  test = "partial_mC_vs_logFC_adj_distance (lm beta)",
+  rho = unname(mc_coef["Estimate"]),
+  p_value = unname(mc_coef["Pr(>|t|)"]),
+  n = nrow(loop_meth_with)
+)
+cat(sprintf("  Partial (mC diff | distance): beta=%.3f, %s, n=%d\n",
+            mc_coef["Estimate"], fmt_p(mc_coef["Pr(>|t|)"]), nrow(loop_meth_with)))
 
 corr_results_df <- bind_rows(corr_results)
 write.table(corr_results_df, file.path(TABLES_DIR, "47e_correlation_results.tsv"),
@@ -1128,14 +1146,15 @@ write.table(corr_results_df, file.path(TABLES_DIR, "47e_correlation_results.tsv"
 # --- Plots ---
 cat("\n  Generating plots...\n")
 
-if (nrow(loop_meth_with) >= 10) {
+{
   plot_df <- loop_meth_with %>%
     mutate(dir_label = ifelse(direction == "down_in_mutant", "Lost", "Gained"),
            dir_label = factor(dir_label, levels = c("Lost", "Gained")))
 
-  rho_label <- sprintf("rho = %.3f, %s",
+  rho_label <- sprintf("rho = %.3f, %s, n = %d loops",
                         corr_results_df$rho[corr_results_df$test == "mC_vs_logFC_all"],
-                        fmt_p(corr_results_df$p_value[corr_results_df$test == "mC_vs_logFC_all"]))
+                        fmt_p(corr_results_df$p_value[corr_results_df$test == "mC_vs_logFC_all"]),
+                        nrow(loop_meth_with))
 
   p47e_mc <- ggplot(plot_df, aes(x = mean_mc_diff, y = logFC, color = dir_label)) +
     geom_point(alpha = 0.5, size = 1.5) +
@@ -1157,13 +1176,10 @@ if (nrow(loop_meth_with) >= 10) {
 
   hmc_plot_df <- plot_df %>% filter(!is.na(mean_hmc_diff))
 
-  if (nrow(hmc_plot_df) >= 10) {
+  {
     hmc_rho_row <- corr_results_df %>% filter(test == "hmC_vs_logFC_all")
-    hmc_rho_label <- if (nrow(hmc_rho_row) > 0) {
-      sprintf("rho = %.3f, %s", hmc_rho_row$rho, fmt_p(hmc_rho_row$p_value))
-    } else {
-      "hmC correlation not computed"
-    }
+    hmc_rho_label <- sprintf("rho = %.3f, %s, n = %d loops", hmc_rho_row$rho,
+                             fmt_p(hmc_rho_row$p_value), hmc_rho_row$n)
 
     p47e_hmc <- ggplot(hmc_plot_df, aes(x = mean_hmc_diff, y = logFC, color = dir_label)) +
       geom_point(alpha = 0.5, size = 1.5) +
@@ -1184,7 +1200,7 @@ if (nrow(loop_meth_with) >= 10) {
                             width = 8, height = 7)
   }
 
-  if (nrow(loop_meth_with) >= 20) {
+  {
     resid_mc <- residuals(lm(mean_mc_diff ~ log10(loop_distance),
                              data = loop_meth_with))
     resid_logfc <- residuals(lm(logFC ~ log10(loop_distance),
@@ -1231,13 +1247,14 @@ cat("SECTION 47 SUMMARY\n")
 cat("================================================================================\n\n")
 
 cat("47a -- Methylation at CTCF Anchors:\n")
-cat(sprintf("  CpG islands (null): OR=%.2f, %s (constitutively unmethylated)\n",
+cat(sprintf("  CpG islands (%s, lost n=%d vs gained n=%d): OR=%.2f, %s\n",
+            MC_DOM_LABEL, nrow(lost_cpgi), nrow(gained_cpgi),
             fisher_cpgi$odds_ratio, fmt_p(fisher_cpgi$p_value)))
 cat(sprintf("  Dynamic CpG regions at lost anchors: %d, gained: %d\n",
             nrow(lost_dyn_mc), nrow(gained_dyn_mc)))
-cat(sprintf("  mC hyper Fisher's (lost vs gained): OR=%.2f, %s\n",
+cat(sprintf("  %s Fisher's (lost vs gained): OR=%.2f, %s\n", MC_DOM_LABEL,
             fisher_47a_df$odds_ratio[1], fmt_p(fisher_47a_df$p_value[1])))
-cat(sprintf("  hmC hypo Fisher's (lost vs gained): OR=%.2f, %s\n",
+cat(sprintf("  %s Fisher's (lost vs gained): OR=%.2f, %s\n", HMC_DOM_LABEL,
             fisher_47a_df$odds_ratio[3], fmt_p(fisher_47a_df$p_value[3])))
 cat(sprintf("  mC Wilcoxon: %s (lost median=%.4f, gained median=%.4f)\n",
             fmt_p(wt_mc$p.value), median(lost_dyn_mc$mod_difference),
@@ -1245,9 +1262,12 @@ cat(sprintf("  mC Wilcoxon: %s (lost median=%.4f, gained median=%.4f)\n",
 
 cat("\n47b -- Multi-Region Comparison:\n")
 for (i in 1:nrow(fisher_47b_df)) {
-  cat(sprintf("  %s %s: OR=%.2f, FDR=%.2e\n",
+  cat(sprintf("  %s %s: lost n=%d, gained n=%d, OR=%.2f, FDR=%.2e%s\n",
               fisher_47b_df$region[i], fisher_47b_df$modality[i],
-              fisher_47b_df$odds_ratio[i], fisher_47b_df$fdr[i]))
+              fisher_47b_df$test_n[i], fisher_47b_df$ref_n[i],
+              fisher_47b_df$odds_ratio[i], fisher_47b_df$fdr[i],
+              ifelse(is.na(fisher_47b_df$not_tested_reason[i]), "",
+                     paste0(" (not tested: ", fisher_47b_df$not_tested_reason[i], ")"))))
 }
 
 cat("\n47c -- Coordinated Pattern (dynamic CpG regions):\n")
@@ -1258,12 +1278,19 @@ cat(sprintf("  Fisher's (coordinated, lost vs BG): OR=%.2f, %s\n",
 cat(sprintf("  Combined effect Wilcoxon: %s\n", fmt_p(wt_combined$p.value)))
 
 cat("\n47d -- Distance-Stratified (dynamic CpG regions):\n")
+for (i in seq_len(nrow(strat_df))) {
+  cat(sprintf("  %s: lost n=%d, gained n=%d, OR=%.2f, p=%s%s\n",
+              strat_df$distance_bin[i], strat_df$test_n[i], strat_df$ref_n[i],
+              strat_df$odds_ratio[i], format(signif(strat_df$p_value[i], 3)),
+              ifelse(is.na(strat_df$not_tested_reason[i]), "",
+                     paste0(" (not tested: ", strat_df$not_tested_reason[i], ")"))))
+}
 if (!is.null(cmh_result)) {
   cat(sprintf("  CMH common OR=%.2f [%.2f-%.2f], %s\n",
               cmh_result$common_OR, cmh_result$ci_lower, cmh_result$ci_upper,
               fmt_p(cmh_result$p_value)))
 } else {
-  cat("  CMH test not computed (insufficient strata)\n")
+  cat(sprintf("  CMH test not computed: %d tested bin(s), CMH needs at least 2\n", length(cmh_arrays)))
 }
 
 cat("\n47e -- logFC vs Methylation Correlation (dynamic CpG regions):\n")

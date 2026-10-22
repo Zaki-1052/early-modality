@@ -16,7 +16,8 @@ DATA_PATHS <- list(
   mc_dmr = file.path(BASE_DIR, "Results/gencode.vM25.mouse.genes.annotation/DMR_20261008_101358/DMR_mc_control__mutant_20261008_101358.bed"),
   hmc_dmr = file.path(BASE_DIR, "Results/gencode.vM25.mouse.genes.annotation/DMR_20261008_101358/DMR_hmc_control__mutant_20261008_101358.bed"),
   bioqc_json = file.path(BASE_DIR, "Results/BioQC_20261008_095131/biological_qc_report_8_samples_20261008_095131.json"),
-  upstream_csv = file.path(BASE_DIR, "upstream_summary.csv"),  # not available in this dataset
+  upstream_csv = file.path(BASE_DIR, "upstream/reports/evoC_Bap1_run_duet-evoC_Summary.csv"),
+  metrics_definitions_csv = file.path(BASE_DIR, "upstream/reports/evoC_Bap1_run_duet-evoC_Metrics_Definitions.csv"),
   # Regional mC DMR files
   cpg_islands_mc = file.path(BASE_DIR, "Results/gencode.vM25.mouse.cpg_islands.annotation/DMR_20261008_100703/DMR_mc_control__mutant_20261008_100703.bed"),
   cpg_shores_mc = file.path(BASE_DIR, "Results/gencode.vM25.mouse.cpg_shores.annotation/DMR_20261008_101136/DMR_mc_control__mutant_20261008_101136.bed"),
@@ -160,14 +161,17 @@ H3K36ME3_FILES <- list(
 
 # Hi-C loop annotation files (from mariner pipeline)
 LOOP_FILES <- list(
-  early = file.path(REPO_ROOT, "peaks/loop_annotation_extended/early/extended_characterized_loops.tsv")
+  early = file.path(REPO_ROOT, "peaks/loop_annotation_extended/early/extended_characterized_loops.tsv"),
+  # Same 165 early differential loops, with anchor nearest-gene Entrez IDs,
+  # loop_distance, logFC and anchor{1,2}_type (columns the extended file lacks)
+  early_characterized = file.path(REPO_ROOT, "loops/outputs/250831-early_outputs/merged_loops/characterized_loops.tsv")
 )
 
 # Output directory
 OUTPUT_DIR <- file.path(BASE_DIR, "plots/visualizations")
 TABLES_DIR <- file.path(OUTPUT_DIR, "tables")
 
-# Key genes to highlight
+# Adult-timepoint key genes (KEY_GENES_P12 is computed from the data after loading)
 KEY_GENES <- c("Syt1", "Zbtb20", "Trpm3", "Epha3", "Mcu", "Cntnap2", "Lpp", "Dlgap1", "Arhgap26", "Cdh8")
 
 # Number of top significant genes to label per direction in volcano plots
@@ -176,7 +180,8 @@ TOP_N_LABEL <- 10
 # Statistical thresholds
 Q_THRESHOLD <- 0.05
 
-# Sample metadata (8 samples: batch 1 + batch 2 replicates)
+# Sample metadata (8 samples; -1/-2 suffix = replicate number; all samples batch 3,
+# checked against the upstream CSV after loading)
 SAMPLES <- data.frame(
   sample_id = c("evoC-Bap1-P12-ctrl-F-1", "evoC-Bap1-P12-ctrl-M-1",
                 "evoC-Bap1-P12-mut-F-1",  "evoC-Bap1-P12-mut-M-1",
@@ -186,7 +191,7 @@ SAMPLES <- data.frame(
                 "Control", "Control", "Mutant", "Mutant"),
   sex = c("Female", "Male", "Female", "Male",
           "Female", "Male", "Female", "Male"),
-  batch = c(1, 1, 1, 1, 2, 2, 2, 2),
+  batch = rep(3, 8),
   short_name = c("ctrl-F-1", "ctrl-M-1", "mut-F-1", "mut-M-1",
                  "ctrl-F-2", "ctrl-M-2", "mut-F-2", "mut-M-2"),
   stringsAsFactors = FALSE
@@ -228,6 +233,13 @@ CHROMATIN_STATE_COLORS <- c(
 
 # TSS threshold for promoter classification
 TSS_THRESHOLD <- 2000  # 2kb
+
+# Gencode vM25 annotation used by the modality runs. The TSS-region BED has one
+# 400 bp region per gene; its center is the gene's own TSS (gene Start for + strand,
+# gene End for - strand).
+GENE_ANNOTATION_FILES <- list(
+  tss_region = file.path(REPO_ROOT, "biomodal/downstream/modality/mm10/gencode.vM25.mouse.tss_region.annotation.bed.gz")
+)
 
 # =============================================================================
 # LOAD PACKAGES
@@ -279,8 +291,7 @@ cat("Packages loaded successfully.\n\n")
 #' Load DMR BED file with proper column names
 load_dmr_bed <- function(filepath) {
   if (!file.exists(filepath)) {
-    warning("File not found: ", filepath)
-    return(NULL)
+    stop("DMR BED file not found: ", filepath)
   }
 
   # Read with header (file has header row)
@@ -299,8 +310,7 @@ load_dmr_bed <- function(filepath) {
     colnames(df) <- base_cols
     df$gene <- df$annotation  # Use annotation as gene placeholder
   } else {
-    warning("Unexpected number of columns: ", ncol(df))
-    return(NULL)
+    stop("Unexpected number of columns (", ncol(df), ") in DMR BED file: ", filepath)
   }
 
   # Add chr prefix if missing
@@ -349,6 +359,24 @@ dedup_by_gene <- function(df) {
     dplyr::ungroup()
 }
 
+#' One row per (chr, start, end) for regional DMR BEDs. Rows with the same
+#' coordinates must carry the same DMR statistics, or the run stops. The first
+#' row of each coordinate set is kept.
+dedup_by_coordinates <- function(df, label) {
+  stat_cols <- c("num_contexts", "mean_coverage", "mean_mod_group1", "mean_mod_group2",
+                 "mod_difference", "dmr_pvalue", "dmr_qvalue")
+  n_coords <- nrow(dplyr::distinct(df, chr, start, end))
+  n_coords_stats <- nrow(dplyr::distinct(df, chr, start, end, dplyr::across(dplyr::all_of(stat_cols))))
+  if (n_coords_stats != n_coords) {
+    stop(sprintf("%s: %d coordinate sets have rows with different DMR statistics",
+                 label, n_coords_stats - n_coords))
+  }
+  out <- dplyr::distinct(df, chr, start, end, .keep_all = TRUE)
+  cat(sprintf("  %s: %d rows, %d after removing %d duplicate-coordinate rows\n",
+              label, nrow(df), nrow(out), nrow(df) - nrow(out)))
+  out
+}
+
 # =============================================================================
 # HISTONE MARK HELPER FUNCTIONS (Section 10)
 # =============================================================================
@@ -359,8 +387,7 @@ dedup_by_gene <- function(df) {
 #' @return GRanges object
 load_chip_peaks <- function(bed_path, mark_name = "ChIP") {
   if (!file.exists(bed_path)) {
-    warning(sprintf("%s BED file not found: %s", mark_name, bed_path))
-    return(NULL)
+    stop(sprintf("%s BED file not found: %s", mark_name, bed_path))
   }
 
   df <- read.table(bed_path, sep = "\t", header = FALSE, stringsAsFactors = FALSE)
@@ -515,6 +542,110 @@ classify_chromatin_state <- function(overlaps, distance_to_tss, tss_threshold = 
   return(factor(chromatin_state, levels = CHROMATIN_STATE_ORDER))
 }
 
+#' Promoter and gene-body windows for gene-body DMR rows.
+#' Promoter window = the gene's own TSS +/- TSS_THRESHOLD.
+#' Body window = the rest of the gene interval beyond TSS + TSS_THRESHOLD
+#' (NA when the gene is shorter than that).
+#' Each DMR row (gene, chr, start, end) must match exactly one TSS-region row
+#' with the same Name and chromosome whose center equals start or end.
+#' @return data.frame with one row per input row: tss, strand, promoter/body coords
+build_gene_body_windows <- function(dmr_df) {
+  stopifnot(file.exists(GENE_ANNOTATION_FILES$tss_region))
+  tss <- read.table(gzfile(GENE_ANNOTATION_FILES$tss_region), header = TRUE, sep = "\t",
+                    stringsAsFactors = FALSE, quote = "")
+  # Gencode has same-name entries that share one TSS (e.g. Gm28040, Zfp91);
+  # identical (gene, chr, tss) rows are collapsed to one
+  tss <- data.frame(gene = tss$Name,
+                    chr = ifelse(grepl("^chr", tss$Chromosome), tss$Chromosome,
+                                 paste0("chr", tss$Chromosome)),
+                    tss = (tss$Start + tss$End) / 2,
+                    stringsAsFactors = FALSE) %>%
+    dplyr::distinct(gene, chr, tss)
+
+  matched <- dmr_df %>%
+    dplyr::transmute(row_id = dplyr::row_number(), gene, chr, start, end) %>%
+    dplyr::inner_join(tss, by = c("gene", "chr"), relationship = "many-to-many") %>%
+    dplyr::filter(tss == start | tss == end)
+
+  per_row <- table(factor(matched$row_id, levels = seq_len(nrow(dmr_df))))
+  if (any(per_row != 1)) {
+    bad <- dmr_df$gene[per_row != 1]
+    stop(sprintf("%d DMR rows do not match exactly one gene TSS (first: %s)",
+                 length(bad), paste(head(bad, 5), collapse = ", ")))
+  }
+
+  matched %>%
+    dplyr::arrange(row_id) %>%
+    dplyr::mutate(
+      strand = ifelse(tss == start, "+", "-"),
+      promoter_start = tss - TSS_THRESHOLD,
+      promoter_end   = tss + TSS_THRESHOLD,
+      body_start = ifelse(strand == "+", tss + TSS_THRESHOLD + 1, start),
+      body_end   = ifelse(strand == "+", end, tss - TSS_THRESHOLD - 1),
+      has_body   = body_end > body_start
+    )
+}
+
+#' Overlap flags (same columns as compute_chip_overlaps) for a set of windows;
+#' rows with has_window == FALSE get FALSE for every mark
+window_chip_overlaps <- function(chr, win_start, win_end, has_window, chip_peaks) {
+  overlaps <- data.frame(
+    CTCF_overlap = rep(FALSE, length(chr)), H3K27ac_overlap = FALSE,
+    H3K27me3_overlap = FALSE, H3K4me1_overlap = FALSE,
+    H3K4me3_overlap = FALSE, Bivalent_overlap = FALSE
+  )
+  if (!any(has_window)) return(overlaps)
+  gr <- GRanges(seqnames = chr[has_window],
+                ranges = IRanges(start = win_start[has_window], end = win_end[has_window]))
+  overlaps[has_window, ] <- compute_chip_overlaps(gr, chip_peaks)
+  overlaps
+}
+
+#' 7-state chromatin classification for gene-body DMRs using two windows:
+#' promoter states from marks in the gene's own TSS +/- TSS_THRESHOLD window,
+#' distal states from marks in the remaining gene body. Same priority order and
+#' mark rules as classify_chromatin_state().
+classify_chromatin_state_gene_windows <- function(promoter_overlaps, body_overlaps) {
+  p <- promoter_overlaps
+  b <- body_overlaps
+  state <- rep("Unmarked", nrow(p))
+
+  is_active_promoter <- p$H3K4me3_overlap & !p$H3K27me3_overlap
+  is_repressed_promoter <- !is_active_promoter & p$H3K27me3_overlap & !p$H3K27ac_overlap
+  is_bivalent <- !is_active_promoter & !is_repressed_promoter & p$Bivalent_overlap
+  promoter_assigned <- is_active_promoter | is_repressed_promoter | is_bivalent
+  is_polycomb <- !promoter_assigned & b$H3K27me3_overlap
+  is_active_enhancer <- !promoter_assigned & !is_polycomb & b$H3K27ac_overlap
+  is_poised_enhancer <- !promoter_assigned & !is_polycomb & !is_active_enhancer &
+    b$H3K4me1_overlap & !b$H3K27ac_overlap & !b$H3K27me3_overlap
+
+  state[is_active_promoter] <- "Active_Promoter"
+  state[is_repressed_promoter] <- "Repressed_Promoter"
+  state[is_bivalent] <- "Bivalent_Promoter"
+  state[is_polycomb] <- "Polycomb"
+  state[is_active_enhancer] <- "Active_Enhancer"
+  state[is_poised_enhancer] <- "Poised_Enhancer"
+  factor(state, levels = CHROMATIN_STATE_ORDER)
+}
+
+#' Add promoter_/body_ overlap columns, window coordinates and chromatin_state
+#' to gene-body DMR rows (two-window classification)
+annotate_gene_body_chromatin <- function(dmr_df, chip_peaks) {
+  win <- build_gene_body_windows(dmr_df)
+  promoter_ov <- window_chip_overlaps(win$chr, win$promoter_start, win$promoter_end,
+                                      rep(TRUE, nrow(win)), chip_peaks)
+  body_ov <- window_chip_overlaps(win$chr, win$body_start, win$body_end,
+                                  win$has_body, chip_peaks)
+  dmr_df$tss <- win$tss
+  dmr_df$strand <- win$strand
+  dmr_df$has_body_window <- win$has_body
+  dmr_df <- dplyr::bind_cols(dmr_df,
+                             stats::setNames(promoter_ov, paste0("promoter_", names(promoter_ov))),
+                             stats::setNames(body_ov, paste0("body_", names(body_ov))))
+  dmr_df$chromatin_state <- classify_chromatin_state_gene_windows(promoter_ov, body_ov)
+  dmr_df
+}
+
 # =============================================================================
 # regioneReloaded BUG FIX: chooseHclustMet crashes with <=2 rows
 # =============================================================================
@@ -592,32 +723,38 @@ cat("  Loaded QC data successfully\n")
 
 # Load upstream summary
 cat("Loading upstream sequencing metrics...\n")
-if (file.exists(DATA_PATHS$upstream_csv)) {
-  upstream <- read.csv(DATA_PATHS$upstream_csv, stringsAsFactors = FALSE)
-  cat(sprintf("  Loaded %d samples\n", nrow(upstream)))
-} else {
-  cat("  WARNING: Upstream CSV not found, skipping QC plots\n")
-  upstream <- NULL
+if (!file.exists(DATA_PATHS$upstream_csv)) {
+  stop("Upstream summary CSV not found: ", DATA_PATHS$upstream_csv)
 }
+upstream <- read.csv(DATA_PATHS$upstream_csv, stringsAsFactors = FALSE)
+if (!setequal(upstream$sample_id, SAMPLES$sample_id)) {
+  stop("Upstream CSV sample_id values do not match SAMPLES$sample_id: ",
+       paste(setdiff(union(upstream$sample_id, SAMPLES$sample_id),
+                     intersect(upstream$sample_id, SAMPLES$sample_id)), collapse = ", "))
+}
+upstream_batch <- upstream$batch[match(SAMPLES$sample_id, upstream$sample_id)]
+if (!all(upstream_batch == SAMPLES$batch)) {
+  stop("SAMPLES$batch does not match the upstream CSV batch column")
+}
+cat(sprintf("  Loaded %d samples\n", nrow(upstream)))
 
 # Load other region DMRs for comparison
 cat("\nLoading regional DMR data for comparison...\n")
+# Gene bodies: mc_dmr (one row per gene). Other regions: one row per coordinate set.
 region_dmrs <- list(
   "Gene bodies" = mc_dmr,
-  "CpG islands" = load_dmr_bed(DATA_PATHS$cpg_islands_mc),
-  "CpG shores" = load_dmr_bed(DATA_PATHS$cpg_shores_mc),
-  "CpG shelves" = load_dmr_bed(DATA_PATHS$cpg_shelves_mc),
-  "Promoters" = load_dmr_bed(DATA_PATHS$promoters_mc),
-  "TSS regions" = load_dmr_bed(DATA_PATHS$tss_mc)
+  "CpG islands" = dedup_by_coordinates(load_dmr_bed(DATA_PATHS$cpg_islands_mc), "CpG islands"),
+  "CpG shores"  = dedup_by_coordinates(load_dmr_bed(DATA_PATHS$cpg_shores_mc), "CpG shores"),
+  "CpG shelves" = dedup_by_coordinates(load_dmr_bed(DATA_PATHS$cpg_shelves_mc), "CpG shelves"),
+  "Promoters"   = dedup_by_coordinates(load_dmr_bed(DATA_PATHS$promoters_mc), "Promoters"),
+  "TSS regions" = dedup_by_coordinates(load_dmr_bed(DATA_PATHS$tss_mc), "TSS regions")
 )
 
 for (region in names(region_dmrs)) {
-  if (!is.null(region_dmrs[[region]])) {
-    n_sig <- sum(region_dmrs[[region]]$significant)
-    n_total <- nrow(region_dmrs[[region]])
-    cat(sprintf("  %s: %d significant / %d total (%.1f%%)\n",
-                region, n_sig, n_total, 100 * n_sig / n_total))
-  }
+  n_sig <- sum(region_dmrs[[region]]$significant)
+  n_total <- nrow(region_dmrs[[region]])
+  cat(sprintf("  %s: %d significant / %d total (%.1f%%)\n",
+              region, n_sig, n_total, 100 * n_sig / n_total))
 }
 
 cat("\nData loading complete.\n\n")
@@ -651,15 +788,62 @@ MC_VS_HMC_COMPARISON <- if (sum(mc_dmr$significant) > sum(hmc_dmr$significant)) 
   "5hmC shows more differential genes than 5mC"
 }
 
-MECHANISM_TEXT <- if (!MC_INCREASES && HMC_INCREASES) {
-  "active TET-mediated conversion of 5mC to 5hmC"
-} else if (MC_INCREASES && !HMC_INCREASES) {
-  "impaired TET-mediated demethylation"
-} else {
-  "concordant methylation changes"
-}
-
 cat(sprintf("Dominant pattern: mC %s (%d vs %d), hmC %s (%d vs %d)\n",
             MC_DIR_WORD, MC_N_HYPO, MC_N_HYPER, HMC_DIR_WORD, HMC_N_HYPO, HMC_N_HYPER))
-cat(sprintf("Coordinated pattern: %s\n", COORD_TEXT_LABEL))
-cat(sprintf("Mechanism: %s\n\n", MECHANISM_TEXT))
+cat(sprintf("Coordinated pattern: %s\n\n", COORD_TEXT_LABEL))
+
+# =============================================================================
+# DIRECTION GENE SETS AND P12 KEY GENES (data-driven)
+# =============================================================================
+
+#' Join significant mC and hmC gene-body DMRs on gene (genes significant in both)
+#' @return data.frame with gene, mc_diff, mc_q, hmc_diff, hmc_q, combined_effect,
+#'   combined_neg_log10_q (-log10(mc_q) + -log10(hmc_q))
+join_significant_mc_hmc <- function(mc_df, hmc_df) {
+  mc_sig  <- mc_df %>% dplyr::filter(significant) %>%
+    dplyr::select(gene, mc_diff = mod_difference, mc_q = dmr_qvalue)
+  hmc_sig <- hmc_df %>% dplyr::filter(significant) %>%
+    dplyr::select(gene, hmc_diff = mod_difference, hmc_q = dmr_qvalue)
+  dplyr::inner_join(mc_sig, hmc_sig, by = "gene") %>%
+    dplyr::mutate(combined_effect = abs(mc_diff) + abs(hmc_diff),
+                  combined_neg_log10_q = -log10(mc_q) - log10(hmc_q))
+}
+
+#' Six gene sets by DMR direction (q < Q_THRESHOLD). Names describe the data:
+#'   mc_hypo, mc_hyper, hmc_hyper, hmc_hypo,
+#'   coord_dominant = sig in both with signs COORD_MC_SIGN / COORD_HMC_SIGN,
+#'   coord_opposite = sig in both with the reverse of both signs.
+#' @return named list of character vectors of gene symbols
+build_direction_gene_sets <- function(mc_df, hmc_df) {
+  both <- join_significant_mc_hmc(mc_df, hmc_df)
+  list(
+    mc_hypo   = unique(mc_df$gene[mc_df$significant & mc_df$mod_difference < 0]),
+    mc_hyper  = unique(mc_df$gene[mc_df$significant & mc_df$mod_difference > 0]),
+    hmc_hyper = unique(hmc_df$gene[hmc_df$significant & hmc_df$mod_difference > 0]),
+    hmc_hypo  = unique(hmc_df$gene[hmc_df$significant & hmc_df$mod_difference < 0]),
+    coord_dominant = both$gene[sign(both$mc_diff) == COORD_MC_SIGN &
+                                 sign(both$hmc_diff) == COORD_HMC_SIGN],
+    coord_opposite = both$gene[sign(both$mc_diff) == -COORD_MC_SIGN &
+                                 sign(both$hmc_diff) == -COORD_HMC_SIGN]
+  )
+}
+
+DIRECTION_GENE_SETS <- build_direction_gene_sets(mc_dmr, hmc_dmr)
+cat("Direction gene sets:\n")
+for (set_name in names(DIRECTION_GENE_SETS)) {
+  cat(sprintf("  %-15s %d genes\n", set_name, length(DIRECTION_GENE_SETS[[set_name]])))
+}
+
+# P12 key genes: top N coord_dominant genes by combined_neg_log10_q
+# (-log10(mC q) + -log10(hmC q))
+N_KEY_GENES_P12 <- 10
+key_gene_ranking <- join_significant_mc_hmc(mc_dmr, hmc_dmr) %>%
+  dplyr::filter(gene %in% DIRECTION_GENE_SETS$coord_dominant)
+stopifnot(all(is.finite(key_gene_ranking$combined_neg_log10_q)))
+KEY_GENES_P12 <- key_gene_ranking %>%
+  dplyr::arrange(dplyr::desc(combined_neg_log10_q)) %>%
+  head(N_KEY_GENES_P12) %>%
+  dplyr::pull(gene)
+stopifnot(length(KEY_GENES_P12) == N_KEY_GENES_P12)
+cat(sprintf("KEY_GENES_P12 (top %d %s by -log10(mC q) + -log10(hmC q)): %s\n\n",
+            N_KEY_GENES_P12, COORD_ARROW_LABEL, paste(KEY_GENES_P12, collapse = ", ")))

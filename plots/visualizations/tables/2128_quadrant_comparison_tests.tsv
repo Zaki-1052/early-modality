@@ -1,0 +1,23 @@
+comparison	group_a	group_b	n_a	n_b	dimension	test	value_a	value_b	estimate	p_value
+dominant_vs_other	mC down / hmC up	Other quadrants	1404	182	abs_mc_diff	Wilcoxon (medians)	0.0115809178030151	0.00884196620725797	NA	0.000263961246334828
+dominant_vs_other	mC down / hmC up	Other quadrants	1404	182	abs_hmc_diff	Wilcoxon (medians)	0.00553920639186511	0.0047732773038194	NA	0.000653983647002342
+dominant_vs_other	mC down / hmC up	Other quadrants	1404	182	rna_log2FC	Wilcoxon (medians)	0.0887460700641057	-0.401120744158558	NA	7.4265944485748e-43
+dominant_vs_other	mC down / hmC up	Other quadrants	1404	182	rna_up_vs_down	Fisher (up/down counts)	128 up / 65 down	6 up / 76 down	24.6553355462511	3.30690915666091e-21
+dominant_vs_other	mC down / hmC up	Other quadrants	1404	182	chromatin_state	Fisher (Monte Carlo, B=10000)	Active_Promoter=557;Repressed_Promoter=411;Bivalent_Promoter=68;Polycomb=98;Active_Enhancer=74;Poised_Enhancer=141;Unmarked=55	Active_Promoter=99;Repressed_Promoter=21;Bivalent_Promoter=16;Polycomb=9;Active_Enhancer=28;Poised_Enhancer=7;Unmarked=2	NA	9.99900009999e-05
+dominant_vs_other	mC down / hmC up	Other quadrants	1404	182	loop_involved	Fisher (at anchor / not)	14 / 1404	4 / 182	0.448504367298245	0.142604415182811
+opposite_vs_dominant	mC up / hmC down	mC down / hmC up	96	1404	abs_mc_diff	Wilcoxon (medians)	0.00987585066200858	0.0115809178030151	NA	0.289905293943401
+opposite_vs_dominant	mC up / hmC down	mC down / hmC up	96	1404	abs_hmc_diff	Wilcoxon (medians)	0.00582700873958898	0.00553920639186511	NA	0.613050844709053
+opposite_vs_dominant	mC up / hmC down	mC down / hmC up	96	1404	rna_log2FC	Wilcoxon (medians)	-0.538716327544418	0.0887460700641057	NA	1.55365244695139e-41
+opposite_vs_dominant	mC up / hmC down	mC down / hmC up	96	1404	rna_up_vs_down	Fisher (up/down counts)	0 up / 58 down	128 up / 65 down	0	1.24347061757311e-22
+opposite_vs_dominant	mC up / hmC down	mC down / hmC up	96	1404	chromatin_state	Fisher (Monte Carlo, B=10000)	Active_Promoter=70;Repressed_Promoter=1;Bivalent_Promoter=13;Polycomb=1;Active_Enhancer=9;Poised_Enhancer=2;Unmarked=0	Active_Promoter=557;Repressed_Promoter=411;Bivalent_Promoter=68;Polycomb=98;Active_Enhancer=74;Poised_Enhancer=141;Unmarked=55	NA	9.99900009999e-05
+opposite_vs_dominant	mC up / hmC down	mC down / hmC up	96	1404	loop_involved	Fisher (at anchor / not)	1 / 96	14 / 1404	1.04509670042632	1
+all_quadrants	all four	NA	1586	NA	abs_mc_diff	Kruskal-Wallis	NA	NA	NA	2.7259449918734e-07
+all_quadrants	all four	NA	1586	NA	abs_hmc_diff	Kruskal-Wallis	NA	NA	NA	1.95004555361286e-09
+all_quadrants	all four	NA	1586	NA	rna_log2FC	Kruskal-Wallis	NA	NA	NA	1.61888509675472e-46
+all_quadrants	all four	NA	1586	NA	rna_direction	Fisher (Monte Carlo, B=10000)	NA	NA	NA	9.99900009999e-05
+all_quadrants	all four	NA	1586	NA	chromatin_state	Fisher (Monte Carlo, B=10000)	NA	NA	NA	9.99900009999e-05
+all_quadrants	all four	NA	1586	NA	loop_involved	Fisher (Monte Carlo, B=10000)	NA	NA	NA	0.120887911208879
+all_quadrants	mC down / hmC up	NA	1223	NA	mc_diff_vs_log2FC	Spearman	NA	NA	-0.233552175401758	1.60021123456503e-16
+all_quadrants	mC up / hmC down	NA	92	NA	mc_diff_vs_log2FC	Spearman	NA	NA	-0.057349382735077	0.586502719020867
+all_quadrants	mC up / hmC up	NA	49	NA	mc_diff_vs_log2FC	Spearman	NA	NA	0.268469387755102	0.0624243861336599
+all_quadrants	mC down / hmC down	NA	13	NA	mc_diff_vs_log2FC	Spearman	NA	NA	-0.686813186813187	0.0120133547062648

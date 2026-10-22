@@ -1,0 +1,22 @@
+chr	total_genes	sig_count	sig_rate	expected	obs_exp_ratio	fisher_p	enrichment
+chr1	1191	207	0.1738	157.2	1.317	2.24e-05	Enriched
+chr2	1777	216	0.1216	234.5	0.921	0.187	Not significant
+chr3	980	130	0.1327	129.3	1.005	0.961	Not significant
+chr4	1243	161	0.1295	164.1	0.981	0.829	Not significant
+chr5	1229	172	0.14	162.2	1.06	0.385	Not significant
+chr6	1098	160	0.1457	144.9	1.104	0.169	Not significant
+chr7	1932	187	0.0968	255	0.733	7.55e-07	Depleted
+chr8	1008	137	0.1359	133	1.03	0.703	Not significant
+chr9	1185	162	0.1367	156.4	1.036	0.627	Not significant
+chr10	955	144	0.1508	126	1.142	0.0866	Not significant
+chr11	1590	173	0.1088	209.9	0.824	0.00432	Depleted
+chr12	626	98	0.1565	82.6	1.186	0.0718	Not significant
+chr13	817	101	0.1236	107.8	0.937	0.493	Not significant
+chr14	853	120	0.1407	112.6	1.066	0.439	Not significant
+chr15	758	116	0.153	100	1.159	0.0899	Not significant
+chr16	643	82	0.1275	84.9	0.966	0.768	Not significant
+chr17	1021	113	0.1107	134.8	0.839	0.0414	Depleted
+chr18	499	125	0.2505	65.9	1.898	5.4e-13	Enriched
+chr19	671	102	0.152	88.6	1.152	0.118	Not significant
+chrX	866	62	0.0716	114.3	0.542	1.05e-08	Depleted
+chrY	30	0	0	4	0	0.027	Depleted

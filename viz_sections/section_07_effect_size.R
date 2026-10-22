@@ -15,6 +15,18 @@ cat("===========================================================================
 
 cat("Creating effect size distribution plots...\n")
 
+#' Subtitle: net mean over all significant genes, then mean over genes in the
+#' dominant direction (sign_dominant = COORD_MC_SIGN or COORD_HMC_SIGN)
+effect_subtitle <- function(df, sign_dominant) {
+  sig_diff <- df$mod_difference[df$significant]
+  dom_diff <- sig_diff[sign(sig_diff) == sign_dominant]
+  sprintf("Net mean: %+.2f%% (all %d sig.) | %s-only: %+.2f%% (n=%d, %.0f%%)",
+          mean(sig_diff) * 100, length(sig_diff),
+          if (sign_dominant > 0) "Increase" else "Decrease",
+          mean(dom_diff) * 100, length(dom_diff),
+          100 * length(dom_diff) / length(sig_diff))
+}
+
 # Histogram of mC differences
 p_hist_mc <- ggplot(mc_dmr, aes(x = mod_difference * 100, fill = significant)) +
   geom_histogram(bins = 50, alpha = 0.8) +
@@ -24,12 +36,7 @@ p_hist_mc <- ggplot(mc_dmr, aes(x = mod_difference * 100, fill = significant)) +
                     name = "") +
   labs(
     title = "5mC Effect Size Distribution",
-    subtitle = sprintf("Net mean: %+.2f%% (all %d sig.) | Hyper-only: %+.2f%% (n=%d, %.0f%%)",
-                       mean(mc_dmr$mod_difference[mc_dmr$significant]) * 100,
-                       sum(mc_dmr$significant),
-                       mean(mc_dmr$mod_difference[mc_dmr$significant & mc_dmr$mod_difference > 0]) * 100,
-                       sum(mc_dmr$significant & mc_dmr$mod_difference > 0),
-                       100 * sum(mc_dmr$significant & mc_dmr$mod_difference > 0) / sum(mc_dmr$significant)),
+    subtitle = effect_subtitle(mc_dmr, COORD_MC_SIGN),
     x = "5mC Change (Mutant - Control, %)", y = "Count"
   ) +
   theme_biomodal()
@@ -43,12 +50,7 @@ p_hist_hmc <- ggplot(hmc_dmr, aes(x = mod_difference * 100, fill = significant))
                     name = "") +
   labs(
     title = "5hmC Effect Size Distribution",
-    subtitle = sprintf("Net mean: %+.2f%% (all %d sig.) | Hypo-only: %+.2f%% (n=%d, %.0f%%)",
-                       mean(hmc_dmr$mod_difference[hmc_dmr$significant]) * 100,
-                       sum(hmc_dmr$significant),
-                       mean(hmc_dmr$mod_difference[hmc_dmr$significant & hmc_dmr$mod_difference < 0]) * 100,
-                       sum(hmc_dmr$significant & hmc_dmr$mod_difference < 0),
-                       100 * sum(hmc_dmr$significant & hmc_dmr$mod_difference < 0) / sum(hmc_dmr$significant)),
+    subtitle = effect_subtitle(hmc_dmr, COORD_HMC_SIGN),
     x = "5hmC Change (Mutant - Control, %)", y = "Count"
   ) +
   theme_biomodal()
@@ -75,7 +77,8 @@ p_violin <- ggplot(violin_data, aes(x = Type, y = Change, fill = Type)) +
 p_effect_combined <- (p_hist_mc | p_hist_hmc) / p_violin +
   plot_annotation(
     title = "Effect Size Distributions",
-    subtitle = sprintf("Significant genes show opposite directions: 5mC%s / 5hmC%s",
+    subtitle = sprintf("Dominant directions of significant genes (%s): 5mC%s / 5hmC%s",
+                       if (COORD_MC_SIGN != COORD_HMC_SIGN) "opposite" else "same",
                        MC_DIR_ARROW, HMC_DIR_ARROW),
     theme = theme(plot.title = element_text(hjust = 0.5, face = "bold", size = 16),
                   plot.subtitle = element_text(hjust = 0.5))

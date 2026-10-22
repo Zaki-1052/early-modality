@@ -268,7 +268,7 @@
 <rect x='1092.00' y='254.28' width='15.73' height='15.73' style='stroke-width: 1.16; stroke: none; stroke-linecap: butt; stroke-linejoin: miter; fill: #E41A1C;' />
 <text x='1114.48' y='248.30' style='font-size: 9.60px; font-family: "Arial";' textLength='25.56px' lengthAdjust='spacingAndGlyphs'>5hmC</text>
 <text x='1114.48' y='265.58' style='font-size: 9.60px; font-family: "Arial";' textLength='20.23px' lengthAdjust='spacingAndGlyphs'>5mC</text>
-<text x='558.71' y='33.52' text-anchor='middle' style='font-size: 12.00px; font-family: "Arial";' textLength='302.78px' lengthAdjust='spacingAndGlyphs'>8 samples — within-group vs between-group correlations</text>
+<text x='558.71' y='33.52' text-anchor='middle' style='font-size: 12.00px; font-family: "Arial";' textLength='402.12px' lengthAdjust='spacingAndGlyphs'>8 samples — within-group vs between-group correlations (all CpGs, BioQC)</text>
 <text x='558.71' y='16.00' text-anchor='middle' style='font-size: 14.00px; font-weight: bold; font-family: "Arial";' textLength='237.25px' lengthAdjust='spacingAndGlyphs'>Sample Correlations: 5mC vs 5hmC</text>
 </g>
 </g>

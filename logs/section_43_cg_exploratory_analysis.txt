@@ -1,0 +1,168 @@
+
+================================================================================
+BIOMODAL DUET evoC DIFFERENTIAL METHYLATION VISUALIZATION
+================================================================================
+Date: 2026-10-15 12:50:16 
+Base directory: /Users/zakiralibhai/early-modality 
+Output directory: /Users/zakiralibhai/early-modality/plots/visualizations 
+
+Loading required packages...
+Loaded multi_format_output.R - Functions available:
+  - save_multiformat_ggplot(plot, base_path, width, height, dpi)
+  - save_multiformat_base(plot_expr, base_path, width, height, dpi)
+  - save_multiformat_pheatmap(pheatmap_call, base_path, width, height, dpi)
+Packages loaded successfully.
+
+================================================================================
+LOADING DATA
+================================================================================
+
+Loading gene body mC DMRs...
+  Loaded 20994 rows, deduplicated to 20972 unique genes
+Loading gene body hmC DMRs...
+  Loaded 20994 rows, deduplicated to 20972 unique genes
+Loading Biological QC data...
+  Loaded QC data successfully
+Loading upstream sequencing metrics...
+  Loaded 8 samples
+
+Loading regional DMR data for comparison...
+  CpG islands: 7626 rows, 7626 after removing 0 duplicate-coordinate rows
+  CpG shores: 32416 rows, 31474 after removing 942 duplicate-coordinate rows
+  CpG shelves: 29064 rows, 28608 after removing 456 duplicate-coordinate rows
+  Promoters: 20286 rows, 20273 after removing 13 duplicate-coordinate rows
+  TSS regions: 12999 rows, 12987 after removing 12 duplicate-coordinate rows
+  Gene bodies: 5080 significant / 20972 total (24.2%)
+  CpG islands: 155 significant / 7626 total (2.0%)
+  CpG shores: 1993 significant / 31474 total (6.3%)
+  CpG shelves: 715 significant / 28608 total (2.5%)
+  Promoters: 240 significant / 20273 total (1.2%)
+  TSS regions: 36 significant / 12987 total (0.3%)
+
+Data loading complete.
+
+Dominant pattern: mC decreases (4549 vs 531), hmC increases (252 vs 2516)
+Coordinated pattern: mC decreases + hmC increases
+
+Direction gene sets:
+  mc_hypo         4549 genes
+  mc_hyper        531 genes
+  hmc_hyper       2516 genes
+  hmc_hypo        252 genes
+  coord_dominant  1404 genes
+  coord_opposite  96 genes
+KEY_GENES_P12 (top 10 mC↓/hmC↑ by -log10(mC q) + -log10(hmC q)): Tenm4, Sgcz, Galnt2l, Ntn1, Fgfr2, Zfhx3, Agap1, Pard3, Wwox, Shb
+
+================================================================================
+SECTION 43: CG CONTEXT EXPLORATORY ANALYSIS
+================================================================================
+
+CG mC significant: 5080 genes (531 hyper, 4549 hypo)
+CG hmC significant: 2768 genes (2516 hyper, 252 hypo)
+
+--- Figure 43a: Direction Breakdown ---
+  Saved: 43a_cg_direction_breakdown/{pdf,svg,jpg}
+  Saved 43a_cg_direction_breakdown
+
+--- Figure 43b: mC vs hmC Venn Diagram ---
+  Saved: 43b_cg_mc_hmc_venn/{pdf,svg,jpg}
+  Saved 43b_cg_mc_hmc_venn (1586 overlap, 3494 mC-only, 1182 hmC-only)
+
+--- Figure 43c: Chromosome Distribution (mC) ---
+  mC enriched chromosomes: chr4, chr5, chr8, chr12, chr15, chr18
+  mC depleted chromosomes: chr3, chr6, chr7, chr13, chrX, chrY
+  Saved: 43c_cg_mc_chromosome_distribution/{pdf,svg,jpg}
+  Saved 43c_cg_mc_chromosome_distribution
+
+--- Figure 43d: Chromosome Distribution (hmC) ---
+  hmC enriched chromosomes: chr1, chr18
+  hmC depleted chromosomes: chr7, chr11, chr17, chrX, chrY
+  Saved: 43d_cg_hmc_chromosome_distribution/{pdf,svg,jpg}
+  Saved 43d_cg_hmc_chromosome_distribution
+
+--- Figure 43e: mC vs hmC Chromosome Comparison ---
+  Saved: 43e_cg_mc_vs_hmc_chr_comparison/{pdf,svg,jpg}
+  Saved 43e_cg_mc_vs_hmc_chr_comparison
+
+--- Figure 43f: Observed/Expected Ratio Heatmap ---
+  Saved: 43f_cg_chr_obs_exp_heatmap/{pdf,svg,jpg}
+
+--- Figure 43g: Chromosome Direction Split (mC) ---
+  Saved: 43g_cg_mc_chr_direction/{pdf,svg,jpg}
+  Saved 43g_cg_mc_chr_direction
+
+--- Figure 43h: Chromosome Direction Split (hmC) ---
+  Saved: 43h_cg_hmc_chr_direction/{pdf,svg,jpg}
+  Saved 43h_cg_hmc_chr_direction
+
+--- Figure 43i: Regional Chromosome Enrichment ---
+  Gene bodies: 5080 significant of 20972 rows
+  CpG islands: 155 significant of 7626 rows
+  CpG shores: 1993 significant of 31474 rows
+  CpG shelves: 715 significant of 28608 rows
+  Promoters: 240 significant of 20273 rows
+  TSS regions: 36 significant of 12987 rows
+  Saved: 43i_cg_regional_chr_enrichment/{pdf,svg,jpg}
+  Saved 43i_cg_regional_chr_enrichment
+
+--- Figure 43j: Top 50 mC DMR Genes ---
+  Saved: 43j_cg_top_dmr_genes/{pdf,svg,jpg}
+  Saved 43j_cg_top_dmr_genes
+
+--- Figure 43k: Significance Rate vs Gene Density ---
+  Gene count vs sig rate: rho=-0.065, p=0.780
+`geom_smooth()` using formula = 'y ~ x'
+`geom_smooth()` using formula = 'y ~ x'
+`geom_smooth()` using formula = 'y ~ x'
+  Saved: 43k_cg_mc_sig_rate_vs_gene_density/{pdf,svg,jpg}
+  Saved 43k_cg_mc_sig_rate_vs_gene_density
+
+--- Figure 43l: Effect Size by Chromosome (mC) ---
+  Kruskal-Wallis test (effect size ~ chromosome): chi2=188.99, p=0.0000
+  Saved: 43l_cg_mc_effect_size_by_chr/{pdf,svg,jpg}
+  Saved 43l_cg_mc_effect_size_by_chr
+
+--- Figure 43m: chrX Removal Effect on Direction Asymmetry ---
+  Saved: 43m_chrX_direction_comparison/{pdf,svg,jpg}
+  chrX mC: 132 DMRs (6 hyper, 126 hypo)
+  chrX hmC: 62 DMRs (57 inc, 5 dec)
+  Saved 43m_chrX_direction_comparison
+
+--- Table Exports ---
+  Saved cg_mc_chromosome_distribution.tsv (21 chromosomes)
+  Saved cg_hmc_chromosome_distribution.tsv (21 chromosomes)
+  Saved cg_top50_mc_dmr_genes.tsv (50 genes)
+
+================================================================================
+CG EXPLORATORY ANALYSIS SUMMARY
+================================================================================
+CG mC significant DMRs:   5080 (q < 0.05)
+  Hypermethylated:         531 (10.5%)
+  Hypomethylated:          4549 (89.5%)
+CG hmC significant DMRs:   2768
+  Hypermethylated:         2516 (90.9%)
+  Hypomethylated:          252 (9.1%)
+mC/hmC overlap:            1586 genes
+mC-only:                   3494 genes
+hmC-only:                  1182 genes
+
+Chromosome enrichment (mC, Fisher p < 0.05):
+  chr4: O/E=1.18, p=3.82e-04
+  chr5: O/E=1.19, p=2.08e-04
+  chr8: O/E=1.40, p=1.92e-12
+  chr12: O/E=1.21, p=3.82e-03
+  chr15: O/E=1.21, p=8.72e-04
+  chr18: O/E=1.35, p=1.72e-05
+Chromosome depletion (mC, Fisher p < 0.05):
+  chr3: O/E=0.84, p=4.16e-03
+  chr6: O/E=0.83, p=9.88e-04
+  chr7: O/E=0.82, p=1.60e-06
+  chr13: O/E=0.86, p=1.97e-02
+  chrX: O/E=0.63, p=5.61e-11
+  chrY: O/E=0.14, p=4.52e-03
+
+Gene density vs sig rate:  rho=-0.065, p=0.780
+Effect size ~ chromosome:  Kruskal-Wallis p=0.0000
+================================================================================
+Section 43 complete.
+

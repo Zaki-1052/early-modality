@@ -1,0 +1,1895 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>BAP1-KO P12 Early Timepoint: Differential Methylation</title>
+<style>
+/* --- Tokens --- */
+:root {
+  --surface: #F7F8FA;
+  --surface-raised: #FFFFFF;
+  --text: #1E2328;
+  --text-secondary: #4A5568;
+  --accent: #2E6B8A;
+  --accent-light: #E8F1F5;
+  --emphasis: #D4713B;
+  --emphasis-light: #FDF0E8;
+  --subtle: #8B95A2;
+  --border: #D8DCE2;
+  --loss: #3A7CA5;
+  --gain: #C24B3F;
+  --warn-bg: #FFF3CD;
+  --warn-border: #E6C85C;
+  --warn-text: #6B5900;
+  --sidebar-bg: #EEF0F3;
+  --sidebar-active: #2E6B8A;
+  --row-alt: #F2F4F7;
+  --code-bg: #ECEEF2;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --surface: #1A1D23;
+    --surface-raised: #22262E;
+    --text: #E1E4E8;
+    --text-secondary: #9CA3AF;
+    --accent: #5BA3C9;
+    --accent-light: #1E3040;
+    --emphasis: #E8935A;
+    --emphasis-light: #3A2A1A;
+    --subtle: #6B7585;
+    --border: #353A44;
+    --loss: #5BA3C9;
+    --gain: #E07060;
+    --warn-bg: #3A3520;
+    --warn-border: #8A7A30;
+    --warn-text: #E6D88A;
+    --sidebar-bg: #16191F;
+    --sidebar-active: #5BA3C9;
+    --row-alt: #1E222A;
+    --code-bg: #282C34;
+  }
+}
+:root[data-theme="dark"] {
+  --surface: #1A1D23;
+  --surface-raised: #22262E;
+  --text: #E1E4E8;
+  --text-secondary: #9CA3AF;
+  --accent: #5BA3C9;
+  --accent-light: #1E3040;
+  --emphasis: #E8935A;
+  --emphasis-light: #3A2A1A;
+  --subtle: #6B7585;
+  --border: #353A44;
+  --loss: #5BA3C9;
+  --gain: #E07060;
+  --warn-bg: #3A3520;
+  --warn-border: #8A7A30;
+  --warn-text: #E6D88A;
+  --sidebar-bg: #16191F;
+  --sidebar-active: #5BA3C9;
+  --row-alt: #1E222A;
+  --code-bg: #282C34;
+}
+
+/* --- Reset --- */
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+body {
+  font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  font-size: 15px;
+  line-height: 1.6;
+  color: var(--text);
+  background: var(--surface);
+}
+
+/* --- Layout --- */
+.page { display: flex; min-height: 100vh; }
+
+nav.sidebar {
+  position: sticky;
+  top: 0;
+  height: 100vh;
+  width: 220px;
+  min-width: 220px;
+  background: var(--sidebar-bg);
+  border-right: 1px solid var(--border);
+  overflow-y: auto;
+  padding: 1.5rem 0;
+  font-size: 13px;
+  z-index: 10;
+}
+nav.sidebar .nav-title {
+  font-weight: 600;
+  font-size: 14px;
+  color: var(--accent);
+  padding: 0 1rem 0.75rem;
+  letter-spacing: -0.01em;
+}
+nav.sidebar a {
+  display: block;
+  padding: 0.35rem 1rem;
+  color: var(--text-secondary);
+  text-decoration: none;
+  border-left: 3px solid transparent;
+  transition: background 0.15s, border-color 0.15s;
+}
+nav.sidebar a:hover { background: var(--accent-light); }
+nav.sidebar a.active {
+  color: var(--sidebar-active);
+  border-left-color: var(--sidebar-active);
+  font-weight: 600;
+  background: var(--accent-light);
+}
+nav.sidebar .nav-group { margin-top: 1rem; }
+nav.sidebar .nav-group-label {
+  font-size: 10px;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: var(--subtle);
+  padding: 0 1rem 0.25rem;
+}
+
+main {
+  flex: 1;
+  max-width: 860px;
+  margin: 0 auto;
+  padding: 2.5rem 2rem 4rem;
+}
+
+/* --- Typography --- */
+h1 {
+  font-size: 1.75rem;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  color: var(--text);
+  margin-bottom: 0.5rem;
+}
+h1 .subtitle {
+  display: block;
+  font-size: 0.9rem;
+  font-weight: 400;
+  color: var(--text-secondary);
+  margin-top: 0.25rem;
+}
+h2 {
+  font-size: 1.25rem;
+  font-weight: 600;
+  color: var(--accent);
+  margin: 3rem 0 1rem;
+  padding-bottom: 0.5rem;
+  border-bottom: 2px solid var(--accent);
+  letter-spacing: -0.01em;
+}
+h3 {
+  font-size: 1rem;
+  font-weight: 600;
+  color: var(--text);
+  margin: 1.5rem 0 0.75rem;
+}
+p { margin-bottom: 0.75rem; max-width: 65ch; }
+code {
+  font-family: ui-monospace, "SF Mono", "Cascadia Code", Menlo, monospace;
+  font-size: 0.85em;
+  background: var(--code-bg);
+  padding: 0.15em 0.35em;
+  border-radius: 3px;
+}
+
+/* --- Stat tiles --- */
+.stats {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1rem;
+  margin: 1rem 0 1.5rem;
+}
+.stat {
+  flex: 1;
+  min-width: 140px;
+  background: var(--surface-raised);
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  padding: 1rem 1.25rem;
+}
+.stat .value {
+  font-family: ui-monospace, "SF Mono", Menlo, monospace;
+  font-variant-numeric: tabular-nums;
+  font-size: 1.6rem;
+  font-weight: 700;
+  color: var(--emphasis);
+  line-height: 1.2;
+}
+.stat .label {
+  font-size: 0.8rem;
+  color: var(--text-secondary);
+  margin-top: 0.25rem;
+}
+.stat.highlight { border-color: var(--emphasis); background: var(--emphasis-light); }
+.stat.highlight .value { color: var(--emphasis); }
+
+/* --- Tables --- */
+.table-wrap { overflow-x: auto; margin: 1rem 0 1.5rem; }
+table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.875rem;
+  font-variant-numeric: tabular-nums;
+}
+thead th {
+  text-align: left;
+  padding: 0.6rem 0.75rem;
+  background: var(--accent);
+  color: #fff;
+  font-weight: 600;
+  font-size: 0.8rem;
+  position: sticky;
+  top: 0;
+}
+tbody td {
+  padding: 0.5rem 0.75rem;
+  border-bottom: 1px solid var(--border);
+}
+tbody tr:nth-child(even) { background: var(--row-alt); }
+td.num {
+  font-family: ui-monospace, "SF Mono", Menlo, monospace;
+  text-align: right;
+}
+
+/* --- Method/result boxes --- */
+.method {
+  background: var(--accent-light);
+  border-radius: 6px;
+  padding: 0.75rem 1rem;
+  margin: 0.75rem 0;
+  font-size: 0.875rem;
+}
+.method .tag {
+  display: inline-block;
+  background: var(--accent);
+  color: #fff;
+  font-size: 0.7rem;
+  font-weight: 700;
+  padding: 0.15em 0.5em;
+  border-radius: 3px;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  margin-right: 0.5rem;
+}
+
+/* --- Plots --- */
+.plot-wrap {
+  margin: 1.25rem 0;
+  background: var(--surface-raised);
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  overflow: hidden;
+}
+.plot-wrap img {
+  display: block;
+  width: 100%;
+  max-width: 100%;
+  height: auto;
+}
+.plot-caption {
+  padding: 0.5rem 1rem;
+  font-size: 0.8rem;
+  color: var(--text-secondary);
+  border-top: 1px solid var(--border);
+}
+
+/* --- Direction bar --- */
+.dir-bar {
+  display: flex;
+  height: 32px;
+  border-radius: 4px;
+  overflow: hidden;
+  margin: 0.75rem 0;
+  font-size: 0.8rem;
+  font-weight: 600;
+  color: #fff;
+}
+.dir-bar .loss { background: var(--loss); display: flex; align-items: center; justify-content: center; }
+.dir-bar .gain { background: var(--gain); display: flex; align-items: center; justify-content: center; }
+
+/* --- Warning banner --- */
+.warn {
+  background: var(--warn-bg);
+  border: 1px solid var(--warn-border);
+  color: var(--warn-text);
+  border-radius: 6px;
+  padding: 1rem 1.25rem;
+  margin: 1rem 0;
+  font-weight: 600;
+  font-size: 0.95rem;
+}
+
+/* --- Collapsible --- */
+details {
+  background: var(--surface-raised);
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  margin: 0.75rem 0;
+}
+details summary {
+  padding: 0.75rem 1rem;
+  font-weight: 600;
+  cursor: pointer;
+  color: var(--accent);
+  user-select: none;
+}
+details summary:hover { background: var(--accent-light); border-radius: 6px; }
+details[open] summary { border-bottom: 1px solid var(--border); border-radius: 6px 6px 0 0; }
+details .inner { padding: 1rem; }
+
+/* --- Responsive --- */
+@media (max-width: 900px) {
+  nav.sidebar { display: none; }
+  main { padding: 1.5rem 1rem; }
+}
+
+/* --- Focus --- */
+a:focus-visible, summary:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+</style>
+</head>
+<body>
+<div class="page">
+
+<nav class="sidebar">
+  <div class="nav-title">P12 Methylation</div>
+
+  <div class="nav-group">
+    <div class="nav-group-label">QC &amp; Sample Quality</div>
+    <a href="#upstream-qc">Upstream QC</a>
+    <a href="#global-methylation">Global methylation</a>
+    <a href="#pca">PCA</a>
+    <a href="#correlation">Correlation</a>
+  </div>
+
+  <div class="nav-group">
+    <div class="nav-group-label">DMR Overview</div>
+    <a href="#dmr-stats">DMR statistics</a>
+    <a href="#volcanos">Volcano plots</a>
+    <a href="#top-genes">Top genes</a>
+    <a href="#chromosomes">By chromosome</a>
+  </div>
+
+  <div class="nav-group">
+    <div class="nav-group-label">Coordinated Changes</div>
+    <a href="#coordinated">mC/hmC pattern</a>
+    <a href="#effect-size">Effect size</a>
+    <a href="#phenotype-composite">Phenotype composite</a>
+    <a href="#ratio">5hmC/(5mC+5hmC) ratio</a>
+    <a href="#baseline-hmc">Baseline 5hmC</a>
+  </div>
+
+  <div class="nav-group">
+    <div class="nav-group-label">Pathway Enrichment</div>
+    <a href="#enrichment">GO / KEGG</a>
+  </div>
+
+  <div class="nav-group">
+    <div class="nav-group-label">Chromatin Context</div>
+    <a href="#chromatin">Chromatin state</a>
+    <a href="#bivalent">Bivalent genes</a>
+    <a href="#polycomb">Polycomb targets</a>
+  </div>
+
+  <div class="nav-group">
+    <div class="nav-group-label">RNA-seq</div>
+    <a href="#rnaseq">Expression</a>
+    <a href="#quadrants">Quadrant characterization</a>
+  </div>
+
+  <div class="nav-group">
+    <div class="nav-group-label">3D Genome</div>
+    <a href="#compartments">A/B compartments</a>
+    <a href="#subcompartments">Subcompartments</a>
+    <a href="#crossvalidation">Cross-validation</a>
+    <a href="#hmc-gradient">hmC gradient</a>
+    <a href="#stoichiometry">Stoichiometry</a>
+    <a href="#loop-anchors">Loop anchors</a>
+  </div>
+
+  <div class="nav-group">
+    <div class="nav-group-label">Late-Timepoint</div>
+    <a href="#mecp2">MeCP2</a>
+    <a href="#k119ub">H2AK119ub</a>
+  </div>
+</nav>
+
+<main>
+
+<h1>BAP1-KO P12 early timepoint
+  <span class="subtitle">DUET evoC | 8 samples (4 ctrl / 4 mut) | modality pipeline 2026-10-08</span>
+</h1>
+
+<p>Differential methylation of gene bodies in P12 cerebellum. The dominant pattern is 5mC decrease with 5hmC increase. All direction labels and coordinated-pattern detection are data-driven from <code>_shared_config.R</code>.</p>
+
+<div class="stats">
+  <div class="stat highlight">
+    <div class="value">4,549 / 531</div>
+    <div class="label">5mC hypo / hyper genes</div>
+  </div>
+  <div class="stat">
+    <div class="value">2,516 / 252</div>
+    <div class="label">5hmC up / down genes</div>
+  </div>
+  <div class="stat">
+    <div class="value">1,586</div>
+    <div class="label">Significant in both</div>
+  </div>
+  <div class="stat">
+    <div class="value">1,404</div>
+    <div class="label">Coordinated mC&#8595;/hmC&#8593; (88.5% of both)</div>
+  </div>
+</div>
+
+<h3>5mC direction (gene body DMRs, q &lt; 0.05)</h3>
+<div class="dir-bar">
+  <div class="loss" style="flex:89.5">4,549 hypo (89.5%)</div>
+  <div class="gain" style="flex:10.5">531 hyper (10.5%)</div>
+</div>
+
+<h3>5hmC direction (gene body DMRs, q &lt; 0.05)</h3>
+<div class="dir-bar">
+  <div class="gain" style="flex:90.9">2,516 up (90.9%)</div>
+  <div class="loss" style="flex:9.1">252 down (9.1%)</div>
+</div>
+
+
+<!-- ============================================================ -->
+<!-- QC & Sample Quality                                          -->
+<!-- ============================================================ -->
+
+<h2 id="upstream-qc">Upstream QC</h2>
+
+<div class="method"><span class="tag">Method</span> Per-sample metrics from <code>upstream/reports/evoC_Bap1_run_duet-evoC_Summary.csv</code> (DUET pipeline 1.6.0). Metric names and thresholds come from <code>evoC_Bap1_run_duet-evoC_Metrics_Definitions.csv</code>: any definition reading "should be &gt;= N%" sets a threshold, drawn as a dashed line. Section 01b writes every numeric metric to <code>01b_upstream_qc_long.tsv</code> and every value below a threshold to <code>01b_upstream_qc_failures.tsv</code>.</div>
+
+<div class="stats">
+  <div class="stat highlight">
+    <div class="value">0</div>
+    <div class="label">Metric values below a stated threshold</div>
+  </div>
+  <div class="stat">
+    <div class="value">5</div>
+    <div class="label">Metrics with a stated threshold</div>
+  </div>
+  <div class="stat">
+    <div class="value">87</div>
+    <div class="label">Numeric metrics per sample</div>
+  </div>
+  <div class="stat">
+    <div class="value">19.9&#8211;35.1x</div>
+    <div class="label">Mean coverage excl. Ns (ctrl-M-1 highest)</div>
+  </div>
+</div>
+
+<div class="plot-wrap">
+  <img src="plots/visualizations/01b_upstream_qc_metrics/01b_a_spikein_controls/01b_a_spikein_controls.jpg" alt="Spike-in controls">
+  <div class="plot-caption">Lambda, pUC19 and SQ2hmC spike-in control sensitivity and specificity per sample. Dashed lines: thresholds from the metric definitions.</div>
+</div>
+
+<details>
+  <summary>Other upstream QC panels</summary>
+  <div class="inner">
+    <div class="plot-wrap">
+      <img src="plots/visualizations/01_qc_overview/01_qc_overview.jpg" alt="Sequencing QC overview">
+      <div class="plot-caption">Mapped reads, mapped bases, duplication rate and mean Phred score per sample.</div>
+    </div>
+    <div class="plot-wrap">
+      <img src="plots/visualizations/01b_upstream_qc_metrics/01b_b_genetic_accuracy/01b_b_genetic_accuracy.jpg" alt="Genetic accuracy">
+      <div class="plot-caption">Lambda control genetic accuracy, overall and per base, and overall Q-score.</div>
+    </div>
+    <div class="plot-wrap">
+      <img src="plots/visualizations/01b_upstream_qc_metrics/01b_c_coverage/01b_c_coverage.jpg" alt="Coverage">
+      <div class="plot-caption">Mean coverage, CpG/genome coverage ratio (reference 0.5), TSS coverage bias (reference 1.0), and genome % at &ge; 1x to 30x.</div>
+    </div>
+    <div class="plot-wrap">
+      <img src="plots/visualizations/01b_upstream_qc_metrics/01b_d_read_funnel/01b_d_read_funnel.jpg" alt="Read funnel">
+      <div class="plot-caption">Reads at each pipeline step as a fraction of input read pairs, as reported by each metric.</div>
+    </div>
+    <div class="plot-wrap">
+      <img src="plots/visualizations/01b_upstream_qc_metrics/01b_e_context_rates/01b_e_context_rates.jpg" alt="Context rates">
+      <div class="plot-caption">Autosomal modC rate at CG, CHG and CHH, and mitochondrial unmethylated C rate per context.</div>
+    </div>
+    <div class="plot-wrap">
+      <img src="plots/visualizations/01b_upstream_qc_metrics/01b_f_asm_counts/01b_f_asm_counts.jpg" alt="ASM counts">
+      <div class="plot-caption">Allele-specific methylation site counts (13 <code>asm_*_count</code> metrics).</div>
+    </div>
+  </div>
+</details>
+
+
+<h2 id="global-methylation">Global CpG methylation</h2>
+
+<div class="method"><span class="tag">Method</span> Section 64. Per-sample autosomal CpG 5mC, 5hmC and modC (%) from the upstream summary CSV (<code>modality_summary_cg_autosomes_*</code>). Control and mutant samples are not paired, because no pairing is recorded (batch 3 for all samples; <code>mice_pooled</code> and <code>original_sample_name</code> are empty). Tests per mark, 4 control vs 4 mutant: Welch t-test, Wilcoxon rank-sum, and the condition coefficient of <code>lm(value ~ condition + sex)</code>. Cohen's d uses the pooled SD of the two conditions.</div>
+
+<div class="table-wrap">
+<table>
+<thead>
+  <tr><th>Mark</th><th>Control mean</th><th>Mutant mean</th><th>Delta</th><th>Welch p</th><th>Rank-sum p</th><th>lm (+ sex) p</th><th>Cohen's d</th></tr>
+</thead>
+<tbody>
+  <tr><td>5mC</td><td class="num">74.627</td><td class="num">74.361</td><td class="num">&minus;0.265</td><td class="num">0.192</td><td class="num">0.343</td><td class="num">0.219</td><td class="num">&minus;1.09</td></tr>
+  <tr><td>5hmC</td><td class="num">4.649</td><td class="num">4.845</td><td class="num">+0.196</td><td class="num">0.068</td><td class="num">0.200</td><td class="num">0.038</td><td class="num">1.96</td></tr>
+  <tr><td>modC</td><td class="num">79.483</td><td class="num">79.408</td><td class="num">&minus;0.075</td><td class="num">0.588</td><td class="num">0.686</td><td class="num">0.611</td><td class="num">&minus;0.41</td></tr>
+</tbody>
+</table>
+</div>
+
+<div class="plot-wrap">
+  <img src="plots/visualizations/64_global_methylation_levels/64_global_methylation_levels.jpg" alt="Global methylation composite">
+  <div class="plot-caption">Composite of 64a (per-sample values), 64b (each mutant vs same-sex control mean) and 64c (composition).</div>
+</div>
+
+<details>
+  <summary>Individual global methylation plots</summary>
+  <div class="inner">
+    <div class="plot-wrap">
+      <img src="plots/visualizations/64a_global_methylation_dotbar/64a_global_methylation_dotbar.jpg" alt="Global methylation dot+bar">
+      <div class="plot-caption">Condition mean &plusmn; SE with per-sample dots (circle = female, triangle = male). Y-axes are zoomed to the data range. Labels show the Welch and lm p-values.</div>
+    </div>
+    <div class="plot-wrap">
+      <img src="plots/visualizations/64b_mutant_vs_sex_control_mean/64b_mutant_vs_sex_control_mean.jpg" alt="Mutant vs same-sex control mean">
+      <div class="plot-caption">Each mutant minus the mean of its 2 same-sex controls (percentage points). 5hmC: +0.267, +0.286, +0.243 for mut-F-2, mut-M-1, mut-M-2; &minus;0.011 for mut-F-1. 5mC: &minus;0.567, &minus;0.481, &minus;0.097 for mut-F-2, mut-M-1, mut-M-2; +0.083 for mut-F-1.</div>
+    </div>
+    <div class="plot-wrap">
+      <img src="plots/visualizations/64c_composition_stacked/64c_composition_stacked.jpg" alt="Composition stacked bar">
+      <div class="plot-caption">Condition means of 5mC, 5hmC and unmethylated C. The three means do not sum to exactly 100% (ctrl-F-1: 99.79%), because the CSV's modC is not exactly 5mC + 5hmC.</div>
+    </div>
+  </div>
+</details>
+
+
+<h2 id="pca">PCA</h2>
+
+<div class="method"><span class="tag">Method</span> Pre-computed PCA from BioQC JSON (<code>pca_data</code> field). De novo PCA via <code>prcomp(center=TRUE, scale.=TRUE)</code> on per-sample gene-body fractions from Extract TSVs (<code>Extract_mc_regional-frac</code> and <code>Extract_hmc_regional-frac</code>), after row-mean imputation of NA values and removal of genes with variance &le; 1e-10. 8 samples: 4 control, 4 mutant, 2 female and 2 male per group, all batch 3.</div>
+
+<div class="plot-wrap">
+  <img src="plots/visualizations/85b_bioqc_pca/85b_composite/85b_composite.jpg" alt="BioQC pre-computed PCA composite">
+  <div class="plot-caption">BioQC pre-computed PCA, 5mC (PC1 17.5%, PC2 16.4%) and 5hmC (PC1 16.7%, PC2 16.6%). Colour = condition, shape = sex.</div>
+</div>
+
+<details>
+  <summary>De novo PCA from regional fractions</summary>
+  <div class="inner">
+    <div class="plot-wrap">
+      <img src="plots/visualizations/85_qc_pca_sex/85_composite/85_composite.jpg" alt="De novo PCA composite">
+      <div class="plot-caption">PCA from per-sample gene-body methylation fractions. Colour = condition, shape = sex.</div>
+    </div>
+    <div class="plot-wrap">
+      <img src="plots/visualizations/85_qc_pca_sex/85a_5mc_pca/85a_5mc_pca.jpg" alt="5mC PCA">
+      <div class="plot-caption">5mC PCA (PC1 27.1%, PC2 15.1%).</div>
+    </div>
+    <div class="plot-wrap">
+      <img src="plots/visualizations/85_qc_pca_sex/85b_5hmc_pca/85b_5hmc_pca.jpg" alt="5hmC PCA">
+      <div class="plot-caption">5hmC PCA (PC1 25.3%, PC2 16.0%).</div>
+    </div>
+    <div class="plot-wrap">
+      <img src="plots/visualizations/85b_bioqc_pca/85b_5mc_bioqc_pca/85b_5mc_bioqc_pca.jpg" alt="BioQC 5mC PCA">
+      <div class="plot-caption">BioQC pre-computed 5mC PCA, individual panel.</div>
+    </div>
+    <div class="plot-wrap">
+      <img src="plots/visualizations/85b_bioqc_pca/85b_5hmc_bioqc_pca/85b_5hmc_bioqc_pca.jpg" alt="BioQC 5hmC PCA">
+      <div class="plot-caption">BioQC pre-computed 5hmC PCA, individual panel.</div>
+    </div>
+  </div>
+</details>
+
+
+<h2 id="correlation">Sample correlation</h2>
+
+<div class="method"><span class="tag">Method</span> Sample correlation matrices from the BioQC JSON, computed by <code>modality biological-qc</code> on the whole-genome CG store (21,908,008 contexts, not gene bodies). The JSON does not record the correlation method. Heatmaps via <code>pheatmap()</code> with no clustering (samples in JSON order).</div>
+
+<div class="plot-wrap">
+  <img src="plots/visualizations/02c_correlation_comparison/02c_correlation_comparison.jpg" alt="Correlation comparison">
+  <div class="plot-caption">Pairwise sample correlations for 5mC and 5hmC, grouped as within-control, within-mutant and between groups.</div>
+</div>
+
+<details>
+  <summary>Individual correlation heatmaps</summary>
+  <div class="inner">
+    <div class="plot-wrap">
+      <img src="plots/visualizations/02a_mc_correlation_heatmap/02a_mc_correlation_heatmap.jpg" alt="5mC correlation heatmap">
+      <div class="plot-caption">5mC correlation matrix across 8 samples.</div>
+    </div>
+    <div class="plot-wrap">
+      <img src="plots/visualizations/02b_hmc_correlation_heatmap/02b_hmc_correlation_heatmap.jpg" alt="5hmC correlation heatmap">
+      <div class="plot-caption">5hmC correlation matrix across 8 samples.</div>
+    </div>
+  </div>
+</details>
+
+
+<!-- ============================================================ -->
+<!-- DMR Overview                                                 -->
+<!-- ============================================================ -->
+
+<h2 id="dmr-stats">DMR statistics by region</h2>
+
+<div class="method"><span class="tag">Method</span> Significant 5mC DMRs at q &lt; 0.05 counted per genomic region (gene bodies, CpG islands, shores, shelves, promoters, TSS). Gene body DMRs from <code>DMR_mc_control__mutant_20261008_101358.bed</code> and <code>DMR_hmc_control__mutant_20261008_101358.bed</code>; gene bodies are one row per gene after deduplication by lowest q-value; the other regions are one row per coordinate set (<code>dedup_by_coordinates()</code> removes 942 shore, 456 shelf, 13 promoter and 12 TSS rows that repeat the same coordinates). Context baselines (control mean) from the upstream summary CSV: CG mC 74.6%, CHG modC 0.11%, CHH modC 0.12%. CHG/CHH DMRs were not run.</div>
+
+<div class="plot-wrap">
+  <img src="plots/visualizations/03b_direction_comparison/03b_direction_comparison.jpg" alt="Direction comparison">
+  <div class="plot-caption">Direction split for 5mC and 5hmC gene body DMRs. 5mC is dominated by hypomethylation (89.5%), 5hmC by increases (90.9%).</div>
+</div>
+
+<div class="plot-wrap">
+  <img src="plots/visualizations/03a_dmr_by_region/03a_dmr_by_region.jpg" alt="DMRs by region">
+  <div class="plot-caption">Significant 5mC DMRs by region: gene bodies 5,080 of 20,972 (24.2%), CpG shores 1,993 of 31,474 (6.3%), shelves 715 of 28,608 (2.5%), promoters 240 of 20,273 (1.2%), CpG islands 155 of 7,626 (2.0%), TSS 36 of 12,987 (0.3%).</div>
+</div>
+
+<details>
+  <summary>Full regional statistics</summary>
+  <div class="inner">
+    <div class="plot-wrap">
+      <img src="plots/visualizations/03_dmr_region_statistics/03_dmr_region_statistics.jpg" alt="DMR region statistics">
+      <div class="plot-caption">5mC DMRs by region, gene-body 5mC vs 5hmC counts, control baseline by context, and DMRs by context (CHG/CHH not tested).</div>
+    </div>
+  </div>
+</details>
+
+
+<h2 id="volcanos">Volcano plots</h2>
+
+<div class="method"><span class="tag">Method</span> x-axis = <code>mod_difference * 100</code> (% methylation change). y-axis = <code>-log10(q-value)</code>, capped at 300. Plain labels: top 10 genes per direction by lowest q-value, tie-break <code>abs(mod_difference)</code>. Bold labels: significant <code>KEY_GENES_P12</code>. One row per gene (lowest q-value kept via <code>dedup_by_gene()</code>).</div>
+
+<div class="plot-wrap">
+  <img src="plots/visualizations/04a_volcano_mc/04a_volcano_mc.jpg" alt="5mC volcano">
+  <div class="plot-caption">5mC volcano plot, gene-body DMRs.</div>
+</div>
+
+<div class="plot-wrap">
+  <img src="plots/visualizations/04b_volcano_hmc/04b_volcano_hmc.jpg" alt="5hmC volcano">
+  <div class="plot-caption">5hmC volcano plot, gene-body DMRs.</div>
+</div>
+
+<details>
+  <summary>Combined volcano panel</summary>
+  <div class="inner">
+    <div class="plot-wrap">
+      <img src="plots/visualizations/04_volcano_plots/04_volcano_plots.jpg" alt="Combined volcano plots">
+      <div class="plot-caption">5mC and 5hmC volcanos side by side.</div>
+    </div>
+  </div>
+</details>
+
+
+<h2 id="top-genes">Top DMR genes</h2>
+
+<div class="method"><span class="tag">Method</span> Top 20 significant genes ranked by q-value per modification (both directions together), deduplicated by gene. Venn diagram via <code>ggVennDiagram()</code> showing overlap of mC-significant and hmC-significant gene sets.</div>
+
+<div class="plot-wrap">
+  <img src="plots/visualizations/06a_top_dmrs/06a_top_dmrs.jpg" alt="Top DMRs">
+  <div class="plot-caption">Top 20 DMR genes ranked by q-value for 5mC and 5hmC.</div>
+</div>
+
+<div class="plot-wrap">
+  <img src="plots/visualizations/06b_venn_overlap/06b_venn_overlap.jpg" alt="Venn overlap">
+  <div class="plot-caption">Overlap between mC-significant and hmC-significant gene sets. 1,586 genes are significant in both.</div>
+</div>
+
+<details>
+  <summary>Top genes combined panel</summary>
+  <div class="inner">
+    <div class="plot-wrap">
+      <img src="plots/visualizations/06_top_genes/06_top_genes.jpg" alt="Top genes">
+      <div class="plot-caption">Combined top genes panel with both modifications.</div>
+    </div>
+  </div>
+</details>
+
+
+<h2 id="chromosomes">DMRs by chromosome</h2>
+
+<div class="method"><span class="tag">Method</span> Section 43. For each chromosome, significant gene-body DMRs vs genes tested (one row per gene); expected count = the chromosome's share of tested genes &times; all significant DMRs. Fisher's exact test, the chromosome vs all others (p &lt; 0.05 marks enriched or depleted; not corrected for multiple chromosomes). 43i repeats the per-chromosome test for each regional mC DMR set (one row per coordinate set). Spearman correlation of genes tested vs % significant per chromosome; Kruskal-Wallis of mC change across chromosomes.</div>
+
+<div class="table-wrap">
+<table>
+<thead>
+  <tr><th>Mark</th><th>Enriched (p &lt; 0.05)</th><th>Depleted (p &lt; 0.05)</th></tr>
+</thead>
+<tbody>
+  <tr><td>5mC</td><td>chr4 (O/E 1.18), chr5 (1.19), chr8 (1.40, p = 1.9e-12), chr12 (1.21), chr15 (1.21), chr18 (1.35)</td><td>chr3 (0.84), chr6 (0.83), chr7 (0.82), chr13 (0.86), chrX (0.63, p = 5.6e-11), chrY (0.14)</td></tr>
+  <tr><td>5hmC</td><td>chr1, chr18</td><td>chr7, chr11, chr17, chrX, chrY</td></tr>
+</tbody>
+</table>
+</div>
+
+<p>chrX carries 132 significant 5mC DMRs (6 increased, 126 decreased) and 62 significant 5hmC DMRs (57 increased, 5 decreased). Genes tested vs % significant per chromosome: Spearman rho = &minus;0.065, p = 0.78. mC change differs across chromosomes (Kruskal-Wallis &chi;&sup2; = 189.0, p &lt; 1e-4).</p>
+
+<div class="plot-wrap">
+  <img src="plots/visualizations/43_cg_exploratory/43c_cg_mc_chromosome_distribution/43c_cg_mc_chromosome_distribution.jpg" alt="mC DMRs by chromosome">
+  <div class="plot-caption">Significant 5mC DMRs per chromosome; &times; = expected count.</div>
+</div>
+
+<details>
+  <summary>Other chromosome plots</summary>
+  <div class="inner">
+    <div class="plot-wrap"><img src="plots/visualizations/43_cg_exploratory/43d_cg_hmc_chromosome_distribution/43d_cg_hmc_chromosome_distribution.jpg" alt="hmC DMRs by chromosome"><div class="plot-caption">Significant 5hmC DMRs per chromosome.</div></div>
+    <div class="plot-wrap"><img src="plots/visualizations/43_cg_exploratory/43f_cg_chr_obs_exp_heatmap/43f_cg_chr_obs_exp_heatmap.jpg" alt="O/E heatmap"><div class="plot-caption">Observed/expected ratio per chromosome, 5mC and 5hmC.</div></div>
+    <div class="plot-wrap"><img src="plots/visualizations/43_cg_exploratory/43g_cg_mc_chr_direction/43g_cg_mc_chr_direction.jpg" alt="mC direction by chromosome"><div class="plot-caption">5mC DMR direction per chromosome.</div></div>
+    <div class="plot-wrap"><img src="plots/visualizations/43_cg_exploratory/43h_cg_hmc_chr_direction/43h_cg_hmc_chr_direction.jpg" alt="hmC direction by chromosome"><div class="plot-caption">5hmC DMR direction per chromosome.</div></div>
+    <div class="plot-wrap"><img src="plots/visualizations/43_cg_exploratory/43i_cg_regional_chr_enrichment/43i_cg_regional_chr_enrichment.jpg" alt="Regional chromosome enrichment"><div class="plot-caption">Enriched chromosomes (Fisher p &lt; 0.05) for each regional mC DMR set.</div></div>
+    <div class="plot-wrap"><img src="plots/visualizations/43_cg_exploratory/43k_cg_mc_sig_rate_vs_gene_density/43k_cg_mc_sig_rate_vs_gene_density.jpg" alt="Sig rate vs genes tested"><div class="plot-caption">Genes tested vs % significant per chromosome (rho = &minus;0.065).</div></div>
+    <div class="plot-wrap"><img src="plots/visualizations/43_cg_exploratory/43l_cg_mc_effect_size_by_chr/43l_cg_mc_effect_size_by_chr.jpg" alt="Effect size by chromosome"><div class="plot-caption">5mC change of significant DMRs per chromosome.</div></div>
+    <div class="plot-wrap"><img src="plots/visualizations/43_cg_exploratory/43m_chrX_direction_comparison/43m_chrX_direction_comparison.jpg" alt="chrX direction comparison"><div class="plot-caption">Direction split of significant DMRs with and without chrX.</div></div>
+    <div class="plot-wrap"><img src="plots/visualizations/43_cg_exploratory/43j_cg_top_dmr_genes/43j_cg_top_dmr_genes.jpg" alt="Top 50 mC DMR genes"><div class="plot-caption">Top 50 significant 5mC DMR genes by q-value; shape marks genes also significant for 5hmC.</div></div>
+    <div class="plot-wrap"><img src="plots/visualizations/43_cg_exploratory/43a_cg_direction_breakdown/43a_cg_direction_breakdown.jpg" alt="Direction breakdown"><div class="plot-caption">Direction of significant DMRs: 5mC 531 increased / 4,549 decreased; 5hmC 2,516 / 252.</div></div>
+  </div>
+</details>
+
+
+<!-- ============================================================ -->
+<!-- Coordinated Changes                                          -->
+<!-- ============================================================ -->
+
+<h2 id="coordinated">Coordinated mC/hmC pattern</h2>
+
+<div class="method"><span class="tag">Method</span> Inner join of mC-significant and hmC-significant genes (q &lt; 0.05; 1,586 genes). Coordinated pattern: <code>sign(mc_diff) == COORD_MC_SIGN &amp; sign(hmc_diff) == COORD_HMC_SIGN</code> (P12: &#8722;1 / +1), from <code>_shared_config.R</code>. Combined effect = <code>abs(mc_diff) + abs(hmc_diff)</code>. Key genes (<code>KEY_GENES_P12</code>): top 10 coordinated genes by &#8722;log10(mC q) &#8722; log10(hmC q).</div>
+
+<div class="stats">
+  <div class="stat highlight">
+    <div class="value">1,404</div>
+    <div class="label">mC&#8595;/hmC&#8593; (88.5%)</div>
+  </div>
+  <div class="stat">
+    <div class="value">96</div>
+    <div class="label">mC&#8593;/hmC&#8595; (adult pattern)</div>
+  </div>
+  <div class="stat">
+    <div class="value">70 / 16</div>
+    <div class="label">mC&#8593;/hmC&#8593; / mC&#8595;/hmC&#8595;</div>
+  </div>
+  <div class="stat">
+    <div class="value">1,586</div>
+    <div class="label">Significant in both mC and hmC</div>
+  </div>
+</div>
+
+<div class="plot-wrap">
+  <img src="plots/visualizations/05a_mc_hmc_scatter/05a_mc_hmc_scatter.jpg" alt="mC vs hmC scatter">
+  <div class="plot-caption">mC change vs hmC change for the 1,586 genes significant in both. Each corner shows its count and percentage; the mC&#8595;/hmC&#8593; quadrant is shaded purple. Labels: <code>KEY_GENES_P12</code>.</div>
+</div>
+
+<div class="plot-wrap">
+  <img src="plots/visualizations/05b_top_coordinated_genes/05b_top_coordinated_genes.jpg" alt="Top coordinated genes">
+  <div class="plot-caption">Top 20 mC&#8595;/hmC&#8593; genes ranked by combined effect (|mC change| + |hmC change|).</div>
+</div>
+
+<div class="plot-wrap">
+  <img src="plots/visualizations/05_coordinated_changes/05_coordinated_changes.jpg" alt="Top 4 key genes">
+  <div class="plot-caption">Gene-body 5mC and 5hmC levels, control vs mutant, for the first 4 <code>KEY_GENES_P12</code> (Tenm4, Sgcz, Galnt2l, Ntn1).</div>
+</div>
+
+<details>
+  <summary>Key gene detail panels (KEY_GENES_P12)</summary>
+  <div class="inner">
+    <div class="plot-wrap"><img src="plots/visualizations/05e_p12_key_gene_loci/05e_Tenm4_detail/05e_Tenm4_detail.jpg" alt="Tenm4"><div class="plot-caption">Tenm4.</div></div>
+    <div class="plot-wrap"><img src="plots/visualizations/05e_p12_key_gene_loci/05e_Sgcz_detail/05e_Sgcz_detail.jpg" alt="Sgcz"><div class="plot-caption">Sgcz.</div></div>
+    <div class="plot-wrap"><img src="plots/visualizations/05e_p12_key_gene_loci/05e_Galnt2l_detail/05e_Galnt2l_detail.jpg" alt="Galnt2l"><div class="plot-caption">Galnt2l.</div></div>
+    <div class="plot-wrap"><img src="plots/visualizations/05e_p12_key_gene_loci/05e_Ntn1_detail/05e_Ntn1_detail.jpg" alt="Ntn1"><div class="plot-caption">Ntn1.</div></div>
+    <div class="plot-wrap"><img src="plots/visualizations/05e_p12_key_gene_loci/05e_Fgfr2_detail/05e_Fgfr2_detail.jpg" alt="Fgfr2"><div class="plot-caption">Fgfr2.</div></div>
+    <div class="plot-wrap"><img src="plots/visualizations/05e_p12_key_gene_loci/05e_Zfhx3_detail/05e_Zfhx3_detail.jpg" alt="Zfhx3"><div class="plot-caption">Zfhx3.</div></div>
+    <div class="plot-wrap"><img src="plots/visualizations/05e_p12_key_gene_loci/05e_Agap1_detail/05e_Agap1_detail.jpg" alt="Agap1"><div class="plot-caption">Agap1.</div></div>
+    <div class="plot-wrap"><img src="plots/visualizations/05e_p12_key_gene_loci/05e_Pard3_detail/05e_Pard3_detail.jpg" alt="Pard3"><div class="plot-caption">Pard3.</div></div>
+    <div class="plot-wrap"><img src="plots/visualizations/05e_p12_key_gene_loci/05e_Wwox_detail/05e_Wwox_detail.jpg" alt="Wwox"><div class="plot-caption">Wwox.</div></div>
+    <div class="plot-wrap"><img src="plots/visualizations/05e_p12_key_gene_loci/05e_Shb_detail/05e_Shb_detail.jpg" alt="Shb"><div class="plot-caption">Shb.</div></div>
+  </div>
+</details>
+
+<details>
+  <summary>Adult-timepoint key genes in this dataset</summary>
+  <div class="inner">
+    <div class="plot-wrap">
+      <img src="plots/visualizations/05f_adult_key_genes_at_p12/05f_adult_key_genes_at_p12.jpg" alt="Adult key genes at P12">
+      <div class="plot-caption">The adult <code>KEY_GENES</code> list (Syt1, Zbtb20, Trpm3, Epha3, Mcu, Cntnap2, Lpp, Dlgap1, Arhgap26, Cdh8). Each subtitle prints the gene's quadrant and which mark is not significant. Syt1, Trpm3, Cntnap2, Mcu, Cdh8 and Dlgap1 are mC&#8593;/hmC&#8595;.</div>
+    </div>
+  </div>
+</details>
+
+
+<h2 id="effect-size">Effect size distributions</h2>
+
+<div class="method"><span class="tag">Method</span> Histograms of <code>mod_difference * 100</code> (% change) for all gene body DMRs, colored by significance (q &lt; 0.05). Violin plot of significant genes only, with quantiles at 0.25, 0.5, 0.75.</div>
+
+<div class="plot-wrap">
+  <img src="plots/visualizations/07_effect_size_distributions/07_effect_size_distributions.jpg" alt="Effect size distributions">
+  <div class="plot-caption">Distribution of methylation change magnitude for 5mC and 5hmC gene body DMRs.</div>
+</div>
+
+
+<h2 id="phenotype-composite">Methylation phenotype composite</h2>
+
+<div class="method"><span class="tag">Method</span> Section 79 combines five panels from the sections above into one figure. A: per-sample global autosomal CpG 5mC, 5hmC and modC (section 64), with the condition delta and Cohen's d. Samples are not paired, so no lines join them. B: % significant 5mC DMRs in each of the six region classes (section 03). C: 5mC and 5hmC volcano plots, <code>KEY_GENES_P12</code> labelled (section 04). D: mC-vs-hmC change of the 1,586 genes significant for both marks, with the dominant quadrant (mC&darr;/hmC&uarr;) coloured first (section 05). E: effect-size densities of significant 5mC and 5hmC DMRs, with dashed medians (section 07). Panel F is a separate genome-browser view of Tenm4 (the first gene of <code>KEY_GENES_P12</code>), made with <code>pub_browser.R</code> from the merged condition-level CG 5mC and 5hmC bigwigs.</div>
+
+<div class="plot-wrap">
+  <img src="plots/visualizations/79_methylation_phenotype/79_composite/79_composite.jpg" alt="Section 79 composite">
+  <div class="plot-caption">Panels A&ndash;E. A: 5mC &minus;0.27, 5hmC +0.20 percentage points (Cohen's d &minus;1.09 / 1.96). B: significant 5mC DMRs in 24.2% of gene bodies, 6.3% of CpG shores, 2.5% of shelves, 2.0% of CpG islands, 1.2% of promoters, 0.3% of TSS regions. C: 5,080 significant 5mC and 2,768 significant 5hmC genes. D: 1,404 of 1,586 genes mC&darr;/hmC&uarr; (88.5%), 96 mC&uarr;/hmC&darr;, 70 mC&uarr;/hmC&uarr;, 16 mC&darr;/hmC&darr;. E: median change of significant DMRs 5mC &minus;1.15%, 5hmC +0.49%.</div>
+</div>
+
+<div class="plot-wrap">
+  <img src="plots/visualizations/79_methylation_phenotype/79f_tenm4_browser/79f_tenm4_browser.jpg" alt="Tenm4 browser">
+  <div class="plot-caption">Panel F: Tenm4 locus (chr7:96,130,000&ndash;96,950,000). Merged control and mutant CG 5mC and 5hmC, each with a mutant &minus; control difference track. The track values are not per-CpG methylation fractions: the merged bigwigs are deepTools <code>bigwigAverage</code> 10 bp bin means, and <code>pub_browser.R</code> also averages in the zero-score gaps. Use the track shapes and the control vs mutant comparison only. Per-CpG merged tracks are a TODO in <code>PLAN.md</code>.</div>
+</div>
+
+<details>
+  <summary>Individual panels</summary>
+  <div class="inner">
+    <div class="plot-wrap">
+      <img src="plots/visualizations/79_methylation_phenotype/79a_global_shift/79a_global_shift.jpg" alt="Global methylation per sample">
+      <div class="plot-caption">A: global autosomal CpG methylation per sample (circle = female, triangle = male).</div>
+    </div>
+    <div class="plot-wrap">
+      <img src="plots/visualizations/79_methylation_phenotype/79b_region_breakdown/79b_region_breakdown.jpg" alt="Significant DMRs by region">
+      <div class="plot-caption">B: % significant 5mC DMRs by region class.</div>
+    </div>
+    <div class="plot-wrap">
+      <img src="plots/visualizations/79_methylation_phenotype/79c_dual_volcano/79c_dual_volcano.jpg" alt="Dual volcano">
+      <div class="plot-caption">C: 5mC and 5hmC volcano plots.</div>
+    </div>
+    <div class="plot-wrap">
+      <img src="plots/visualizations/79_methylation_phenotype/79d_quadrant_scatter/79d_quadrant_scatter.jpg" alt="Quadrant scatter">
+      <div class="plot-caption">D: mC vs hmC change, genes significant for both marks.</div>
+    </div>
+    <div class="plot-wrap">
+      <img src="plots/visualizations/79_methylation_phenotype/79e_effect_size_density/79e_effect_size_density.jpg" alt="Effect size density">
+      <div class="plot-caption">E: effect-size densities of significant DMRs.</div>
+    </div>
+  </div>
+</details>
+
+
+<h2 id="ratio">5hmC/(5mC+5hmC) ratio</h2>
+
+<div class="method"><span class="tag">Method</span> Per gene: <code>ratio = hmC / (mC + hmC)</code> from the group means in the gene-body DMR BEDs, in control and mutant; <code>delta_ratio = ratio_mut &#8722; ratio_ctrl</code>. Genes with both totals below 0.01 are dropped (70 genes; 20,902 remain). Paired Wilcoxon signed-rank (control vs mutant ratio), Wilcoxon of <code>delta_ratio</code> vs 0, paired Cliff's delta, Spearman correlation with <code>mc_diff</code> and <code>hmc_diff</code>, Kruskal-Wallis across DMR status. Per-sample ratios from the Extract regional-fraction TSVs, with sample columns matched to <code>SAMPLES</code> by name (20,825 genes valid in all 8 samples). Chromatin state uses the same two-window classification as section 10.</div>
+
+<div class="stats">
+  <div class="stat highlight">
+    <div class="value">69.7%</div>
+    <div class="label">Genes with increased ratio (30.1% decreased)</div>
+  </div>
+  <div class="stat">
+    <div class="value">0.0549 / 0.0574</div>
+    <div class="label">Median ratio, control / mutant</div>
+  </div>
+  <div class="stat">
+    <div class="value">&#8722;0.397</div>
+    <div class="label">Paired Cliff's delta (control &#8722; mutant); paired Wilcoxon p &lt; 2.2e-16</div>
+  </div>
+  <div class="stat">
+    <div class="value">0.953 / &#8722;0.449</div>
+    <div class="label">Spearman rho, delta_ratio vs hmc_diff / mc_diff</div>
+  </div>
+</div>
+
+<div class="plot-wrap">
+  <img src="plots/visualizations/22c_delta_ratio_histogram/22c_delta_ratio_histogram.jpg" alt="Delta ratio histogram">
+  <div class="plot-caption">Distribution of <code>delta_ratio</code> across 20,902 genes; dashed line at 0, dotted line at the median (0.0021).</div>
+</div>
+
+<div class="plot-wrap">
+  <img src="plots/visualizations/22f_delta_ratio_by_chromatin_state/22f_delta_ratio_by_chromatin_state.jpg" alt="Delta ratio by chromatin state">
+  <div class="plot-caption"><code>delta_ratio</code> by chromatin state, with per-state Wilcoxon vs 0 (BH-corrected).</div>
+</div>
+
+<div class="table-wrap">
+<table>
+<thead>
+  <tr><th>Chromatin state</th><th>Genes</th><th>Median delta_ratio</th><th>BH p &lt; 0.001</th></tr>
+</thead>
+<tbody>
+  <tr><td>Active Promoter</td><td class="num">8,876</td><td class="num">0.0016</td><td>yes</td></tr>
+  <tr><td>Repressed Promoter</td><td class="num">2,494</td><td class="num">0.0049</td><td>yes</td></tr>
+  <tr><td>Bivalent Promoter</td><td class="num">487</td><td class="num">0.0026</td><td>yes</td></tr>
+  <tr><td>Polycomb</td><td class="num">588</td><td class="num">0.0043</td><td>yes</td></tr>
+  <tr><td>Active Enhancer</td><td class="num">944</td><td class="num">0.0029</td><td>yes</td></tr>
+  <tr><td>Poised Enhancer</td><td class="num">1,693</td><td class="num">0.0032</td><td>yes</td></tr>
+  <tr><td>Unmarked</td><td class="num">5,820</td><td class="num">0.0011</td><td>yes</td></tr>
+</tbody>
+</table>
+</div>
+
+<details>
+  <summary>Other ratio panels</summary>
+  <div class="inner">
+    <div class="plot-wrap"><img src="plots/visualizations/22a_wt_ratio_density/22a_wt_ratio_density.jpg" alt="WT ratio density"><div class="plot-caption">Control ratio distribution across all genes.</div></div>
+    <div class="plot-wrap"><img src="plots/visualizations/22b_wt_vs_ko_ratio/22b_wt_vs_ko_ratio.jpg" alt="WT vs KO ratio"><div class="plot-caption">Control vs mutant ratio per gene, paired.</div></div>
+    <div class="plot-wrap"><img src="plots/visualizations/22d_delta_ratio_vs_diff/22d_delta_ratio_vs_diff.jpg" alt="Delta ratio vs diff"><div class="plot-caption"><code>delta_ratio</code> vs 5mC change (left) and vs 5hmC change (right); <code>KEY_GENES_P12</code> highlighted.</div></div>
+    <div class="plot-wrap"><img src="plots/visualizations/22e_delta_ratio_by_dmr_status/22e_delta_ratio_by_dmr_status.jpg" alt="Delta ratio by DMR status"><div class="plot-caption"><code>delta_ratio</code> by DMR status: both marks (1,586), mC only (3,494), hmC only (1,182), neither (14,640).</div></div>
+    <div class="plot-wrap"><img src="plots/visualizations/22g_top30_increased_ratio/22g_top30_increased_ratio.jpg" alt="Top 30 increased ratio"><div class="plot-caption">30 genes with the largest <code>delta_ratio</code>, coloured by chromatin state. The top gene, Six5, goes from 0.0000 to 1.0000.</div></div>
+    <div class="plot-wrap"><img src="plots/visualizations/22h_per_sample_ratio/22h_per_sample_ratio.jpg" alt="Per-sample ratio"><div class="plot-caption">Per-gene ratio for each of the 8 samples (medians 0.0543 to 0.0592).</div></div>
+  </div>
+</details>
+
+
+<h2 id="baseline-hmc">Baseline 5hmC and hmC DMR status</h2>
+
+<div class="method"><span class="tag">Method</span> Section 23, model A. <code>wt_hmc</code> = mean gene-body 5hmC regional fraction of the 4 control samples (columns matched by name from the hmC extract). Logistic regression <code>significant ~ wt_hmc</code>, where significant = hmC DMR at q &lt; 0.05 in either direction. 20,946 genes, 2,768 hmC DMRs (2,516 increased, 252 decreased). Spearman correlation of <code>wt_hmc</code> with hmC <code>mod_difference</code>, for all genes and per two-window chromatin state. Models with H2AK119ub signal (adult B and C) are not run: no P12 H2AK119ub data exist.</div>
+
+<div class="stats">
+  <div class="stat highlight">
+    <div class="value">0.670</div>
+    <div class="label">AUC [0.660, 0.679]</div>
+  </div>
+  <div class="stat">
+    <div class="value">1.54</div>
+    <div class="label">OR per SD of <code>wt_hmc</code> (p &lt; 2.2e-16); McFadden R&sup2; = 0.0315</div>
+  </div>
+  <div class="stat">
+    <div class="value">+0.091</div>
+    <div class="label">Spearman rho, <code>wt_hmc</code> vs hmC change, all genes (p &lt; 2.2e-16)</div>
+  </div>
+</div>
+
+<div class="table-wrap">
+<table>
+<thead>
+  <tr><th>Chromatin state</th><th>Genes</th><th>Spearman rho</th><th>p</th></tr>
+</thead>
+<tbody>
+  <tr><td>Active_Promoter</td><td class="num">8,932</td><td class="num">&minus;0.025</td><td class="num">1.75e-02</td></tr>
+  <tr><td>Repressed_Promoter</td><td class="num">2,500</td><td class="num">0.273</td><td class="num">&lt; 2.2e-16</td></tr>
+  <tr><td>Bivalent_Promoter</td><td class="num">487</td><td class="num">&minus;0.042</td><td class="num">3.56e-01</td></tr>
+  <tr><td>Polycomb</td><td class="num">587</td><td class="num">0.294</td><td class="num">3.64e-13</td></tr>
+  <tr><td>Active_Enhancer</td><td class="num">945</td><td class="num">0.059</td><td class="num">7.13e-02</td></tr>
+  <tr><td>Poised_Enhancer</td><td class="num">1,693</td><td class="num">0.199</td><td class="num">&lt; 2.2e-16</td></tr>
+  <tr><td>Unmarked</td><td class="num">5,802</td><td class="num">0.025</td><td class="num">5.27e-02</td></tr>
+</tbody>
+</table>
+</div>
+
+<div class="plot-wrap">
+  <img src="plots/visualizations/23b_predicted_probability/23b_predicted_probability.jpg" alt="Predicted probability">
+  <div class="plot-caption">Fitted probability of an hmC DMR against baseline control 5hmC.</div>
+</div>
+
+<details>
+  <summary>Other baseline 5hmC plots</summary>
+  <div class="inner">
+    <div class="plot-wrap">
+      <img src="plots/visualizations/23a_roc_curves/23a_roc_curves.jpg" alt="ROC curve">
+      <div class="plot-caption">ROC curve of model A (AUC 0.670).</div>
+    </div>
+    <div class="plot-wrap">
+      <img src="plots/visualizations/23d_dose_response_scatter/23d_dose_response_scatter.jpg" alt="Baseline 5hmC vs hmC change">
+      <div class="plot-caption">Baseline 5hmC vs hmC change, all genes, linear fit.</div>
+    </div>
+    <div class="plot-wrap">
+      <img src="plots/visualizations/23e_dose_response_by_chromatin/23e_dose_response_by_chromatin.jpg" alt="By chromatin state">
+      <div class="plot-caption">Same scatter, one facet per chromatin state.</div>
+    </div>
+  </div>
+</details>
+
+
+<!-- ============================================================ -->
+<!-- Pathway Enrichment                                           -->
+<!-- ============================================================ -->
+
+<h2 id="enrichment">GO / KEGG enrichment</h2>
+
+<div class="method"><span class="tag">Method</span> <code>clusterProfiler::enrichGO()</code> (BP, CC, MF) and <code>enrichKEGG()</code> for each of six gene sets (<code>DIRECTION_GENE_SETS</code>), BH correction, qvalueCutoff 0.05 (GO) and 0.1 (KEGG). Universe: genes tested for that mark (mC sets: 20,972 genes in the mC BED; hmC sets: hmC BED; coordinated sets: genes in both; 18,840 convert to Entrez IDs). Symbols converted with <code>bitr(fromType="SYMBOL", toType="ENTREZID", OrgDb=org.Mm.eg.db)</code>. <code>compareCluster()</code> runs GO BP and KEGG across all six sets.</div>
+
+<div class="table-wrap">
+<table>
+<thead>
+  <tr><th>Gene set</th><th>Genes</th><th>GO BP terms</th><th>GO CC terms</th><th>GO MF terms</th><th>KEGG pathways</th></tr>
+</thead>
+<tbody>
+  <tr><td><code>mc_hypo</code> (5mC decreased)</td><td class="num">4,549</td><td class="num">797</td><td class="num">155</td><td class="num">145</td><td class="num">22</td></tr>
+  <tr><td><code>mc_hyper</code> (5mC increased)</td><td class="num">531</td><td class="num">10</td><td class="num">19</td><td class="num">0</td><td class="num">2</td></tr>
+  <tr><td><code>hmc_hyper</code> (5hmC increased)</td><td class="num">2,516</td><td class="num">634</td><td class="num">92</td><td class="num">125</td><td class="num">19</td></tr>
+  <tr><td><code>hmc_hypo</code> (5hmC decreased)</td><td class="num">252</td><td class="num">113</td><td class="num">31</td><td class="num">4</td><td class="num">1</td></tr>
+  <tr><td><code>coord_dominant</code> (mC&#8595;/hmC&#8593;)</td><td class="num">1,404</td><td class="num">437</td><td class="num">91</td><td class="num">125</td><td class="num">14</td></tr>
+  <tr><td><code>coord_opposite</code> (mC&#8593;/hmC&#8595;)</td><td class="num">96</td><td class="num">38</td><td class="num">26</td><td class="num">0</td><td class="num">0</td></tr>
+</tbody>
+</table>
+</div>
+<p>Terms passing the q-value cutoff, from <code>logs/section_08_enrichment.txt</code>. A set with 0 terms has a table but no plot.</p>
+
+<div class="plot-wrap">
+  <img src="plots/visualizations/08_enrichment_compare_sets/08_compare_sets_go_bp/08_compare_sets_go_bp.jpg" alt="GO BP across gene sets">
+  <div class="plot-caption">GO Biological Process terms compared across the six gene sets (<code>compareCluster</code>, top 8 terms per set).</div>
+</div>
+
+<details>
+  <summary>Per-set GO BP and KEGG plots</summary>
+  <div class="inner">
+    <div class="plot-wrap"><img src="plots/visualizations/08_enrichment_compare_sets/08_compare_sets_kegg/08_compare_sets_kegg.jpg" alt="KEGG across gene sets"><div class="plot-caption">KEGG pathways compared across the six gene sets.</div></div>
+    <div class="plot-wrap"><img src="plots/visualizations/08_enrichment_mc_hypo/08_mc_hypo_go_bp/08_mc_hypo_go_bp.jpg" alt="mc_hypo GO BP"><div class="plot-caption">GO BP, 5mC decreased genes.</div></div>
+    <div class="plot-wrap"><img src="plots/visualizations/08_enrichment_hmc_hyper/08_hmc_hyper_go_bp/08_hmc_hyper_go_bp.jpg" alt="hmc_hyper GO BP"><div class="plot-caption">GO BP, 5hmC increased genes.</div></div>
+    <div class="plot-wrap"><img src="plots/visualizations/08_enrichment_coord_dominant/08_coord_dominant_go_bp/08_coord_dominant_go_bp.jpg" alt="coord_dominant GO BP"><div class="plot-caption">GO BP, mC&#8595;/hmC&#8593; genes.</div></div>
+    <div class="plot-wrap"><img src="plots/visualizations/08_enrichment_mc_hyper/08_mc_hyper_go_bp/08_mc_hyper_go_bp.jpg" alt="mc_hyper GO BP"><div class="plot-caption">GO BP, 5mC increased genes.</div></div>
+    <div class="plot-wrap"><img src="plots/visualizations/08_enrichment_hmc_hypo/08_hmc_hypo_go_bp/08_hmc_hypo_go_bp.jpg" alt="hmc_hypo GO BP"><div class="plot-caption">GO BP, 5hmC decreased genes.</div></div>
+    <div class="plot-wrap"><img src="plots/visualizations/08_enrichment_coord_opposite/08_coord_opposite_go_bp/08_coord_opposite_go_bp.jpg" alt="coord_opposite GO BP"><div class="plot-caption">GO BP, mC&#8593;/hmC&#8595; genes.</div></div>
+    <div class="plot-wrap"><img src="plots/visualizations/08_enrichment_mc_hypo/08_mc_hypo_kegg/08_mc_hypo_kegg.jpg" alt="mc_hypo KEGG"><div class="plot-caption">KEGG, 5mC decreased genes.</div></div>
+    <div class="plot-wrap"><img src="plots/visualizations/08_enrichment_hmc_hyper/08_hmc_hyper_kegg/08_hmc_hyper_kegg.jpg" alt="hmc_hyper KEGG"><div class="plot-caption">KEGG, 5hmC increased genes.</div></div>
+    <div class="plot-wrap"><img src="plots/visualizations/08_enrichment_coord_dominant/08_coord_dominant_kegg/08_coord_dominant_kegg.jpg" alt="coord_dominant KEGG"><div class="plot-caption">KEGG, mC&#8595;/hmC&#8593; genes.</div></div>
+    <p>GO CC and GO MF plots for each set are in <code>plots/visualizations/08_enrichment_&lt;set&gt;/</code>; full result tables are <code>tables/enrichment_&lt;set&gt;_&lt;analysis&gt;.tsv</code>.</p>
+  </div>
+</details>
+
+<details>
+  <summary>Delta-ratio decile enrichment (08e&#8211;08h)</summary>
+  <div class="inner">
+    <div class="method"><span class="tag">Method</span> Genes split into deciles of <code>delta_ratio</code> from section 22 with <code>cut()</code> on ascending quantile breaks: D1 = lowest (range &#8722;0.600 to &#8722;0.004, 2,091 genes), D10 = highest (0.011 to 1.000, 2,091 genes). Universe: all genes in <code>demethylation_ratio_all_genes.tsv</code>.</div>
+    <div class="plot-wrap"><img src="plots/visualizations/08e_enrichment_delta_ratio_compare_go_bp/08e_enrichment_delta_ratio_compare_go_bp.jpg" alt="Decile GO BP comparison"><div class="plot-caption">GO BP, D10 vs D1 (<code>compareCluster</code>).</div></div>
+    <div class="plot-wrap"><img src="plots/visualizations/08f_enrichment_delta_ratio_compare_kegg/08f_enrichment_delta_ratio_compare_kegg.jpg" alt="Decile KEGG comparison"><div class="plot-caption">KEGG, D10 vs D1.</div></div>
+    <div class="plot-wrap"><img src="plots/visualizations/08g_enrichment_delta_ratio_top_decile_go_bp/08g_enrichment_delta_ratio_top_decile_go_bp.jpg" alt="D10 GO BP"><div class="plot-caption">GO BP, D10 (highest <code>delta_ratio</code>).</div></div>
+    <div class="plot-wrap"><img src="plots/visualizations/08h_enrichment_delta_ratio_bottom_decile_go_bp/08h_enrichment_delta_ratio_bottom_decile_go_bp.jpg" alt="D1 GO BP"><div class="plot-caption">GO BP, D1 (lowest <code>delta_ratio</code>).</div></div>
+  </div>
+</details>
+
+
+<!-- ============================================================ -->
+<!-- Chromatin Context                                             -->
+<!-- ============================================================ -->
+
+<h2 id="chromatin">Chromatin state distribution</h2>
+
+<div class="method"><span class="tag">Method</span> 7-state classification from early P12 peaks (H3K27ac, H3K27me3, H3K4me1, H3K4me3, pre-computed Bivalent BED) using two windows per gene. Each gene-body DMR is matched to its own TSS from the gencode vM25 TSS-region annotation. Promoter states use marks in TSS &#177; 2 kb: Active Promoter (K4me3+, K27me3&#8722;), Repressed Promoter (K27me3+, K27ac&#8722;), Bivalent Promoter (Bivalent BED). Distal states use marks in the rest of the gene body: Polycomb (K27me3+), Active Enhancer (K27ac+), Poised Enhancer (K4me1+, K27ac&#8722;, K27me3&#8722;). Otherwise Unmarked. Overlaps via <code>GenomicRanges::countOverlaps()</code>. Heatmaps 10c, 10h and 10f use whole-gene overlaps instead.</div>
+
+<div class="plot-wrap">
+  <img src="plots/visualizations/10c_chip_mark_overlap_heatmap/10c_chip_mark_overlap_heatmap.jpg" alt="ChIP mark overlap heatmap">
+  <div class="plot-caption">% of significant 5mC DMR genes whose whole gene interval overlaps each of 6 early P12 marks, by DMR direction.</div>
+</div>
+
+<div class="plot-wrap">
+  <img src="plots/visualizations/10f_expanded_chip_heatmap/10f_expanded_chip_heatmap.jpg" alt="Expanded chip heatmap">
+  <div class="plot-caption">Expanded 10-mark heatmap, 5mC DMRs. Adds late-timepoint H2AK119ub (P51), ATAC, H3K36me2 and H3K36me3 to the 6 early marks.</div>
+</div>
+
+<h3>Chromatin state counts (significant gene-body DMRs)</h3>
+
+<div class="table-wrap">
+<table>
+<thead>
+  <tr><th>Chromatin state</th><th>5mC hyper</th><th>5mC hypo</th><th>Mean 5mC change hyper (%)</th><th>Mean 5mC change hypo (%)</th><th>5hmC DMRs (all)</th></tr>
+</thead>
+<tbody>
+  <tr><td>Active Promoter</td><td class="num">267</td><td class="num">2,540</td><td class="num">1.71</td><td class="num">-1.54</td><td class="num">977</td></tr>
+  <tr><td>Repressed Promoter</td><td class="num">56</td><td class="num">684</td><td class="num">2.05</td><td class="num">-1.68</td><td class="num">738</td></tr>
+  <tr><td>Bivalent Promoter</td><td class="num">34</td><td class="num">141</td><td class="num">1.21</td><td class="num">-1.64</td><td class="num">137</td></tr>
+  <tr><td>Polycomb</td><td class="num">20</td><td class="num">166</td><td class="num">0.95</td><td class="num">-1.43</td><td class="num">217</td></tr>
+  <tr><td>Active Enhancer</td><td class="num">67</td><td class="num">232</td><td class="num">1.39</td><td class="num">-1.50</td><td class="num">202</td></tr>
+  <tr><td>Poised Enhancer</td><td class="num">44</td><td class="num">378</td><td class="num">1.87</td><td class="num">-1.55</td><td class="num">333</td></tr>
+  <tr><td>Unmarked</td><td class="num">43</td><td class="num">408</td><td class="num">3.25</td><td class="num">-2.30</td><td class="num">164</td></tr>
+</tbody>
+</table>
+</div>
+<p>5mC columns from <code>tables/chromatin_state_summary.tsv</code>; 5hmC column from <code>logs/section_10_chromatin_state.txt</code>. 5,015 of 5,080 5mC genes and 2,753 of 2,768 5hmC genes have a body window (gene longer than TSS + 2 kb).</p>
+
+<details>
+  <summary>Chromatin distribution detail panels</summary>
+  <div class="inner">
+    <div class="plot-wrap">
+      <img src="plots/visualizations/10a_chromatin_state_distribution/10a_chromatin_state_distribution.jpg" alt="Chromatin state distribution">
+      <div class="plot-caption">Chromatin state of significant 5mC DMR genes, by direction and overall.</div>
+    </div>
+    <div class="plot-wrap">
+      <img src="plots/visualizations/10b_chromatin_by_methylation_direction/10b_chromatin_by_methylation_direction.jpg" alt="Chromatin by direction">
+      <div class="plot-caption">Chromatin state share within hypermethylated vs hypomethylated 5mC DMRs.</div>
+    </div>
+    <div class="plot-wrap">
+      <img src="plots/visualizations/10d_coordinated_genes_chromatin/10d_coordinated_genes_chromatin.jpg" alt="Coordinated genes chromatin">
+      <div class="plot-caption">Chromatin state of the 1,404 mC&#8595;/hmC&#8593; genes.</div>
+    </div>
+    <div class="plot-wrap">
+      <img src="plots/visualizations/10d2_opposite_quadrant_genes_chromatin/10d2_opposite_quadrant_genes_chromatin.jpg" alt="Opposite quadrant genes chromatin">
+      <div class="plot-caption">Chromatin state of the 96 mC&#8593;/hmC&#8595; genes.</div>
+    </div>
+    <div class="plot-wrap">
+      <img src="plots/visualizations/10e_top_genes_chromatin_annotation/10e_top_genes_chromatin_annotation.jpg" alt="Top genes chromatin">
+      <div class="plot-caption">Top 20 mC&#8595;/hmC&#8593; genes by combined effect, with chromatin state.</div>
+    </div>
+    <div class="plot-wrap">
+      <img src="plots/visualizations/10f_chromatin_stacked_presentation/10f_chromatin_stacked_presentation.jpg" alt="Chromatin stacked">
+      <div class="plot-caption">Chromatin state share by 5mC DMR direction, stacked.</div>
+    </div>
+    <div class="plot-wrap">
+      <img src="plots/visualizations/10g_hmc_chromatin_state_distribution/10g_hmc_chromatin_state_distribution.jpg" alt="5hmC chromatin state">
+      <div class="plot-caption">Chromatin state of significant 5hmC DMR genes: 2,516 increase, 252 decrease.</div>
+    </div>
+    <div class="plot-wrap">
+      <img src="plots/visualizations/10h_hmc_chip_mark_overlap_heatmap/10h_hmc_chip_mark_overlap_heatmap.jpg" alt="5hmC mark overlap">
+      <div class="plot-caption">% of significant 5hmC DMR genes whose whole gene interval overlaps each early mark.</div>
+    </div>
+    <div class="plot-wrap">
+      <img src="plots/visualizations/10f_expanded_chip_heatmap_hmc/10f_expanded_chip_heatmap_hmc.jpg" alt="Expanded heatmap 5hmC">
+      <div class="plot-caption">Expanded 10-mark heatmap, 5hmC DMRs (H2AK119ub, ATAC, H3K36me2/3: late timepoint).</div>
+    </div>
+  </div>
+</details>
+
+<details>
+  <summary>Expanded 10-mark overlap percentages</summary>
+  <div class="inner">
+    <div class="table-wrap">
+    <table>
+    <thead>
+      <tr><th>Mark</th><th>All sig (%)</th><th>Hyper (%)</th><th>Hypo (%)</th></tr>
+    </thead>
+    <tbody>
+      <tr><td>ATAC</td><td class="num">90.9</td><td class="num">89.8</td><td class="num">91.0</td></tr>
+      <tr><td>H3K4me1</td><td class="num">88.9</td><td class="num">91.5</td><td class="num">88.6</td></tr>
+      <tr><td>H3K4me3</td><td class="num">66.2</td><td class="num">66.7</td><td class="num">66.1</td></tr>
+      <tr><td>CTCF</td><td class="num">62.6</td><td class="num">63.1</td><td class="num">62.5</td></tr>
+      <tr><td>H3K27ac</td><td class="num">59.7</td><td class="num">74.0</td><td class="num">58.1</td></tr>
+      <tr><td>H2AK119ub *</td><td class="num">52.7</td><td class="num">69.9</td><td class="num">50.7</td></tr>
+      <tr><td>H3K27me3</td><td class="num">24.2</td><td class="num">22.2</td><td class="num">24.4</td></tr>
+      <tr><td>H3K36me2 *</td><td class="num">13.8</td><td class="num">26.7</td><td class="num">12.3</td></tr>
+      <tr><td>H3K36me3 *</td><td class="num">9.0</td><td class="num">12.2</td><td class="num">8.6</td></tr>
+      <tr><td>Bivalent</td><td class="num">6.9</td><td class="num">9.2</td><td class="num">6.6</td></tr>
+    </tbody>
+    </table>
+    </div>
+    <p>* Late-timepoint data. Ordered by overall % overlap.</p>
+  </div>
+</details>
+
+
+<h2 id="bivalent">Bivalent genes (H3K4me3 + H3K27me3)</h2>
+
+<div class="method"><span class="tag">Method</span> Bivalent defined as <code>countOverlaps(gene_GR, H3K4me3_peaks) &gt; 0 AND countOverlaps(gene_GR, H3K27me3_peaks) &gt; 0</code> over the whole gene-body DMR interval, using the early peak files (<code>*CerebellumEarly*</code>). Four categories: Bivalent (K4me3+K27me3), K4me3 only (Active), K27me3 only (Repressed), Neither. Fisher's exact test, bivalent vs non-bivalent, for each mark's dominant direction: 5mC decrease OR = 0.80, p = 0.112; 5hmC increase OR = 1.47, p = 0.059. This uses the H3K4me3+H3K27me3 co-overlap definition, not the pre-computed Bivalent BED file.</div>
+
+<div class="stats">
+  <div class="stat highlight">
+    <div class="value">41.8%</div>
+    <div class="label">Bivalent genes with sig 5mC DMR (520 / 1,243)</div>
+  </div>
+  <div class="stat">
+    <div class="value">36.0%</div>
+    <div class="label">Bivalent genes with sig 5hmC DMR (448 / 1,243)</div>
+  </div>
+  <div class="stat">
+    <div class="value">12.6%</div>
+    <div class="label">"Neither" genes with sig 5mC DMR (1,011 / 8,039)</div>
+  </div>
+</div>
+
+<div class="plot-wrap">
+  <img src="plots/visualizations/66e_bivalent_methylation/66e_bivalent_combined/66e_bivalent_combined.jpg" alt="Bivalent methylation combined">
+  <div class="plot-caption">Significant hyper and hypo DMRs as % of all genes in each category, 5mC (top) and 5hmC (bottom). Significant 5mC: bivalent 41.8%, neither 12.6%. Significant 5hmC: bivalent 36.0%.</div>
+</div>
+
+<h3>5mC DMRs by bivalent category</h3>
+
+<div class="table-wrap">
+<table>
+<thead>
+  <tr><th>Category</th><th>Total</th><th>Sig</th><th>% Sig</th><th>Hyper</th><th>Hypo</th></tr>
+</thead>
+<tbody>
+  <tr><td>Bivalent (K4me3+K27me3)</td><td class="num">1,243</td><td class="num">520</td><td class="num">41.8</td><td class="num">65</td><td class="num">455</td></tr>
+  <tr><td>K4me3 only (Active)</td><td class="num">9,136</td><td class="num">2,841</td><td class="num">31.1</td><td class="num">289</td><td class="num">2,552</td></tr>
+  <tr><td>K27me3 only (Repressed)</td><td class="num">2,554</td><td class="num">708</td><td class="num">27.7</td><td class="num">53</td><td class="num">655</td></tr>
+  <tr><td>Neither</td><td class="num">8,039</td><td class="num">1,011</td><td class="num">12.6</td><td class="num">124</td><td class="num">887</td></tr>
+</tbody>
+</table>
+</div>
+
+<h3>5hmC DMRs by bivalent category</h3>
+
+<div class="table-wrap">
+<table>
+<thead>
+  <tr><th>Category</th><th>Total</th><th>Sig</th><th>% Sig</th><th>Increased</th><th>Decreased</th></tr>
+</thead>
+<tbody>
+  <tr><td>Bivalent (K4me3+K27me3)</td><td class="num">1,243</td><td class="num">448</td><td class="num">36.0</td><td class="num">418</td><td class="num">30</td></tr>
+  <tr><td>K4me3 only (Active)</td><td class="num">9,138</td><td class="num">961</td><td class="num">10.5</td><td class="num">770</td><td class="num">191</td></tr>
+  <tr><td>K27me3 only (Repressed)</td><td class="num">2,553</td><td class="num">746</td><td class="num">29.2</td><td class="num">741</td><td class="num">5</td></tr>
+  <tr><td>Neither</td><td class="num">8,038</td><td class="num">613</td><td class="num">7.6</td><td class="num">587</td><td class="num">26</td></tr>
+</tbody>
+</table>
+</div>
+
+<details>
+  <summary>Individual bivalent direction plots</summary>
+  <div class="inner">
+    <div class="plot-wrap">
+      <img src="plots/visualizations/66e_bivalent_methylation/66e_mc_bivalent_direction/66e_mc_bivalent_direction.jpg" alt="5mC bivalent direction">
+      <div class="plot-caption">5mC DMR direction breakdown by bivalent category.</div>
+    </div>
+    <div class="plot-wrap">
+      <img src="plots/visualizations/66e_bivalent_methylation/66e_hmc_bivalent_direction/66e_hmc_bivalent_direction.jpg" alt="5hmC bivalent direction">
+      <div class="plot-caption">5hmC DMR direction breakdown by bivalent category.</div>
+    </div>
+  </div>
+</details>
+
+
+<h2 id="polycomb">Polycomb target genes</h2>
+
+<div class="method"><span class="tag">Method</span> Section 30. Universe: the 20,902 genes in <code>demethylation_ratio_all_genes.tsv</code> (section 22), with their two-window chromatin state. Three Polycomb definitions: Chromatin State = Repressed_Promoter + Polycomb + Bivalent_Promoter (3,569 genes); Strict = Repressed_Promoter + Polycomb (3,082); H3K27me3 = gene body overlaps an early H3K27me3 peak (3,791). Fisher's exact test of each definition, and of each chromatin state vs all other states, against each of the four DMR sets (mC hyper 531, mC hypo 4,549, hmC hyper 2,516, hmC hypo 252). BH correction over all 40 tests. Wilcoxon rank-sum for |mod_difference|, Chromatin State Polycomb vs Non-Polycomb, within each DMR set.</div>
+
+<div class="stats">
+  <div class="stat highlight">
+    <div class="value">OR 4.67</div>
+    <div class="label">Chromatin State Polycomb × hmC hyper (29.9% vs 8.4%, q = 2.66e-229)</div>
+  </div>
+  <div class="stat">
+    <div class="value">OR 1.49</div>
+    <div class="label">Chromatin State Polycomb × mC hypo (27.8% vs 20.5%, q = 3.01e-20)</div>
+  </div>
+  <div class="stat">
+    <div class="value">OR 0.56</div>
+    <div class="label">Chromatin State Polycomb × hmC hypo (0.7% vs 1.3%, q = 4.14e-03)</div>
+  </div>
+</div>
+
+<h3>Fisher's tests, Polycomb definition × DMR set</h3>
+
+<div class="table-wrap">
+<table>
+<thead>
+  <tr><th>Definition</th><th>mC hypo OR (q)</th><th>mC hyper OR (q)</th><th>hmC hyper OR (q)</th><th>hmC hypo OR (q)</th></tr>
+</thead>
+<tbody>
+  <tr><td>Chromatin State</td><td class="num">1.488 (3.01e-20)</td><td class="num">1.277 (3.30e-02)</td><td class="num">4.674 (2.66e-229)</td><td class="num">0.555 (4.14e-03)</td></tr>
+  <tr><td>Strict (no Bivalent)</td><td class="num">1.454 (3.40e-16)</td><td class="num">0.965 (8.72e-01)</td><td class="num">4.563 (6.39e-205)</td><td class="num">0.261 (2.67e-07)</td></tr>
+  <tr><td>H3K27me3 overlap</td><td class="num">1.646 (7.59e-33)</td><td class="num">1.299 (2.12e-02)</td><td class="num">5.112 (1.03e-265)</td><td class="num">0.725 (9.87e-02)</td></tr>
+</tbody>
+</table>
+</div>
+
+<h3>% genes in each DMR set, by chromatin state</h3>
+
+<div class="table-wrap">
+<table>
+<thead>
+  <tr><th>State</th><th>Genes</th><th>mC hypo</th><th>mC hyper</th><th>hmC hyper</th><th>hmC hypo</th></tr>
+</thead>
+<tbody>
+  <tr><td>Active_Promoter</td><td class="num">8,876</td><td class="num">28.6</td><td class="num">3.0</td><td class="num">8.9</td><td class="num">2.1</td></tr>
+  <tr><td>Repressed_Promoter</td><td class="num">2,494</td><td class="num">27.4</td><td class="num">2.2</td><td class="num">29.3</td><td class="num">0.3</td></tr>
+  <tr><td>Bivalent_Promoter</td><td class="num">487</td><td class="num">29.0</td><td class="num">7.0</td><td class="num">25.3</td><td class="num">3.1</td></tr>
+  <tr><td>Polycomb</td><td class="num">588</td><td class="num">28.2</td><td class="num">3.4</td><td class="num">36.2</td><td class="num">0.7</td></tr>
+  <tr><td>Active_Enhancer</td><td class="num">944</td><td class="num">24.6</td><td class="num">7.1</td><td class="num">18.9</td><td class="num">2.5</td></tr>
+  <tr><td>Poised_Enhancer</td><td class="num">1,693</td><td class="num">22.3</td><td class="num">2.6</td><td class="num">19.3</td><td class="num">0.4</td></tr>
+  <tr><td>Unmarked</td><td class="num">5,820</td><td class="num">7.0</td><td class="num">0.7</td><td class="num">2.7</td><td class="num">0.2</td></tr>
+  <tr><td>All genes</td><td class="num">20,902</td><td class="num">21.8</td><td class="num">2.5</td><td class="num">12.0</td><td class="num">1.2</td></tr>
+</tbody>
+</table>
+</div>
+
+<div class="plot-wrap">
+  <img src="plots/visualizations/30_polycomb_enrichment/30f_composite_polycomb_summary/30f_composite_polycomb_summary.jpg" alt="Polycomb composite">
+  <div class="plot-caption">Composite of 30a (mC DMR status, Polycomb vs Non-Polycomb), 30b (Fisher's ORs) and 30d (DMR rate by chromatin state, one facet per DMR set).</div>
+</div>
+
+<details>
+  <summary>Individual Polycomb plots</summary>
+  <div class="inner">
+    <div class="plot-wrap">
+      <img src="plots/visualizations/30_polycomb_enrichment/30a_polycomb_vs_non_polycomb_stacked_bar/30a_polycomb_vs_non_polycomb_stacked_bar.jpg" alt="Polycomb stacked bar">
+      <div class="plot-caption">mC DMR status of Chromatin State Polycomb vs Non-Polycomb genes, with the mC hyper and mC hypo Fisher's results.</div>
+    </div>
+    <div class="plot-wrap">
+      <img src="plots/visualizations/30_polycomb_enrichment/30b_fisher_forest_plot/30b_fisher_forest_plot.jpg" alt="Fisher forest plot">
+      <div class="plot-caption">Odds ratios with 95% CI for each Polycomb definition × DMR set.</div>
+    </div>
+    <div class="plot-wrap">
+      <img src="plots/visualizations/30_polycomb_enrichment/30d_per_state_dmr_rate/30d_per_state_dmr_rate.jpg" alt="DMR rate by chromatin state">
+      <div class="plot-caption">% genes in each DMR set per chromatin state; dashed line = rate across all genes.</div>
+    </div>
+    <div class="plot-wrap">
+      <img src="plots/visualizations/30_polycomb_enrichment/30c_mc_magnitude_violin/30c_mc_magnitude_violin.jpg" alt="mC magnitude violin">
+      <div class="plot-caption">|mC mod_difference|, Polycomb vs Non-Polycomb. Wilcoxon: mC hyper p = 7.96e-02, mC hypo p = 8.98e-02.</div>
+    </div>
+    <div class="plot-wrap">
+      <img src="plots/visualizations/30_polycomb_enrichment/30e_hmc_magnitude_violin/30e_hmc_magnitude_violin.jpg" alt="hmC magnitude violin">
+      <div class="plot-caption">|hmC mod_difference|, Polycomb vs Non-Polycomb. Wilcoxon: hmC hyper p = 4.22e-01, hmC hypo p = 6.96e-01.</div>
+    </div>
+  </div>
+</details>
+
+
+<!-- ============================================================ -->
+<!-- RNA-seq Integration                                          -->
+<!-- ============================================================ -->
+
+<h2 id="rnaseq">Coordinated gene expression</h2>
+
+<div class="method"><span class="tag">Method</span> P12 RNA-seq DESeq2 results from <code>BAP1_WT_KO_P12_Results_5ctrl5mut (1).xlsx</code> (5 ctrl + 5 mut per the file name). Loaded via <code>readxl::read_excel()</code>. Two expression tiers: Tier 1 = padj &lt; 0.05, Tier 2 = padj &lt; 0.05 AND |log2FC| &gt; 0.3. Fisher's exact test for Up/Down ratio, coordinated vs other significant mC DMR genes (Tier 1 OR = 4.41, Tier 2 OR = 5.15). Wilcoxon rank-sum for log2FC (p = 3.05e-16). Spearman correlation for combined effect vs log2FC.</div>
+
+<div class="stats">
+  <div class="stat highlight">
+    <div class="value">128 / 65</div>
+    <div class="label">mC&#8595;/hmC&#8593; genes Up / Down (Tier 1), of 1,223 with RNA-seq</div>
+  </div>
+  <div class="stat">
+    <div class="value">161 / 5</div>
+    <div class="label">mC Up DMR genes: expression Down / Up (both significant)</div>
+  </div>
+  <div class="stat">
+    <div class="value">245 / 178</div>
+    <div class="label">mC Down DMR genes: expression Up / Down (both significant)</div>
+  </div>
+</div>
+
+<div class="plot-wrap">
+  <img src="plots/visualizations/20c_log2fc_violin_comparison/20c_log2fc_violin_comparison.jpg" alt="log2FC violin comparison">
+  <div class="plot-caption">RNA-seq log2FC, mC&#8595;/hmC&#8593; genes (n = 1,223) vs other significant 5mC DMR genes (n = 3,005).</div>
+</div>
+
+<div class="plot-wrap">
+  <img src="plots/visualizations/20b_methylation_vs_expression_scatter/20b_methylation_vs_expression_scatter.jpg" alt="Methylation vs expression scatter">
+  <div class="plot-caption">mC&#8595;/hmC&#8593; genes only (n = 1,223): combined effect |&#916;5mC| + |&#916;5hmC| (%) vs RNA-seq log2FC, coloured by expression status. Spearman rho = 0.242, p = 1.0e-17.</div>
+</div>
+
+<details>
+  <summary>Additional RNA-seq panels</summary>
+  <div class="inner">
+    <div class="plot-wrap">
+      <img src="plots/visualizations/20a_coordinated_expression_breakdown/20a_coordinated_expression_breakdown.jpg" alt="Expression breakdown">
+      <div class="plot-caption">Expression direction (Up / Down / Unchanged) by tier: coordinated genes, other 5mC DMR genes, all genes.</div>
+    </div>
+    <div class="plot-wrap">
+      <img src="plots/visualizations/20d_mc_expression_heatmap/20d_mc_expression_heatmap.jpg" alt="mC expression heatmap">
+      <div class="plot-caption">5mC DMR direction &#215; expression direction, observed/expected, among 589 genes significant in both (mC q &lt; 0.05, padj &lt; 0.05). Fisher OR = 0.02, p = 6.0e-41.</div>
+    </div>
+  </div>
+</details>
+
+
+<h2 id="quadrants">mC/hmC quadrant characterization</h2>
+
+<div class="method"><span class="tag">Method</span> Section 2128 (merged port of adult sections 21 and 28). The 1,586 genes significant for both marks are split by the signs of the mC and hmC changes. Three comparisons: the dominant quadrant (mC&darr;/hmC&uarr;) vs the other three; the opposite quadrant (mC&uarr;/hmC&darr;) vs the dominant one; all four quadrants. Dimensions: |mC change| and |hmC change| (Wilcoxon / Kruskal-Wallis), P12 RNA-seq log2FC and up/down counts at padj &lt; 0.05 (Fisher), two-window chromatin state from early peaks, whether the gene's own Gencode TSS lies within 5 kb of an early differential loop anchor, and GO BP against both compared groups as universe. r &times; c Fisher tests use 10,000 Monte Carlo replicates, so p = 1.0e-04 is the smallest value they can report. Adult ATAC, H2AK119ub, H3K27ac and MeCP2 dimensions are not run.</div>
+
+<div class="table-wrap">
+<table>
+<thead>
+  <tr><th>Quadrant</th><th>Genes</th><th>With RNA-seq</th><th>RNA up</th><th>RNA down</th><th>Median log2FC</th><th>TSS at loop anchor</th><th>Spearman rho, mC change vs log2FC</th></tr>
+</thead>
+<tbody>
+  <tr><td>mC&darr;/hmC&uarr; (dominant)</td><td class="num">1,404</td><td class="num">1,223</td><td class="num">128</td><td class="num">65</td><td class="num">0.089</td><td class="num">14</td><td class="num">&minus;0.234 (p &lt; 2.2e-16)</td></tr>
+  <tr><td>mC&uarr;/hmC&darr; (opposite)</td><td class="num">96</td><td class="num">92</td><td class="num">0</td><td class="num">58</td><td class="num">&minus;0.539</td><td class="num">1</td><td class="num">&minus;0.057 (p = 0.587)</td></tr>
+  <tr><td>mC&uarr;/hmC&uarr;</td><td class="num">70</td><td class="num">49</td><td class="num">3</td><td class="num">17</td><td class="num">&mdash;</td><td class="num">3</td><td class="num">0.268 (p = 0.062)</td></tr>
+  <tr><td>mC&darr;/hmC&darr;</td><td class="num">16</td><td class="num">13</td><td class="num">3</td><td class="num">1</td><td class="num">&mdash;</td><td class="num">0</td><td class="num">&minus;0.687 (p = 0.012)</td></tr>
+</tbody>
+</table>
+</div>
+
+<p>Dominant vs other quadrants: median log2FC 0.089 vs &minus;0.401 (Wilcoxon p = 7.4e-43); RNA up/down 128/65 vs 6/76 (Fisher OR = 24.7, p = 3.3e-21); |mC change| medians 1.16% vs 0.88% (p = 2.6e-04); chromatin state differs (Fisher p = 1.0e-04); TSS at a loop anchor 1.0% vs 2.2% (OR 0.45, p = 0.14). Opposite vs dominant: median log2FC &minus;0.539 vs 0.089 (p = 1.6e-41); RNA up/down 0/58 vs 128/65 (p = 1.2e-22); |mC| and |hmC| changes not different (p = 0.29, 0.61); chromatin state differs (p = 1.0e-04). GO BP: 0 terms pass p &lt; 0.1 and q &lt; 0.2 in either comparison. Only 18 of the 1,586 genes have a TSS within 5 kb of an early loop anchor.</p>
+
+<div class="plot-wrap">
+  <img src="plots/visualizations/2128_quadrant_characterization/2128c_all_quadrants/2128c_all_quadrants.jpg" alt="All four quadrants">
+  <div class="plot-caption">All four quadrants: |mC| and |hmC| change, RNA-seq log2FC, expression direction, chromatin state and loop-anchor overlap.</div>
+</div>
+
+<details>
+  <summary>Other quadrant plots</summary>
+  <div class="inner">
+    <div class="plot-wrap">
+      <img src="plots/visualizations/2128_quadrant_characterization/2128a_dominant_vs_other_composite/2128a_dominant_vs_other_composite.jpg" alt="Dominant vs other quadrants">
+      <div class="plot-caption">Dominant quadrant (1,404) vs the other three (182).</div>
+    </div>
+    <div class="plot-wrap">
+      <img src="plots/visualizations/2128_quadrant_characterization/2128b_opposite_vs_dominant_composite/2128b_opposite_vs_dominant_composite.jpg" alt="Opposite vs dominant">
+      <div class="plot-caption">Opposite quadrant (96) vs dominant quadrant (1,404).</div>
+    </div>
+    <div class="plot-wrap">
+      <img src="plots/visualizations/2128_quadrant_characterization/2128d_mc_hmc_quadrant_scatter/2128d_mc_hmc_quadrant_scatter.jpg" alt="mC vs hmC scatter">
+      <div class="plot-caption">mC vs hmC change; coloured by quadrant, grey for genes tested for both marks but not significant for both.</div>
+    </div>
+    <div class="plot-wrap">
+      <img src="plots/visualizations/2128_quadrant_characterization/2128e_mc_vs_expression_by_quadrant/2128e_mc_vs_expression_by_quadrant.jpg" alt="mC change vs expression">
+      <div class="plot-caption">mC change vs P12 RNA-seq log2FC, one facet per quadrant, with Spearman rho.</div>
+    </div>
+  </div>
+</details>
+
+
+<!-- ============================================================ -->
+<!-- 3D Genome Organization                                       -->
+<!-- ============================================================ -->
+
+<h2 id="compartments">A/B compartments</h2>
+
+<div class="method"><span class="tag">Method</span> Homer <code>diffcompartments.txt</code> (early timepoint, 25 kb bins). Each bin carries a nearest-gene annotation; per gene, the bin with the smallest |distance to TSS| is kept, then joined to DMR genes by name (16,076 genes). A/B = sign of that bin's mean control PC1. Shift: FDR &lt; 0.05 and |Difference| &gt; 0.30 (B&#8594;A: Difference &gt; 0.30). Fisher's exact test for DMR direction by compartment and by shift. Wilcoxon rank-sum for mc_diff/hmc_diff by A vs B. Pairwise Wilcoxon with BH correction for shift categories. Spearman correlation for control PC1 vs mc_diff (rho = &#8722;0.156).</div>
+
+<div class="stats">
+  <div class="stat">
+    <div class="value">15,245</div>
+    <div class="label">Stable compartment genes</div>
+  </div>
+  <div class="stat">
+    <div class="value">336</div>
+    <div class="label">B&#8594;A shift</div>
+  </div>
+  <div class="stat">
+    <div class="value">495</div>
+    <div class="label">A&#8594;B shift</div>
+  </div>
+</div>
+
+<div class="plot-wrap">
+  <img src="plots/visualizations/29_ab_compartment_methylation/29g_composite_compartment_summary/29g_composite_compartment_summary.jpg" alt="Compartment summary composite">
+  <div class="plot-caption">5mC and 5hmC change by A vs B compartment (29a, 29b) and DMR direction by compartment and shift (29e). 831 of 16,076 genes (5.2%) sit in a shifted bin.</div>
+</div>
+
+<h3>Fisher's tests: DMR direction vs compartment and shift</h3>
+
+<div class="table-wrap">
+<table>
+<thead>
+  <tr><th>Test</th><th>OR</th><th>p</th></tr>
+</thead>
+<tbody>
+  <tr><td>mC hyper &#8594; A enriched</td><td class="num">1.01</td><td class="num">9.58e-01</td></tr>
+  <tr><td>mC hypo &#8594; B enriched</td><td class="num">0.45</td><td class="num">1.96e-76</td></tr>
+  <tr><td>hmC hypo &#8594; A enriched</td><td class="num">1.76</td><td class="num">4.63e-04</td></tr>
+  <tr><td>hmC hyper &#8594; B enriched</td><td class="num">0.95</td><td class="num">3.31e-01</td></tr>
+  <tr><td>B&#8594;A shift &#8594; mC hyper enriched</td><td class="num">0.61</td><td class="num">3.18e-01</td></tr>
+  <tr><td>A&#8594;B shift &#8594; mC hypo enriched</td><td class="num">0.85</td><td class="num">1.52e-01</td></tr>
+  <tr><td>B&#8594;A shift &#8594; hmC hyper enriched</td><td class="num">2.30</td><td class="num">3.94e-10</td></tr>
+  <tr><td>A&#8594;B shift &#8594; hmC hypo enriched</td><td class="num">2.70</td><td class="num">3.31e-04</td></tr>
+</tbody>
+</table>
+</div>
+<p>The first four tests follow the directions of the Lopez-Moyado TET-KO comparison. From <code>logs/section_29_ab_compartment_methylation_mapping.txt</code>.</p>
+
+<h3>Compartment methylation summary</h3>
+
+<div class="table-wrap">
+<table>
+<thead>
+  <tr><th>Compartment</th><th>Genes</th><th>mC sig</th><th>mC hyper</th><th>mC hypo</th><th>hmC sig</th></tr>
+</thead>
+<tbody>
+  <tr><td>A</td><td class="num">11,428</td><td class="num">3,588</td><td class="num">328</td><td class="num">3,260</td><td class="num">1,832</td></tr>
+  <tr><td>B</td><td class="num">4,648</td><td class="num">834</td><td class="num">132</td><td class="num">702</td><td class="num">684</td></tr>
+  <tr><td>B&#8594;A shift</td><td class="num">336</td><td class="num">70</td><td class="num">6</td><td class="num">64</td><td class="num">92</td></tr>
+  <tr><td>A&#8594;B shift</td><td class="num">495</td><td class="num">122</td><td class="num">14</td><td class="num">108</td><td class="num">55</td></tr>
+  <tr><td>Stable</td><td class="num">15,245</td><td class="num">4,230</td><td class="num">440</td><td class="num">3,790</td><td class="num">2,369</td></tr>
+</tbody>
+</table>
+</div>
+
+<details>
+  <summary>Individual compartment panels</summary>
+  <div class="inner">
+    <div class="plot-wrap">
+      <img src="plots/visualizations/29_ab_compartment_methylation/29a_mc_violin_by_compartment/29a_mc_violin_by_compartment.jpg" alt="mC violin by compartment">
+      <div class="plot-caption">5mC change distribution by A vs B compartment.</div>
+    </div>
+    <div class="plot-wrap">
+      <img src="plots/visualizations/29_ab_compartment_methylation/29b_hmc_violin_by_compartment/29b_hmc_violin_by_compartment.jpg" alt="hmC violin by compartment">
+      <div class="plot-caption">5hmC change distribution by A vs B compartment.</div>
+    </div>
+    <div class="plot-wrap">
+      <img src="plots/visualizations/29_ab_compartment_methylation/29c_mc_violin_by_shift/29c_mc_violin_by_shift.jpg" alt="mC violin by shift">
+      <div class="plot-caption">5mC change distribution by compartment shift category.</div>
+    </div>
+    <div class="plot-wrap">
+      <img src="plots/visualizations/29_ab_compartment_methylation/29d_hmc_violin_by_shift/29d_hmc_violin_by_shift.jpg" alt="hmC violin by shift">
+      <div class="plot-caption">5hmC change distribution by compartment shift category.</div>
+    </div>
+    <div class="plot-wrap">
+      <img src="plots/visualizations/29_ab_compartment_methylation/29e_dmr_direction_stacked_bar/29e_dmr_direction_stacked_bar.jpg" alt="DMR direction stacked bar">
+      <div class="plot-caption">DMR direction breakdown by compartment and shift category.</div>
+    </div>
+    <div class="plot-wrap">
+      <img src="plots/visualizations/29_ab_compartment_methylation/29f_pc1_vs_mc_scatter/29f_pc1_vs_mc_scatter.jpg" alt="PC1 vs mC scatter">
+      <div class="plot-caption">Mean control Homer PC1 score vs 5mC change. Spearman rho = &#8722;0.156.</div>
+    </div>
+  </div>
+</details>
+
+
+<h2 id="subcompartments">Subcompartment methylation</h2>
+
+<div class="method"><span class="tag">Method</span> CALDER2 subcompartment labels from <code>250831_subcompartment_labels_100kb.tsv</code> (early timepoint, 100 kb bins). Gene midpoint mapped to 100 kb bins. Script labels: A.1 = Strong Active, A.2 = Weak Active, B.1 = Facultative Heterochromatin, B.2 = Constitutive Heterochromatin. 19,894 of 20,972 genes assigned. Chi-squared test, subcompartment &#215; significance (X&#178; = 631.8, df = 3, p = 1.32e-136). Paired Wilcoxon signed-rank test of per-gene control vs mutant levels within each subcompartment.</div>
+
+<h3>5mC DMR summary by subcompartment</h3>
+
+<div class="table-wrap">
+<table>
+<thead>
+  <tr><th>Subcompartment</th><th>Total genes</th><th>Significant</th><th>% Sig</th><th>Hyper</th><th>Hypo</th></tr>
+</thead>
+<tbody>
+  <tr><td>A.1 (Strong Active)</td><td class="num">10,875</td><td class="num">3,223</td><td class="num">29.6</td><td class="num">320</td><td class="num">2,903</td></tr>
+  <tr><td>A.2 (Weak Active)</td><td class="num">3,459</td><td class="num">935</td><td class="num">27.0</td><td class="num">108</td><td class="num">827</td></tr>
+  <tr><td>B.1 (Fac. Heterochromatin)</td><td class="num">1,830</td><td class="num">404</td><td class="num">22.1</td><td class="num">40</td><td class="num">364</td></tr>
+  <tr><td>B.2 (Const. Heterochromatin)</td><td class="num">3,730</td><td class="num">349</td><td class="num">9.4</td><td class="num">55</td><td class="num">294</td></tr>
+</tbody>
+</table>
+</div>
+
+<div class="plot-wrap">
+  <img src="plots/visualizations/66_subcompartment_methylation/66_subcompartment_methylation.jpg" alt="Subcompartment methylation">
+  <div class="plot-caption">Composite: % significant 5mC DMRs (66a), direction split (66b), 5mC levels control vs mutant (66c) and DMR fraction by histone mark (66d), by CALDER2 subcompartment.</div>
+</div>
+
+<div class="plot-wrap">
+  <img src="plots/visualizations/66a_subcompartment_dmr_fraction/66a_subcompartment_dmr_fraction.jpg" alt="Subcompartment DMR fraction">
+  <div class="plot-caption">% of genes with significant hyper and hypo 5mC DMRs by subcompartment. Total significant: A.1 29.6%, A.2 27.0%, B.1 22.1%, B.2 9.4%.</div>
+</div>
+
+<details>
+  <summary>Subcompartment detail panels</summary>
+  <div class="inner">
+    <div class="plot-wrap">
+      <img src="plots/visualizations/66b_direction_by_subcompartment/66b_direction_by_subcompartment.jpg" alt="Direction by subcompartment">
+      <div class="plot-caption">DMR direction breakdown by subcompartment.</div>
+    </div>
+    <div class="plot-wrap">
+      <img src="plots/visualizations/66c_methylation_levels_by_subcompartment/66c_methylation_levels_by_subcompartment.jpg" alt="Methylation levels by subcompartment">
+      <div class="plot-caption">Absolute methylation levels (ctrl vs mut) by subcompartment.</div>
+    </div>
+    <div class="plot-wrap">
+      <img src="plots/visualizations/66d_histone_mark_dmr_fraction/66d_histone_mark_dmr_fraction.jpg" alt="Histone mark DMR fraction">
+      <div class="plot-caption">5mC DMR fraction by gene-body H3K27me3/H3K27ac overlap category (all assigned genes, not stratified by subcompartment).</div>
+    </div>
+  </div>
+</details>
+
+
+<h2 id="crossvalidation">Subcompartment cross-validation</h2>
+
+<div class="method"><span class="tag">Method</span> CALDER2 discrete labels (A.1/A.2/B.1/B.2) vs Homer continuous PC1 scores (<code>compartment_all_annotated.tsv</code>). Homer 25 kb bins averaged to 100 kb CALDER2 resolution. Spearman rho = 0.913 (p &lt; 2.2e-16). Accuracy = 0.886, Cohen's kappa = 0.772. Fisher's exact test for switching concordance (OR = 5.57, p = 7.48e-244).</div>
+
+<div class="stats">
+  <div class="stat highlight">
+    <div class="value">0.913</div>
+    <div class="label">Spearman rho (rank vs PC1)</div>
+  </div>
+  <div class="stat">
+    <div class="value">0.886</div>
+    <div class="label">A/B classification accuracy</div>
+  </div>
+  <div class="stat">
+    <div class="value">0.772</div>
+    <div class="label">Cohen's kappa</div>
+  </div>
+</div>
+
+<div class="plot-wrap">
+  <img src="plots/visualizations/subcmpts/89f_combined_crossvalidation/89f_combined_crossvalidation.jpg" alt="Combined cross-validation">
+  <div class="plot-caption">CALDER2 vs Homer cross-validation composite. Rank correlation, concordance matrix, switching analysis.</div>
+</div>
+
+<details>
+  <summary>Cross-validation detail panels</summary>
+  <div class="inner">
+    <div class="plot-wrap">
+      <img src="plots/visualizations/subcmpts/89a_pc1_violin_by_subcompartment/89a_pc1_violin_by_subcompartment.jpg" alt="PC1 violin by subcompartment">
+      <div class="plot-caption">Homer PC1 score distribution by CALDER2 subcompartment label (Kruskal&#8211;Wallis).</div>
+    </div>
+    <div class="plot-wrap">
+      <img src="plots/visualizations/subcmpts/89b_rank_vs_pc1_scatter/89b_rank_vs_pc1_scatter.jpg" alt="Rank vs PC1 scatter">
+      <div class="plot-caption">CALDER2 continuous rank vs Homer PC1, rho = 0.913.</div>
+    </div>
+    <div class="plot-wrap">
+      <img src="plots/visualizations/subcmpts/89c_concordance_heatmap/89c_concordance_heatmap.jpg" alt="Concordance heatmap">
+      <div class="plot-caption">A/B concordance heatmap between CALDER2 and Homer classifications.</div>
+    </div>
+    <div class="plot-wrap">
+      <img src="plots/visualizations/subcmpts/89d_rank_density_by_subcompartment/89d_rank_density_by_subcompartment.jpg" alt="Rank density">
+      <div class="plot-caption">CALDER2 rank density distributions by subcompartment label.</div>
+    </div>
+    <div class="plot-wrap">
+      <img src="plots/visualizations/subcmpts/89e_switching_concordance/89e_switching_concordance.jpg" alt="Switching concordance">
+      <div class="plot-caption">Concordance of CALDER2 switching events with Homer compartment shifts. OR = 5.57.</div>
+    </div>
+  </div>
+</details>
+
+
+<h2 id="hmc-gradient">5hmC subcompartment gradient</h2>
+
+<div class="method"><span class="tag">Method</span> 5hmC DMR fraction by subcompartment (extending section 66 to hmC). Gene-level regressions <code>lm(mc_diff ~ mean_ctrl_pc1)</code> and <code>lm(hmc_diff ~ mean_ctrl_pc1)</code>, where <code>mean_ctrl_pc1</code> is the mean control PC1 over all Homer bins annotated to the gene; standardized betas from z-scored fits (5mC &#8722;0.121, 5hmC +0.065). Gradient steepness compared by bootstrap (B = 5000). Mediation (B = 5000): hmC-mediated path (PC1 &#8594; &#916;5hmC &#8594; &#916;5mC) 16.0% mediated; mC-mediated path (PC1 &#8594; &#916;5mC &#8594; &#916;5hmC) 56.5% mediated. Variance partition of &#916;5mC ~ PC1 + &#916;5hmC (PC1 unique 1.0%, other mark unique 8.9%, shared 0.4%) and &#916;5hmC ~ PC1 + &#916;5mC (0.1%, 9.0%, 0.3%).</div>
+
+<div class="plot-wrap">
+  <img src="plots/visualizations/subcmpts/90k_descriptive_composite/90k_descriptive_composite.jpg" alt="Descriptive composite">
+  <div class="plot-caption">5hmC subcompartment gradient descriptive composite. DMR fractions, direction breakdown, and net direction by subcompartment.</div>
+</div>
+
+<details>
+  <summary>Regression, mediation and variance partition panels</summary>
+  <div class="inner">
+    <div class="plot-wrap">
+      <img src="plots/visualizations/subcmpts/90k_mechanism_composite/90k_mechanism_composite.jpg" alt="Gradient and mediation composite">
+      <div class="plot-caption">Composite: PC1 regression, gradient steepness, mediation comparison, variance partition, B-compartment behavior.</div>
+    </div>
+    <div class="plot-wrap">
+      <img src="plots/visualizations/subcmpts/90a_5hmc_subcompartment_dmr_fraction/90a_5hmc_subcompartment_dmr_fraction.jpg" alt="5hmC DMR fraction">
+      <div class="plot-caption">5hmC DMR fraction by CALDER2 subcompartment.</div>
+    </div>
+    <div class="plot-wrap">
+      <img src="plots/visualizations/subcmpts/90b_5hmc_direction_by_subcompartment/90b_5hmc_direction_by_subcompartment.jpg" alt="5hmC direction by subcompartment">
+      <div class="plot-caption">5hmC DMR direction breakdown by subcompartment.</div>
+    </div>
+    <div class="plot-wrap">
+      <img src="plots/visualizations/subcmpts/90c_gradient_comparison_net_direction/90c_gradient_comparison_net_direction.jpg" alt="Gradient comparison">
+      <div class="plot-caption">Net direction gradient comparison between 5mC and 5hmC across subcompartments.</div>
+    </div>
+    <div class="plot-wrap">
+      <img src="plots/visualizations/subcmpts/90d_median_effect_by_subcompartment/90d_median_effect_by_subcompartment.jpg" alt="Median effect">
+      <div class="plot-caption">Median effect size by subcompartment for both modifications.</div>
+    </div>
+    <div class="plot-wrap">
+      <img src="plots/visualizations/subcmpts/90e_combined_direction_by_subcompartment/90e_combined_direction_by_subcompartment.jpg" alt="Combined direction">
+      <div class="plot-caption">Combined 5mC and 5hmC direction by subcompartment.</div>
+    </div>
+    <div class="plot-wrap">
+      <img src="plots/visualizations/subcmpts/90f_pc1_regression_scatter/90f_pc1_regression_scatter.jpg" alt="PC1 regression">
+      <div class="plot-caption">Gene-level change vs mean control PC1. 5mC: beta = &#8722;0.0016, R&#178; = 0.015, rho = &#8722;0.158. 5hmC: beta = 0.00035, R&#178; = 0.004, rho = 0.072.</div>
+    </div>
+    <div class="plot-wrap">
+      <img src="plots/visualizations/subcmpts/90g_gradient_steepness_comparison/90g_gradient_steepness_comparison.jpg" alt="Gradient steepness">
+      <div class="plot-caption">Standardized betas (5mC &#8722;0.121, 5hmC +0.065) with bootstrap comparison of |std_beta|.</div>
+    </div>
+    <div class="plot-wrap">
+      <img src="plots/visualizations/subcmpts/90h_mediation_comparison/90h_mediation_comparison.jpg" alt="Mediation comparison">
+      <div class="plot-caption">Proportion mediated: hmC-mediated path 16.0%, mC-mediated path 56.5%.</div>
+    </div>
+    <div class="plot-wrap">
+      <img src="plots/visualizations/subcmpts/90i_variance_partition/90i_variance_partition.jpg" alt="Variance partition">
+      <div class="plot-caption">Variance partition of &#916;5mC and &#916;5hmC: PC1 unique, other mark unique, shared, unexplained.</div>
+    </div>
+    <div class="plot-wrap">
+      <img src="plots/visualizations/subcmpts/90j_b_compartment_behavior/90j_b_compartment_behavior.jpg" alt="B compartment behavior">
+      <div class="plot-caption">5mC and 5hmC change in CALDER2 B compartment genes (B.1 + B.2, n = 3,727).</div>
+    </div>
+  </div>
+</details>
+
+
+<h2 id="stoichiometry">Compartment shift stoichiometry</h2>
+
+<div class="method"><span class="tag">Method</span> Co-significance by CALDER2 subcompartment. Mean &#916;5mC and &#916;5hmC per gene by Homer shift category (section 29 assignment). Stoichiometric ratio = |mean &#916;5mC| / |mean &#916;5hmC| &#215; 100 by shift category (B&#8594;A 146.1%, Stable 302.9%, A&#8594;B 716.1%). Total modC = &#916;5mC + &#916;5hmC per gene, Wilcoxon vs 0. &#916;5hmC vs control 5hmC level (Spearman rho = 0.095). Control vs mutant 5hmC level by subcompartment (paired Wilcoxon).</div>
+
+<div class="plot-wrap">
+  <img src="plots/visualizations/subcmpts/91g_combined_shift_stoichiometry/91g_combined_shift_stoichiometry.jpg" alt="Combined shift stoichiometry">
+  <div class="plot-caption">Combined compartment shift stoichiometry panel.</div>
+</div>
+
+<details>
+  <summary>Shift stoichiometry detail panels</summary>
+  <div class="inner">
+    <div class="plot-wrap">
+      <img src="plots/visualizations/subcmpts/91a_cosignificance_by_subcompartment/91a_cosignificance_by_subcompartment.jpg" alt="Co-significance">
+      <div class="plot-caption">Co-significance of 5mC and 5hmC DMRs by subcompartment.</div>
+    </div>
+    <div class="plot-wrap">
+      <img src="plots/visualizations/subcmpts/91b_compartment_transition_methylation/91b_compartment_transition_methylation.jpg" alt="Transition methylation">
+      <div class="plot-caption">Mean &#916;5mC and &#916;5hmC per gene by shift category (B&#8594;A n = 336, Stable n = 15,245, A&#8594;B n = 495).</div>
+    </div>
+    <div class="plot-wrap">
+      <img src="plots/visualizations/subcmpts/91c_stoichiometric_ratio_by_shift/91c_stoichiometric_ratio_by_shift.jpg" alt="Stoichiometric ratio">
+      <div class="plot-caption">Stoichiometric ratio of |delta_5mC| to |delta_5hmC| by shift category.</div>
+    </div>
+    <div class="plot-wrap">
+      <img src="plots/visualizations/subcmpts/91d_total_modc_balance_by_shift/91d_total_modc_balance_by_shift.jpg" alt="Total modC balance">
+      <div class="plot-caption">Total modified cytosine balance (delta_5mC + delta_5hmC) by shift category.</div>
+    </div>
+    <div class="plot-wrap">
+      <img src="plots/visualizations/subcmpts/91e_hmc_depletion_vs_baseline/91e_hmc_depletion_vs_baseline.jpg" alt="hmC change vs baseline">
+      <div class="plot-caption">&#916;5hmC vs control 5hmC level per gene. Spearman rho = 0.095.</div>
+    </div>
+    <div class="plot-wrap">
+      <img src="plots/visualizations/subcmpts/91f_residual_hmc_by_subcompartment/91f_residual_hmc_by_subcompartment.jpg" alt="hmC levels by subcompartment">
+      <div class="plot-caption">5hmC level per gene, control vs mutant, by subcompartment (paired Wilcoxon).</div>
+    </div>
+  </div>
+</details>
+
+
+<h2 id="loop-anchors">Methylation at early differential loop anchors</h2>
+
+<div class="method"><span class="tag">Method</span> Section 27 (27a, 27b, 27d). 165 early differential loops (92 lost = <code>down_in_mutant</code>, 73 gained = <code>up_in_mutant</code>) from <code>loops/outputs/250831-early_outputs/merged_loops/characterized_loops.tsv</code>. Anchors are linked to genes two ways: GREAT-style regulatory domains (TxDb mm10: 5 kb upstream, 1 kb downstream, up to 100 kb) and the loop file's anchor nearest gene. Universe: 20,972 genes tested for both mC and hmC. "Coordinated" = mC&darr;/hmC&uarr; signs, any significance (11,400 genes, 54.4%). The 27b/27d outcome is a significant mC decrease (4,549 genes). Fisher's exact and Wilcoxon tests; 27d fits a logistic model of significant mC decrease and a linear model of <code>delta_ratio</code> on 378 anchor-gene pairs (loop direction, log10 loop distance, anchor chromatin type, log10 distance to TSS). The H2AK119ub (27c) and shared-anchor (27e) analyses are not run: no P12 data.</div>
+
+<div class="stats">
+  <div class="stat highlight">
+    <div class="value">42.5%</div>
+    <div class="label">Gained-loop anchor genes with significant mC decrease (lost 21.4%, background 21.6%)</div>
+  </div>
+  <div class="stat">
+    <div class="value">OR 2.68</div>
+    <div class="label">Gained vs background, significant mC decrease (p = 1.42e-06)</div>
+  </div>
+  <div class="stat">
+    <div class="value">OR 0.87</div>
+    <div class="label">Coordinated signs at GREAT anchor genes vs other genes (p = 0.332)</div>
+  </div>
+</div>
+
+<div class="table-wrap">
+<table>
+<thead>
+  <tr><th>Comparison</th><th>Significant mC decrease</th><th>Fisher OR</th><th>Fisher p</th><th>mc_diff Wilcoxon p</th><th><code>delta_ratio</code> Wilcoxon p</th></tr>
+</thead>
+<tbody>
+  <tr><td>Lost (112 genes) vs background</td><td class="num">21.4% vs 21.6%</td><td class="num">0.99</td><td class="num">1.00</td><td class="num">1.56e-02</td><td class="num">1.61e-01</td></tr>
+  <tr><td>Gained (106 genes) vs background</td><td class="num">42.5% vs 21.6%</td><td class="num">2.68</td><td class="num">1.42e-06</td><td class="num">5.97e-02</td><td class="num">3.69e-02</td></tr>
+  <tr><td>Lost vs gained</td><td class="num">21.4% vs 42.5%</td><td class="num">0.37</td><td class="num">1.27e-03</td><td class="num">3.77e-03</td><td class="num">2.36e-02</td></tr>
+</tbody>
+</table>
+</div>
+
+<p>6 genes are at both lost and gained anchors and count in both groups. Median <code>delta_ratio</code>: lost 0.0031, gained 0.0016, background 0.0021. 27d logistic model: lost vs gained loop coefficient &minus;0.95 (p = 0.0116), log10 loop distance &minus;0.40 (p = 0.0369); no anchor-type or TSS-distance term has p &lt; 0.05. Linear model of <code>delta_ratio</code>: R&sup2; = 0.036, F-test p = 0.134.</p>
+
+<div class="plot-wrap">
+  <img src="plots/visualizations/27_methylation_loop_integration/27b_mc_direction_by_loop_direction/27b_mc_direction_by_loop_direction.jpg" alt="mC decrease rate by loop direction">
+  <div class="plot-caption">% genes with a significant mC decrease at lost-loop anchors, gained-loop anchors and all other genes.</div>
+</div>
+
+<details>
+  <summary>Other loop-anchor plots</summary>
+  <div class="inner">
+    <div class="plot-wrap">
+      <img src="plots/visualizations/27_methylation_loop_integration/27a_coordinated_enrichment_at_loop_anchors/27a_coordinated_enrichment_at_loop_anchors.jpg" alt="Coordinated signs at loop anchors">
+      <div class="plot-caption">27a: % genes with coordinated signs at anchor genes vs background, GREAT-style (OR 0.87, p = 0.332) and nearest-gene (OR 0.83, p = 0.271).</div>
+    </div>
+    <div class="plot-wrap">
+      <img src="plots/visualizations/27_methylation_loop_integration/27b_mc_diff_violin_by_loop_direction/27b_mc_diff_violin_by_loop_direction.jpg" alt="mc_diff by loop direction">
+      <div class="plot-caption">27b: mC difference by loop direction.</div>
+    </div>
+    <div class="plot-wrap">
+      <img src="plots/visualizations/27_methylation_loop_integration/27b_delta_ratio_violin_by_loop_direction/27b_delta_ratio_violin_by_loop_direction.jpg" alt="delta_ratio by loop direction">
+      <div class="plot-caption">27b: <code>delta_ratio</code> by loop direction.</div>
+    </div>
+    <div class="plot-wrap">
+      <img src="plots/visualizations/27_methylation_loop_integration/27d_logistic_regression_forest_plot/27d_logistic_regression_forest_plot.jpg" alt="Logistic regression forest plot">
+      <div class="plot-caption">27d: odds ratios of the logistic model (AIC 436.7, 378 pairs). Anchor-type reference level: Active_Promoter.</div>
+    </div>
+    <div class="plot-wrap">
+      <img src="plots/visualizations/27_methylation_loop_integration/27d_linear_model_coefficients/27d_linear_model_coefficients.jpg" alt="Linear model coefficients">
+      <div class="plot-caption">27d: coefficients of the linear model of <code>delta_ratio</code>.</div>
+    </div>
+  </div>
+</details>
+
+
+<!-- ============================================================ -->
+<!-- Late-Timepoint Integrations                                  -->
+<!-- ============================================================ -->
+
+<div class="warn">The MeCP2 and H2AK119ub data below are not from P12. H2AK119ub peaks are P51. MeCP2 DiffBind is from the late timepoint (the exact age is not recorded in the pipeline). Methylation is P12, so these comparisons are not timepoint-matched.</div>
+
+<h2 id="mecp2">MeCP2 correlation</h2>
+
+<div class="method"><span class="tag">Method</span> MeCP2 DiffBind from the late timepoint (<code>MeCP2_annotated.txt</code>; its SYMBOL and distanceToTSS annotation columns come with the file). Peak overlap in 11a uses <code>countOverlaps()</code> of significant 5mC DMRs with <code>MeCP2_up.bed</code> / <code>MeCP2_down.bed</code>. Fisher's exact test (DMR direction x MeCP2 direction; OR = 3.91, p = 1.13e-11). Wilcoxon rank-sum (MeCP2 fold-change by DMR direction). Spearman correlation (mC change vs MeCP2 fold). Multiple peaks per gene collapsed to nearest_fold (closest to TSS), mean_fold and n_peaks. 11f/11g regress MeCP2 on <code>delta_ratio</code> from section 22 (<code>broom</code> for model tables).</div>
+
+<h3>MeCP2 overlap with 5mC DMR genes</h3>
+
+<div class="table-wrap">
+<table>
+<thead>
+  <tr><th>DMR direction</th><th>MeCP2 direction</th><th>Overlap</th><th>Total DMRs</th><th>%</th></tr>
+</thead>
+<tbody>
+  <tr><td>Hypermethylated</td><td>MeCP2 Up</td><td class="num">138</td><td class="num">531</td><td class="num">26.0</td></tr>
+  <tr><td>Hypermethylated</td><td>MeCP2 Down</td><td class="num">32</td><td class="num">531</td><td class="num">6.0</td></tr>
+  <tr><td>Hypomethylated</td><td>MeCP2 Up</td><td class="num">259</td><td class="num">4,549</td><td class="num">5.7</td></tr>
+  <tr><td>Hypomethylated</td><td>MeCP2 Down</td><td class="num">235</td><td class="num">4,549</td><td class="num">5.2</td></tr>
+</tbody>
+</table>
+</div>
+
+<div class="plot-wrap">
+  <img src="plots/visualizations/11e_mecp2_integration_heatmap/11e_mecp2_integration_heatmap.jpg" alt="MeCP2 integration heatmap">
+  <div class="plot-caption">Significant 5mC DMR direction &#215; sign of nearest MeCP2 fold change (not FDR-filtered), observed/expected. Fisher OR = 1.34, p = 3.26e-3.</div>
+</div>
+
+<details>
+  <summary>MeCP2 detail panels</summary>
+  <div class="inner">
+    <div class="plot-wrap">
+      <img src="plots/visualizations/11a_mecp2_overlap/11a_mecp2_overlap.jpg" alt="MeCP2 overlap">
+      <div class="plot-caption">MeCP2 peak overlap with DMR genes by direction.</div>
+    </div>
+    <div class="plot-wrap">
+      <img src="plots/visualizations/11b_mecp2_fold_by_dmr_direction/11b_mecp2_fold_by_dmr_direction.jpg" alt="MeCP2 fold by direction">
+      <div class="plot-caption">MeCP2 fold-change distribution by DMR direction. Wilcoxon rank-sum test.</div>
+    </div>
+    <div class="plot-wrap">
+      <img src="plots/visualizations/11c_mc_vs_mecp2_scatter/11c_mc_vs_mecp2_scatter.jpg" alt="mC vs MeCP2 scatter">
+      <div class="plot-caption">5mC change vs MeCP2 fold-change scatter. Spearman correlation.</div>
+    </div>
+    <div class="plot-wrap">
+      <img src="plots/visualizations/11d_mecp2_coordinated_genes/11d_mecp2_coordinated_genes.jpg" alt="MeCP2 coordinated genes">
+      <div class="plot-caption">MeCP2 signal at coordinated mC&#8595;/hmC&#8593; genes.</div>
+    </div>
+    <div class="plot-wrap">
+      <img src="plots/visualizations/11h_mecp2_binary_gain_fisher/11h_mecp2_binary_gain_fisher.jpg" alt="MeCP2 binary gain Fisher">
+      <div class="plot-caption">Fisher's exact test for MeCP2 gain enrichment by gene category.</div>
+    </div>
+    <div class="plot-wrap">
+      <img src="plots/visualizations/11i_mc_vs_mecp2_stratified/11i_mc_vs_mecp2_stratified.jpg" alt="mC vs MeCP2 stratified">
+      <div class="plot-caption">mC change vs MeCP2 fold-change, stratified into coordinated, discordant and mC-only genes.</div>
+    </div>
+    <div class="plot-wrap">
+      <img src="plots/visualizations/11f_mecp2_delta_ratio_lm/11f_mecp2_delta_ratio_lm.jpg" alt="MeCP2 delta ratio linear model">
+      <div class="plot-caption">Linear model <code>nearest_fold ~ delta_ratio + mean_coverage</code>, 4,696 significant 5mC DMR genes. R&#178; = 0.0067; delta_ratio coefficient = &#8722;0.827, p = 0.0125.</div>
+    </div>
+    <div class="plot-wrap">
+      <img src="plots/visualizations/11g_mecp2_delta_ratio_glm/11g_mecp2_delta_ratio_glm.jpg" alt="MeCP2 delta ratio logistic model">
+      <div class="plot-caption">Logistic model, significant MeCP2 increase ~ <code>delta_ratio</code> + mean_coverage. 36 MeCP2-increase genes of 4,696.</div>
+    </div>
+  </div>
+</details>
+
+
+<h2 id="k119ub">H2AK119ub correlation</h2>
+
+<div class="method"><span class="tag">Method</span> H2AK119ub condition peaks from P51 (<code>P51_K119ub_ctrl_intersect.bed</code> and <code>P51_K119ub_mut_intersect.bed</code>). Differential peaks derived: gained = mut-only (<code>countOverlaps</code> with ctrl == 0), lost = ctrl-only. Fisher's exact test, DMR direction x condition overlap (OR = 0.93, p = 0.427) and x gained/lost (OR = 1.92, p = 1.07e-07). Wilcoxon rank-sum (K119ub mutant peak count at coordinated vs other genes with at least one peak). Spearman correlation (mC change vs net K119ub = mutant &#8722; control peak count, significant genes with net &#8800; 0, n = 1,724; rho = 0.268). Peaks annotated to nearest gene via <code>ChIPseeker::annotatePeak()</code>.</div>
+
+<h3>H2AK119ub condition overlap with 5mC DMR genes</h3>
+
+<div class="table-wrap">
+<table>
+<thead>
+  <tr><th>DMR direction</th><th>Condition</th><th>Overlap</th><th>Total DMRs</th><th>%</th></tr>
+</thead>
+<tbody>
+  <tr><td>Hypermethylated</td><td>Control K119ub</td><td class="num">320</td><td class="num">531</td><td class="num">60.3</td></tr>
+  <tr><td>Hypermethylated</td><td>Mutant K119ub</td><td class="num">347</td><td class="num">531</td><td class="num">65.3</td></tr>
+  <tr><td>Hypomethylated</td><td>Control K119ub</td><td class="num">1,997</td><td class="num">4,549</td><td class="num">43.9</td></tr>
+  <tr><td>Hypomethylated</td><td>Mutant K119ub</td><td class="num">2,021</td><td class="num">4,549</td><td class="num">44.4</td></tr>
+</tbody>
+</table>
+</div>
+
+<div class="plot-wrap">
+  <img src="plots/visualizations/14e_k119ub_integration_heatmap/14e_k119ub_integration_heatmap.jpg" alt="K119ub integration heatmap">
+  <div class="plot-caption">Significant 5mC DMR direction &#215; sign of net K119ub (n = 1,724), observed/expected. Fisher OR = 0.39, p = 6.87e-12. P51 peaks.</div>
+</div>
+
+<details>
+  <summary>H2AK119ub detail panels</summary>
+  <div class="inner">
+    <div class="plot-wrap">
+      <img src="plots/visualizations/14a_k119ub_condition_overlap/14a_k119ub_condition_overlap.jpg" alt="K119ub condition overlap">
+      <div class="plot-caption">H2AK119ub peak overlap by condition (ctrl vs mut) and DMR direction.</div>
+    </div>
+    <div class="plot-wrap">
+      <img src="plots/visualizations/14b_k119ub_differential_overlap/14b_k119ub_differential_overlap.jpg" alt="K119ub differential overlap">
+      <div class="plot-caption">H2AK119ub differential (gained/lost) peak overlap with DMR genes.</div>
+    </div>
+    <div class="plot-wrap">
+      <img src="plots/visualizations/14c_k119ub_coordinated_genes/14c_k119ub_coordinated_genes.jpg" alt="K119ub coordinated genes">
+      <div class="plot-caption">H2AK119ub signal at coordinated mC&#8595;/hmC&#8593; genes.</div>
+    </div>
+    <div class="plot-wrap">
+      <img src="plots/visualizations/14d_mc_vs_k119ub_scatter/14d_mc_vs_k119ub_scatter.jpg" alt="mC vs K119ub scatter">
+      <div class="plot-caption">5mC change vs net H2AK119ub (mut - ctrl peak count). Spearman correlation.</div>
+    </div>
+  </div>
+</details>
+
+</main>
+</div>
+
+<script>
+(function() {
+  var links = document.querySelectorAll('nav.sidebar a');
+  var sections = [];
+  links.forEach(function(a) {
+    var id = a.getAttribute('href');
+    if (id && id.startsWith('#')) {
+      var el = document.getElementById(id.slice(1));
+      if (el) sections.push({ el: el, link: a });
+    }
+  });
+  function update() {
+    var scrollY = window.scrollY + 80;
+    var current = null;
+    for (var i = sections.length - 1; i >= 0; i--) {
+      if (sections[i].el.offsetTop <= scrollY) { current = sections[i]; break; }
+    }
+    links.forEach(function(a) { a.classList.remove('active'); });
+    if (current) current.link.classList.add('active');
+  }
+  window.addEventListener('scroll', update, { passive: true });
+  update();
+})();
+</script>
+</body>
+</html>

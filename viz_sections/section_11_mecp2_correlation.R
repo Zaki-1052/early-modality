@@ -1,15 +1,13 @@
 # biomodal/downstream/scripts/viz_sections/section_11_mecp2_correlation.R
 # Section 11: MeCP2 Correlation at DMRs
 # Standalone script - sources shared config for all dependencies and data
-# Tests whether DMR methylation changes correlate with MeCP2 binding changes.
+# Compares gene-body DMR methylation changes with MeCP2 differential binding
+# (MECP2_FILES, late timepoint): peak overlap by DMR direction, MeCP2 fold by
+# DMR category, and MeCP2 signal at genes with the coordinated pattern
+# (COORD_MC_SIGN / COORD_HMC_SIGN from _shared_config.R).
 #
-# Biological prediction (Mellen et al. 2017):
-#   MeCP2 binds 5mCG with HIGH affinity, 5hmCG with LOW affinity.
-#   BAP1 loss -> H2AK119ub accumulation -> TET blocked -> 5mC up / 5hmC down
-#   Therefore: hypermethylated DMRs should show INCREASED MeCP2 occupancy.
-#
-# Run from downstream/ directory:
-#   Rscript scripts/viz_sections/section_11_mecp2_correlation.R
+# Run from the repo root:
+#   Rscript viz_sections/section_11_mecp2_correlation.R
 
 # Run from downstream/ directory
 source("viz_sections/_shared_config.R")
@@ -25,8 +23,7 @@ COORD_CAT <- sprintf("Coordinated\n(%s%s/%s%s)", "mC", MC_DIR_ARROW, "hmC", HMC_
 #' @return data.frame with MeCP2 peak-level data
 load_mecp2_annotated <- function(filepath) {
   if (!file.exists(filepath)) {
-    warning("MeCP2 annotated file not found: ", filepath)
-    return(NULL)
+    stop("MeCP2 annotated file not found: ", filepath)
   }
 
   df <- read.table(filepath, header = TRUE, sep = "\t", stringsAsFactors = FALSE,
@@ -110,9 +107,6 @@ mecp2_annotated <- load_mecp2_annotated(MECP2_FILES$annotated)
 mecp2_up_gr <- load_chip_peaks(MECP2_FILES$up, "MeCP2 Up")
 mecp2_down_gr <- load_chip_peaks(MECP2_FILES$down, "MeCP2 Down")
 
-if (is.null(mecp2_annotated) || is.null(mecp2_up_gr) || is.null(mecp2_down_gr)) {
-  cat("  ERROR: MeCP2 data files not found. Skipping Section 11.\n")
-} else {
 
   # Aggregate MeCP2 data to gene level
   cat("\nAggregating MeCP2 peaks per gene...\n")
@@ -251,8 +245,8 @@ if (is.null(mecp2_annotated) || is.null(mecp2_up_gr) || is.null(mecp2_down_gr)) 
     geom_violin(alpha = 0.6, draw_quantiles = c(0.25, 0.5, 0.75), scale = "width") +
     geom_boxplot(width = 0.15, outlier.shape = NA, fill = "white", alpha = 0.7) +
     geom_hline(yintercept = 0, linetype = "dashed", color = "black", linewidth = 0.5) +
-    scale_fill_manual(values = c("Hypermethylated" = COLORS$direction["Hypermethylated"],
-                                 "Hypomethylated" = COLORS$direction["Hypomethylated"],
+    scale_fill_manual(values = c("Hypermethylated" = COLORS$direction[["Hypermethylated"]],
+                                 "Hypomethylated" = COLORS$direction[["Hypomethylated"]],
                                  "Not Significant" = "grey70")) +
     annotate("text", x = 1.5, y = y_upper,
              label = sprintf("Hyper vs Hypo: p = %.1e", wilcox_hyper_hypo$p.value),
@@ -280,7 +274,7 @@ if (is.null(mecp2_annotated) || is.null(mecp2_up_gr) || is.null(mecp2_down_gr)) 
     dplyr::filter(significant) %>%
     mutate(
       mc_pct = mod_difference * 100,
-      label_gene = ifelse(gene %in% KEY_GENES, gene, "")
+      label_gene = ifelse(gene %in% KEY_GENES_P12, gene, "")
     )
 
   # Spearman correlation
@@ -302,8 +296,8 @@ if (is.null(mecp2_annotated) || is.null(mecp2_up_gr) || is.null(mecp2_down_gr)) 
     geom_text_repel(aes(label = label_gene), size = 3, max.overlaps = 15,
                     fontface = "italic", color = "grey20",
                     segment.color = "grey60", segment.size = 0.3) +
-    scale_color_manual(values = c("Hypermethylated" = COLORS$direction["Hypermethylated"],
-                                  "Hypomethylated" = COLORS$direction["Hypomethylated"]),
+    scale_color_manual(values = c("Hypermethylated" = COLORS$direction[["Hypermethylated"]],
+                                  "Hypomethylated" = COLORS$direction[["Hypomethylated"]]),
                        name = "DMR Direction") +
     # Quadrant annotations
     annotate("text", x = max(scatter_data$mc_pct) * 0.7, y = max(scatter_data$nearest_fold) * 0.9,
@@ -345,11 +339,11 @@ if (is.null(mecp2_annotated) || is.null(mecp2_up_gr) || is.null(mecp2_down_gr)) 
   cat("  Saved: mecp2_gene_level_correlation.tsv\n")
 
   # -----------------------------------------------------------------------
-  # FIGURE 11d: MeCP2 Signal at Coordinated mC up / hmC down Genes
+  # FIGURE 11d: MeCP2 Signal at coordinated-pattern genes
   # -----------------------------------------------------------------------
   cat("\nCreating Figure 11d: MeCP2 at coordinated genes...\n")
 
-  # Get coordinated genes (mC up, hmC down) with MeCP2 data
+  # Coordinated-pattern genes (COORD_MC_SIGN / COORD_HMC_SIGN) with MeCP2 data
   coordinated_mecp2 <- coordinated %>%
     dplyr::filter(coordinated_pattern) %>%
     left_join(mecp2_gene %>% dplyr::select(SYMBOL, nearest_fold, nearest_fdr, mean_fold, n_peaks),
@@ -419,7 +413,7 @@ if (is.null(mecp2_annotated) || is.null(mecp2_up_gr) || is.null(mecp2_down_gr)) 
     plot_layout(widths = c(1, 2)) +
     plot_annotation(
       title = sprintf("MeCP2 Signal at Coordinated %s Genes", COORD_ARROW_LABEL),
-      subtitle = sprintf("MeCP2: late timepoint | Coordinated pattern: %s", MECHANISM_TEXT),
+      subtitle = sprintf("MeCP2: late timepoint | Coordinated pattern: %s", COORD_TEXT_LABEL),
       theme = theme(
         plot.title = element_text(hjust = 0.5, face = "bold", size = 16),
         plot.subtitle = element_text(hjust = 0.5, size = 11, color = "grey40")
@@ -443,7 +437,7 @@ if (is.null(mecp2_annotated) || is.null(mecp2_up_gr) || is.null(mecp2_down_gr)) 
   # -----------------------------------------------------------------------
   # FIGURE 11h: Fisher's Exact on Binary MeCP2 Gain (Coordinated vs Other)
   # -----------------------------------------------------------------------
-  # Tests whether coordinated genes (mC up/hmC down) are enriched for
+  # Tests whether coordinated-pattern genes are enriched for
   # significant MeCP2 binding increase compared to non-coordinated genes.
   cat("\nCreating Figure 11h: Fisher's exact on binary MeCP2 gain...\n")
 
@@ -544,7 +538,7 @@ if (is.null(mecp2_annotated) || is.null(mecp2_up_gr) || is.null(mecp2_down_gr)) 
   # FIGURE 11i: Scatter Stratified by Coordinated vs Discordant
   # -----------------------------------------------------------------------
   # Tests whether the mC-to-MeCP2 relationship is stronger among
-  # coordinated genes (mC up/hmC down) vs discordant or mC-only genes.
+  # coordinated-pattern genes vs discordant or mC-only genes.
   cat("\nCreating Figure 11i: mC vs MeCP2 scatter stratified by coordination status...\n")
 
   # Build hmC-significant gene lookup for stratification
@@ -730,12 +724,9 @@ if (is.null(mecp2_annotated) || is.null(mecp2_up_gr) || is.null(mecp2_down_gr)) 
   # -----------------------------------------------------------------------
   # FIGURES 11f-11g: DELTA-RATIO REGRESSION MODELS
   # -----------------------------------------------------------------------
-  # Test whether delta_ratio (TET efficiency change) predicts MeCP2 binding.
-  # Linear: does delta_ratio predict magnitude of MeCP2 fold change?
-  # Logistic: does delta_ratio predict probability of significant MeCP2 increase?
-  #
-  # Expected: negative coefficient (more TET impairment -> more MeCP2 binding)
-  # because impaired TET -> more mC retained -> more MeCP2 recruited.
+  # Regress MeCP2 binding on delta_ratio (change in 5hmC/(5mC+5hmC), Section 22).
+  # Linear: nearest MeCP2 fold change ~ delta_ratio + mean_coverage.
+  # Logistic: significant MeCP2 increase ~ delta_ratio + mean_coverage.
 
   cat("\n")
   cat("================================================================================\n")
@@ -795,7 +786,7 @@ if (is.null(mecp2_annotated) || is.null(mecp2_up_gr) || is.null(mecp2_down_gr)) 
       dplyr::filter(term != "(Intercept)") %>%
       mutate(
         term_label = case_when(
-          term == "delta_ratio" ~ "Delta-Ratio\n(TET efficiency change)",
+          term == "delta_ratio" ~ "Delta-Ratio\n(change in 5hmC/(5mC+5hmC))",
           term == "mean_coverage" ~ "Mean Coverage\n(technical covariate)"
         ),
         sig_label = ifelse(p.value < 0.05, "p < 0.05", "p >= 0.05")
@@ -838,7 +829,7 @@ if (is.null(mecp2_annotated) || is.null(mecp2_up_gr) || is.null(mecp2_down_gr)) 
       plot_layout(widths = c(1, 1.3)) +
       plot_annotation(
         title = "Linear Model: MeCP2 Fold Change ~ Delta-Ratio + Coverage",
-        subtitle = "Does TET efficiency change predict MeCP2 binding magnitude at significant DMRs?",
+        subtitle = "MeCP2 fold change ~ delta_ratio + mean coverage, significant mC DMR genes | MeCP2: late timepoint",
         theme = theme(
           plot.title = element_text(hjust = 0.5, face = "bold", size = 16),
           plot.subtitle = element_text(hjust = 0.5, size = 11, color = "grey40")
@@ -884,7 +875,7 @@ if (is.null(mecp2_annotated) || is.null(mecp2_up_gr) || is.null(mecp2_down_gr)) 
         dplyr::filter(term != "(Intercept)") %>%
         mutate(
           term_label = case_when(
-            term == "delta_ratio" ~ "Delta-Ratio\n(TET efficiency change)",
+            term == "delta_ratio" ~ "Delta-Ratio\n(change in 5hmC/(5mC+5hmC))",
             term == "mean_coverage" ~ "Mean Coverage\n(technical covariate)"
           ),
           sig_label = ifelse(p.value < 0.05, "p < 0.05", "p >= 0.05")
@@ -929,7 +920,7 @@ if (is.null(mecp2_annotated) || is.null(mecp2_up_gr) || is.null(mecp2_down_gr)) 
           title = "Predicted Probability of MeCP2 Sig. Increase",
           subtitle = sprintf("Coverage held at median (%.0f) | \u03B2(delta_ratio) = %.3f",
                              median_coverage, delta_coef),
-          x = "Delta-Ratio (TET efficiency change)",
+          x = "Delta-Ratio (change in 5hmC/(5mC+5hmC))",
           y = "P(MeCP2 significantly up)"
         ) +
         theme_biomodal() +
@@ -939,7 +930,7 @@ if (is.null(mecp2_annotated) || is.null(mecp2_up_gr) || is.null(mecp2_down_gr)) 
         plot_layout(widths = c(1, 1.3)) +
         plot_annotation(
           title = "Logistic Model: MeCP2 Significant Increase ~ Delta-Ratio + Coverage",
-          subtitle = "Does TET efficiency change predict probability of significant MeCP2 binding increase?",
+          subtitle = "Significant MeCP2 increase ~ delta_ratio + mean coverage | MeCP2: late timepoint",
           theme = theme(
             plot.title = element_text(hjust = 0.5, face = "bold", size = 16),
             plot.subtitle = element_text(hjust = 0.5, size = 11, color = "grey40")
@@ -996,25 +987,24 @@ if (is.null(mecp2_annotated) || is.null(mecp2_up_gr) || is.null(mecp2_down_gr)) 
     cat(sprintf("  delta_ratio coefficient: %.4f (p = %.2e)\n",
                 delta_row$estimate, delta_row$p.value))
     if (delta_row$estimate < 0) {
-      cat("  Direction: NEGATIVE (consistent with prediction — more TET impairment -> more MeCP2)\n")
+      cat("  Direction: NEGATIVE (lower delta_ratio -> higher MeCP2 fold)\n")
     } else {
-      cat("  Direction: POSITIVE (unexpected — opposite to prediction)\n")
+      cat("  Direction: POSITIVE (higher delta_ratio -> higher MeCP2 fold)\n")
     }
   }
 
   if (exists("glm_fit") && !is.null(glm_fit)) {
-    glm_t <- tidy(glm_fit, exponentiate = TRUE)
+    glm_t <- tidy(glm_fit, conf.int = TRUE, exponentiate = TRUE)
     delta_or <- glm_t[glm_t$term == "delta_ratio", ]
     cat(sprintf("\nDelta-ratio logistic model:\n"))
     cat(sprintf("  delta_ratio OR: %.4f (95%% CI: %.4f-%.4f, p = %.2e)\n",
                 delta_or$estimate, delta_or$conf.low, delta_or$conf.high,
                 delta_or$p.value))
     if (delta_or$estimate < 1) {
-      cat("  Direction: OR < 1 (consistent with prediction — more TET impairment -> higher MeCP2 up probability)\n")
+      cat("  Direction: OR < 1 (lower delta_ratio -> higher probability of significant MeCP2 increase)\n")
     } else {
-      cat("  Direction: OR > 1 (unexpected — opposite to prediction)\n")
+      cat("  Direction: OR > 1 (higher delta_ratio -> higher probability of significant MeCP2 increase)\n")
     }
   }
-}
 
 cat("\nSection 11 complete.\n\n")

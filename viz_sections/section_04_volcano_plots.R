@@ -13,9 +13,9 @@ cat("===========================================================================
 cat("SECTION 4: VOLCANO PLOTS\n")
 cat("================================================================================\n\n")
 
-# KEY_GENES that pass the q-value threshold in this data frame
+# KEY_GENES_P12 that pass the q-value threshold in this data frame
 select_key_genes <- function(df) {
-  df$gene[df$gene %in% KEY_GENES & df$significant]
+  df$gene[df$gene %in% KEY_GENES_P12 & df$significant]
 }
 
 # Top n significant genes per direction, ranked by dmr_qvalue,
@@ -32,7 +32,7 @@ select_top_genes <- function(df, n_per_direction) {
 
 # Function to create volcano plot
 create_volcano <- function(df, title, subtitle, meth_type = "5mC") {
-  # Identify genes to label: KEY_GENES in bold, top genes in plain text
+  # Identify genes to label: KEY_GENES_P12 in bold, top genes in plain text
   key_genes <- select_key_genes(df)
   top_genes <- select_top_genes(df, TOP_N_LABEL)
   cat(sprintf("  %s key genes labeled (%d): %s\n", meth_type, length(key_genes),
@@ -110,7 +110,8 @@ labeled_key_genes <- union(select_key_genes(mc_dmr), select_key_genes(hmc_dmr))
 p_volcano_combined <- p_volcano_mc + p_volcano_hmc +
   plot_annotation(
     title = "Differential Methylation: 5mC vs 5hmC",
-    subtitle = sprintf("Bold: key genes (%s) | Plain: top %d per direction by q-value",
+    subtitle = sprintf("Bold: top %s genes by mC + hmC -log10(q) (%s) | Plain: top %d per direction by q-value",
+                       COORD_ARROW_LABEL,
                        paste(labeled_key_genes, collapse = ", "), TOP_N_LABEL),
     theme = theme(plot.title = element_text(hjust = 0.5, face = "bold", size = 16),
                   plot.subtitle = element_text(hjust = 0.5))

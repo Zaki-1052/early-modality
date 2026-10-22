@@ -131,7 +131,7 @@ p_66a <- ggplot(bar_df, aes(x = ctrl_label, y = pct, fill = direction)) +
   scale_y_continuous(expand = expansion(mult = c(0, 0.15))) +
   labs(
     title = "Significant 5mC DMRs by Subcompartment",
-    subtitle = sprintf("Constitutive het (B.2) is stable; active regions (A.1) most affected | Chi² p = %.2e",
+    subtitle = sprintf("Early (P12) CALDER2 subcompartments | Chi² (subcompartment x significance) p = %.2e",
                         chisq_result$p.value),
     x = "CALDER2 Subcompartment (Control)", y = "% of Gene Bodies with Sig DMR (q<0.05)"
   ) +
@@ -362,7 +362,7 @@ p_66d <- ggplot(mark_bar_df, aes(x = mark_category, y = pct, fill = direction)) 
   scale_y_continuous(expand = expansion(mult = c(0, 0.15))) +
   labs(
     title = "Significant 5mC DMRs by Histone Mark Context",
-    subtitle = "H3K27me3 (fac. het) genes mirror B.1 pattern; H3K27ac (active) genes mirror A.1",
+    subtitle = "All assigned genes by gene-body H3K27me3 / H3K27ac overlap (early peaks)",
     x = "Histone Mark Category", y = "% of Gene Bodies with Sig DMR (q<0.05)"
   ) +
   theme_biomodal() +
@@ -380,7 +380,7 @@ cat("Creating combined Figure 66...\n")
 p_66_combined <- ((p_66a | p_66b) / p_66c_mc / p_66d) +
   plot_annotation(
     title = "Methylation Changes Are Compartment-Specific",
-    subtitle = sprintf("Early (P12) subcompartments | Mechanism: %s", MECHANISM_TEXT),
+    subtitle = sprintf("Early (P12) subcompartments | Dominant pattern: %s", COORD_TEXT_LABEL),
     theme = theme(
       plot.title = element_text(hjust = 0.5, face = "bold", size = 16),
       plot.subtitle = element_text(hjust = 0.5, size = 10)

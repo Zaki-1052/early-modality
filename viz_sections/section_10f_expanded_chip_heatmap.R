@@ -137,4 +137,63 @@ write.table(heatmap_df, file.path(TABLES_DIR, "10f_expanded_chip_overlap_percent
             sep = "\t", quote = FALSE, row.names = FALSE)
 cat("  Saved: 10f_expanded_chip_overlap_percentages.tsv\n")
 
+# =============================================================================
+# 5hmC: same 10-mark overlap at significant 5hmC DMRs
+# =============================================================================
+
+cat("\nComputing overlaps for significant 5hmC DMRs:\n")
+hmc_sig <- hmc_dmr %>% dplyr::filter(significant)
+hmc_gr  <- dmr_to_granges(hmc_sig)
+cat(sprintf("%d significant hmC DMRs\n", length(hmc_gr)))
+
+for (mark in MARK_ORDER) {
+  col <- paste0(mark, "_overlap")
+  hmc_sig[[col]] <- countOverlaps(hmc_gr, chip_peaks[[mark]]) > 0
+  cat(sprintf("  %-12s: %5d DMRs (%.1f%%)\n",
+              mark, sum(hmc_sig[[col]]), 100 * mean(hmc_sig[[col]])))
+}
+
+HMC_DIRECTION_LABELS <- c("Hypermethylated" = "5hmC increase", "Hypomethylated" = "5hmC decrease")
+hmc_sig$hmc_direction <- HMC_DIRECTION_LABELS[hmc_sig$direction]
+
+hmc_heatmap_df <- bind_rows(
+  hmc_sig %>%
+    summarise(across(all_of(overlap_cols), ~ 100 * mean(.x))) %>%
+    mutate(direction = "All Significant"),
+  hmc_sig %>%
+    group_by(direction = hmc_direction) %>%
+    summarise(across(all_of(overlap_cols), ~ 100 * mean(.x)), .groups = "drop")
+) %>%
+  pivot_longer(cols = all_of(overlap_cols), names_to = "Mark", values_to = "Percentage") %>%
+  mutate(Mark = factor(sub("_overlap$", "", Mark), levels = MARK_ORDER),
+         direction = factor(direction, levels = c("All Significant", HMC_DIRECTION_LABELS)))
+
+p_10f_hmc <- ggplot(hmc_heatmap_df, aes(x = Mark, y = direction, fill = Percentage)) +
+  geom_tile(color = "white", linewidth = 0.5) +
+  geom_text(aes(label = sprintf("%.1f%%", Percentage)), size = 3.5) +
+  scale_fill_gradient2(low = "white", mid = "#fee090", high = "#d73027",
+                       midpoint = 50, name = "% Overlap", limits = c(0, 100)) +
+  labs(
+    title = "Chromatin Mark Overlap at Significant 5hmC DMRs",
+    subtitle = sprintf("10 marks | %d significant DMRs (increase=%d, decrease=%d) | H2AK119ub/ATAC/H3K36: late timepoint",
+                       nrow(hmc_sig), sum(hmc_sig$hmc_direction == "5hmC increase"),
+                       sum(hmc_sig$hmc_direction == "5hmC decrease")),
+    x = "Chromatin Mark", y = ""
+  ) +
+  theme_minimal(base_size = 12) +
+  theme(
+    plot.title    = element_text(hjust = 0.5, face = "bold", size = 14),
+    plot.subtitle = element_text(hjust = 0.5, size = 10, color = "grey40"),
+    axis.text.x   = element_text(face = "bold", size = 10, angle = 30, hjust = 1),
+    axis.text.y   = element_text(size = 11),
+    panel.grid    = element_blank()
+  )
+
+save_multiformat_ggplot(p_10f_hmc, file.path(OUTPUT_DIR, "10f_expanded_chip_heatmap_hmc"),
+                        width = 14, height = 5)
+
+write.table(hmc_heatmap_df, file.path(TABLES_DIR, "10f_expanded_chip_overlap_percentages_hmc.tsv"),
+            sep = "\t", quote = FALSE, row.names = FALSE)
+cat("  Saved: 10f_expanded_chip_overlap_percentages_hmc.tsv\n")
+
 cat("\nSection 10f complete.\n\n")

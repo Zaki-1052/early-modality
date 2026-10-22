@@ -1,0 +1,201 @@
+
+================================================================================
+BIOMODAL DUET evoC DIFFERENTIAL METHYLATION VISUALIZATION
+================================================================================
+Date: 2026-10-15 12:29:21 
+Base directory: /Users/zakiralibhai/early-modality 
+Output directory: /Users/zakiralibhai/early-modality/plots/visualizations 
+
+Loading required packages...
+Loaded multi_format_output.R - Functions available:
+  - save_multiformat_ggplot(plot, base_path, width, height, dpi)
+  - save_multiformat_base(plot_expr, base_path, width, height, dpi)
+  - save_multiformat_pheatmap(pheatmap_call, base_path, width, height, dpi)
+Packages loaded successfully.
+
+================================================================================
+LOADING DATA
+================================================================================
+
+Loading gene body mC DMRs...
+  Loaded 20994 rows, deduplicated to 20972 unique genes
+Loading gene body hmC DMRs...
+  Loaded 20994 rows, deduplicated to 20972 unique genes
+Loading Biological QC data...
+  Loaded QC data successfully
+Loading upstream sequencing metrics...
+  Loaded 8 samples
+
+Loading regional DMR data for comparison...
+  Gene bodies: 5080 significant / 20972 total (24.2%)
+  CpG islands: 155 significant / 7626 total (2.0%)
+  CpG shores: 2038 significant / 32416 total (6.3%)
+  CpG shelves: 722 significant / 29064 total (2.5%)
+  Promoters: 240 significant / 20286 total (1.2%)
+  TSS regions: 36 significant / 12999 total (0.3%)
+
+Data loading complete.
+
+Dominant pattern: mC decreases (4549 vs 531), hmC increases (252 vs 2516)
+Coordinated pattern: mC decreases + hmC increases
+
+Direction gene sets:
+  mc_hypo         4549 genes
+  mc_hyper        531 genes
+  hmc_hyper       2516 genes
+  hmc_hypo        252 genes
+  coord_dominant  1404 genes
+  coord_opposite  96 genes
+KEY_GENES_P12 (top 10 mC↓/hmC↑ by -log10(mC q) + -log10(hmC q)): Tenm4, Sgcz, Galnt2l, Ntn1, Fgfr2, Zfhx3, Agap1, Pard3, Wwox, Shb
+
+
+================================================================================
+SECTION 27: METHYLATION x HI-C LOOP ANCHOR INTEGRATION
+================================================================================
+
+--- Loading data ---
+  Loops: 165 total (/Users/zakiralibhai/Documents/GitHub/mariner_hi-c/loops/outputs/250831-early_outputs/merged_loops/characterized_loops.tsv)
+    down_in_mutant (lost): 92, up_in_mutant (gained): 73
+  Delta-ratio genes: 20902
+
+--- Building Entrez -> Symbol mapping ---
+'select()' returned 1:1 mapping between keys and columns
+  Mapped 186 / 186 Entrez IDs to symbols (100.0%)
+
+--- Computing coordinated methylation changes ---
+  Total genes in methylation universe: 20972
+  Coordinated (mC↓/hmC↑ signs, any significance): 11400 (54.4%)
+  Coordinated + mC significant: 3944
+  mC significant decrease (is_mc_dominant): 4549
+
+--- Building GREAT-style regulatory domains ---
+  66 genes were dropped because they have exons located on both strands of the
+  same reference sequence or on more than one reference sequence, so cannot be
+  represented by a single genomic range.
+  Use 'single.strand.genes.only=FALSE' to get all the genes in a GRangesList
+  object, or use suppressMessages() to suppress this message.
+  Built regulatory domains for 24528 genes
+  Parameters: 5kb upstream, 1kb downstream, 100kb max extension
+'select()' returned 1:1 mapping between keys and columns
+
+--- Associating loop anchors to genes ---
+  Total anchors: 330 (165 loops x 2)
+  Anchor-gene associations (GREAT): 515
+  Unique genes at anchors: 282
+  Unique genes (nearest-gene): 186
+  GREAT anchor genes in DMR universe: 212
+  Nearest anchor genes in DMR universe: 141
+  Saved: anchor_gene_associations_great.tsv
+
+================================================================================
+27a: COORDINATED GENE ENRICHMENT AT LOOP ANCHORS
+================================================================================
+
+  GREAT-style: Fisher's OR = 0.87, p = 3.32e-01
+    Contingency: a=108, b=11292, c=104, d=9468
+    % coordinated at anchors: 50.9%, background: 54.4%
+  Nearest-gene: Fisher's OR = 0.83, p = 2.71e-01
+    Contingency: a=70, b=11330, c=71, d=9501
+    % coordinated at anchors: 49.6%, background: 54.4%
+  Saved: methylation_loop_anchor_coordinated_enrichment.tsv
+  Saved: 27a_coordinated_enrichment_at_loop_anchors/{pdf,svg,jpg}
+
+================================================================================
+27b: STRATIFICATION BY LOOP DIRECTION
+================================================================================
+
+  Lost-loop anchor genes in universe: 112
+  Gained-loop anchor genes in universe: 106
+  Genes at both lost and gained anchors: 6
+  % mC significant decrease: Lost=21.4%, Gained=42.5%, Background=21.6%
+  Lost vs BG: OR=0.99, p = 1.00e+00
+  Gained vs BG: OR=2.68, p = 1.42e-06
+  Lost vs Gained: OR=0.37, p = 1.27e-03
+  mc_diff Wilcoxon (lost vs gained): p = 3.77e-03
+  mc_diff Wilcoxon (lost vs bg): p = 1.56e-02
+  mc_diff Wilcoxon (gained vs bg): p = 5.97e-02
+  delta_ratio median: Lost=0.0031, Gained=0.0016, BG=0.0021
+  delta_ratio Wilcoxon (lost vs gained): p = 2.36e-02
+  delta_ratio Wilcoxon (lost vs bg): p = 1.61e-01
+  delta_ratio Wilcoxon (gained vs bg): p = 3.69e-02
+  Saved: methylation_direction_by_loop_direction.tsv
+  Saved: 27b_mc_direction_by_loop_direction/{pdf,svg,jpg}
+  Saved: 27b_mc_diff_violin_by_loop_direction/{pdf,svg,jpg}
+  Saved: 27b_delta_ratio_violin_by_loop_direction/{pdf,svg,jpg}
+
+================================================================================
+27d: LOGISTIC REGRESSION
+================================================================================
+
+  anchor_type values before the factor step:
+
+   Active_Enhancer    Active_Promoter  Bivalent_Promoter              Other 
+                10                 15                  2                132 
+   Poised_Enhancer           Polycomb Repressed_Promoter 
+                13                 21                185 
+  Modeling data: 378 anchor-gene pairs
+  mC significant decrease: 119 (31.5%)
+  Logistic model used 378 of 378 pairs
+
+  Logistic regression coefficients:
+                              Estimate Std. Error z value Pr(>|z|)
+(Intercept)                     1.3868     1.5341  0.9040   0.3660
+loop_dir_binaryLost            -0.9545     0.3781 -2.5246   0.0116
+log_loop_distance              -0.3962     0.1898 -2.0870   0.0369
+anchor_typeRepressed_Promoter  -0.2624     0.6417 -0.4088   0.6827
+anchor_typeBivalent_Promoter    1.3848     1.5513  0.8927   0.3720
+anchor_typePolycomb             0.2458     0.7768  0.3164   0.7517
+anchor_typeActive_Enhancer      0.0406     0.9135  0.0444   0.9646
+anchor_typePoised_Enhancer      0.0205     0.8437  0.0243   0.9806
+anchor_typeOther                0.1128     0.6569  0.1718   0.8636
+log_dist_tss                    0.2079     0.2410  0.8628   0.3883
+  Saved: logistic_regression_methylation_loop.tsv
+  Saved: 27d_logistic_regression_forest_plot/{pdf,svg,jpg}
+  Linear model used 378 of 378 pairs
+
+  Linear model (delta_ratio) summary:
+  R-squared: 0.0362, Adj R-squared: 0.0126
+  F-statistic: 1.54, p = 1.34e-01
+  Saved: linear_model_delta_ratio_loop.tsv
+  Saved: 27d_linear_model_coefficients/{pdf,svg,jpg}
+
+================================================================================
+SECTION 27 SUMMARY
+================================================================================
+
+Input: 165 differential loops, 20972 genes in methylation universe
+GREAT-style anchor genes: 282 (in universe: 212)
+Nearest-gene anchor genes: 186 (in universe: 141)
+
+27a - Coordinated enrichment:
+  GREAT: OR=0.87, p = 3.32e-01
+  Nearest: OR=0.83, p = 2.71e-01
+
+27b - Direction stratification:
+  Lost vs Gained mC significant decrease rate: OR=0.37, p = 1.27e-03
+  Delta-ratio: Lost median=0.0031, Gained median=0.0016
+
+27d - Logistic regression:
+  AIC: 436.7
+  Linear model R²: 0.0362
+
+--- Output files ---
+Figures (6 panels in  /Users/zakiralibhai/early-modality/plots/visualizations/27_methylation_loop_integration ):
+  27a_coordinated_enrichment_at_loop_anchors/
+  27b_mc_direction_by_loop_direction/
+  27b_mc_diff_violin_by_loop_direction/
+  27b_delta_ratio_violin_by_loop_direction/
+  27d_logistic_regression_forest_plot/
+  27d_linear_model_coefficients/
+
+Tables (in  /Users/zakiralibhai/early-modality/plots/visualizations/tables ):
+  anchor_gene_associations_great.tsv
+  methylation_loop_anchor_coordinated_enrichment.tsv
+  methylation_direction_by_loop_direction.tsv
+  logistic_regression_methylation_loop.tsv
+  linear_model_delta_ratio_loop.tsv
+
+================================================================================
+SECTION 27 COMPLETE
+================================================================================
+

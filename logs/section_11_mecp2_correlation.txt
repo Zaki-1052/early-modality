@@ -2,7 +2,7 @@
 ================================================================================
 BIOMODAL DUET evoC DIFFERENTIAL METHYLATION VISUALIZATION
 ================================================================================
-Date: 2026-10-08 21:58:43 
+Date: 2026-10-13 15:54:55 
 Base directory: /Users/zakiralibhai/early-modality 
 Output directory: /Users/zakiralibhai/early-modality/plots/visualizations 
 
@@ -24,7 +24,7 @@ Loading gene body hmC DMRs...
 Loading Biological QC data...
   Loaded QC data successfully
 Loading upstream sequencing metrics...
-  WARNING: Upstream CSV not found, skipping QC plots
+  Loaded 8 samples
 
 Loading regional DMR data for comparison...
   Gene bodies: 5080 significant / 20972 total (24.2%)
@@ -38,7 +38,15 @@ Data loading complete.
 
 Dominant pattern: mC decreases (4549 vs 531), hmC increases (252 vs 2516)
 Coordinated pattern: mC decreases + hmC increases
-Mechanism: active TET-mediated conversion of 5mC to 5hmC
+
+Direction gene sets:
+  mc_hypo         4549 genes
+  mc_hyper        531 genes
+  hmc_hyper       2516 genes
+  hmc_hypo        252 genes
+  coord_dominant  1404 genes
+  coord_opposite  96 genes
+KEY_GENES_P12 (top 10 mC↓/hmC↑ by -log10(mC q) + -log10(hmC q)): Tenm4, Sgcz, Galnt2l, Ntn1, Fgfr2, Zfhx3, Agap1, Pard3, Wwox, Shb
 
 ================================================================================
 SECTION 11: MeCP2 CORRELATION AT DMRs
@@ -58,6 +66,9 @@ Creating Figure 11a: MeCP2 peak overlap at DMRs...
   Hypomethylated DMRs: 259/4549 (5.7%) overlap MeCP2 Up, 235/4549 (5.2%) overlap MeCP2 Down
   Fisher's exact test: OR = 3.91, p = 1.13e-11
   Saved: 11a_mecp2_overlap/{pdf,svg,jpg}
+Warning message:
+In data.frame(DMR_Direction = c("Hypermethylated", "Hypermethylated",  :
+  row names were found from a short variable and have been discarded
   Saved: mecp2_dmr_overlap_summary.tsv
 
 Creating Figure 11b: MeCP2 fold change by DMR direction...
@@ -65,6 +76,10 @@ Creating Figure 11b: MeCP2 fold change by DMR direction...
   Median MeCP2 fold change - Hyper: -0.013, Hypo: -0.021, NS: -0.018
   Wilcoxon Hyper vs Hypo: p = 2.41e-04
   Wilcoxon Hyper vs NS: p = 1.82e-02
+Warning message:
+The `draw_quantiles` argument of `geom_violin()` is deprecated as of ggplot2
+4.0.0.
+ℹ Please use the `quantiles.linetype` argument instead. 
   Saved: 11b_mecp2_fold_by_dmr_direction/{pdf,svg,jpg}
 
 Creating Figure 11c: mC change vs MeCP2 fold change scatter...
@@ -86,6 +101,9 @@ Creating Figure 11h: Fisher's exact on binary MeCP2 gain...
   Non-coordinated: 154/19843 (0.8%) with MeCP2 sig gain
   Fisher's exact test: OR = 0.86, p = 8.71e-01
   Saved: 11h_mecp2_binary_gain_fisher/{pdf,svg,jpg}
+Warning message:
+In data.frame(gene_category = c("Coordinated", "Coordinated", "Non-coordinated",  :
+  row names were found from a short variable and have been discarded
   Saved: mecp2_binary_gain_coordinated_fisher.tsv
 
 Creating Figure 11i: mC vs MeCP2 scatter stratified by coordination status...
@@ -112,6 +130,59 @@ Creating Figure 11e: Integration heatmap...
 DELTA-RATIO REGRESSION MODELS (Figures 11f-11g)
 ================================================================================
 
-Error: demethylation_ratio_all_genes.tsv not found — run Section 22 first
-In addition: There were 35 warnings (use warnings() to see them)
-Execution halted
+Loaded 20902 genes with delta_ratio values
+Regression dataset: 4696 significant DMR genes with delta_ratio + MeCP2 data
+
+Fitting linear model: nearest_fold ~ delta_ratio + mean_coverage...
+  R-squared: 0.0067, Adj R-squared: 0.0062
+  F-statistic: 15.75, p = 1.52e-07
+  Coefficients:
+    (Intercept): -0.0867 (SE=0.0170, p=3.78e-07)
+    delta_ratio: -0.8273 (SE=0.3311, p=1.25e-02)
+    mean_coverage: 0.0030 (SE=0.0007, p=3.72e-05)
+  Saved: mecp2_delta_ratio_lm_coefficients.tsv
+`geom_smooth()` using formula = 'y ~ x'
+`geom_smooth()` using formula = 'y ~ x'
+`geom_smooth()` using formula = 'y ~ x'
+  Saved: 11f_mecp2_delta_ratio_lm/{pdf,svg,jpg}
+
+Fitting logistic model: mecp2_up ~ delta_ratio + mean_coverage...
+  MeCP2 significant up: 36, other: 4660
+  AIC: 414.4, Deviance: 408.4
+  Odds ratios:
+    (Intercept): OR = 0.0009 (95% CI: 0.0002-0.0036, p = 2.50e-23)
+    delta_ratio: OR = 0.0000 (95% CI: 0.0000-1.2714, p = 9.35e-03)
+    mean_coverage: OR = 1.0989 (95% CI: 1.0381-1.1650, p = 6.63e-04)
+  Saved: mecp2_delta_ratio_glm_odds_ratios.tsv
+  Saved: 11g_mecp2_delta_ratio_glm/{pdf,svg,jpg}
+
+================================================================================
+SECTION 11 SUMMARY
+================================================================================
+Total MeCP2 peaks analyzed: 202650
+Genes with MeCP2 peaks: 21195
+DMR genes matched to MeCP2: 4696
+Coordinated genes with MeCP2 data: 1352
+
+Overlap analysis: Fisher OR = 3.91, p = 1.13e-11
+Fold change correlation: Spearman rho = 0.062, p = 2.45e-05
+Coordinated vs other: Wilcoxon p = 1.93e-03
+Binary MeCP2 gain (coordinated vs other): Fisher OR = 0.86, p = 8.71e-01
+Integration: Fisher OR = 1.34, p = 3.26e-03
+
+Median MeCP2 fold change:
+  Hypermethylated DMRs: -0.013
+  Hypomethylated DMRs:  -0.021
+  Not significant:      -0.018
+
+Delta-ratio linear model:
+  R-squared: 0.0067, F-statistic p = 1.52e-07
+  delta_ratio coefficient: -0.8273 (p = 1.25e-02)
+  Direction: NEGATIVE (lower delta_ratio -> higher MeCP2 fold)
+
+Delta-ratio logistic model:
+  delta_ratio OR: 0.0000 (95% CI: 0.0000-1.2714, p = 9.35e-03)
+  Direction: OR < 1 (lower delta_ratio -> higher probability of significant MeCP2 increase)
+
+Section 11 complete.
+

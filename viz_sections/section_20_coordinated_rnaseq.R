@@ -2,9 +2,9 @@
 # Section 20: Coordinated Gene RNA-seq Expression Integration
 # Standalone script - sources shared config for all dependencies and data
 #
-# Investigates gene expression outcomes for coordinated mC up/hmC down genes.
-# Methylation gain does NOT necessarily mean repression -- we check RNA-seq
-# to quantify what fraction are repressed, activated, or unchanged.
+# Joins genes with the coordinated pattern (COORD_MC_SIGN / COORD_HMC_SIGN from
+# _shared_config.R) to P12 RNA-seq DESeq2 results and counts how many are
+# up, down, or unchanged in expression.
 #
 # Figures:
 #   20a: Stacked bar -- expression direction breakdown (Tier 1 & 2)
@@ -12,8 +12,8 @@
 #   20c: Violin -- log2FC distributions (coordinated vs other DMR genes)
 #   20d: Heatmap -- 2x2 enrichment (mC direction x expression direction)
 #
-# Run from downstream/ directory:
-#   Rscript scripts/viz_sections/section_20_coordinated_rnaseq.R
+# Run from the repo root:
+#   Rscript viz_sections/section_20_coordinated_rnaseq.R
 
 # Run from downstream/ directory
 source("viz_sections/_shared_config.R")
@@ -79,10 +79,10 @@ coordinated <- inner_join(mc_sig, hmc_sig, by = "gene") %>%
   arrange(desc(combined_effect))
 
 n_coord_total <- nrow(coordinated)
-n_q4 <- sum(coordinated$coordinated_pattern)
+n_coord <- sum(coordinated$coordinated_pattern)
 cat(sprintf("  %d genes significant in both mC and hmC\n", n_coord_total))
 cat(sprintf("  %d genes show coordinated %s pattern (%.1f%%)\n",
-            n_q4, COORD_SHORT, 100 * n_q4 / n_coord_total))
+            n_coord, COORD_SHORT, 100 * n_coord / n_coord_total))
 
 # =============================================================================
 # LOAD RNA-seq DATA (all genes, not just DEGs)
@@ -105,16 +105,16 @@ cat(sprintf("  DEG (padj < 0.05 & |log2FC| > 0.3): %d\n",
 
 cat("\nJoining coordinated genes with RNA-seq...\n")
 
-# Q4 coordinated genes joined with RNA-seq
-q4_genes <- coordinated %>% dplyr::filter(coordinated_pattern)
-q4_rna <- q4_genes %>% left_join(rna_all, by = "gene")
-n_q4_matched <- sum(!is.na(q4_rna$log2FC))
-cat(sprintf("  Q4 genes with RNA-seq data: %d / %d (%.1f%%)\n",
-            n_q4_matched, nrow(q4_rna), 100 * n_q4_matched / nrow(q4_rna)))
+# Coordinated-pattern genes joined with RNA-seq
+coord_genes <- coordinated %>% dplyr::filter(coordinated_pattern)
+coord_rna <- coord_genes %>% left_join(rna_all, by = "gene")
+n_coord_matched <- sum(!is.na(coord_rna$log2FC))
+cat(sprintf("  Coordinated genes with RNA-seq data: %d / %d (%.1f%%)\n",
+            n_coord_matched, nrow(coord_rna), 100 * n_coord_matched / nrow(coord_rna)))
 
-# Other significant mC DMR genes (not in Q4)
+# Other significant mC DMR genes (not coordinated-pattern genes)
 other_mc_genes <- mc_dmr %>%
-  dplyr::filter(significant & !(gene %in% q4_genes$gene)) %>%
+  dplyr::filter(significant & !(gene %in% coord_genes$gene)) %>%
   dplyr::select(gene, mc_diff = mod_difference) %>%
   distinct(gene, .keep_all = TRUE) %>%
   left_join(rna_all, by = "gene")
@@ -163,11 +163,11 @@ build_expr_breakdown <- function(df, group_label) {
 
 cat("\nCreating Figure 20a: Expression direction breakdown...\n")
 
-bar_q4    <- build_expr_breakdown(q4_rna, COORD_GROUP)
+bar_coord    <- build_expr_breakdown(coord_rna, COORD_GROUP)
 bar_other <- build_expr_breakdown(other_mc_genes, "Other mC\nDMR Genes")
 bar_all   <- build_expr_breakdown(rna_all, "All Genes")
 
-bar_df <- bind_rows(bar_q4, bar_other, bar_all) %>%
+bar_df <- bind_rows(bar_coord, bar_other, bar_all) %>%
   mutate(
     group = factor(group, levels = c(COORD_GROUP,
                                      "Other mC\nDMR Genes", "All Genes")),
@@ -176,16 +176,16 @@ bar_df <- bind_rows(bar_q4, bar_other, bar_all) %>%
 
 # Fisher's exact tests: coordinated vs other (Up vs Down among significant)
 fisher_tier1 <- fisher.test(matrix(c(
-  bar_q4$count[bar_q4$tier == "Tier 1: padj < 0.05" & bar_q4$direction == "Up"],
-  bar_q4$count[bar_q4$tier == "Tier 1: padj < 0.05" & bar_q4$direction == "Down"],
+  bar_coord$count[bar_coord$tier == "Tier 1: padj < 0.05" & bar_coord$direction == "Up"],
+  bar_coord$count[bar_coord$tier == "Tier 1: padj < 0.05" & bar_coord$direction == "Down"],
   bar_other$count[bar_other$tier == "Tier 1: padj < 0.05" & bar_other$direction == "Up"],
   bar_other$count[bar_other$tier == "Tier 1: padj < 0.05" & bar_other$direction == "Down"]
 ), nrow = 2, byrow = TRUE,
 dimnames = list(c("Coordinated", "Other"), c("Up", "Down"))))
 
 fisher_tier2 <- fisher.test(matrix(c(
-  bar_q4$count[bar_q4$tier == "Tier 2: padj < 0.05 & |log2FC| > 0.3" & bar_q4$direction == "Up"],
-  bar_q4$count[bar_q4$tier == "Tier 2: padj < 0.05 & |log2FC| > 0.3" & bar_q4$direction == "Down"],
+  bar_coord$count[bar_coord$tier == "Tier 2: padj < 0.05 & |log2FC| > 0.3" & bar_coord$direction == "Up"],
+  bar_coord$count[bar_coord$tier == "Tier 2: padj < 0.05 & |log2FC| > 0.3" & bar_coord$direction == "Down"],
   bar_other$count[bar_other$tier == "Tier 2: padj < 0.05 & |log2FC| > 0.3" & bar_other$direction == "Up"],
   bar_other$count[bar_other$tier == "Tier 2: padj < 0.05 & |log2FC| > 0.3" & bar_other$direction == "Down"]
 ), nrow = 2, byrow = TRUE,
@@ -223,7 +223,7 @@ p_20a <- ggplot(bar_df, aes(x = group, y = pct, fill = direction)) +
   labs(
     title = sprintf("Gene Expression Outcomes for Coordinated %s Genes", COORD_SHORT),
     subtitle = sprintf("n = %d coordinated | %d other mC DMR | %d all genes",
-                       nrow(q4_rna %>% dplyr::filter(!is.na(log2FC))),
+                       nrow(coord_rna %>% dplyr::filter(!is.na(log2FC))),
                        nrow(other_mc_genes %>% dplyr::filter(!is.na(log2FC))),
                        nrow(rna_all %>% dplyr::filter(!is.na(padj)))),
     x = "", y = "Percentage of Genes (%)"
@@ -241,7 +241,7 @@ save_multiformat_ggplot(p_20a, file.path(OUTPUT_DIR, "20a_coordinated_expression
 
 cat("\nCreating Figure 20b: Combined methylation effect vs log2FC...\n")
 
-scatter_data <- q4_rna %>%
+scatter_data <- coord_rna %>%
   dplyr::filter(!is.na(log2FC)) %>%
   mutate(
     combined_pct = combined_effect * 100,
@@ -251,7 +251,7 @@ scatter_data <- q4_rna %>%
       padj < 0.05 ~ "Significant (small effect)",
       TRUE ~ "Not Significant"
     ),
-    label = ifelse(gene %in% KEY_GENES, gene, "")
+    label = ifelse(gene %in% KEY_GENES_P12, gene, "")
   )
 
 # Spearman correlation
@@ -290,9 +290,9 @@ save_multiformat_ggplot(p_20b, file.path(OUTPUT_DIR, "20b_methylation_vs_express
 
 cat("\nCreating Figure 20c: log2FC distribution comparison...\n")
 
-# Build comparison data: Q4 coordinated vs all other significant mC DMR genes
+# Build comparison data: coordinated-pattern genes vs all other significant mC DMR genes
 violin_data <- bind_rows(
-  q4_rna %>%
+  coord_rna %>%
     dplyr::filter(!is.na(log2FC)) %>%
     dplyr::select(gene, log2FC) %>%
     mutate(category = COORD_GROUP),
@@ -390,24 +390,19 @@ heatmap_data <- heatmap_data %>%
   mutate(
     label = sprintf("Obs: %d\nExp: %.0f\nOR: %.2f", Observed, Expected, Enrichment),
     mc_direction = factor(mc_direction, levels = c("mC Up", "mC Down")),
-    expr_direction = factor(expr_direction, levels = c("Expr Up", "Expr Down")),
-    is_predicted = (mc_direction == "mC Up" & expr_direction == "Expr Down") |
-                   (mc_direction == "mC Down" & expr_direction == "Expr Up")
+    expr_direction = factor(expr_direction, levels = c("Expr Up", "Expr Down"))
   )
 
 p_20d <- ggplot(heatmap_data, aes(x = expr_direction, y = mc_direction, fill = Enrichment)) +
   geom_tile(color = "white", linewidth = 1.5) +
   geom_text(aes(label = label), size = 4.5, lineheight = 1.2) +
-  geom_tile(data = heatmap_data %>% dplyr::filter(is_predicted),
-            aes(x = expr_direction, y = mc_direction),
-            fill = NA, color = "black", linewidth = 1.5, linetype = "solid") +
   scale_fill_gradient2(low = "#2166AC", mid = "white", high = "#B2182B",
                        midpoint = 1, name = "Enrichment\n(Obs/Exp)",
                        limits = c(min(heatmap_data$Enrichment) * 0.9,
                                   max(heatmap_data$Enrichment) * 1.1)) +
   labs(
     title = "5mC Direction x Expression Direction",
-    subtitle = sprintf("Fisher's OR = %.2f, p = %.2e | Black borders = predicted quadrants\n(among %d genes significant in both mC and expression)",
+    subtitle = sprintf("Fisher's OR = %.2f, p = %.2e\n(among %d genes significant in both mC and expression)",
                        fisher_heatmap$estimate, fisher_heatmap$p.value, nrow(mc_with_rna)),
     x = "Expression Direction (RNA-seq)",
     y = "5mC DMR Direction"
@@ -464,27 +459,27 @@ cat("===========================================================================
 cat("SECTION 20 SUMMARY\n")
 cat("================================================================================\n")
 
-# Q4 expression breakdown
-q4_valid <- q4_rna %>% dplyr::filter(!is.na(padj) & !is.na(log2FC))
+# Coordinated-pattern expression breakdown
+coord_valid <- coord_rna %>% dplyr::filter(!is.na(padj) & !is.na(log2FC))
 cat(sprintf("\nCoordinated %s genes: %d total, %d with RNA-seq\n", COORD_SHORT,
-            nrow(q4_rna), nrow(q4_valid)))
+            nrow(coord_rna), nrow(coord_valid)))
 
 cat("\n--- Tier 1 (padj < 0.05) ---\n")
-t1_up <- sum(q4_valid$padj < TIER1_PADJ & q4_valid$log2FC > 0)
-t1_dn <- sum(q4_valid$padj < TIER1_PADJ & q4_valid$log2FC < 0)
-t1_ns <- nrow(q4_valid) - t1_up - t1_dn
-cat(sprintf("  Up:    %d (%.1f%%)\n", t1_up, 100 * t1_up / nrow(q4_valid)))
-cat(sprintf("  Down:  %d (%.1f%%)\n", t1_dn, 100 * t1_dn / nrow(q4_valid)))
-cat(sprintf("  NS:    %d (%.1f%%)\n", t1_ns, 100 * t1_ns / nrow(q4_valid)))
+t1_up <- sum(coord_valid$padj < TIER1_PADJ & coord_valid$log2FC > 0)
+t1_dn <- sum(coord_valid$padj < TIER1_PADJ & coord_valid$log2FC < 0)
+t1_ns <- nrow(coord_valid) - t1_up - t1_dn
+cat(sprintf("  Up:    %d (%.1f%%)\n", t1_up, 100 * t1_up / nrow(coord_valid)))
+cat(sprintf("  Down:  %d (%.1f%%)\n", t1_dn, 100 * t1_dn / nrow(coord_valid)))
+cat(sprintf("  NS:    %d (%.1f%%)\n", t1_ns, 100 * t1_ns / nrow(coord_valid)))
 cat(sprintf("  Up/Down ratio: %.2f\n", t1_up / max(t1_dn, 1)))
 
 cat("\n--- Tier 2 (padj < 0.05 & |log2FC| > 0.3) ---\n")
-t2_up <- sum(q4_valid$padj < TIER2_PADJ & q4_valid$log2FC > TIER2_LFC)
-t2_dn <- sum(q4_valid$padj < TIER2_PADJ & q4_valid$log2FC < -TIER2_LFC)
-t2_ns <- nrow(q4_valid) - t2_up - t2_dn
-cat(sprintf("  Up:    %d (%.1f%%)\n", t2_up, 100 * t2_up / nrow(q4_valid)))
-cat(sprintf("  Down:  %d (%.1f%%)\n", t2_dn, 100 * t2_dn / nrow(q4_valid)))
-cat(sprintf("  NS:    %d (%.1f%%)\n", t2_ns, 100 * t2_ns / nrow(q4_valid)))
+t2_up <- sum(coord_valid$padj < TIER2_PADJ & coord_valid$log2FC > TIER2_LFC)
+t2_dn <- sum(coord_valid$padj < TIER2_PADJ & coord_valid$log2FC < -TIER2_LFC)
+t2_ns <- nrow(coord_valid) - t2_up - t2_dn
+cat(sprintf("  Up:    %d (%.1f%%)\n", t2_up, 100 * t2_up / nrow(coord_valid)))
+cat(sprintf("  Down:  %d (%.1f%%)\n", t2_dn, 100 * t2_dn / nrow(coord_valid)))
+cat(sprintf("  NS:    %d (%.1f%%)\n", t2_ns, 100 * t2_ns / nrow(coord_valid)))
 cat(sprintf("  Up/Down ratio: %.2f\n", t2_up / max(t2_dn, 1)))
 
 cat("\n--- Statistical Tests ---\n")
@@ -498,15 +493,13 @@ cat(sprintf("  Spearman combined effect vs log2FC: rho = %.3f, p = %.2e\n",
 cat(sprintf("  Fisher's mC x expression heatmap: OR = %.2f, p = %.2e\n",
             fisher_heatmap$estimate, fisher_heatmap$p.value))
 
-cat("\n--- Biological Interpretation ---\n")
+cat("\n--- Expression direction (Tier 1) ---\n")
 if (t1_dn > t1_up) {
-  cat(sprintf("  %s genes are biased toward REPRESSION (more Down than Up)\n", COORD_SHORT))
-  cat("  Consistent with: methylation changes leading to transcriptional silencing\n")
+  cat(sprintf("  %s genes: more Down than Up (%d vs %d)\n", COORD_SHORT, t1_dn, t1_up))
 } else if (t1_up > t1_dn) {
-  cat(sprintf("  %s genes are biased toward ACTIVATION (more Up than Down)\n", COORD_SHORT))
-  cat("  Suggests: methylation changes at gene bodies may mark active transcription\n")
+  cat(sprintf("  %s genes: more Up than Down (%d vs %d)\n", COORD_SHORT, t1_up, t1_dn))
 } else {
-  cat("  No clear directional bias in expression of coordinated genes\n")
+  cat(sprintf("  %s genes: equal Up and Down (%d each)\n", COORD_SHORT, t1_up))
 }
 
 cat("\nSection 20 complete.\n\n")

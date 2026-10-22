@@ -1,16 +1,21 @@
-# biomodal/downstream/scripts/viz_sections/section_64_global_methylation_levels.R
+# viz_sections/section_64_global_methylation_levels.R
 # Section 64: Global CpG Methylation Levels — BAP1-KO Mutant vs Wildtype Control
 # Standalone script - sources shared config for all dependencies and data
 #
-# Plots genome-wide autosomal CpG methylation from the DUET upstream summary:
-#   Panel 64a: Per-sample dot+bar by modality (5mC, 5hmC, modC)
-#   Panel 64b: Matched-replicate delta (mut - ctrl)
-#   Panel 64c: Composition stacked bar (5mC + 5hmC + unmethylated = 100%)
+# Plots genome-wide autosomal CpG methylation from the DUET upstream summary
+# (DATA_PATHS$upstream_csv, modality_summary_cg_autosomes_{mc,hmc,modc,c}):
+#   Panel 64a: Per-sample dot+bar by modality (5mC, 5hmC, modC), Welch t-test
+#              and lm(value ~ condition + sex) p-values
+#   Panel 64b: Each mutant minus the mean of the same-sex controls
+#   Panel 64c: Composition stacked bar of the condition means of 5mC, 5hmC and
+#              unmethylated C (modality_summary_cg_autosomes_c)
 #
-# Run from downstream/ directory:
-#   Rscript scripts/viz_sections/section_64_global_methylation_levels.R
+# Control and mutant samples are not paired: the data record no pairing.
+#
+# Run from the repo root:
+#   Rscript viz_sections/section_64_global_methylation_levels.R
 
-source("scripts/viz_sections/_shared_config.R")
+source("viz_sections/_shared_config.R")
 
 # =============================================================================
 # SECTION 64: GLOBAL CpG METHYLATION LEVELS
@@ -20,14 +25,11 @@ cat("===========================================================================
 cat("SECTION 64: GLOBAL CpG METHYLATION LEVELS\n")
 cat("================================================================================\n\n")
 
-if (is.null(upstream)) {
-  stop("Upstream summary CSV not loaded. Cannot proceed.")
-}
-
 # ---- Data preparation --------------------------------------------------------
 
 cat("Preparing global methylation data...\n")
 
+# Condition, sex and short_name come from SAMPLES, matched by sample_id
 meth_data <- upstream %>%
   dplyr::select(
     sample_id,
@@ -36,14 +38,12 @@ meth_data <- upstream %>%
     modc = modality_summary_cg_autosomes_modc,
     unmethylated = modality_summary_cg_autosomes_c
   ) %>%
-  dplyr::mutate(
-    short_name = gsub("evoC-Bap1-", "", sample_id),
-    condition = ifelse(grepl("ctrl", sample_id), "Control", "Mutant")
-  ) %>%
-  left_join(
-    SAMPLES %>% dplyr::select(sample_id, sex, batch),
+  dplyr::inner_join(
+    SAMPLES %>% dplyr::select(sample_id, condition, sex, batch, short_name),
     by = "sample_id"
   )
+stopifnot("Upstream CSV samples do not match SAMPLES" =
+            nrow(meth_data) == nrow(SAMPLES) && setequal(meth_data$sample_id, SAMPLES$sample_id))
 
 cat(sprintf("  %d samples: %d Control, %d Mutant\n",
             nrow(meth_data),
@@ -85,106 +85,92 @@ for (mod in levels(meth_long$modality)) {
 
 # ---- Statistics --------------------------------------------------------------
 
-cat("\nRunning statistical tests (paired Wilcoxon, matched by sex+batch)...\n")
+cat("\nRunning statistical tests (unpaired Control vs Mutant, and sex-adjusted lm)...\n")
 
-# Match ctrl-mut pairs by sex and batch
-ctrl_samples <- meth_data %>% dplyr::filter(condition == "Control") %>% arrange(sex, batch)
-mut_samples  <- meth_data %>% dplyr::filter(condition == "Mutant") %>% arrange(sex, batch)
-
-stats_results <- data.frame(
-  modality = character(),
-  ctrl_mean = numeric(), ctrl_sd = numeric(),
-  mut_mean = numeric(), mut_sd = numeric(),
-  delta_mean = numeric(),
-  wilcox_p = numeric(), wilcox_V = numeric(),
-  ttest_p = numeric(),
-  cohens_d = numeric(),
-  stringsAsFactors = FALSE
-)
+# No control-mutant pairing: the data record none. Each modality gets
+#   - Welch two-sample t-test (Mutant vs Control)
+#   - Wilcoxon rank-sum test (Mutant vs Control)
+#   - lm(value ~ condition + sex): the conditionMutant coefficient
+#   - Cohen's d with the pooled SD of the two conditions
+fmt_p <- function(p) {
+  if (p < 0.001) sprintf("p = %.2e", p) else sprintf("p = %.3f", p)
+}
 
 modality_cols <- c(mc = "mc", hmc = "hmc", modc = "modc")
 modality_labels <- c(mc = "5mC", hmc = "5hmC", modc = "modC")
 
-for (key in names(modality_cols)) {
-  ctrl_vals <- ctrl_samples[[modality_cols[key]]]
-  mut_vals  <- mut_samples[[modality_cols[key]]]
+model_data <- meth_data %>%
+  dplyr::mutate(condition = factor(condition, levels = c("Control", "Mutant")),
+                sex = factor(sex, levels = c("Female", "Male")))
+stopifnot(!anyNA(model_data$condition), !anyNA(model_data$sex))
 
-  wt <- wilcox.test(ctrl_vals, mut_vals, paired = TRUE)
-  tt <- t.test(ctrl_vals, mut_vals, paired = TRUE)
+stats_results <- list()
+for (key in names(modality_cols)) {
+  col <- modality_cols[[key]]
+  ctrl_vals <- model_data[[col]][model_data$condition == "Control"]
+  mut_vals  <- model_data[[col]][model_data$condition == "Mutant"]
+
+  tt <- t.test(mut_vals, ctrl_vals)
+  wt <- wilcox.test(mut_vals, ctrl_vals)
+  fit <- lm(model_data[[col]] ~ condition + sex, data = model_data)
+  lm_coef <- summary(fit)$coefficients["conditionMutant", ]
 
   pooled_sd <- sqrt((sd(ctrl_vals)^2 + sd(mut_vals)^2) / 2)
   d <- (mean(mut_vals) - mean(ctrl_vals)) / pooled_sd
 
-  stats_results <- rbind(stats_results, data.frame(
-    modality = modality_labels[key],
+  stats_results[[key]] <- data.frame(
+    modality = modality_labels[[key]],
+    n_ctrl = length(ctrl_vals), n_mut = length(mut_vals),
     ctrl_mean = mean(ctrl_vals), ctrl_sd = sd(ctrl_vals),
     mut_mean = mean(mut_vals), mut_sd = sd(mut_vals),
     delta_mean = mean(mut_vals) - mean(ctrl_vals),
-    wilcox_p = wt$p.value, wilcox_V = as.numeric(wt$statistic),
-    ttest_p = tt$p.value,
+    welch_t = as.numeric(tt$statistic), welch_df = as.numeric(tt$parameter),
+    welch_p = tt$p.value,
+    ranksum_W = as.numeric(wt$statistic), ranksum_p = wt$p.value,
+    lm_condition_estimate = lm_coef[["Estimate"]],
+    lm_condition_se = lm_coef[["Std. Error"]],
+    lm_condition_p = lm_coef[["Pr(>|t|)"]],
     cohens_d = d,
     stringsAsFactors = FALSE
-  ))
+  )
 
-  cat(sprintf("  %s: delta = %+.3f%%, Wilcoxon p = %.4f, t-test p = %.4f, Cohen's d = %.2f\n",
-              modality_labels[key],
-              mean(mut_vals) - mean(ctrl_vals),
-              wt$p.value, tt$p.value, d))
+  cat(sprintf("  %s: delta = %+.3f, Welch %s, rank-sum %s, lm (+ sex) estimate = %+.3f %s, Cohen's d = %.2f\n",
+              modality_labels[[key]], mean(mut_vals) - mean(ctrl_vals),
+              fmt_p(tt$p.value), fmt_p(wt$p.value),
+              lm_coef[["Estimate"]], fmt_p(lm_coef[["Pr(>|t|)"]]), d))
 }
+stats_results <- dplyr::bind_rows(stats_results)
 
 # ---- Panel 64a: Per-sample dot+bar, faceted by modality ---------------------
 
 cat("\nCreating Figure 64a: per-sample dot+bar plot...\n")
 
-# Y-axis zoom ranges per modality
-zoom_ranges <- list(
-  "5mC"  = c(71.5, 73.0),
-  "5hmC" = c(9.4, 10.5),
-  "modC" = c(82.0, 83.0)
-)
+# Y-axis zoom range per modality, from the data: lowest to highest of the
+# per-sample values and condition mean +/- SE, padded by 15% of that span below
+# and 45% above (room for the p-value bracket and label).
+zoom_layout <- function(mod) {
+  vals <- meth_long$value[meth_long$modality == mod]
+  summ <- condition_summary[condition_summary$modality == mod, ]
+  lo <- min(vals, summ$mean_val - summ$se_val)
+  hi <- max(vals, summ$mean_val + summ$se_val)
+  pad <- 0.15 * (hi - lo)
+  list(ylim = c(lo - pad, hi + 3 * pad), bracket_y = hi + pad, label_y = hi + 2 * pad)
+}
+zoom_ranges <- lapply(setNames(nm = c("5mC", "5hmC", "modC")), zoom_layout)
+for (mod in names(zoom_ranges)) {
+  cat(sprintf("  %s y-axis zoom: %.3f to %.3f\n", mod,
+              zoom_ranges[[mod]]$ylim[1], zoom_ranges[[mod]]$ylim[2]))
+}
 
-# Build per-facet p-value annotation df
-p_annot <- stats_results %>%
-  dplyr::mutate(
-    modality = factor(modality, levels = c("5mC", "5hmC", "modC")),
-    label = ifelse(ttest_p < 0.001,
-                   sprintf("p = %.2e", ttest_p),
-                   sprintf("p = %.3f", ttest_p)),
-    y_pos = sapply(as.character(modality), function(m) zoom_ranges[[m]][2] * 0.995)
-  )
-
-p_64a <- ggplot(meth_long, aes(x = condition, y = value)) +
-  geom_bar(data = condition_summary,
-           aes(x = condition, y = mean_val, fill = condition),
-           stat = "identity", width = 0.6, alpha = 0.7) +
-  geom_errorbar(data = condition_summary,
-                aes(x = condition, y = mean_val,
-                    ymin = mean_val - se_val, ymax = mean_val + se_val),
-                width = 0.2, linewidth = 0.6) +
-  geom_jitter(aes(shape = sex), width = 0.12, size = 2.5, alpha = 0.9) +
-  scale_fill_manual(values = COLORS$condition, name = "Condition") +
-  scale_shape_manual(values = c("Female" = 16, "Male" = 17), name = "Sex") +
-  facet_wrap(~ modality, scales = "free_y") +
-  labs(
-    title = "Genome-Wide CpG Methylation: BAP1-KO vs Wildtype",
-    subtitle = "DUET evoC autosomal CpG (8 samples, paired t-test)",
-    x = "", y = "Methylation (%)"
-  ) +
-  theme_biomodal() +
-  theme(legend.position = "right",
-        strip.text = element_text(size = 12, face = "bold"))
-
-# Apply zoomed y-axes per facet via ggh4x if available, otherwise use coord_cartesian fallback
-# coord_cartesian doesn't support per-facet limits, so we use scale_y_continuous with oob
+# One plot per modality, each with its own zoomed y-axis, joined with patchwork
 p_64a_list <- list()
 for (mod in c("5mC", "5hmC", "modC")) {
   mod_data <- meth_long %>% dplyr::filter(modality == mod)
   mod_summary <- condition_summary %>% dplyr::filter(modality == mod)
   mod_stats <- stats_results %>% dplyr::filter(modality == mod)
 
-  p_label <- ifelse(mod_stats$ttest_p < 0.001,
-                    sprintf("p = %.2e", mod_stats$ttest_p),
-                    sprintf("p = %.3f", mod_stats$ttest_p))
+  p_label <- sprintf("Welch %s | lm (+ sex) %s",
+                     fmt_p(mod_stats$welch_p), fmt_p(mod_stats$lm_condition_p))
 
   p_facet <- ggplot(mod_data, aes(x = condition, y = value)) +
     geom_bar(data = mod_summary,
@@ -195,15 +181,15 @@ for (mod in c("5mC", "5hmC", "modC")) {
                       ymin = mean_val - se_val, ymax = mean_val + se_val),
                   width = 0.2, linewidth = 0.6) +
     geom_jitter(aes(shape = sex), width = 0.12, size = 3, alpha = 0.9) +
-    annotate("text", x = 1.5, y = zoom_ranges[[mod]][2] * 0.998,
+    annotate("text", x = 1.5, y = zoom_ranges[[mod]]$label_y,
              label = p_label, size = 3.5, fontface = "italic") +
     annotate("segment", x = 1, xend = 2,
-             y = zoom_ranges[[mod]][2] * 0.99,
-             yend = zoom_ranges[[mod]][2] * 0.99,
+             y = zoom_ranges[[mod]]$bracket_y,
+             yend = zoom_ranges[[mod]]$bracket_y,
              linewidth = 0.4) +
     scale_fill_manual(values = COLORS$condition, guide = "none") +
     scale_shape_manual(values = c("Female" = 16, "Male" = 17), guide = "none") +
-    coord_cartesian(ylim = zoom_ranges[[mod]]) +
+    coord_cartesian(ylim = zoom_ranges[[mod]]$ylim) +
     labs(title = mod, x = "", y = "Methylation (%)") +
     theme_biomodal() +
     theme(plot.title = element_text(size = 14, face = "bold"))
@@ -211,18 +197,10 @@ for (mod in c("5mC", "5hmC", "modC")) {
   p_64a_list[[mod]] <- p_facet
 }
 
-# Add legend manually from one panel
-legend_plot <- ggplot(meth_long, aes(x = condition, y = value, fill = condition, shape = sex)) +
-  geom_bar(stat = "summary", fun = "mean", width = 0.6, alpha = 0.7) +
-  geom_point(size = 3) +
-  scale_fill_manual(values = COLORS$condition, name = "Condition") +
-  scale_shape_manual(values = c("Female" = 16, "Male" = 17), name = "Sex") +
-  theme_biomodal()
-
 p_64a_combined <- (p_64a_list[["5mC"]] | p_64a_list[["5hmC"]] | p_64a_list[["modC"]]) +
   plot_annotation(
     title = "Genome-Wide CpG Methylation: BAP1-KO vs Wildtype",
-    subtitle = "DUET evoC autosomal CpG | Bars = condition mean ± SE | Dots = individual samples | Paired t-test",
+    subtitle = "DUET evoC autosomal CpG | Bars = condition mean ± SE | Dots = individual samples (circle = female, triangle = male) | Welch t-test and lm(value ~ condition + sex)",
     theme = theme(
       plot.title = element_text(hjust = 0.5, face = "bold", size = 14),
       plot.subtitle = element_text(hjust = 0.5, size = 10)
@@ -233,34 +211,44 @@ save_multiformat_ggplot(p_64a_combined,
                         file.path(OUTPUT_DIR, "64a_global_methylation_dotbar"),
                         width = 14, height = 6)
 
-# ---- Panel 64b: Matched-replicate delta plot --------------------------------
+# ---- Panel 64b: Each mutant vs the mean of same-sex controls ----------------
 
-cat("Creating Figure 64b: matched-replicate delta plot...\n")
+cat("Creating Figure 64b: each mutant minus the same-sex control mean...\n")
 
-delta_data <- data.frame(
-  pair = c("F-B1", "M-B1", "F-B2", "M-B2"),
-  stringsAsFactors = FALSE
-)
+ctrl_sex_means <- meth_long %>%
+  dplyr::filter(condition == "Control") %>%
+  dplyr::group_by(modality, sex) %>%
+  dplyr::summarise(ctrl_sex_mean = mean(value), n_ctrl_sex = dplyr::n(), .groups = "drop")
 
-for (key in names(modality_cols)) {
-  col <- modality_cols[key]
-  delta_data[[modality_labels[key]]] <- mut_samples[[col]] - ctrl_samples[[col]]
+delta_long <- meth_long %>%
+  dplyr::filter(condition == "Mutant") %>%
+  dplyr::inner_join(ctrl_sex_means, by = c("modality", "sex")) %>%
+  dplyr::mutate(
+    delta = value - ctrl_sex_mean,
+    direction = ifelse(delta > 0, "Increased", "Decreased"),
+    short_name = factor(short_name, levels = SAMPLES$short_name[SAMPLES$condition == "Mutant"])
+  )
+stopifnot("Every mutant needs same-sex controls" =
+            nrow(delta_long) == sum(meth_long$condition == "Mutant"))
+
+cat("  Mutant minus same-sex control mean:\n")
+for (i in seq_len(nrow(delta_long))) {
+  cat(sprintf("    %s %s: %+.3f (control mean of %d %s samples = %.3f)\n",
+              as.character(delta_long$short_name[i]), as.character(delta_long$modality[i]),
+              delta_long$delta[i], delta_long$n_ctrl_sex[i],
+              tolower(delta_long$sex[i]), delta_long$ctrl_sex_mean[i]))
 }
 
-delta_long <- delta_data %>%
-  tidyr::pivot_longer(
-    cols = c("5mC", "5hmC", "modC"),
-    names_to = "modality",
-    values_to = "delta"
-  ) %>%
-  dplyr::mutate(
-    modality = factor(modality, levels = c("5mC", "5hmC", "modC")),
-    direction = ifelse(delta > 0, "Increased", "Decreased")
-  )
+n_increased <- delta_long %>%
+  dplyr::group_by(modality) %>%
+  dplyr::summarise(n_up = sum(delta > 0), n = dplyr::n(), .groups = "drop")
+increased_text <- paste(sprintf("%s %d/%d", as.character(n_increased$modality),
+                                n_increased$n_up, n_increased$n),
+                        collapse = ", ")
 
-p_64b <- ggplot(delta_long, aes(x = pair, y = delta, color = direction)) +
+p_64b <- ggplot(delta_long, aes(x = short_name, y = delta, color = direction)) +
   geom_hline(yintercept = 0, linetype = "dashed", color = "grey50") +
-  geom_segment(aes(xend = pair, y = 0, yend = delta), linewidth = 1.5) +
+  geom_segment(aes(xend = short_name, y = 0, yend = delta), linewidth = 1.5) +
   geom_point(size = 4) +
   geom_text(aes(label = sprintf("%+.2f", delta)),
             vjust = ifelse(delta_long$delta > 0, -1, 1.5), size = 3) +
@@ -268,16 +256,25 @@ p_64b <- ggplot(delta_long, aes(x = pair, y = delta, color = direction)) +
                      name = "Direction\n(Mut - Ctrl)") +
   facet_wrap(~ modality, scales = "free_y") +
   labs(
-    title = "Per-Replicate Methylation Change (Mutant - Control)",
-    subtitle = "Matched by sex and batch | 5mC consistently up, 5hmC consistently down",
-    x = "Replicate Pair", y = "Delta (%)"
+    title = "Per-Mutant Methylation Change vs Same-Sex Control Mean",
+    subtitle = sprintf("Each mutant minus the mean of the controls of its sex | Increased: %s",
+                       increased_text),
+    x = "Mutant sample", y = "Delta (percentage points)"
   ) +
   theme_biomodal() +
-  theme(strip.text = element_text(size = 12, face = "bold"))
+  theme(strip.text = element_text(size = 12, face = "bold"),
+        axis.text.x = element_text(angle = 30, hjust = 1))
 
 save_multiformat_ggplot(p_64b,
-                        file.path(OUTPUT_DIR, "64b_replicate_delta"),
+                        file.path(OUTPUT_DIR, "64b_mutant_vs_sex_control_mean"),
                         width = 12, height = 6)
+
+write.table(delta_long %>%
+              dplyr::select(sample_id, short_name, sex, modality, value,
+                            ctrl_sex_mean, n_ctrl_sex, delta),
+            file.path(TABLES_DIR, "64_mutant_vs_sex_control_mean.tsv"),
+            sep = "\t", quote = FALSE, row.names = FALSE)
+cat("  Saved: 64_mutant_vs_sex_control_mean.tsv\n")
 
 # ---- Panel 64c: Composition stacked bar -------------------------------------
 
@@ -313,7 +310,7 @@ p_64c <- ggplot(comp_data, aes(x = condition, y = pct, fill = component)) +
   scale_y_continuous(expand = c(0, 0)) +
   labs(
     title = "CpG Methylation Composition",
-    subtitle = "Autosomal mean | TET blockade: 5mC up, 5hmC down, total stable",
+    subtitle = "DUET evoC autosomal CpG | condition mean of per-sample values",
     x = "", y = "Fraction of CpG Sites (%)"
   ) +
   theme_biomodal() +
@@ -332,7 +329,10 @@ p_64_combined <- p_64a_combined /
   plot_layout(heights = c(1, 1)) +
   plot_annotation(
     title = "Global CpG Methylation Levels: BAP1-KO vs Wildtype",
-    subtitle = "Consistent with TET-pathway blockade: 5mC↑, 5hmC↓, total modC unchanged",
+    subtitle = sprintf("Mutant - Control mean: 5mC %+.3f, 5hmC %+.3f, modC %+.3f percentage points",
+                       stats_results$delta_mean[stats_results$modality == "5mC"],
+                       stats_results$delta_mean[stats_results$modality == "5hmC"],
+                       stats_results$delta_mean[stats_results$modality == "modC"]),
     theme = theme(
       plot.title = element_text(hjust = 0.5, face = "bold", size = 16),
       plot.subtitle = element_text(hjust = 0.5, size = 11)

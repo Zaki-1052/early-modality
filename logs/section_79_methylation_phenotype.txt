@@ -1,0 +1,91 @@
+
+================================================================================
+BIOMODAL DUET evoC DIFFERENTIAL METHYLATION VISUALIZATION
+================================================================================
+Date: 2026-10-15 12:50:44 
+Base directory: /Users/zakiralibhai/early-modality 
+Output directory: /Users/zakiralibhai/early-modality/plots/visualizations 
+
+Loading required packages...
+Loaded multi_format_output.R - Functions available:
+  - save_multiformat_ggplot(plot, base_path, width, height, dpi)
+  - save_multiformat_base(plot_expr, base_path, width, height, dpi)
+  - save_multiformat_pheatmap(pheatmap_call, base_path, width, height, dpi)
+Packages loaded successfully.
+
+================================================================================
+LOADING DATA
+================================================================================
+
+Loading gene body mC DMRs...
+  Loaded 20994 rows, deduplicated to 20972 unique genes
+Loading gene body hmC DMRs...
+  Loaded 20994 rows, deduplicated to 20972 unique genes
+Loading Biological QC data...
+  Loaded QC data successfully
+Loading upstream sequencing metrics...
+  Loaded 8 samples
+
+Loading regional DMR data for comparison...
+  CpG islands: 7626 rows, 7626 after removing 0 duplicate-coordinate rows
+  CpG shores: 32416 rows, 31474 after removing 942 duplicate-coordinate rows
+  CpG shelves: 29064 rows, 28608 after removing 456 duplicate-coordinate rows
+  Promoters: 20286 rows, 20273 after removing 13 duplicate-coordinate rows
+  TSS regions: 12999 rows, 12987 after removing 12 duplicate-coordinate rows
+  Gene bodies: 5080 significant / 20972 total (24.2%)
+  CpG islands: 155 significant / 7626 total (2.0%)
+  CpG shores: 1993 significant / 31474 total (6.3%)
+  CpG shelves: 715 significant / 28608 total (2.5%)
+  Promoters: 240 significant / 20273 total (1.2%)
+  TSS regions: 36 significant / 12987 total (0.3%)
+
+Data loading complete.
+
+Dominant pattern: mC decreases (4549 vs 531), hmC increases (252 vs 2516)
+Coordinated pattern: mC decreases + hmC increases
+
+Direction gene sets:
+  mc_hypo         4549 genes
+  mc_hyper        531 genes
+  hmc_hyper       2516 genes
+  hmc_hypo        252 genes
+  coord_dominant  1404 genes
+  coord_opposite  96 genes
+KEY_GENES_P12 (top 10 mC↓/hmC↑ by -log10(mC q) + -log10(hmC q)): Tenm4, Sgcz, Galnt2l, Ntn1, Fgfr2, Zfhx3, Agap1, Pard3, Wwox, Shb
+
+Loaded _figure_config.R - consolidated section utilities available:
+  - theme_pub(base_size = 8)
+  - FIGURE_DIR: /Users/zakiralibhai/early-modality/plots/visualizations 
+  - save_figure(plot, name, width_mm, height_mm)  [PDF + SVG + JPG]
+  - read_table_tsv(filename)  [from /Users/zakiralibhai/early-modality/plots/visualizations/tables ]
+  - add_panel_labels(plot), stat_label(name, value, fmt), PUB_COLORS
+
+================================================================================
+SECTION 79: GENE-BODY METHYLATION PHENOTYPE COMPOSITE (PANELS A-E)
+================================================================================
+
+Panel A: global methylation per sample (Section 64)...
+Panel B: %-significant DMRs by region (Section 03 / region_dmrs)...
+Panel C: dual volcano (Section 04)...
+Panel D: coordinated quadrant scatter (Section 05)...
+Panel E: effect-size densities (Section 07)...
+Composing Section 79 (5-panel patchwork)...
+  Saved: 79a_global_shift/{pdf,svg,jpg}
+  Saved: 79b_region_breakdown/{pdf,svg,jpg}
+  Saved: 79c_dual_volcano/{pdf,svg,jpg}
+  Saved: 79d_quadrant_scatter/{pdf,svg,jpg}
+  Saved: 79e_effect_size_density/{pdf,svg,jpg}
+  Saved: 79_composite/{pdf,svg,jpg}
+
+Section 79 complete.
+  Panel A: delta 5mC -0.27% / 5hmC +0.20% (Cohen's d -1.09 / 1.96)
+  Panel B: gene bodies 24.2% vs promoters 1.2% significant
+  Panel C: 5,080 5mC / 2,768 5hmC significant
+  Panel D: 1,404 of 1,586 genes in mC down / hmC up (88.5%)
+  Panel D quadrant counts:
+    mC down / hmC up: 1404
+    mC up / hmC down: 96
+    mC up / hmC up: 70
+    mC down / hmC down: 16
+  Panel E: median 5mC -1.15% / 5hmC +0.49%
+================================================================================

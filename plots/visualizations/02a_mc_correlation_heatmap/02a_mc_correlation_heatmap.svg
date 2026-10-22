@@ -26,7 +26,7 @@
   </clipPath>
 </defs>
 <g clip-path='url(#cpMC4wMHw1NzYuMDB8MC4wMHw1MDQuMDA=)'>
-<text x='224.50' y='13.96' text-anchor='middle' style='font-size: 15.60px; font-weight: bold; font-family: "Arial";' textLength='291.12px' lengthAdjust='spacingAndGlyphs'>5mC Sample Correlation (Gene Bodies)</text>
+<text x='224.50' y='13.96' text-anchor='middle' style='font-size: 15.60px; font-weight: bold; font-family: "Arial";' textLength='316.22px' lengthAdjust='spacingAndGlyphs'>5mC Sample Correlation (all CpGs, BioQC)</text>
 <rect x='35.00' y='21.75' width='47.38' height='52.69' style='stroke-width: 0.75; stroke: #999999; fill: #08306B;' />
 <rect x='35.00' y='74.44' width='47.38' height='52.69' style='stroke-width: 0.75; stroke: #999999; fill: #1967AD;' />
 <rect x='35.00' y='127.14' width='47.38' height='52.69' style='stroke-width: 0.75; stroke: #999999; fill: #135FA7;' />

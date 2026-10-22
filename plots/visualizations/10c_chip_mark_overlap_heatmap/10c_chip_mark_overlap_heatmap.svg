@@ -99,7 +99,7 @@
 <text x='675.29' y='194.24' style='font-size: 9.60px; font-family: "Arial";' textLength='10.66px' lengthAdjust='spacingAndGlyphs'>50</text>
 <text x='675.29' y='172.71' style='font-size: 9.60px; font-family: "Arial";' textLength='10.66px' lengthAdjust='spacingAndGlyphs'>75</text>
 <text x='675.29' y='151.18' style='font-size: 9.60px; font-family: "Arial";' textLength='15.98px' lengthAdjust='spacingAndGlyphs'>100</text>
-<text x='371.37' y='32.09' text-anchor='middle' style='font-size: 10.00px;fill: #666666; font-family: "Arial";' textLength='189.55px' lengthAdjust='spacingAndGlyphs'>% of DMRs overlapping each histone mark</text>
+<text x='371.37' y='32.09' text-anchor='middle' style='font-size: 10.00px;fill: #666666; font-family: "Arial";' textLength='296.28px' lengthAdjust='spacingAndGlyphs'>% of DMRs whose whole gene interval overlaps each histone mark</text>
 <text x='371.37' y='16.00' text-anchor='middle' style='font-size: 14.00px; font-weight: bold; font-family: "Arial";' textLength='305.64px' lengthAdjust='spacingAndGlyphs'>Histone Mark Overlap at Significant mC DMRs</text>
 </g>
 </g>

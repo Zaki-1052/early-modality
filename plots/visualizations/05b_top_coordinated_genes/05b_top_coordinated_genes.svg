@@ -163,7 +163,7 @@
 <rect x='644.79' y='373.15' width='15.73' height='15.73' style='stroke-width: 1.16; stroke: none; stroke-linecap: butt; stroke-linejoin: miter; fill: #E41A1C;' />
 <text x='667.27' y='367.18' style='font-size: 9.60px; font-family: "Arial";' textLength='25.56px' lengthAdjust='spacingAndGlyphs'>5hmC</text>
 <text x='667.27' y='384.46' style='font-size: 9.60px; font-family: "Arial";' textLength='20.23px' lengthAdjust='spacingAndGlyphs'>5mC</text>
-<text x='359.87' y='33.52' text-anchor='middle' style='font-size: 12.00px; font-family: "Arial";' textLength='346.53px' lengthAdjust='spacingAndGlyphs'>Consistent with active TET-mediated conversion of 5mC to 5hmC</text>
+<text x='359.87' y='33.52' text-anchor='middle' style='font-size: 12.00px; font-family: "Arial";' textLength='563.80px' lengthAdjust='spacingAndGlyphs'>mC decreases + hmC increases | genes significant in both marks, ranked by |mC change| + |hmC change|</text>
 <text x='359.87' y='16.00' text-anchor='middle' style='font-size: 14.00px; font-weight: bold; font-family: "Arial";' textLength='336.47px' lengthAdjust='spacingAndGlyphs'>Top 20 Genes with Coordinated mC↓/hmC↑ Pattern</text>
 </g>
 </g>

@@ -5,7 +5,7 @@ Running section_01_qc_overview...
 ================================================================================
 BIOMODAL DUET evoC DIFFERENTIAL METHYLATION VISUALIZATION
 ================================================================================
-Date: 2026-10-08 21:55:56 
+Date: 2026-10-13 02:11:55 
 Base directory: /Users/zakiralibhai/early-modality 
 Output directory: /Users/zakiralibhai/early-modality/plots/visualizations 
 
@@ -27,7 +27,7 @@ Loading gene body hmC DMRs...
 Loading Biological QC data...
   Loaded QC data successfully
 Loading upstream sequencing metrics...
-  WARNING: Upstream CSV not found, skipping QC plots
+  Loaded 8 samples
 
 Loading regional DMR data for comparison...
   Gene bodies: 5080 significant / 20972 total (24.2%)
@@ -41,17 +41,131 @@ Data loading complete.
 
 Dominant pattern: mC decreases (4549 vs 531), hmC increases (252 vs 2516)
 Coordinated pattern: mC decreases + hmC increases
-Mechanism: active TET-mediated conversion of 5mC to 5hmC
+
+Direction gene sets:
+  mc_hypo         4549 genes
+  mc_hyper        531 genes
+  hmc_hyper       2516 genes
+  hmc_hypo        252 genes
+  coord_dominant  1404 genes
+  coord_opposite  96 genes
+KEY_GENES_P12 (top 10 mC↓/hmC↑ by -log10(mC q) + -log10(hmC q)): Tenm4, Sgcz, Galnt2l, Ntn1, Fgfr2, Zfhx3, Agap1, Pard3, Wwox, Shb
 
 ================================================================================
 SECTION 1: QC & DATA OVERVIEW
 ================================================================================
 
 Creating QC overview plot...
-  Skipping QC plot (upstream data not available)
+  Saved: 01_qc_overview/{pdf,svg,jpg}
+Warning messages:
+1: Use of `seq_metrics$Mean_Phred_Score` is discouraged.
+ℹ Use `Mean_Phred_Score` instead. 
+2: Use of `seq_metrics$Mean_Phred_Score` is discouraged.
+ℹ Use `Mean_Phred_Score` instead. 
+3: Use of `seq_metrics$Mean_Phred_Score` is discouraged.
+ℹ Use `Mean_Phred_Score` instead. 
 Section 1 complete.
 
 section_01_qc_overview OK
+
+========================================
+Running section_01b_upstream_qc_metrics...
+========================================
+
+================================================================================
+BIOMODAL DUET evoC DIFFERENTIAL METHYLATION VISUALIZATION
+================================================================================
+Date: 2026-10-13 02:12:10 
+Base directory: /Users/zakiralibhai/early-modality 
+Output directory: /Users/zakiralibhai/early-modality/plots/visualizations 
+
+Loading required packages...
+Loaded multi_format_output.R - Functions available:
+  - save_multiformat_ggplot(plot, base_path, width, height, dpi)
+  - save_multiformat_base(plot_expr, base_path, width, height, dpi)
+  - save_multiformat_pheatmap(pheatmap_call, base_path, width, height, dpi)
+Packages loaded successfully.
+
+================================================================================
+LOADING DATA
+================================================================================
+
+Loading gene body mC DMRs...
+  Loaded 20994 rows, deduplicated to 20972 unique genes
+Loading gene body hmC DMRs...
+  Loaded 20994 rows, deduplicated to 20972 unique genes
+Loading Biological QC data...
+  Loaded QC data successfully
+Loading upstream sequencing metrics...
+  Loaded 8 samples
+
+Loading regional DMR data for comparison...
+  Gene bodies: 5080 significant / 20972 total (24.2%)
+  CpG islands: 155 significant / 7626 total (2.0%)
+  CpG shores: 2038 significant / 32416 total (6.3%)
+  CpG shelves: 722 significant / 29064 total (2.5%)
+  Promoters: 240 significant / 20286 total (1.2%)
+  TSS regions: 36 significant / 12999 total (0.3%)
+
+Data loading complete.
+
+Dominant pattern: mC decreases (4549 vs 531), hmC increases (252 vs 2516)
+Coordinated pattern: mC decreases + hmC increases
+
+Direction gene sets:
+  mc_hypo         4549 genes
+  mc_hyper        531 genes
+  hmc_hyper       2516 genes
+  hmc_hypo        252 genes
+  coord_dominant  1404 genes
+  coord_opposite  96 genes
+KEY_GENES_P12 (top 10 mC↓/hmC↑ by -log10(mC q) + -log10(hmC q)): Tenm4, Sgcz, Galnt2l, Ntn1, Fgfr2, Zfhx3, Agap1, Pard3, Wwox, Shb
+
+================================================================================
+SECTION 1b: UPSTREAM QC METRICS
+================================================================================
+
+Thresholds parsed from definitions:
+  dqs_lambda_modc_sensitivity              >= 0.950
+  dqs_puc19_modc_specificity               >= 0.990
+  dqs_lambda_mc_sensitivity                >= 0.930
+  dqs_ss_sq2hmc_percent_hmc_at_hmc         >= 0.950
+  gen_acc_long_ctrl_overall_accuracy       >= 0.999
+
+  Saved: 01b_upstream_qc_long.tsv (696 rows, 87 metrics)
+  Saved: 01b_upstream_qc_failures.tsv (0 rows below threshold)
+
+Creating 01b_a: spike-in controls...
+  Saved: 01b_a_spikein_controls/{pdf,svg,jpg}
+Creating 01b_b: genetic accuracy...
+  Saved: 01b_b_genetic_accuracy/{pdf,svg,jpg}
+Creating 01b_c: coverage...
+  Saved: 01b_c_coverage/{pdf,svg,jpg}
+Creating 01b_d: read funnel...
+  Saved: 01b_d_read_funnel/{pdf,svg,jpg}
+Creating 01b_e: context rates...
+  Saved: 01b_e_context_rates/{pdf,svg,jpg}
+Warning messages:
+1: No shared levels found between `names(values)` of the manual scale and the
+data's linetype values. 
+2: No shared levels found between `names(values)` of the manual scale and the
+data's linetype values. 
+3: No shared levels found between `names(values)` of the manual scale and the
+data's linetype values. 
+Creating 01b_f: ASM site counts...
+  13 asm_*_count metrics
+  Saved: 01b_f_asm_counts/{pdf,svg,jpg}
+Warning messages:
+1: No shared levels found between `names(values)` of the manual scale and the
+data's linetype values. 
+2: No shared levels found between `names(values)` of the manual scale and the
+data's linetype values. 
+3: No shared levels found between `names(values)` of the manual scale and the
+data's linetype values. 
+
+Section 1b complete.
+
+section_01b_upstream_qc_metrics OK
 
 ========================================
 Running section_02_correlation...
@@ -60,7 +174,7 @@ Running section_02_correlation...
 ================================================================================
 BIOMODAL DUET evoC DIFFERENTIAL METHYLATION VISUALIZATION
 ================================================================================
-Date: 2026-10-08 21:56:05 
+Date: 2026-10-13 02:12:27 
 Base directory: /Users/zakiralibhai/early-modality 
 Output directory: /Users/zakiralibhai/early-modality/plots/visualizations 
 
@@ -82,7 +196,7 @@ Loading gene body hmC DMRs...
 Loading Biological QC data...
   Loaded QC data successfully
 Loading upstream sequencing metrics...
-  WARNING: Upstream CSV not found, skipping QC plots
+  Loaded 8 samples
 
 Loading regional DMR data for comparison...
   Gene bodies: 5080 significant / 20972 total (24.2%)
@@ -96,22 +210,28 @@ Data loading complete.
 
 Dominant pattern: mC decreases (4549 vs 531), hmC increases (252 vs 2516)
 Coordinated pattern: mC decreases + hmC increases
-Mechanism: active TET-mediated conversion of 5mC to 5hmC
+
+Direction gene sets:
+  mc_hypo         4549 genes
+  mc_hyper        531 genes
+  hmc_hyper       2516 genes
+  hmc_hypo        252 genes
+  coord_dominant  1404 genes
+  coord_opposite  96 genes
+KEY_GENES_P12 (top 10 mC↓/hmC↑ by -log10(mC q) + -log10(hmC q)): Tenm4, Sgcz, Galnt2l, Ntn1, Fgfr2, Zfhx3, Agap1, Pard3, Wwox, Shb
 
 ================================================================================
 SECTION 2: SAMPLE CORRELATION ANALYSIS
 ================================================================================
 
 Extracting correlation matrices...
+  BioQC context: CG, 21908008 contexts
 Creating 5mC correlation heatmap...
   Saved: 02a_mc_correlation_heatmap/{pdf,svg,jpg}
 Creating 5hmC correlation heatmap...
   Saved: 02b_hmc_correlation_heatmap/{pdf,svg,jpg}
 Creating combined correlation comparison...
   Saved: 02c_correlation_comparison/{pdf,svg,jpg}
-Warning message:
-In grid.Call.graphics(C_text, as.graphicsAnnot(x$label), x$x, x$y,  :
-  for '8 samples — within-group vs between-group correlations' in 'mbcsToSbcs': - substituted for — (U+2014)
 Section 2 complete.
 
 section_02_correlation OK
@@ -123,7 +243,7 @@ Running section_03_dmr_statistics...
 ================================================================================
 BIOMODAL DUET evoC DIFFERENTIAL METHYLATION VISUALIZATION
 ================================================================================
-Date: 2026-10-08 21:56:13 
+Date: 2026-10-13 02:12:40 
 Base directory: /Users/zakiralibhai/early-modality 
 Output directory: /Users/zakiralibhai/early-modality/plots/visualizations 
 
@@ -145,7 +265,7 @@ Loading gene body hmC DMRs...
 Loading Biological QC data...
   Loaded QC data successfully
 Loading upstream sequencing metrics...
-  WARNING: Upstream CSV not found, skipping QC plots
+  Loaded 8 samples
 
 Loading regional DMR data for comparison...
   Gene bodies: 5080 significant / 20972 total (24.2%)
@@ -159,7 +279,15 @@ Data loading complete.
 
 Dominant pattern: mC decreases (4549 vs 531), hmC increases (252 vs 2516)
 Coordinated pattern: mC decreases + hmC increases
-Mechanism: active TET-mediated conversion of 5mC to 5hmC
+
+Direction gene sets:
+  mc_hypo         4549 genes
+  mc_hyper        531 genes
+  hmc_hyper       2516 genes
+  hmc_hypo        252 genes
+  coord_dominant  1404 genes
+  coord_opposite  96 genes
+KEY_GENES_P12 (top 10 mC↓/hmC↑ by -log10(mC q) + -log10(hmC q)): Tenm4, Sgcz, Galnt2l, Ntn1, Fgfr2, Zfhx3, Agap1, Pard3, Wwox, Shb
 
 ================================================================================
 SECTION 3: DMR STATISTICS BY GENOMIC REGION
@@ -168,7 +296,8 @@ SECTION 3: DMR STATISTICS BY GENOMIC REGION
 Creating region comparison bar chart...
   Saved: 03a_dmr_by_region/{pdf,svg,jpg}
 Creating mC vs hmC comparison...
-  Skipping context comparison (upstream summary not available)
+Creating methylation context comparison...
+  Baseline methylation (control): CG=74.6%, CHG=0.11%, CHH=0.12%
   Saved: 03_dmr_region_statistics/{pdf,svg,jpg}
 Creating Figure 3b: Methylation direction comparison...
   Saved: 03b_direction_comparison/{pdf,svg,jpg}
@@ -183,7 +312,7 @@ Running section_04_volcano_plots...
 ================================================================================
 BIOMODAL DUET evoC DIFFERENTIAL METHYLATION VISUALIZATION
 ================================================================================
-Date: 2026-10-08 21:56:22 
+Date: 2026-10-13 02:12:51 
 Base directory: /Users/zakiralibhai/early-modality 
 Output directory: /Users/zakiralibhai/early-modality/plots/visualizations 
 
@@ -205,7 +334,7 @@ Loading gene body hmC DMRs...
 Loading Biological QC data...
   Loaded QC data successfully
 Loading upstream sequencing metrics...
-  WARNING: Upstream CSV not found, skipping QC plots
+  Loaded 8 samples
 
 Loading regional DMR data for comparison...
   Gene bodies: 5080 significant / 20972 total (24.2%)
@@ -219,18 +348,26 @@ Data loading complete.
 
 Dominant pattern: mC decreases (4549 vs 531), hmC increases (252 vs 2516)
 Coordinated pattern: mC decreases + hmC increases
-Mechanism: active TET-mediated conversion of 5mC to 5hmC
+
+Direction gene sets:
+  mc_hypo         4549 genes
+  mc_hyper        531 genes
+  hmc_hyper       2516 genes
+  hmc_hypo        252 genes
+  coord_dominant  1404 genes
+  coord_opposite  96 genes
+KEY_GENES_P12 (top 10 mC↓/hmC↑ by -log10(mC q) + -log10(hmC q)): Tenm4, Sgcz, Galnt2l, Ntn1, Fgfr2, Zfhx3, Agap1, Pard3, Wwox, Shb
 
 ================================================================================
 SECTION 4: VOLCANO PLOTS
 ================================================================================
 
 Creating 5mC volcano plot...
-  5mC key genes labeled (8): Arhgap26, Cdh8, Cntnap2, Dlgap1, Epha3, Mcu, Syt1, Trpm3
+  5mC key genes labeled (10): Agap1, Fgfr2, Galnt2l, Ntn1, Pard3, Sgcz, Shb, Tenm4, Wwox, Zfhx3
   5mC top genes labeled (20): Zfp608, Bmp5, Tmem178, Syt1, Csrnp3, Fzd7, Jarid2, Diras2, Pou4f1, Epha3, Sgcz, Nfix, Ntn1, Tenm4, Galnt2l, Agap1, Shb, Dlc1, Nav1, Mtus1
   Saved: 04a_volcano_mc/{pdf,svg,jpg}
 Creating 5hmC volcano plot...
-  5hmC key genes labeled (8): Arhgap26, Cdh8, Cntnap2, Dlgap1, Mcu, Syt1, Trpm3, Zbtb20
+  5hmC key genes labeled (10): Agap1, Fgfr2, Galnt2l, Ntn1, Pard3, Sgcz, Shb, Tenm4, Wwox, Zfhx3
   5hmC top genes labeled (20): Tenm4, Zfhx3, Fgfr2, Wwox, Galnt2l, Nckap5, Dlgap2, Clstn2, Plxna4, Npas3, Atp2b1, Syt1, Hs6st3, Tmtc2, Zfp385b, E2f3, Mtus2, Dip2b, Mbnl2, Fgf5
   Saved: 04b_volcano_hmc/{pdf,svg,jpg}
 Creating combined volcano panel...
@@ -246,7 +383,7 @@ Running section_05_coordinated_changes...
 ================================================================================
 BIOMODAL DUET evoC DIFFERENTIAL METHYLATION VISUALIZATION
 ================================================================================
-Date: 2026-10-08 21:56:40 
+Date: 2026-10-13 02:13:12 
 Base directory: /Users/zakiralibhai/early-modality 
 Output directory: /Users/zakiralibhai/early-modality/plots/visualizations 
 
@@ -268,7 +405,7 @@ Loading gene body hmC DMRs...
 Loading Biological QC data...
   Loaded QC data successfully
 Loading upstream sequencing metrics...
-  WARNING: Upstream CSV not found, skipping QC plots
+  Loaded 8 samples
 
 Loading regional DMR data for comparison...
   Gene bodies: 5080 significant / 20972 total (24.2%)
@@ -282,7 +419,15 @@ Data loading complete.
 
 Dominant pattern: mC decreases (4549 vs 531), hmC increases (252 vs 2516)
 Coordinated pattern: mC decreases + hmC increases
-Mechanism: active TET-mediated conversion of 5mC to 5hmC
+
+Direction gene sets:
+  mc_hypo         4549 genes
+  mc_hyper        531 genes
+  hmc_hyper       2516 genes
+  hmc_hypo        252 genes
+  coord_dominant  1404 genes
+  coord_opposite  96 genes
+KEY_GENES_P12 (top 10 mC↓/hmC↑ by -log10(mC q) + -log10(hmC q)): Tenm4, Sgcz, Galnt2l, Ntn1, Fgfr2, Zfhx3, Agap1, Pard3, Wwox, Shb
 
 ================================================================================
 SECTION 5: COORDINATED CHANGES ANALYSIS (KEY INSIGHT)
@@ -294,30 +439,21 @@ Identifying genes with coordinated mC/hmC changes...
   Saved coordinated_changes.tsv
 Creating mC vs hmC scatter plot...
   Saved: 05a_mc_hmc_scatter/{pdf,svg,jpg}
-Warning messages:
-1: In grid.Call.graphics(C_text, as.graphicsAnnot(x$label), x$x, x$y,  :
-  conversion failure on 'mC↓/hmC↑' in 'mbcsToSbcs': for ↓ (U+2193)
-2: In grid.Call.graphics(C_text, as.graphicsAnnot(x$label), x$x, x$y,  :
-  conversion failure on 'mC↓/hmC↑' in 'mbcsToSbcs': for ↑ (U+2191)
-3: In grid.Call.graphics(C_text, as.graphicsAnnot(x$label), x$x, x$y,  :
-  conversion failure on 'mC↓/hmC↑' in 'mbcsToSbcs': for ↓ (U+2193)
-4: In grid.Call.graphics(C_text, as.graphicsAnnot(x$label), x$x, x$y,  :
-  conversion failure on 'mC↓/hmC↑' in 'mbcsToSbcs': for ↑ (U+2191)
-5: In grid.Call.graphics(C_text, as.graphicsAnnot(x$label), x$x, x$y,  :
-  conversion failure on '1586 genes significant in both | 89% show mC↓/hmC↑ pattern' in 'mbcsToSbcs': for ↓ (U+2193)
-6: In grid.Call.graphics(C_text, as.graphicsAnnot(x$label), x$x, x$y,  :
-  conversion failure on '1586 genes significant in both | 89% show mC↓/hmC↑ pattern' in 'mbcsToSbcs': for ↑ (U+2191)
 Creating top coordinated genes bar chart...
   Saved: 05b_top_coordinated_genes/{pdf,svg,jpg}
-Warning messages:
-1: In grid.Call.graphics(C_text, as.graphicsAnnot(x$label), x$x, x$y,  :
-  conversion failure on 'Top 20 Genes with Coordinated mC↓/hmC↑ Pattern' in 'mbcsToSbcs': for ↓ (U+2193)
-2: In grid.Call.graphics(C_text, as.graphicsAnnot(x$label), x$x, x$y,  :
-  conversion failure on 'Top 20 Genes with Coordinated mC↓/hmC↑ Pattern' in 'mbcsToSbcs': for ↑ (U+2191)
 Creating detailed locus plots...
-  Saved: 05c_syt1_detail/{pdf,svg,jpg}
-  Saved: 05d_zbtb20_detail/{pdf,svg,jpg}
+  Saved: 05e_Tenm4_detail/{pdf,svg,jpg}
+  Saved: 05e_Sgcz_detail/{pdf,svg,jpg}
+  Saved: 05e_Galnt2l_detail/{pdf,svg,jpg}
+  Saved: 05e_Ntn1_detail/{pdf,svg,jpg}
+  Saved: 05e_Fgfr2_detail/{pdf,svg,jpg}
+  Saved: 05e_Zfhx3_detail/{pdf,svg,jpg}
+  Saved: 05e_Agap1_detail/{pdf,svg,jpg}
+  Saved: 05e_Pard3_detail/{pdf,svg,jpg}
+  Saved: 05e_Wwox_detail/{pdf,svg,jpg}
+  Saved: 05e_Shb_detail/{pdf,svg,jpg}
   Saved: 05_coordinated_changes/{pdf,svg,jpg}
+  Saved: 05f_adult_key_genes_at_p12/{pdf,svg,jpg}
 Section 5 complete.
 
 section_05_coordinated_changes OK
@@ -329,7 +465,7 @@ Running section_06_top_genes...
 ================================================================================
 BIOMODAL DUET evoC DIFFERENTIAL METHYLATION VISUALIZATION
 ================================================================================
-Date: 2026-10-08 21:56:50 
+Date: 2026-10-13 02:13:28 
 Base directory: /Users/zakiralibhai/early-modality 
 Output directory: /Users/zakiralibhai/early-modality/plots/visualizations 
 
@@ -351,7 +487,7 @@ Loading gene body hmC DMRs...
 Loading Biological QC data...
   Loaded QC data successfully
 Loading upstream sequencing metrics...
-  WARNING: Upstream CSV not found, skipping QC plots
+  Loaded 8 samples
 
 Loading regional DMR data for comparison...
   Gene bodies: 5080 significant / 20972 total (24.2%)
@@ -365,7 +501,15 @@ Data loading complete.
 
 Dominant pattern: mC decreases (4549 vs 531), hmC increases (252 vs 2516)
 Coordinated pattern: mC decreases + hmC increases
-Mechanism: active TET-mediated conversion of 5mC to 5hmC
+
+Direction gene sets:
+  mc_hypo         4549 genes
+  mc_hyper        531 genes
+  hmc_hyper       2516 genes
+  hmc_hypo        252 genes
+  coord_dominant  1404 genes
+  coord_opposite  96 genes
+KEY_GENES_P12 (top 10 mC↓/hmC↑ by -log10(mC q) + -log10(hmC q)): Tenm4, Sgcz, Galnt2l, Ntn1, Fgfr2, Zfhx3, Agap1, Pard3, Wwox, Shb
 
 ================================================================================
 SECTION 6: TOP DIFFERENTIALLY METHYLATED GENES
@@ -389,7 +533,7 @@ Running section_07_effect_size...
 ================================================================================
 BIOMODAL DUET evoC DIFFERENTIAL METHYLATION VISUALIZATION
 ================================================================================
-Date: 2026-10-08 21:56:58 
+Date: 2026-10-13 02:13:40 
 Base directory: /Users/zakiralibhai/early-modality 
 Output directory: /Users/zakiralibhai/early-modality/plots/visualizations 
 
@@ -411,7 +555,7 @@ Loading gene body hmC DMRs...
 Loading Biological QC data...
   Loaded QC data successfully
 Loading upstream sequencing metrics...
-  WARNING: Upstream CSV not found, skipping QC plots
+  Loaded 8 samples
 
 Loading regional DMR data for comparison...
   Gene bodies: 5080 significant / 20972 total (24.2%)
@@ -425,7 +569,15 @@ Data loading complete.
 
 Dominant pattern: mC decreases (4549 vs 531), hmC increases (252 vs 2516)
 Coordinated pattern: mC decreases + hmC increases
-Mechanism: active TET-mediated conversion of 5mC to 5hmC
+
+Direction gene sets:
+  mc_hypo         4549 genes
+  mc_hyper        531 genes
+  hmc_hyper       2516 genes
+  hmc_hypo        252 genes
+  coord_dominant  1404 genes
+  coord_opposite  96 genes
+KEY_GENES_P12 (top 10 mC↓/hmC↑ by -log10(mC q) + -log10(hmC q)): Tenm4, Sgcz, Galnt2l, Ntn1, Fgfr2, Zfhx3, Agap1, Pard3, Wwox, Shb
 
 ================================================================================
 SECTION 7: EFFECT SIZE DISTRIBUTIONS
@@ -437,23 +589,18 @@ The `draw_quantiles` argument of `geom_violin()` is deprecated as of ggplot2
 4.0.0.
 ℹ Please use the `quantiles.linetype` argument instead. 
   Saved: 07_effect_size_distributions/{pdf,svg,jpg}
-Warning messages:
-1: In grid.Call.graphics(C_text, as.graphicsAnnot(x$label), x$x, x$y,  :
-  conversion failure on 'Significant genes show opposite directions: 5mC↓ / 5hmC↑' in 'mbcsToSbcs': for ↓ (U+2193)
-2: In grid.Call.graphics(C_text, as.graphicsAnnot(x$label), x$x, x$y,  :
-  conversion failure on 'Significant genes show opposite directions: 5mC↓ / 5hmC↑' in 'mbcsToSbcs': for ↑ (U+2191)
 Section 7 complete.
 
 section_07_effect_size OK
 
 ========================================
-Running section_08_enrichment...
+Running section_22_demethylation_ratio...
 ========================================
 
 ================================================================================
 BIOMODAL DUET evoC DIFFERENTIAL METHYLATION VISUALIZATION
 ================================================================================
-Date: 2026-10-08 21:57:07 
+Date: 2026-10-13 02:13:53 
 Base directory: /Users/zakiralibhai/early-modality 
 Output directory: /Users/zakiralibhai/early-modality/plots/visualizations 
 
@@ -475,7 +622,7 @@ Loading gene body hmC DMRs...
 Loading Biological QC data...
   Loaded QC data successfully
 Loading upstream sequencing metrics...
-  WARNING: Upstream CSV not found, skipping QC plots
+  Loaded 8 samples
 
 Loading regional DMR data for comparison...
   Gene bodies: 5080 significant / 20972 total (24.2%)
@@ -489,38 +636,395 @@ Data loading complete.
 
 Dominant pattern: mC decreases (4549 vs 531), hmC increases (252 vs 2516)
 Coordinated pattern: mC decreases + hmC increases
-Mechanism: active TET-mediated conversion of 5mC to 5hmC
+
+Direction gene sets:
+  mc_hypo         4549 genes
+  mc_hyper        531 genes
+  hmc_hyper       2516 genes
+  hmc_hypo        252 genes
+  coord_dominant  1404 genes
+  coord_opposite  96 genes
+KEY_GENES_P12 (top 10 mC↓/hmC↑ by -log10(mC q) + -log10(hmC q)): Tenm4, Sgcz, Galnt2l, Ntn1, Fgfr2, Zfhx3, Agap1, Pard3, Wwox, Shb
+
+Delta-ratio dominant direction (from mC↓/hmC↑): increased
+
+========================================================================
+SECTION 22: 5hmC/(5mC+5hmC) DEMETHYLATION RATIO
+========================================================================
+
+Validating inputs...
+  All inputs validated.
+
+--- Loading per-sample feature extraction data ---
+  mC extract: 21673 genes x 13 columns
+  hmC extract: 21673 genes x 13 columns
+  Joined: 21650 genes x 8 samples with both mC and hmC data
+  Excluded 704 genes with NA values (20946 retained)
+
+--- Computing group-level demethylation ratios ---
+  Inner-joined mc_dmr (20972) + hmc_dmr (20972) = 20972 genes
+  Filtered 70 genes (near-zero denominators or non-finite ratios)
+  Valid ratio data: 20902 genes
+  DMR status breakdown:
+    Both mC+hmC DMR: 1586 genes
+    mC DMR only: 3494 genes
+    hmC DMR only: 1182 genes
+    Not DMR: 14640 genes
+
+--- Computing per-sample demethylation ratios ---
+  Valid per-sample ratios: 20825 genes
+  Per-sample median ratios:
+    ctrl-F-1: 0.0546
+    ctrl-M-1: 0.0554
+    mut-F-1: 0.0545
+    mut-M-1: 0.0592
+    ctrl-F-2: 0.0543
+    ctrl-M-2: 0.0550
+    mut-F-2: 0.0577
+    mut-M-2: 0.0581
+
+--- Annotating chromatin states ---
+  CTCF: 32487 peaks
+  H3K27ac: 18178 peaks
+  H3K27me3: 12473 peaks
+  H3K4me1: 93859 peaks
+  H3K4me3: 10370 peaks
+  Bivalent: 931 peaks
+Warning messages:
+1: In .merge_two_Seqinfo_objects(x, y) :
+  Each of the 2 combined objects has sequence levels not in the other:
+  - in 'x': chrY
+  - in 'y': chrUn_GL456392, chrUn_GL456393, chrUn_JH584304, chrUn_GL456239, chrUn_GL456366, chrUn_GL456359
+  Make sure to always combine/compare objects based on the same reference
+  genome (use suppressWarnings() to suppress this warning).
+2: In .merge_two_Seqinfo_objects(x, y) :
+  Each of the 2 combined objects has sequence levels not in the other:
+  - in 'x': chrY
+  - in 'y': chrUn_JH584304
+  Make sure to always combine/compare objects based on the same reference
+  genome (use suppressWarnings() to suppress this warning).
+3: In .merge_two_Seqinfo_objects(x, y) :
+  Each of the 2 combined objects has sequence levels not in the other:
+  - in 'x': chrY
+  - in 'y': chrUn_GL456392, chrUn_GL456393, chrUn_JH584304, chrUn_GL456239, chrUn_GL456366, chrUn_GL456359
+  Make sure to always combine/compare objects based on the same reference
+  genome (use suppressWarnings() to suppress this warning).
+4: In .merge_two_Seqinfo_objects(x, y) :
+  Each of the 2 combined objects has sequence levels not in the other:
+  - in 'x': chrY
+  - in 'y': chrUn_JH584304
+  Make sure to always combine/compare objects based on the same reference
+  genome (use suppressWarnings() to suppress this warning).
+  Genes with a body window beyond TSS + 2000 bp: 19799 (94.7%)
+  Chromatin state breakdown:
+    Active_Promoter: 8876 genes
+    Repressed_Promoter: 2494 genes
+    Bivalent_Promoter: 487 genes
+    Polycomb: 588 genes
+    Active_Enhancer: 944 genes
+    Poised_Enhancer: 1693 genes
+    Unmarked: 5820 genes
+
+--- Core statistical tests ---
+  Wilcoxon signed-rank (paired): p < 2.2e-16
+  Wilcoxon (delta vs 0): p < 2.2e-16
+  Cliff's delta: -0.3966 (medium)
+  Genes with decreased ratio: 30.1%
+  Genes with increased ratio: 69.7%
+Warning message:
+In cor.test.default(ratio_data$delta_ratio, ratio_data$mc_diff,  :
+  Cannot compute exact p-value with ties
+Warning message:
+In cor.test.default(ratio_data$delta_ratio, ratio_data$hmc_diff,  :
+  Cannot compute exact p-value with ties
+  Spearman rho (delta-ratio vs mc_diff): -0.449 (p < 2.2e-16)
+  Spearman rho (delta-ratio vs hmc_diff): 0.953 (p < 2.2e-16)
+
+--- Figure 22a: WT demethylation ratio density ---
+  Saved: 22a_wt_ratio_density/{pdf,svg,jpg}
+--- Figure 22b: WT vs KO ratio comparison ---
+  Saved: 22b_wt_vs_ko_ratio/{pdf,svg,jpg}
+--- Figure 22c: Delta-ratio distribution ---
+  Saved: 22c_delta_ratio_histogram/{pdf,svg,jpg}
+--- Figure 22d: Delta-ratio vs methylation changes ---
+`geom_smooth()` using formula = 'y ~ x'
+`geom_smooth()` using formula = 'y ~ x'
+`geom_smooth()` using formula = 'y ~ x'
+`geom_smooth()` using formula = 'y ~ x'
+`geom_smooth()` using formula = 'y ~ x'
+`geom_smooth()` using formula = 'y ~ x'
+  Saved: 22d_delta_ratio_vs_diff/{pdf,svg,jpg}
+--- Figure 22e: Delta-ratio by DMR status ---
+  Kruskal-Wallis: p < 2.2e-16
+  Saved: 22e_delta_ratio_by_dmr_status/{pdf,svg,jpg}
+--- Figure 22f: Delta-ratio by chromatin state ---
+  Per-state Wilcoxon vs 0 (BH-corrected):
+    Active_Promoter: median=0.0016, n=8876, padj=p < 2.2e-16
+    Repressed_Promoter: median=0.0049, n=2494, padj=p < 2.2e-16
+    Bivalent_Promoter: median=0.0026, n=487, padj=p < 2.2e-16
+    Polycomb: median=0.0043, n=588, padj=p < 2.2e-16
+    Active_Enhancer: median=0.0029, n=944, padj=p < 2.2e-16
+    Poised_Enhancer: median=0.0032, n=1693, padj=p < 2.2e-16
+    Unmarked: median=0.0011, n=5820, padj=p < 2.2e-16
+  Saved: 22f_delta_ratio_by_chromatin_state/{pdf,svg,jpg}
+--- Figure 22g: Top 30 genes by most increased delta-ratio ---
+Warning message:
+Vectorized input to `element_text()` is not officially supported.
+ℹ Results may be unexpected or may change in future versions of ggplot2. 
+  Saved: 22g_top30_increased_ratio/{pdf,svg,jpg}
+--- Figure 22h: Per-sample ratio distributions ---
+  Saved: 22h_per_sample_ratio/{pdf,svg,jpg}
+
+--- Exporting tables ---
+  Saved demethylation_ratio_all_genes.tsv (20902 rows)
+  Saved demethylation_ratio_per_sample.tsv (20825 rows)
+  Saved demethylation_ratio_top_genes.tsv (50 rows)
+  Saved demethylation_ratio_by_chromatin_state.tsv (7 rows)
+
+========================================================================
+SECTION 22 SUMMARY: DEMETHYLATION RATIO
+========================================================================
+
+Total genes in mc_dmr: 20972
+Total genes in hmc_dmr: 20972
+Valid ratio data: 20902 genes
+
+Group-level ratio statistics:
+  WT median ratio:  0.0549
+  KO median ratio:  0.0574
+  Delta median:     0.0021
+  Paired Wilcoxon:  p < 2.2e-16
+  Cliff's delta:    -0.3966 (medium)
+  % decreased:      30.1%
+  % increased:      69.7%
+  % in dominant direction (increased): 69.7%
+
+Correlations:
+  delta-ratio vs mc_diff:  rho=-0.449 (p < 2.2e-16)
+  delta-ratio vs hmc_diff: rho=0.953 (p < 2.2e-16)
+
+Top 5 genes (most increased ratio):
+  1. Six5: delta=1.0000 (WT=0.0000, KO=1.0000) [Repressed_Promoter]
+  2. Cnfn: delta=0.5089 (WT=0.0000, KO=0.5089) [Active_Enhancer]
+  3. Gm28919: delta=0.5042 (WT=0.0094, KO=0.5136) [Unmarked]
+  4. Gsx1: delta=0.3628 (WT=0.0000, KO=0.3628) [Repressed_Promoter]
+  5. Bmyc: delta=0.3579 (WT=0.1491, KO=0.5070) [Active_Promoter]
+
+Per-chromatin-state median delta-ratios:
+  Active_Promoter: 0.0016 (n=8876, ***)
+  Repressed_Promoter: 0.0049 (n=2494, ***)
+  Bivalent_Promoter: 0.0026 (n=487, ***)
+  Polycomb: 0.0043 (n=588, ***)
+  Active_Enhancer: 0.0029 (n=944, ***)
+  Poised_Enhancer: 0.0032 (n=1693, ***)
+  Unmarked: 0.0011 (n=5820, ***)
+
+Per-sample analysis (20825 genes):
+  ctrl-F-1: median ratio = 0.0546
+  ctrl-M-1: median ratio = 0.0554
+  mut-F-1: median ratio = 0.0545
+  mut-M-1: median ratio = 0.0592
+  ctrl-F-2: median ratio = 0.0543
+  ctrl-M-2: median ratio = 0.0550
+  mut-F-2: median ratio = 0.0577
+  mut-M-2: median ratio = 0.0581
+
+Delta-ratio column exported in demethylation_ratio_all_genes.tsv
+(read by sections 08 and 11).
+
+--- Output files ---
+  Figures: /Users/zakiralibhai/early-modality/plots/visualizations/22{a-h}_*/
+  Tables:  /Users/zakiralibhai/early-modality/plots/visualizations/tables/demethylation_ratio_*.tsv (4 files)
+
+=== Section 22 complete ===
+section_22_demethylation_ratio OK
+
+========================================
+Running section_08_enrichment...
+========================================
+
+================================================================================
+BIOMODAL DUET evoC DIFFERENTIAL METHYLATION VISUALIZATION
+================================================================================
+Date: 2026-10-13 02:14:23 
+Base directory: /Users/zakiralibhai/early-modality 
+Output directory: /Users/zakiralibhai/early-modality/plots/visualizations 
+
+Loading required packages...
+Loaded multi_format_output.R - Functions available:
+  - save_multiformat_ggplot(plot, base_path, width, height, dpi)
+  - save_multiformat_base(plot_expr, base_path, width, height, dpi)
+  - save_multiformat_pheatmap(pheatmap_call, base_path, width, height, dpi)
+Packages loaded successfully.
+
+================================================================================
+LOADING DATA
+================================================================================
+
+Loading gene body mC DMRs...
+  Loaded 20994 rows, deduplicated to 20972 unique genes
+Loading gene body hmC DMRs...
+  Loaded 20994 rows, deduplicated to 20972 unique genes
+Loading Biological QC data...
+  Loaded QC data successfully
+Loading upstream sequencing metrics...
+  Loaded 8 samples
+
+Loading regional DMR data for comparison...
+  Gene bodies: 5080 significant / 20972 total (24.2%)
+  CpG islands: 155 significant / 7626 total (2.0%)
+  CpG shores: 2038 significant / 32416 total (6.3%)
+  CpG shelves: 722 significant / 29064 total (2.5%)
+  Promoters: 240 significant / 20286 total (1.2%)
+  TSS regions: 36 significant / 12999 total (0.3%)
+
+Data loading complete.
+
+Dominant pattern: mC decreases (4549 vs 531), hmC increases (252 vs 2516)
+Coordinated pattern: mC decreases + hmC increases
+
+Direction gene sets:
+  mc_hypo         4549 genes
+  mc_hyper        531 genes
+  hmc_hyper       2516 genes
+  hmc_hypo        252 genes
+  coord_dominant  1404 genes
+  coord_opposite  96 genes
+KEY_GENES_P12 (top 10 mC↓/hmC↑ by -log10(mC q) + -log10(hmC q)): Tenm4, Sgcz, Galnt2l, Ntn1, Fgfr2, Zfhx3, Agap1, Pard3, Wwox, Shb
 
 ================================================================================
 SECTION 8: GO/KEGG ENRICHMENT ANALYSIS
 ================================================================================
 
-Running enrichment on 531 hypermethylated genes...
+Universes (tested genes):
 'select()' returned 1:1 mapping between keys and columns
-  Converted 515 genes to Entrez IDs
-Running GO Biological Process enrichment...
-  Saved: 08a_enrichment_go_bp/{pdf,svg,jpg}
-  Saved GO BP results
-Running GO Cellular Component enrichment...
-  Saved: 08b_enrichment_go_cc/{pdf,svg,jpg}
-  Saved GO CC results
-Running GO Molecular Function enrichment...
-  Saved: 08c_enrichment_go_mf/{pdf,svg,jpg}
-  Saved GO MF results
-Running KEGG pathway enrichment...
+  universe mc: 18840 / 20972 symbols converted to Entrez IDs (89.8%)
+'select()' returned 1:1 mapping between keys and columns
+  universe hmc: 18840 / 20972 symbols converted to Entrez IDs (89.8%)
+'select()' returned 1:1 mapping between keys and columns
+  universe both: 18840 / 20972 symbols converted to Entrez IDs (89.8%)
+Running GO/KEGG enrichment per direction gene set...
+
+--- mc_hypo (5mC decreased genes) ---
+'select()' returned 1:1 mapping between keys and columns
+  mc_hypo: 4369 / 4549 symbols converted to Entrez IDs (96.0%)
+    mc_hypo go_bp: 6332 terms tested, 797 pass cutoff
+  Saved: 08_mc_hypo_go_bp/{pdf,svg,jpg}
+    mc_hypo go_cc: 760 terms tested, 155 pass cutoff
+  Saved: 08_mc_hypo_go_cc/{pdf,svg,jpg}
+    mc_hypo go_mf: 1360 terms tested, 145 pass cutoff
+  Saved: 08_mc_hypo_go_mf/{pdf,svg,jpg}
 Reading KEGG annotation online: "https://rest.kegg.jp/link/mmu/pathway"...
 Reading KEGG annotation online: "https://rest.kegg.jp/list/pathway/mmu"...
-  Saved: 08d_enrichment_kegg/{pdf,svg,jpg}
-  Saved KEGG results
+    mc_hypo kegg: 349 terms tested, 22 pass cutoff
+  Saved: 08_mc_hypo_kegg/{pdf,svg,jpg}
+
+--- mc_hyper (5mC increased genes) ---
+'select()' returned 1:1 mapping between keys and columns
+  mc_hyper: 515 / 531 symbols converted to Entrez IDs (97.0%)
+    mc_hyper go_bp: 4121 terms tested, 10 pass cutoff
+  Saved: 08_mc_hyper_go_bp/{pdf,svg,jpg}
+    mc_hyper go_cc: 413 terms tested, 19 pass cutoff
+  Saved: 08_mc_hyper_go_cc/{pdf,svg,jpg}
+    mc_hyper go_mf: 697 terms tested, 0 pass cutoff
+    mc_hyper go_mf: no terms pass cutoff; table saved, no plot
+    mc_hyper kegg: 276 terms tested, 2 pass cutoff
+  Saved: 08_mc_hyper_kegg/{pdf,svg,jpg}
+
+--- hmc_hyper (5hmC increased genes) ---
+'select()' returned 1:1 mapping between keys and columns
+  hmc_hyper: 2433 / 2516 symbols converted to Entrez IDs (96.7%)
+    hmc_hyper go_bp: 6089 terms tested, 634 pass cutoff
+  Saved: 08_hmc_hyper_go_bp/{pdf,svg,jpg}
+    hmc_hyper go_cc: 663 terms tested, 92 pass cutoff
+  Saved: 08_hmc_hyper_go_cc/{pdf,svg,jpg}
+    hmc_hyper go_mf: 1280 terms tested, 125 pass cutoff
+  Saved: 08_hmc_hyper_go_mf/{pdf,svg,jpg}
+    hmc_hyper kegg: 345 terms tested, 19 pass cutoff
+  Saved: 08_hmc_hyper_kegg/{pdf,svg,jpg}
+
+--- hmc_hypo (5hmC decreased genes) ---
+'select()' returned 1:1 mapping between keys and columns
+  hmc_hypo: 245 / 252 symbols converted to Entrez IDs (97.2%)
+    hmc_hypo go_bp: 3125 terms tested, 113 pass cutoff
+  Saved: 08_hmc_hypo_go_bp/{pdf,svg,jpg}
+    hmc_hypo go_cc: 338 terms tested, 31 pass cutoff
+  Saved: 08_hmc_hypo_go_cc/{pdf,svg,jpg}
+    hmc_hypo go_mf: 599 terms tested, 4 pass cutoff
+  Saved: 08_hmc_hypo_go_mf/{pdf,svg,jpg}
+    hmc_hypo kegg: 214 terms tested, 1 pass cutoff
+  Saved: 08_hmc_hypo_kegg/{pdf,svg,jpg}
+
+--- coord_dominant (Coordinated mC↓/hmC↑ genes) ---
+'select()' returned 1:1 mapping between keys and columns
+  coord_dominant: 1365 / 1404 symbols converted to Entrez IDs (97.2%)
+    coord_dominant go_bp: 5516 terms tested, 437 pass cutoff
+  Saved: 08_coord_dominant_go_bp/{pdf,svg,jpg}
+    coord_dominant go_cc: 608 terms tested, 91 pass cutoff
+  Saved: 08_coord_dominant_go_cc/{pdf,svg,jpg}
+    coord_dominant go_mf: 1109 terms tested, 125 pass cutoff
+  Saved: 08_coord_dominant_go_mf/{pdf,svg,jpg}
+    coord_dominant kegg: 328 terms tested, 14 pass cutoff
+  Saved: 08_coord_dominant_kegg/{pdf,svg,jpg}
+
+--- coord_opposite (Opposite-quadrant mC↑/hmC↓ genes) ---
+'select()' returned 1:1 mapping between keys and columns
+  coord_opposite: 96 / 96 symbols converted to Entrez IDs (100.0%)
+    coord_opposite go_bp: 2135 terms tested, 38 pass cutoff
+  Saved: 08_coord_opposite_go_bp/{pdf,svg,jpg}
+    coord_opposite go_cc: 192 terms tested, 26 pass cutoff
+  Saved: 08_coord_opposite_go_cc/{pdf,svg,jpg}
+    coord_opposite go_mf: 357 terms tested, 0 pass cutoff
+    coord_opposite go_mf: no terms pass cutoff; table saved, no plot
+    coord_opposite kegg: 133 terms tested, 0 pass cutoff
+    coord_opposite kegg: no terms pass cutoff; table saved, no plot
+
+Running compareCluster across all direction gene sets...
+  compareCluster go_bp: 2029 significant rows across sets
+  Saved: 08_compare_sets_go_bp/{pdf,svg,jpg}
+  compareCluster kegg: 58 significant rows across sets
+  Saved: 08_compare_sets_kegg/{pdf,svg,jpg}
 Warning message:
-In bitr(hyper_genes, fromType = "SYMBOL", toType = "ENTREZID", OrgDb = org.Mm.eg.db) :
-  3.01% of input gene IDs are fail to map...
+`aes_string()` was deprecated in ggplot2 3.0.0.
+ℹ Please use tidy evaluation idioms with `aes()`.
+ℹ See also `vignette("ggplot2-in-packages")` for more information.
+ℹ The deprecated feature was likely used in the enrichplot package.
+  Please report the issue at
+  <https://github.com/GuangchuangYu/enrichplot/issues>. 
 
 ================================================================================
 DELTA-RATIO DECILE ENRICHMENT (Figures 08e-08h)
 ================================================================================
 
-  demethylation_ratio_all_genes.tsv not found (run Section 22 first) — skipping delta-ratio enrichment
+Loaded 20902 genes with delta_ratio values
+Top decile (D10, highest delta_ratio): 2091 genes
+  delta_ratio range: [0.011, 1.000]
+Bottom decile (D1, lowest delta_ratio): 2091 genes
+  delta_ratio range: [-0.600, -0.004]
+'select()' returned 1:1 mapping between keys and columns
+'select()' returned 1:1 mapping between keys and columns
+  D10 converted: 1943 / 2091 genes
+  D1 converted: 1782 / 2091 genes
+'select()' returned 1:1 mapping between keys and columns
+  delta-ratio universe: 18778 / 20902 symbols converted to Entrez IDs (89.8%)
+
+Creating Figure 08e: compareCluster GO BP...
+  Saved: 08e_enrichment_delta_ratio_compare_go_bp/{pdf,svg,jpg}
+  Saved GO BP compareCluster results
+Creating Figure 08f: compareCluster KEGG...
+  Saved: 08f_enrichment_delta_ratio_compare_kegg/{pdf,svg,jpg}
+  Saved KEGG compareCluster results
+Creating Figure 08g: GO BP for top decile (D10)...
+  Saved: 08g_enrichment_delta_ratio_top_decile_go_bp/{pdf,svg,jpg}
+  Saved D10 GO BP results
+Creating Figure 08h: GO BP for bottom decile (D1)...
+  Saved: 08h_enrichment_delta_ratio_bottom_decile_go_bp/{pdf,svg,jpg}
+  Saved D1 GO BP results
+Warning messages:
+1: In bitr(top_decile_genes, fromType = "SYMBOL", toType = "ENTREZID",  :
+  7.08% of input gene IDs are fail to map...
+2: In bitr(bottom_decile_genes, fromType = "SYMBOL", toType = "ENTREZID",  :
+  14.78% of input gene IDs are fail to map...
 Section 8 complete.
 
 section_08_enrichment OK
@@ -532,7 +1036,7 @@ Running section_09_summary...
 ================================================================================
 BIOMODAL DUET evoC DIFFERENTIAL METHYLATION VISUALIZATION
 ================================================================================
-Date: 2026-10-08 21:58:12 
+Date: 2026-10-13 02:26:55 
 Base directory: /Users/zakiralibhai/early-modality 
 Output directory: /Users/zakiralibhai/early-modality/plots/visualizations 
 
@@ -554,7 +1058,7 @@ Loading gene body hmC DMRs...
 Loading Biological QC data...
   Loaded QC data successfully
 Loading upstream sequencing metrics...
-  WARNING: Upstream CSV not found, skipping QC plots
+  Loaded 8 samples
 
 Loading regional DMR data for comparison...
   Gene bodies: 5080 significant / 20972 total (24.2%)
@@ -568,7 +1072,15 @@ Data loading complete.
 
 Dominant pattern: mC decreases (4549 vs 531), hmC increases (252 vs 2516)
 Coordinated pattern: mC decreases + hmC increases
-Mechanism: active TET-mediated conversion of 5mC to 5hmC
+
+Direction gene sets:
+  mc_hypo         4549 genes
+  mc_hyper        531 genes
+  hmc_hyper       2516 genes
+  hmc_hypo        252 genes
+  coord_dominant  1404 genes
+  coord_opposite  96 genes
+KEY_GENES_P12 (top 10 mC↓/hmC↑ by -log10(mC q) + -log10(hmC q)): Tenm4, Sgcz, Galnt2l, Ntn1, Fgfr2, Zfhx3, Agap1, Pard3, Wwox, Shb
 
 ================================================================================
 SECTION 9: SUMMARY STATISTICS
@@ -580,7 +1092,7 @@ Saved summary_statistics.txt
 BIOMODAL DUET evoC DIFFERENTIAL METHYLATION ANALYSIS SUMMARY
 ================================================================================
 
-Analysis Date: 2026-10-08 21:58:19
+Analysis Date: 2026-10-13 02:27:02
 Genome: GRCm38 (mm10)
 Comparison: BAP1-KO Mutant vs Wildtype Control
 Samples: 8 (4 Control, 4 Mutant)
@@ -610,9 +1122,6 @@ COORDINATED CHANGES
 Genes significant in both mC and hmC: 1586
 Genes with mC↓/hmC↑ pattern: 1404 (88.5%)
 
-This pattern indicates active TET-mediated conversion of 5mC to 5hmC:
-  5mC → (TET1/2/3) → 5hmC → 5fC → 5caC → C (unmethylated)
-
 --------------------------------------------------------------------------------
 TOP AFFECTED GENES (Coordinated Pattern)
 --------------------------------------------------------------------------------
@@ -631,11 +1140,10 @@ Oxct2b         -5.5%         +2.5%   1.1e-04    2.3e-04
 KEY FINDINGS
 --------------------------------------------------------------------------------
 
-1. PRIMARY AFFECTED REGIONS: Gene bodies (NOT promoters or CpG islands)
+1. SIGNIFICANT mC DMRs BY REGION: Gene bodies 5080, CpG shores 2038, CpG shelves 722, Promoters 240, CpG islands 155, TSS regions 36
 2. COORDINATED PATTERN: mC decreases + hmC increases at same loci
 3. DOMINANT DIRECTION: mC decreases (4549 hypo vs 531 hyper)
-4. NON-CpG: No significant changes in CHG/CHH contexts
-5. MECHANISM: Consistent with active TET-mediated conversion of 5mC to 5hmC
+4. NON-CpG: CHG/CHH DMRs not tested for this dataset
 
 --------------------------------------------------------------------------------
 OUTPUT FILES
@@ -644,7 +1152,7 @@ OUTPUT FILES
 Plots: /Users/zakiralibhai/early-modality/plots/visualizations
 Tables: /Users/zakiralibhai/early-modality/plots/visualizations/tables
 
-Generated by: biomodal_visualizations.R
+Generated by: viz_sections/section_09_summary.R
 ================================================================================
 Section 9 complete.
 
@@ -657,7 +1165,7 @@ Running section_10_chromatin_state...
 ================================================================================
 BIOMODAL DUET evoC DIFFERENTIAL METHYLATION VISUALIZATION
 ================================================================================
-Date: 2026-10-08 21:58:19 
+Date: 2026-10-13 02:27:02 
 Base directory: /Users/zakiralibhai/early-modality 
 Output directory: /Users/zakiralibhai/early-modality/plots/visualizations 
 
@@ -679,7 +1187,7 @@ Loading gene body hmC DMRs...
 Loading Biological QC data...
   Loaded QC data successfully
 Loading upstream sequencing metrics...
-  WARNING: Upstream CSV not found, skipping QC plots
+  Loaded 8 samples
 
 Loading regional DMR data for comparison...
   Gene bodies: 5080 significant / 20972 total (24.2%)
@@ -693,7 +1201,15 @@ Data loading complete.
 
 Dominant pattern: mC decreases (4549 vs 531), hmC increases (252 vs 2516)
 Coordinated pattern: mC decreases + hmC increases
-Mechanism: active TET-mediated conversion of 5mC to 5hmC
+
+Direction gene sets:
+  mc_hypo         4549 genes
+  mc_hyper        531 genes
+  hmc_hyper       2516 genes
+  hmc_hypo        252 genes
+  coord_dominant  1404 genes
+  coord_opposite  96 genes
+KEY_GENES_P12 (top 10 mC↓/hmC↑ by -log10(mC q) + -log10(hmC q)): Tenm4, Sgcz, Galnt2l, Ntn1, Fgfr2, Zfhx3, Agap1, Pard3, Wwox, Shb
 
 ================================================================================
 SECTION 10: HISTONE MARK CHROMATIN STATE ANALYSIS
@@ -707,54 +1223,26 @@ Loading histone mark peak files...
   H3K4me3: 10370 peaks
   Bivalent: 931 peaks
 
-Creating GRanges from mC DMR data...
-  5080 significant mC DMRs
+Annotating significant mC and hmC DMRs (7 chromatin states, promoter + body windows)...
 
-Computing TSS distances...
-  66 genes were dropped because they have exons located on both strands of the
-  same reference sequence or on more than one reference sequence, so cannot be
-  represented by a single genomic range.
-  Use 'single.strand.genes.only=FALSE' to get all the genes in a GRangesList
-  object, or use suppressMessages() to suppress this message.
-  Loaded 24528 genes
-  DMRs <= 2kb from TSS: 5009 (98.6%)
+  5080 significant 5mC DMRs
+  5mC whole-gene overlap summary:
+    CTCF_overlap        3180 DMRs (62.6%)
+    H3K27ac_overlap     3035 DMRs (59.7%)
+    H3K27me3_overlap    1228 DMRs (24.2%)
+    H3K4me1_overlap     4518 DMRs (88.9%)
+    H3K4me3_overlap     3361 DMRs (66.2%)
+    Bivalent_overlap     348 DMRs (6.9%)
+  5mC genes with a body window beyond TSS + 2000 bp: 5015 (98.7%)
 
-Computing histone mark overlaps...
-  Overlap summary:
-    CTCF:     3180 DMRs (62.6%)
-    H3K27ac:  3035 DMRs (59.7%)
-    H3K27me3: 1228 DMRs (24.2%)
-    H3K4me1:  4518 DMRs (88.9%)
-    H3K4me3:  3361 DMRs (66.2%)
-    Bivalent: 348 DMRs (6.9%)
-
-Classifying chromatin states (7 categories)...
-
-  Chromatin state distribution (significant mC DMRs):
-    Active_Promoter     :  2816 (55.4%)
-    Repressed_Promoter  :   703 (13.8%)
-    Bivalent_Promoter   :   250 (4.9%)
-    Polycomb            :     6 (0.1%)
-    Active_Enhancer     :    22 (0.4%)
-    Poised_Enhancer     :    15 (0.3%)
-    Unmarked            :  1268 (25.0%)
-
-Creating Figure 10a: Chromatin state distribution...
-  Saved: 10a_chromatin_state_distribution/{pdf,svg,jpg}
-Creating Figure 10b: Chromatin state by direction...
-  Saved: 10b_chromatin_by_methylation_direction/{pdf,svg,jpg}
-Creating Figure 10f: Presentation stacked bar...
-  Saved: 10f_chromatin_stacked_presentation/{pdf,svg,jpg}
-Creating Figure 10c: Histone mark overlap heatmap...
-  Saved: 10c_chip_mark_overlap_heatmap/{pdf,svg,jpg}
-Creating Figure 10d: Coordinated genes chromatin state...
-  Saved: 10d_coordinated_genes_chromatin/{pdf,svg,jpg}
-Creating Figure 10e: Top genes with chromatin annotations...
-  Saved: 10e_top_genes_chromatin_annotation/{pdf,svg,jpg}
-
-Saving chromatin state annotation tables...
-  Saved: dmr_chromatin_state_annotation.tsv
-  Saved: chromatin_state_summary.tsv
+  Chromatin state distribution (significant 5mC DMRs):
+    Active_Promoter     :  2807 (55.3%)
+    Repressed_Promoter  :   740 (14.6%)
+    Bivalent_Promoter   :   175 (3.4%)
+    Polycomb            :   186 (3.7%)
+    Active_Enhancer     :   299 (5.9%)
+    Poised_Enhancer     :   422 (8.3%)
+    Unmarked            :   451 (8.9%)
 Warning messages:
 1: In .merge_two_Seqinfo_objects(x, y) :
   Each of the 2 combined objects has sequence levels not in the other:
@@ -768,10 +1256,74 @@ Warning messages:
   - in 'y': chrUn_JH584304
   Make sure to always combine/compare objects based on the same reference
   genome (use suppressWarnings() to suppress this warning).
-3: In grid.Call.graphics(C_text, as.graphicsAnnot(x$label), x$x, x$y,  :
-  conversion failure on 'Chromatin State of Coordinated mC↑/hmC↓ Genes' in 'mbcsToSbcs': for ↑ (U+2191)
-4: In grid.Call.graphics(C_text, as.graphicsAnnot(x$label), x$x, x$y,  :
-  conversion failure on 'Chromatin State of Coordinated mC↑/hmC↓ Genes' in 'mbcsToSbcs': for ↓ (U+2193)
+3: In .merge_two_Seqinfo_objects(x, y) :
+  Each of the 2 combined objects has sequence levels not in the other:
+  - in 'x': chrY
+  - in 'y': chrUn_GL456392, chrUn_GL456393, chrUn_JH584304, chrUn_GL456239, chrUn_GL456366, chrUn_GL456359
+  Make sure to always combine/compare objects based on the same reference
+  genome (use suppressWarnings() to suppress this warning).
+4: In .merge_two_Seqinfo_objects(x, y) :
+  Each of the 2 combined objects has sequence levels not in the other:
+  - in 'x': chrY
+  - in 'y': chrUn_JH584304
+  Make sure to always combine/compare objects based on the same reference
+  genome (use suppressWarnings() to suppress this warning).
+5: In .merge_two_Seqinfo_objects(x, y) :
+  Each of the 2 combined objects has sequence levels not in the other:
+  - in 'x': chrY
+  - in 'y': chrUn_GL456392, chrUn_GL456393, chrUn_JH584304, chrUn_GL456239, chrUn_GL456366, chrUn_GL456359
+  Make sure to always combine/compare objects based on the same reference
+  genome (use suppressWarnings() to suppress this warning).
+6: In .merge_two_Seqinfo_objects(x, y) :
+  Each of the 2 combined objects has sequence levels not in the other:
+  - in 'x': chrY
+  - in 'y': chrUn_JH584304
+  Make sure to always combine/compare objects based on the same reference
+  genome (use suppressWarnings() to suppress this warning).
+
+  2768 significant 5hmC DMRs
+  5hmC whole-gene overlap summary:
+    CTCF_overlap        1896 DMRs (68.5%)
+    H3K27ac_overlap     1438 DMRs (52.0%)
+    H3K27me3_overlap    1194 DMRs (43.1%)
+    H3K4me1_overlap     2585 DMRs (93.4%)
+    H3K4me3_overlap     1409 DMRs (50.9%)
+    Bivalent_overlap     307 DMRs (11.1%)
+  5hmC genes with a body window beyond TSS + 2000 bp: 2753 (99.5%)
+
+  Chromatin state distribution (significant 5hmC DMRs):
+    Active_Promoter     :   977 (35.3%)
+    Repressed_Promoter  :   738 (26.7%)
+    Bivalent_Promoter   :   137 (4.9%)
+    Polycomb            :   217 (7.8%)
+    Active_Enhancer     :   202 (7.3%)
+    Poised_Enhancer     :   333 (12.0%)
+    Unmarked            :   164 (5.9%)
+
+Creating Figure 10a: Chromatin state distribution...
+  Saved: 10a_chromatin_state_distribution/{pdf,svg,jpg}
+Creating Figure 10b: Chromatin state by direction...
+  Saved: 10b_chromatin_by_methylation_direction/{pdf,svg,jpg}
+Creating Figure 10f: Presentation stacked bar...
+  Saved: 10f_chromatin_stacked_presentation/{pdf,svg,jpg}
+Creating Figure 10c: Histone mark overlap heatmap...
+  Saved: 10c_chip_mark_overlap_heatmap/{pdf,svg,jpg}
+Creating Figure 10d: Coordinated genes chromatin state...
+  Saved: 10d_coordinated_genes_chromatin/{pdf,svg,jpg}
+Creating Figure 10d2: Opposite-quadrant genes chromatin state...
+  Saved: 10d2_opposite_quadrant_genes_chromatin/{pdf,svg,jpg}
+Creating Figure 10e: Top genes with chromatin annotations...
+  Saved: 10e_top_genes_chromatin_annotation/{pdf,svg,jpg}
+
+Saving chromatin state annotation tables...
+  Saved: dmr_chromatin_state_annotation.tsv
+  Saved: chromatin_state_summary.tsv
+
+Creating Figure 10g: 5hmC chromatin state distribution...
+  Saved: 10g_hmc_chromatin_state_distribution/{pdf,svg,jpg}
+Creating Figure 10h: 5hmC histone mark overlap heatmap...
+  Saved: 10h_hmc_chip_mark_overlap_heatmap/{pdf,svg,jpg}
+  Saved: dmr_chromatin_state_annotation_hmc.tsv
 
 Section 10 complete.
 
@@ -784,7 +1336,7 @@ Running section_10f_expanded_chip_heatmap...
 ================================================================================
 BIOMODAL DUET evoC DIFFERENTIAL METHYLATION VISUALIZATION
 ================================================================================
-Date: 2026-10-08 21:58:33 
+Date: 2026-10-13 02:27:14 
 Base directory: /Users/zakiralibhai/early-modality 
 Output directory: /Users/zakiralibhai/early-modality/plots/visualizations 
 
@@ -806,7 +1358,7 @@ Loading gene body hmC DMRs...
 Loading Biological QC data...
   Loaded QC data successfully
 Loading upstream sequencing metrics...
-  WARNING: Upstream CSV not found, skipping QC plots
+  Loaded 8 samples
 
 Loading regional DMR data for comparison...
   Gene bodies: 5080 significant / 20972 total (24.2%)
@@ -820,7 +1372,15 @@ Data loading complete.
 
 Dominant pattern: mC decreases (4549 vs 531), hmC increases (252 vs 2516)
 Coordinated pattern: mC decreases + hmC increases
-Mechanism: active TET-mediated conversion of 5mC to 5hmC
+
+Direction gene sets:
+  mc_hypo         4549 genes
+  mc_hyper        531 genes
+  hmc_hyper       2516 genes
+  hmc_hypo        252 genes
+  coord_dominant  1404 genes
+  coord_opposite  96 genes
+KEY_GENES_P12 (top 10 mC↓/hmC↑ by -log10(mC q) + -log10(hmC q)): Tenm4, Sgcz, Galnt2l, Ntn1, Fgfr2, Zfhx3, Agap1, Pard3, Wwox, Shb
 
 ================================================================================
 SECTION 10f: EXPANDED CHROMATIN MARK OVERLAP HEATMAP
@@ -881,6 +1441,21 @@ Creating expanded chromatin mark overlap heatmap...
   Saved: 10f_expanded_chip_heatmap/{pdf,svg,jpg}
   Saved: 10f_expanded_chip_overlap_percentages.tsv
 
+Computing overlaps for significant 5hmC DMRs:
+2768 significant hmC DMRs
+  CTCF        :  1896 DMRs (68.5%)
+  H3K27ac     :  1438 DMRs (52.0%)
+  H3K27me3    :  1194 DMRs (43.1%)
+  H3K4me1     :  2585 DMRs (93.4%)
+  H3K4me3     :  1409 DMRs (50.9%)
+  Bivalent    :   307 DMRs (11.1%)
+  H2AK119ub   :  1920 DMRs (69.4%)
+  ATAC        :  2498 DMRs (90.2%)
+  H3K36me2    :   619 DMRs (22.4%)
+  H3K36me3    :   299 DMRs (10.8%)
+  Saved: 10f_expanded_chip_heatmap_hmc/{pdf,svg,jpg}
+  Saved: 10f_expanded_chip_overlap_percentages_hmc.tsv
+
 Section 10f complete.
 
 section_10f_expanded_chip_heatmap OK
@@ -892,7 +1467,7 @@ Running section_11_mecp2_correlation...
 ================================================================================
 BIOMODAL DUET evoC DIFFERENTIAL METHYLATION VISUALIZATION
 ================================================================================
-Date: 2026-10-08 21:58:43 
+Date: 2026-10-13 02:27:22 
 Base directory: /Users/zakiralibhai/early-modality 
 Output directory: /Users/zakiralibhai/early-modality/plots/visualizations 
 
@@ -914,7 +1489,7 @@ Loading gene body hmC DMRs...
 Loading Biological QC data...
   Loaded QC data successfully
 Loading upstream sequencing metrics...
-  WARNING: Upstream CSV not found, skipping QC plots
+  Loaded 8 samples
 
 Loading regional DMR data for comparison...
   Gene bodies: 5080 significant / 20972 total (24.2%)
@@ -928,7 +1503,15 @@ Data loading complete.
 
 Dominant pattern: mC decreases (4549 vs 531), hmC increases (252 vs 2516)
 Coordinated pattern: mC decreases + hmC increases
-Mechanism: active TET-mediated conversion of 5mC to 5hmC
+
+Direction gene sets:
+  mc_hypo         4549 genes
+  mc_hyper        531 genes
+  hmc_hyper       2516 genes
+  hmc_hypo        252 genes
+  coord_dominant  1404 genes
+  coord_opposite  96 genes
+KEY_GENES_P12 (top 10 mC↓/hmC↑ by -log10(mC q) + -log10(hmC q)): Tenm4, Sgcz, Galnt2l, Ntn1, Fgfr2, Zfhx3, Agap1, Pard3, Wwox, Shb
 
 ================================================================================
 SECTION 11: MeCP2 CORRELATION AT DMRs
@@ -948,6 +1531,9 @@ Creating Figure 11a: MeCP2 peak overlap at DMRs...
   Hypomethylated DMRs: 259/4549 (5.7%) overlap MeCP2 Up, 235/4549 (5.2%) overlap MeCP2 Down
   Fisher's exact test: OR = 3.91, p = 1.13e-11
   Saved: 11a_mecp2_overlap/{pdf,svg,jpg}
+Warning message:
+In data.frame(DMR_Direction = c("Hypermethylated", "Hypermethylated",  :
+  row names were found from a short variable and have been discarded
   Saved: mecp2_dmr_overlap_summary.tsv
 
 Creating Figure 11b: MeCP2 fold change by DMR direction...
@@ -955,6 +1541,10 @@ Creating Figure 11b: MeCP2 fold change by DMR direction...
   Median MeCP2 fold change - Hyper: -0.013, Hypo: -0.021, NS: -0.018
   Wilcoxon Hyper vs Hypo: p = 2.41e-04
   Wilcoxon Hyper vs NS: p = 1.82e-02
+Warning message:
+The `draw_quantiles` argument of `geom_violin()` is deprecated as of ggplot2
+4.0.0.
+ℹ Please use the `quantiles.linetype` argument instead. 
   Saved: 11b_mecp2_fold_by_dmr_direction/{pdf,svg,jpg}
 
 Creating Figure 11c: mC change vs MeCP2 fold change scatter...
@@ -963,6 +1553,19 @@ Creating Figure 11c: mC change vs MeCP2 fold change scatter...
 `geom_smooth()` using formula = 'y ~ x'
 `geom_smooth()` using formula = 'y ~ x'
   Saved: 11c_mc_vs_mecp2_scatter/{pdf,svg,jpg}
+Warning messages:
+1: No shared levels found between `names(values)` of the manual scale and the
+data's colour values. 
+2: No shared levels found between `names(values)` of the manual scale and the
+data's colour values. 
+3: No shared levels found between `names(values)` of the manual scale and the
+data's colour values. 
+4: No shared levels found between `names(values)` of the manual scale and the
+data's colour values. 
+5: No shared levels found between `names(values)` of the manual scale and the
+data's colour values. 
+6: No shared levels found between `names(values)` of the manual scale and the
+data's colour values. 
   Saved: mecp2_gene_level_correlation.tsv
 
 Creating Figure 11d: MeCP2 at coordinated genes...
@@ -976,6 +1579,9 @@ Creating Figure 11h: Fisher's exact on binary MeCP2 gain...
   Non-coordinated: 154/19843 (0.8%) with MeCP2 sig gain
   Fisher's exact test: OR = 0.86, p = 8.71e-01
   Saved: 11h_mecp2_binary_gain_fisher/{pdf,svg,jpg}
+Warning message:
+In data.frame(gene_category = c("Coordinated", "Coordinated", "Non-coordinated",  :
+  row names were found from a short variable and have been discarded
   Saved: mecp2_binary_gain_coordinated_fisher.tsv
 
 Creating Figure 11i: mC vs MeCP2 scatter stratified by coordination status...
@@ -1002,10 +1608,65 @@ Creating Figure 11e: Integration heatmap...
 DELTA-RATIO REGRESSION MODELS (Figures 11f-11g)
 ================================================================================
 
-Error: demethylation_ratio_all_genes.tsv not found — run Section 22 first
-In addition: There were 35 warnings (use warnings() to see them)
-Execution halted
-*** section_11_mecp2_correlation FAILED ***
+Loaded 20902 genes with delta_ratio values
+Regression dataset: 4696 significant DMR genes with delta_ratio + MeCP2 data
+
+Fitting linear model: nearest_fold ~ delta_ratio + mean_coverage...
+  R-squared: 0.0067, Adj R-squared: 0.0062
+  F-statistic: 15.75, p = 1.52e-07
+  Coefficients:
+    (Intercept): -0.0867 (SE=0.0170, p=3.78e-07)
+    delta_ratio: -0.8273 (SE=0.3311, p=1.25e-02)
+    mean_coverage: 0.0030 (SE=0.0007, p=3.72e-05)
+  Saved: mecp2_delta_ratio_lm_coefficients.tsv
+`geom_smooth()` using formula = 'y ~ x'
+`geom_smooth()` using formula = 'y ~ x'
+`geom_smooth()` using formula = 'y ~ x'
+  Saved: 11f_mecp2_delta_ratio_lm/{pdf,svg,jpg}
+
+Fitting logistic model: mecp2_up ~ delta_ratio + mean_coverage...
+  MeCP2 significant up: 36, other: 4660
+  AIC: 414.4, Deviance: 408.4
+  Odds ratios:
+    (Intercept): OR = 0.0009 (95% CI: 0.0002-0.0036, p = 2.50e-23)
+    delta_ratio: OR = 0.0000 (95% CI: 0.0000-1.2714, p = 9.35e-03)
+    mean_coverage: OR = 1.0989 (95% CI: 1.0381-1.1650, p = 6.63e-04)
+  Saved: mecp2_delta_ratio_glm_odds_ratios.tsv
+  Saved: 11g_mecp2_delta_ratio_glm/{pdf,svg,jpg}
+
+================================================================================
+SECTION 11 SUMMARY
+================================================================================
+Total MeCP2 peaks analyzed: 202650
+Genes with MeCP2 peaks: 21195
+DMR genes matched to MeCP2: 4696
+Coordinated genes with MeCP2 data: 1352
+
+Overlap analysis: Fisher OR = 3.91, p = 1.13e-11
+Fold change correlation: Spearman rho = 0.062, p = 2.45e-05
+Coordinated vs other: Wilcoxon p = 1.93e-03
+Binary MeCP2 gain (coordinated vs other): Fisher OR = 0.86, p = 8.71e-01
+Integration: Fisher OR = 1.34, p = 3.26e-03
+
+Median MeCP2 fold change:
+  Hypermethylated DMRs: -0.013
+  Hypomethylated DMRs:  -0.021
+  Not significant:      -0.018
+
+Delta-ratio linear model:
+  R-squared: 0.0067, F-statistic p = 1.52e-07
+  delta_ratio coefficient: -0.8273 (p = 1.25e-02)
+  Direction: NEGATIVE (lower delta_ratio -> higher MeCP2 fold)
+
+Delta-ratio logistic model:
+  Direction: OR < 1 (lower delta_ratio -> higher probability of significant MeCP2 increase)
+Warning messages:
+1: Unknown or uninitialised column: `conf.low`. 
+2: Unknown or uninitialised column: `conf.high`. 
+
+Section 11 complete.
+
+section_11_mecp2_correlation OK
 
 ========================================
 Running section_14_h2ak119ub_correlation...
@@ -1014,7 +1675,7 @@ Running section_14_h2ak119ub_correlation...
 ================================================================================
 BIOMODAL DUET evoC DIFFERENTIAL METHYLATION VISUALIZATION
 ================================================================================
-Date: 2026-10-08 21:58:58 
+Date: 2026-10-13 02:27:39 
 Base directory: /Users/zakiralibhai/early-modality 
 Output directory: /Users/zakiralibhai/early-modality/plots/visualizations 
 
@@ -1036,7 +1697,7 @@ Loading gene body hmC DMRs...
 Loading Biological QC data...
   Loaded QC data successfully
 Loading upstream sequencing metrics...
-  WARNING: Upstream CSV not found, skipping QC plots
+  Loaded 8 samples
 
 Loading regional DMR data for comparison...
   Gene bodies: 5080 significant / 20972 total (24.2%)
@@ -1050,7 +1711,15 @@ Data loading complete.
 
 Dominant pattern: mC decreases (4549 vs 531), hmC increases (252 vs 2516)
 Coordinated pattern: mC decreases + hmC increases
-Mechanism: active TET-mediated conversion of 5mC to 5hmC
+
+Direction gene sets:
+  mc_hypo         4549 genes
+  mc_hyper        531 genes
+  hmc_hyper       2516 genes
+  hmc_hypo        252 genes
+  coord_dominant  1404 genes
+  coord_opposite  96 genes
+KEY_GENES_P12 (top 10 mC↓/hmC↑ by -log10(mC q) + -log10(hmC q)): Tenm4, Sgcz, Galnt2l, Ntn1, Fgfr2, Zfhx3, Agap1, Pard3, Wwox, Shb
 
 ================================================================================
 SECTION 14: H2AK119ub CORRELATION AT DMRs
@@ -1066,36 +1735,56 @@ Deriving differential K119ub peaks...
   Shared:            14227 peaks
 
 Creating Figure 14a: Condition-specific K119ub overlap at DMRs...
+Warning message:
+In .merge_two_Seqinfo_objects(x, y) :
+  Each of the 2 combined objects has sequence levels not in the other:
+  - in 'x': chrY
+  - in 'y': chrM, chrUn_JH584304
+  Make sure to always combine/compare objects based on the same reference
+  genome (use suppressWarnings() to suppress this warning).
   Hypermethylated DMRs: 60.3% ctrl K119ub, 65.3% mut K119ub
   Hypomethylated DMRs: 43.9% ctrl K119ub, 44.4% mut K119ub
   Fisher's exact test: OR = 0.93, p = 4.27e-01
   Saved: 14a_k119ub_condition_overlap/{pdf,svg,jpg}
+Warning message:
+In data.frame(DMR_Direction = c("Hypermethylated", "Hypermethylated",  :
+  row names were found from a short variable and have been discarded
   Saved: k119ub_condition_dmr_overlap_summary.tsv
 
 Creating Figure 14b: Gained/lost K119ub overlap at DMRs...
+Warning message:
+In .merge_two_Seqinfo_objects(x, y) :
+  Each of the 2 combined objects has sequence levels not in the other:
+  - in 'x': chrY
+  - in 'y': chrM, chrUn_JH584304
+  Make sure to always combine/compare objects based on the same reference
+  genome (use suppressWarnings() to suppress this warning).
   Hypermethylated DMRs: 194/531 (36.5%) K119ub Gained, 127/531 (23.9%) K119ub Lost
   Hypomethylated DMRs: 779/4549 (17.1%) K119ub Gained, 980/4549 (21.5%) K119ub Lost
   Fisher's exact test: OR = 1.92, p = 1.07e-07
   Saved: 14b_k119ub_differential_overlap/{pdf,svg,jpg}
+Warning message:
+In data.frame(DMR_Direction = c("Hypermethylated", "Hypermethylated",  :
+  row names were found from a short variable and have been discarded
   Saved: k119ub_differential_dmr_overlap_summary.tsv
 
 Creating Figure 14c: K119ub at coordinated genes...
   Annotating K119ub Control peaks to genes...
->> preparing features information...		 2026-10-08 21:59:07 
->> identifying nearest features...		 2026-10-08 21:59:07 
->> calculating distance from peak to TSS...	 2026-10-08 21:59:08 
->> assigning genomic annotation...		 2026-10-08 21:59:08 
->> adding gene annotation...			 2026-10-08 21:59:15 
->> assigning chromosome lengths			 2026-10-08 21:59:15 
->> done...					 2026-10-08 21:59:15 
+>> preparing features information...		 2026-10-13 02:27:51 
+>> identifying nearest features...		 2026-10-13 02:27:51 
+>> calculating distance from peak to TSS...	 2026-10-13 02:27:52 
+>> assigning genomic annotation...		 2026-10-13 02:27:52 
+>> adding gene annotation...			 2026-10-13 02:27:58 
+>> assigning chromosome lengths			 2026-10-13 02:27:58 
+>> done...					 2026-10-13 02:27:58 
   Annotating K119ub Mutant peaks to genes...
->> preparing features information...		 2026-10-08 21:59:15 
->> identifying nearest features...		 2026-10-08 21:59:15 
->> calculating distance from peak to TSS...	 2026-10-08 21:59:15 
->> assigning genomic annotation...		 2026-10-08 21:59:15 
->> adding gene annotation...			 2026-10-08 21:59:16 
->> assigning chromosome lengths			 2026-10-08 21:59:17 
->> done...					 2026-10-08 21:59:17 
+>> preparing features information...		 2026-10-13 02:27:59 
+>> identifying nearest features...		 2026-10-13 02:27:59 
+>> calculating distance from peak to TSS...	 2026-10-13 02:27:59 
+>> assigning genomic annotation...		 2026-10-13 02:27:59 
+>> adding gene annotation...			 2026-10-13 02:28:00 
+>> assigning chromosome lengths			 2026-10-13 02:28:00 
+>> done...					 2026-10-13 02:28:00 
   K119ub Control peaks mapped to 7778 unique genes
   K119ub Mutant peaks mapped to 8073 unique genes
   Wilcoxon K119ub Mut peaks at coordinated vs other: p = 1.32e-17
@@ -1104,11 +1793,27 @@ Creating Figure 14c: K119ub at coordinated genes...
 
 Creating Figure 14d: mC change vs net K119ub change scatter...
   1724 significant DMR genes with non-zero net K119ub change
+Warning message:
+In cor.test.default(scatter_data$mc_pct, scatter_data$net_k119ub,  :
+  Cannot compute exact p-value with ties
   Spearman rho = 0.268, p = 8.32e-30
 `geom_smooth()` using formula = 'y ~ x'
 `geom_smooth()` using formula = 'y ~ x'
 `geom_smooth()` using formula = 'y ~ x'
   Saved: 14d_mc_vs_k119ub_scatter/{pdf,svg,jpg}
+Warning messages:
+1: No shared levels found between `names(values)` of the manual scale and the
+data's colour values. 
+2: No shared levels found between `names(values)` of the manual scale and the
+data's colour values. 
+3: No shared levels found between `names(values)` of the manual scale and the
+data's colour values. 
+4: No shared levels found between `names(values)` of the manual scale and the
+data's colour values. 
+5: No shared levels found between `names(values)` of the manual scale and the
+data's colour values. 
+6: No shared levels found between `names(values)` of the manual scale and the
+data's colour values. 
   Saved: k119ub_gene_level_annotation.tsv
 
 Creating Figure 14e: Integration heatmap...
@@ -1133,7 +1838,7 @@ Derived differential peaks:
 Genes with K119ub Control peaks: 7778
 Genes with K119ub Mutant peaks: 8073
 Significant DMR genes with non-zero net K119ub: 1724
-Coordinated genes (mC↑/hmC↓) with K119ub data: 943
+Coordinated genes (mC↓/hmC↑) with K119ub data: 943
 
 Condition overlap (14a): Fisher OR = 0.93, p = 4.27e-01
 Differential overlap (14b): Fisher OR = 1.92, p = 1.07e-07
@@ -1148,7 +1853,6 @@ Condition-specific K119ub overlap at DMRs:
 Differential K119ub overlap at DMRs:
   Hypermethylated: 36.5% gained, 23.9% lost
   Hypomethylated:  17.1% gained, 21.5% lost
-There were 26 warnings (use warnings() to see them)
 
 Section 14 complete.
 
@@ -1161,7 +1865,7 @@ Running section_20_coordinated_rnaseq...
 ================================================================================
 BIOMODAL DUET evoC DIFFERENTIAL METHYLATION VISUALIZATION
 ================================================================================
-Date: 2026-10-08 21:59:18 
+Date: 2026-10-13 02:28:01 
 Base directory: /Users/zakiralibhai/early-modality 
 Output directory: /Users/zakiralibhai/early-modality/plots/visualizations 
 
@@ -1183,7 +1887,7 @@ Loading gene body hmC DMRs...
 Loading Biological QC data...
   Loaded QC data successfully
 Loading upstream sequencing metrics...
-  WARNING: Upstream CSV not found, skipping QC plots
+  Loaded 8 samples
 
 Loading regional DMR data for comparison...
   Gene bodies: 5080 significant / 20972 total (24.2%)
@@ -1197,7 +1901,15 @@ Data loading complete.
 
 Dominant pattern: mC decreases (4549 vs 531), hmC increases (252 vs 2516)
 Coordinated pattern: mC decreases + hmC increases
-Mechanism: active TET-mediated conversion of 5mC to 5hmC
+
+Direction gene sets:
+  mc_hypo         4549 genes
+  mc_hyper        531 genes
+  hmc_hyper       2516 genes
+  hmc_hypo        252 genes
+  coord_dominant  1404 genes
+  coord_opposite  96 genes
+KEY_GENES_P12 (top 10 mC↓/hmC↑ by -log10(mC q) + -log10(hmC q)): Tenm4, Sgcz, Galnt2l, Ntn1, Fgfr2, Zfhx3, Agap1, Pard3, Wwox, Shb
 
 ================================================================================
 SECTION 20: COORDINATED GENE RNA-seq EXPRESSION INTEGRATION
@@ -1215,7 +1927,7 @@ Loading RNA-seq data...
   DEG (padj < 0.05 & |log2FC| > 0.3): 1479
 
 Joining coordinated genes with RNA-seq...
-  Q4 genes with RNA-seq data: 1223 / 1404 (87.1%)
+  Coordinated genes with RNA-seq data: 1223 / 1404 (87.1%)
   Other mC DMR genes with RNA-seq data: 3005
 
 Creating Figure 20a: Expression direction breakdown...
@@ -1289,7 +2001,7 @@ Running section_29_ab_compartment_methylation_mapping...
 ================================================================================
 BIOMODAL DUET evoC DIFFERENTIAL METHYLATION VISUALIZATION
 ================================================================================
-Date: 2026-10-08 21:59:28 
+Date: 2026-10-13 02:28:11 
 Base directory: /Users/zakiralibhai/early-modality 
 Output directory: /Users/zakiralibhai/early-modality/plots/visualizations 
 
@@ -1311,7 +2023,7 @@ Loading gene body hmC DMRs...
 Loading Biological QC data...
   Loaded QC data successfully
 Loading upstream sequencing metrics...
-  WARNING: Upstream CSV not found, skipping QC plots
+  Loaded 8 samples
 
 Loading regional DMR data for comparison...
   Gene bodies: 5080 significant / 20972 total (24.2%)
@@ -1325,7 +2037,15 @@ Data loading complete.
 
 Dominant pattern: mC decreases (4549 vs 531), hmC increases (252 vs 2516)
 Coordinated pattern: mC decreases + hmC increases
-Mechanism: active TET-mediated conversion of 5mC to 5hmC
+
+Direction gene sets:
+  mc_hypo         4549 genes
+  mc_hyper        531 genes
+  hmc_hyper       2516 genes
+  hmc_hypo        252 genes
+  coord_dominant  1404 genes
+  coord_opposite  96 genes
+KEY_GENES_P12 (top 10 mC↓/hmC↑ by -log10(mC q) + -log10(hmC q)): Tenm4, Sgcz, Galnt2l, Ntn1, Fgfr2, Zfhx3, Agap1, Pard3, Wwox, Shb
 
 
 ================================================================================
@@ -1407,6 +2127,16 @@ STEP 3: Compartment shift x DMR direction overlap
     % positive in A: 21.8%, in B: 24.7%
     Contingency: a=108, b=3854, c=387, d=11727
 
+  B->A shift -> hmC hyper enriched:
+    OR = 2.30 (95% CI: 1.78-2.94), p = 3.94e-10
+    % positive in A: 27.1%, in B: 13.9%
+    Contingency: a=91, b=2192, c=245, d=13548
+
+  A->B shift -> hmC hypo enriched:
+    OR = 2.70 (95% CI: 1.55-4.41), p = 3.31e-04
+    % positive in A: 3.6%, in B: 1.4%
+    Contingency: a=18, b=215, c=477, d=15366
+
 
   Observed/Expected ratios (shift x DMR direction):
     B to A x Hypermethylated: O=6, E=7.3, O/E=0.82
@@ -1443,7 +2173,7 @@ STEP 5: Exporting tables
 ================================================================================
 
   Saved: compartment_gene_assignment.tsv (16076 genes)
-  Saved: compartment_fisher_tests.tsv (6 tests)
+  Saved: compartment_fisher_tests.tsv (8 tests)
   Saved: compartment_methylation_summary.tsv (5 rows)
 
 ================================================================================
@@ -1469,11 +2199,11 @@ Input: 101684 HOMER 25kb bins -> 22055 deduplicated genes -> 16076 matched to DM
 --- PC1 x mC Correlation ---
   Spearman rho = -0.156, p < 2.2e-16
 
---- Biological Interpretation ---
-  RESULT: BAP1-KO methylation changes do NOT show the expected TET-KO
-  compartment asymmetry pattern.
-  This suggests a DISTINCT BAP1-mediated pathway that does not involve
-  the same DNMT3A redistribution mechanism as TET-KO.
+--- TET-KO direction match per test (OR > 1 and p < 0.05) ---
+  mC hyper -> A enriched     OR = 1.01, p = 9.58e-01 -> does not match
+  mC hypo -> B enriched      OR = 0.45, p = 1.96e-76 -> does not match
+  hmC hypo -> A enriched     OR = 1.76, p = 4.63e-04 -> matches
+  hmC hyper -> B enriched    OR = 0.95, p = 3.31e-01 -> does not match
 
   Plots saved to: /Users/zakiralibhai/early-modality/plots/visualizations/29_ab_compartment_methylation
   Tables saved to: /Users/zakiralibhai/early-modality/plots/visualizations/tables
@@ -1488,7 +2218,7 @@ Running section_66_subcompartment_methylation...
 ================================================================================
 BIOMODAL DUET evoC DIFFERENTIAL METHYLATION VISUALIZATION
 ================================================================================
-Date: 2026-10-08 21:59:48 
+Date: 2026-10-13 02:28:34 
 Base directory: /Users/zakiralibhai/early-modality 
 Output directory: /Users/zakiralibhai/early-modality/plots/visualizations 
 
@@ -1510,7 +2240,7 @@ Loading gene body hmC DMRs...
 Loading Biological QC data...
   Loaded QC data successfully
 Loading upstream sequencing metrics...
-  WARNING: Upstream CSV not found, skipping QC plots
+  Loaded 8 samples
 
 Loading regional DMR data for comparison...
   Gene bodies: 5080 significant / 20972 total (24.2%)
@@ -1524,7 +2254,15 @@ Data loading complete.
 
 Dominant pattern: mC decreases (4549 vs 531), hmC increases (252 vs 2516)
 Coordinated pattern: mC decreases + hmC increases
-Mechanism: active TET-mediated conversion of 5mC to 5hmC
+
+Direction gene sets:
+  mc_hypo         4549 genes
+  mc_hyper        531 genes
+  hmc_hyper       2516 genes
+  hmc_hypo        252 genes
+  coord_dominant  1404 genes
+  coord_opposite  96 genes
+KEY_GENES_P12 (top 10 mC↓/hmC↑ by -log10(mC q) + -log10(hmC q)): Tenm4, Sgcz, Galnt2l, Ntn1, Fgfr2, Zfhx3, Agap1, Pard3, Wwox, Shb
 
 ================================================================================
 SECTION 66: METHYLATION STRATIFIED BY CHROMATIN COMPARTMENT
@@ -1590,13 +2328,13 @@ SECTION 66 COMPLETE
 section_66_subcompartment_methylation OK
 
 ========================================
-Running section_89_subcompartment_pc1_crossvalidation...
+Running section_66e_bivalent_methylation...
 ========================================
 
 ================================================================================
 BIOMODAL DUET evoC DIFFERENTIAL METHYLATION VISUALIZATION
 ================================================================================
-Date: 2026-10-08 22:00:00 
+Date: 2026-10-13 02:28:46 
 Base directory: /Users/zakiralibhai/early-modality 
 Output directory: /Users/zakiralibhai/early-modality/plots/visualizations 
 
@@ -1618,7 +2356,7 @@ Loading gene body hmC DMRs...
 Loading Biological QC data...
   Loaded QC data successfully
 Loading upstream sequencing metrics...
-  WARNING: Upstream CSV not found, skipping QC plots
+  Loaded 8 samples
 
 Loading regional DMR data for comparison...
   Gene bodies: 5080 significant / 20972 total (24.2%)
@@ -1632,7 +2370,98 @@ Data loading complete.
 
 Dominant pattern: mC decreases (4549 vs 531), hmC increases (252 vs 2516)
 Coordinated pattern: mC decreases + hmC increases
-Mechanism: active TET-mediated conversion of 5mC to 5hmC
+
+Direction gene sets:
+  mc_hypo         4549 genes
+  mc_hyper        531 genes
+  hmc_hyper       2516 genes
+  hmc_hypo        252 genes
+  coord_dominant  1404 genes
+  coord_opposite  96 genes
+KEY_GENES_P12 (top 10 mC↓/hmC↑ by -log10(mC q) + -log10(hmC q)): Tenm4, Sgcz, Galnt2l, Ntn1, Fgfr2, Zfhx3, Agap1, Pard3, Wwox, Shb
+
+
+================================================================================
+SECTION 66e: BIVALENT PROMOTER METHYLATION (H3K4me3 + H3K27me3)
+================================================================================
+
+  H3K4me3: 10370 peaks
+  H3K27me3: 12473 peaks
+  5mC gene body classification:
+    K4me3 only (Active)           :  9136 total, 2841 sig (31.1%)
+    Bivalent (K4me3+K27me3)       :  1243 total,  520 sig (41.8%)
+    K27me3 only (Repressed)       :  2554 total,  708 sig (27.7%)
+    Neither                       :  8039 total, 1011 sig (12.6%)
+
+Building 5mC direction plot...
+  5mC bivalent vs non-bivalent dominant-direction (decrease) Fisher's: OR=0.80, p=1.12e-01
+    counts: bivalent 455 dominant / 65 other; non-bivalent 4094 dominant / 466 other
+
+Building 5hmC direction plot...
+  5hmC bivalent vs non-bivalent dominant-direction (increase) Fisher's: OR=1.47, p=5.91e-02
+    counts: bivalent 418 dominant / 30 other; non-bivalent 2098 dominant / 222 other
+  Saved: 66e_mc_bivalent_direction/{pdf,svg,jpg}
+  Saved: 66e_hmc_bivalent_direction/{pdf,svg,jpg}
+  Saved: 66e_bivalent_combined/{pdf,svg,jpg}
+
+  Saved: 66e_bivalent_dmr_summary.tsv (8 rows)
+
+Section 66e complete.
+
+section_66e_bivalent_methylation OK
+
+========================================
+Running section_89_subcompartment_pc1_crossvalidation...
+========================================
+
+================================================================================
+BIOMODAL DUET evoC DIFFERENTIAL METHYLATION VISUALIZATION
+================================================================================
+Date: 2026-10-13 02:28:57 
+Base directory: /Users/zakiralibhai/early-modality 
+Output directory: /Users/zakiralibhai/early-modality/plots/visualizations 
+
+Loading required packages...
+Loaded multi_format_output.R - Functions available:
+  - save_multiformat_ggplot(plot, base_path, width, height, dpi)
+  - save_multiformat_base(plot_expr, base_path, width, height, dpi)
+  - save_multiformat_pheatmap(pheatmap_call, base_path, width, height, dpi)
+Packages loaded successfully.
+
+================================================================================
+LOADING DATA
+================================================================================
+
+Loading gene body mC DMRs...
+  Loaded 20994 rows, deduplicated to 20972 unique genes
+Loading gene body hmC DMRs...
+  Loaded 20994 rows, deduplicated to 20972 unique genes
+Loading Biological QC data...
+  Loaded QC data successfully
+Loading upstream sequencing metrics...
+  Loaded 8 samples
+
+Loading regional DMR data for comparison...
+  Gene bodies: 5080 significant / 20972 total (24.2%)
+  CpG islands: 155 significant / 7626 total (2.0%)
+  CpG shores: 2038 significant / 32416 total (6.3%)
+  CpG shelves: 722 significant / 29064 total (2.5%)
+  Promoters: 240 significant / 20286 total (1.2%)
+  TSS regions: 36 significant / 12999 total (0.3%)
+
+Data loading complete.
+
+Dominant pattern: mC decreases (4549 vs 531), hmC increases (252 vs 2516)
+Coordinated pattern: mC decreases + hmC increases
+
+Direction gene sets:
+  mc_hypo         4549 genes
+  mc_hyper        531 genes
+  hmc_hyper       2516 genes
+  hmc_hypo        252 genes
+  coord_dominant  1404 genes
+  coord_opposite  96 genes
+KEY_GENES_P12 (top 10 mC↓/hmC↑ by -log10(mC q) + -log10(hmC q)): Tenm4, Sgcz, Galnt2l, Ntn1, Fgfr2, Zfhx3, Agap1, Pard3, Wwox, Shb
 
 ================================================================================
 SECTION 89: SUBCOMPARTMENT PC1 CROSS-VALIDATION
@@ -1723,7 +2552,7 @@ Running section_90_5hmc_subcompartment_gradient_mechanism...
 ================================================================================
 BIOMODAL DUET evoC DIFFERENTIAL METHYLATION VISUALIZATION
 ================================================================================
-Date: 2026-10-08 22:00:13 
+Date: 2026-10-13 02:29:13 
 Base directory: /Users/zakiralibhai/early-modality 
 Output directory: /Users/zakiralibhai/early-modality/plots/visualizations 
 
@@ -1745,7 +2574,7 @@ Loading gene body hmC DMRs...
 Loading Biological QC data...
   Loaded QC data successfully
 Loading upstream sequencing metrics...
-  WARNING: Upstream CSV not found, skipping QC plots
+  Loaded 8 samples
 
 Loading regional DMR data for comparison...
   Gene bodies: 5080 significant / 20972 total (24.2%)
@@ -1759,10 +2588,18 @@ Data loading complete.
 
 Dominant pattern: mC decreases (4549 vs 531), hmC increases (252 vs 2516)
 Coordinated pattern: mC decreases + hmC increases
-Mechanism: active TET-mediated conversion of 5mC to 5hmC
+
+Direction gene sets:
+  mc_hypo         4549 genes
+  mc_hyper        531 genes
+  hmc_hyper       2516 genes
+  hmc_hypo        252 genes
+  coord_dominant  1404 genes
+  coord_opposite  96 genes
+KEY_GENES_P12 (top 10 mC↓/hmC↑ by -log10(mC q) + -log10(hmC q)): Tenm4, Sgcz, Galnt2l, Ntn1, Fgfr2, Zfhx3, Agap1, Pard3, Wwox, Shb
 
 ================================================================================
-SECTION 90: 5hmC SUBCOMPARTMENT + MECHANISM DIFFERENTIATION
+SECTION 90: 5hmC SUBCOMPARTMENT + GRADIENT AND MEDIATION COMPARISON
 ================================================================================
 
 Loading CALDER2 subcompartment labels...
@@ -1864,15 +2701,6 @@ Creating Figure 90f: PC1 regression scatters...
 `geom_smooth()` using formula = 'y ~ x'
 `geom_smooth()` using formula = 'y ~ x'
   Saved: 90f_pc1_regression_scatter/{pdf,svg,jpg}
-Warning messages:
-1: In grid.Call.graphics(C_text, as.graphicsAnnot(x$label), x$x, x$y,  :
-  conversion failure on 'Δ5mC (mut − ctrl)' in 'mbcsToSbcs': for Δ (U+0394)
-2: In grid.Call.graphics(C_text, as.graphicsAnnot(x$label), x$x, x$y,  :
-  for 'Δ5mC (mut − ctrl)' in 'mbcsToSbcs': - substituted for − (U+2212)
-3: In grid.Call.graphics(C_text, as.graphicsAnnot(x$label), x$x, x$y,  :
-  conversion failure on 'Δ5hmC (mut − ctrl)' in 'mbcsToSbcs': for Δ (U+0394)
-4: In grid.Call.graphics(C_text, as.graphicsAnnot(x$label), x$x, x$y,  :
-  for 'Δ5hmC (mut − ctrl)' in 'mbcsToSbcs': - substituted for − (U+2212)
 Creating Figure 90g: gradient steepness comparison...
   Standardized betas:
     5mC:  std_beta = -0.1212
@@ -1882,7 +2710,7 @@ Creating Figure 90g: gradient steepness comparison...
     Observed: -0.0564
     95% CI: [-0.0755, -0.0373]
     p = 0.0000
-  --> 5mC has STEEPER compartment gradient → consistent with DNMT3A recruitment
+  --> 5mC has the steeper compartment gradient (larger |std_beta|)
 
   Interaction test (delta ~ pc1 * modality):
     pc1:modality5hmC coefficient: 0.00192, p < 2.2e-16
@@ -1892,24 +2720,22 @@ Warning messages:
 data's fill values. 
 2: No shared levels found between `names(values)` of the manual scale and the
 data's fill values. 
-3: In grid.Call.graphics(C_text, as.graphicsAnnot(x$label), x$x, x$y,  :
-  conversion failure on 'Standardized Beta (Δmethylation ~ PC1)' in 'mbcsToSbcs': for Δ (U+0394)
+3: No shared levels found between `names(values)` of the manual scale and the
+data's fill values. 
 4: No shared levels found between `names(values)` of the manual scale and the
 data's fill values. 
 5: No shared levels found between `names(values)` of the manual scale and the
 data's fill values. 
 6: No shared levels found between `names(values)` of the manual scale and the
 data's fill values. 
-7: No shared levels found between `names(values)` of the manual scale and the
-data's fill values. 
 
 ================================================================================
-PART 4: Mechanism Differentiation (Mediation + Variance Partition)
+PART 4: Mediation Comparison + Variance Partition
 ================================================================================
 
 Running mediation analysis (following Section 61 bootstrap pattern)...
 
-  Model 1: TET-first (PC1 -> hmC -> mC):
+  Model 1: hmC-mediated (PC1 -> hmC -> mC):
     Path a (mean_ctrl_pc1 → hmc_diff):       beta = +0.000351, p < 2.2e-16
     Path b (hmc_diff → mc_diff|mean_ctrl_pc1): beta = -0.714718, p < 2.2e-16
     Total (c):              beta = -0.001571
@@ -1920,7 +2746,7 @@ Running mediation analysis (following Section 61 bootstrap pattern)...
     Bootstrap 95% CI: [-0.000325, -0.000188]
     Bootstrap p = 0.0000
 
-  Model 2: DNMT3A-first (PC1 -> mC -> hmC):
+  Model 2: mC-mediated (PC1 -> mC -> hmC):
     Path a (mean_ctrl_pc1 → mc_diff):       beta = -0.001571, p < 2.2e-16
     Path b (mc_diff → hmc_diff|mean_ctrl_pc1): beta = -0.126246, p < 2.2e-16
     Total (c):              beta = +0.000351
@@ -1932,9 +2758,9 @@ Running mediation analysis (following Section 61 bootstrap pattern)...
     Bootstrap p = 0.0000
 
   MEDIATION COMPARISON:
-    TET-first proportion mediated:   16.0%
-    DNMT3A-first proportion mediated: 56.5%
-  --> DNMT3A-first path shows STRONGER mediation
+    hmC-mediated (PC1->hmC->mC) proportion mediated: 16.0%
+    mC-mediated (PC1->mC->hmC) proportion mediated:  56.5%
+  --> mC-mediated path has the larger |proportion mediated|
   Saved: 90h_mediation_comparison/{pdf,svg,jpg}
 Warning messages:
 1: No shared levels found between `names(values)` of the manual scale and the
@@ -1943,8 +2769,8 @@ data's fill values.
 data's fill values. 
 3: No shared levels found between `names(values)` of the manual scale and the
 data's fill values. 
-4: In grid.Call.graphics(C_text, as.graphicsAnnot(x$label), x$x, x$y,  :
-  for 'Mediation Analysis: Which Mechanism Mediates the PC1 → Methylation Link?' in 'mbcsToSbcs': -> substituted for → (U+2192)
+4: No shared levels found between `names(values)` of the manual scale and the
+data's fill values. 
 5: No shared levels found between `names(values)` of the manual scale and the
 data's fill values. 
 6: No shared levels found between `names(values)` of the manual scale and the
@@ -1954,8 +2780,6 @@ data's fill values.
 8: No shared levels found between `names(values)` of the manual scale and the
 data's fill values. 
 9: No shared levels found between `names(values)` of the manual scale and the
-data's fill values. 
-10: No shared levels found between `names(values)` of the manual scale and the
 data's fill values. 
 
 Computing variance partition...
@@ -1969,11 +2793,6 @@ Computing variance partition...
     [Predicting Δ5hmC] Shared                 0.0034 (0.3%)
     [Predicting Δ5hmC] Unexplained            0.9060 (90.6%)
   Saved: 90i_variance_partition/{pdf,svg,jpg}
-Warning messages:
-1: In grid.Call.graphics(C_text, as.graphicsAnnot(x$label), x$x, x$y,  :
-  conversion failure on 'Predicting Δ5hmC' in 'mbcsToSbcs': for Δ (U+0394)
-2: In grid.Call.graphics(C_text, as.graphicsAnnot(x$label), x$x, x$y,  :
-  conversion failure on 'Predicting Δ5mC' in 'mbcsToSbcs': for Δ (U+0394)
 
 ================================================================================
 PART 5: B-Compartment Behavior
@@ -1998,21 +2817,13 @@ Warning messages:
 data's fill values. 
 2: No shared levels found between `names(values)` of the manual scale and the
 data's fill values. 
-3: In grid.Call.graphics(C_text, as.graphicsAnnot(x$label), x$x, x$y,  :
-  conversion failure on 'Δ5mC' in 'mbcsToSbcs': for Δ (U+0394)
-4: In grid.Call.graphics(C_text, as.graphicsAnnot(x$label), x$x, x$y,  :
-  conversion failure on 'Δ5hmC' in 'mbcsToSbcs': for Δ (U+0394)
-5: In grid.Call.graphics(C_text, as.graphicsAnnot(x$label), x$x, x$y,  :
-  conversion failure on 'Δ5mC' in 'mbcsToSbcs': for Δ (U+0394)
-6: In grid.Call.graphics(C_text, as.graphicsAnnot(x$label), x$x, x$y,  :
-  conversion failure on 'Δ5hmC' in 'mbcsToSbcs': for Δ (U+0394)
-7: No shared levels found between `names(values)` of the manual scale and the
+3: No shared levels found between `names(values)` of the manual scale and the
 data's fill values. 
-8: No shared levels found between `names(values)` of the manual scale and the
+4: No shared levels found between `names(values)` of the manual scale and the
 data's fill values. 
-9: No shared levels found between `names(values)` of the manual scale and the
+5: No shared levels found between `names(values)` of the manual scale and the
 data's fill values. 
-10: No shared levels found between `names(values)` of the manual scale and the
+6: No shared levels found between `names(values)` of the manual scale and the
 data's fill values. 
 
 Creating combined figures...
@@ -2031,7 +2842,7 @@ There were 30 warnings (use warnings() to see them)
 `geom_smooth()` using formula = 'y ~ x'
 `geom_smooth()` using formula = 'y ~ x'
   Saved: 90k_mechanism_composite/{pdf,svg,jpg}
-There were 33 warnings (use warnings() to see them)
+There were 21 warnings (use warnings() to see them)
 
 Saving tables...
   Saved: 90_5hmc_subcompartment_dmr_summary.tsv
@@ -2050,14 +2861,14 @@ In data.frame(mc_sig = c(TRUE, TRUE, FALSE, FALSE), hmc_sig = c(TRUE,  :
   Saved: 90_per_gene_pc1_assignment.tsv (16076 genes)
 
 ================================================================================
-MECHANISM DIFFERENTIATION SUMMARY
+GRADIENT AND MEDIATION SUMMARY
 ================================================================================
 
   Saved: 90_mechanism_summary.tsv
-  Gradient steepness (|std_beta|)               mC=0.1212  hmC=0.0647  → DNMT3A recruitment
+  Gradient steepness (|std_beta|)               mC=0.1212  hmC=0.0647  → 5mC gradient steeper
   Interaction (PC1 x modality)                  mC=NA  hmC=NA  → Different slopes (sig interaction)
-  Mediation proportion (TET-first)              mC=NA  hmC=15.9616  → DNMT3A recruitment
-  Mediation proportion (DNMT3A-first)           mC=56.5298  hmC=NA  → DNMT3A recruitment
+  Mediation proportion (hmC-mediated, PC1->hmC->mC) mC=NA  hmC=15.9616  → mC-mediated larger
+  Mediation proportion (mC-mediated, PC1->mC->hmC) mC=56.5298  hmC=NA  → mC-mediated larger
   Variance: PC1 unique for Δ5mC                mC=1.0326  hmC=NA  → See values
   Variance: PC1 unique for Δ5hmC               mC=NA  hmC=0.0780  → See values
   B-cmpt median Δ5mC                           mC=-0.3205  hmC=NA  → See values
@@ -2075,7 +2886,7 @@ Running section_91_compartment_shift_stoichiometry...
 ================================================================================
 BIOMODAL DUET evoC DIFFERENTIAL METHYLATION VISUALIZATION
 ================================================================================
-Date: 2026-10-08 22:02:56 
+Date: 2026-10-13 02:31:35 
 Base directory: /Users/zakiralibhai/early-modality 
 Output directory: /Users/zakiralibhai/early-modality/plots/visualizations 
 
@@ -2097,7 +2908,7 @@ Loading gene body hmC DMRs...
 Loading Biological QC data...
   Loaded QC data successfully
 Loading upstream sequencing metrics...
-  WARNING: Upstream CSV not found, skipping QC plots
+  Loaded 8 samples
 
 Loading regional DMR data for comparison...
   Gene bodies: 5080 significant / 20972 total (24.2%)
@@ -2111,7 +2922,15 @@ Data loading complete.
 
 Dominant pattern: mC decreases (4549 vs 531), hmC increases (252 vs 2516)
 Coordinated pattern: mC decreases + hmC increases
-Mechanism: active TET-mediated conversion of 5mC to 5hmC
+
+Direction gene sets:
+  mc_hypo         4549 genes
+  mc_hyper        531 genes
+  hmc_hyper       2516 genes
+  hmc_hypo        252 genes
+  coord_dominant  1404 genes
+  coord_opposite  96 genes
+KEY_GENES_P12 (top 10 mC↓/hmC↑ by -log10(mC q) + -log10(hmC q)): Tenm4, Sgcz, Galnt2l, Ntn1, Fgfr2, Zfhx3, Agap1, Pard3, Wwox, Shb
 
 ================================================================================
 SECTION 91: COMPARTMENT SHIFT STOICHIOMETRY
@@ -2176,17 +2995,6 @@ Panel 91c: Stoichiometric Ratio by Shift
     A to B      : ratio=716.1%, total change=-0.368%
     100% = perfectly stoichiometric (total modC conserved)
   Saved: 91c_stoichiometric_ratio_by_shift/{pdf,svg,jpg}
-Warning messages:
-1: In grid.Call.graphics(C_text, as.graphicsAnnot(x$label), x$x, x$y,  :
-  conversion failure on '|Δ5mC| / |Δ5hmC| × 100 (%)' in 'mbcsToSbcs': for Δ (U+0394)
-2: In grid.Call.graphics(C_text, as.graphicsAnnot(x$label), x$x, x$y,  :
-  conversion failure on '|Δ5mC| / |Δ5hmC| × 100 (%)' in 'mbcsToSbcs': for Δ (U+0394)
-3: In grid.Call.graphics(C_text, as.graphicsAnnot(x$label), x$x, x$y,  :
-  for 'Early (P12) | A→B: 716.1% stoichiometric ratio' in 'mbcsToSbcs': -> substituted for → (U+2192)
-4: In grid.Call.graphics(C_text, as.graphicsAnnot(x$label), x$x, x$y,  :
-  conversion failure on 'Stoichiometric Ratio: |Δ5mC| / |Δ5hmC|' in 'mbcsToSbcs': for Δ (U+0394)
-5: In grid.Call.graphics(C_text, as.graphicsAnnot(x$label), x$x, x$y,  :
-  conversion failure on 'Stoichiometric Ratio: |Δ5mC| / |Δ5hmC|' in 'mbcsToSbcs': for Δ (U+0394)
 
 ================================================================================
 Panel 91d: Total modC Balance Per Gene
@@ -2196,37 +3004,19 @@ Panel 91d: Total modC Balance Per Gene
   Stable: median total_diff=-0.00337, p < 2.2e-16 (n=15245)
   A to B: median total_diff=-0.00393, p < 2.2e-16 (n=495)
   Saved: 91d_total_modc_balance_by_shift/{pdf,svg,jpg}
-Warning messages:
-1: In grid.Call.graphics(C_text, as.graphicsAnnot(x$label), x$x, x$y,  :
-  conversion failure on 'Total modC Change (Δ5mC + Δ5hmC) (%)' in 'mbcsToSbcs': for Δ (U+0394)
-2: In grid.Call.graphics(C_text, as.graphicsAnnot(x$label), x$x, x$y,  :
-  conversion failure on 'Total modC Change (Δ5mC + Δ5hmC) (%)' in 'mbcsToSbcs': for Δ (U+0394)
-3: In grid.Call.graphics(C_text, as.graphicsAnnot(x$label), x$x, x$y,  :
-  conversion failure on 'Total Modified Cytosine Change (Δ5mC + Δ5hmC) Per Gene' in 'mbcsToSbcs': for Δ (U+0394)
-4: In grid.Call.graphics(C_text, as.graphicsAnnot(x$label), x$x, x$y,  :
-  conversion failure on 'Total Modified Cytosine Change (Δ5mC + Δ5hmC) Per Gene' in 'mbcsToSbcs': for Δ (U+0394)
 
 ================================================================================
-Panel 91e: 5hmC Depletion vs Baseline Level
+Panel 91e: Δ5hmC vs Baseline 5hmC Level
 ================================================================================
 
   Spearman(baseline hmC, Δ5hmC): rho=0.0948, p < 2.2e-16
   Median 5hmC retention (mut/ctrl): 103.6%
   Genes with >50% hmC retained: 15963 / 16028 (99.6%)
-  Genes with <10% hmC retained (near-complete depletion): 18 (0.1%)
+  Genes with <10% hmC retained (mut/ctrl < 0.1): 18 (0.1%)
 `geom_smooth()` using formula = 'y ~ x'
 `geom_smooth()` using formula = 'y ~ x'
 `geom_smooth()` using formula = 'y ~ x'
   Saved: 91e_hmc_depletion_vs_baseline/{pdf,svg,jpg}
-Warning messages:
-1: In grid.Call.graphics(C_text, as.graphicsAnnot(x$label), x$x, x$y,  :
-  for 'higher baseline → larger loss' in 'mbcsToSbcs': -> substituted for → (U+2192)
-2: In grid.Call.graphics(C_text, as.graphicsAnnot(x$label), x$x, x$y,  :
-  conversion failure on 'Δ5hmC (Mutant − Control, %)' in 'mbcsToSbcs': for Δ (U+0394)
-3: In grid.Call.graphics(C_text, as.graphicsAnnot(x$label), x$x, x$y,  :
-  for 'Δ5hmC (Mutant − Control, %)' in 'mbcsToSbcs': - substituted for − (U+2212)
-4: In grid.Call.graphics(C_text, as.graphicsAnnot(x$label), x$x, x$y,  :
-  for 'Genes with more 5hmC substrate show larger decreases — production blocked, not active removal' in 'mbcsToSbcs': - substituted for — (U+2014)
 
 ================================================================================
 Panel 91f: Residual 5hmC in Mutant by Subcompartment
@@ -2238,24 +3028,31 @@ Panel 91f: Residual 5hmC in Mutant by Subcompartment
     B.1: ctrl=3.83%, mut=3.99%, Δ=+0.19%, retained=104%, p < 2.2e-16 (n=1830)
     B.2: ctrl=1.94%, mut=1.99%, Δ=+0.08%, retained=103%, p < 2.2e-16 (n=3730)
   Saved: 91f_residual_hmc_by_subcompartment/{pdf,svg,jpg}
-Warning messages:
-1: In grid.Call.graphics(C_text, as.graphicsAnnot(x$label), x$x, x$y,  :
-  conversion failure on 'Δ = +0.16%' in 'mbcsToSbcs': for Δ (U+0394)
-2: In grid.Call.graphics(C_text, as.graphicsAnnot(x$label), x$x, x$y,  :
-  conversion failure on 'Δ = +0.18%' in 'mbcsToSbcs': for Δ (U+0394)
-3: In grid.Call.graphics(C_text, as.graphicsAnnot(x$label), x$x, x$y,  :
-  conversion failure on 'Δ = +0.19%' in 'mbcsToSbcs': for Δ (U+0394)
-4: In grid.Call.graphics(C_text, as.graphicsAnnot(x$label), x$x, x$y,  :
-  conversion failure on 'Δ = +0.08%' in 'mbcsToSbcs': for Δ (U+0394)
-5: In grid.Call.graphics(C_text, as.graphicsAnnot(x$label), x$x, x$y,  :
-  for '5hmC is reduced but NOT eliminated — consistent with blocked production, not active removal' in 'mbcsToSbcs': - substituted for — (U+2014)
 
 Creating combined Figure 91g...
 `geom_smooth()` using formula = 'y ~ x'
 `geom_smooth()` using formula = 'y ~ x'
 `geom_smooth()` using formula = 'y ~ x'
   Saved: 91g_combined_shift_stoichiometry/{pdf,svg,jpg}
-There were 27 warnings (use warnings() to see them)
+Warning messages:
+1: No shared levels found between `names(values)` of the manual scale and the
+data's fill values. 
+2: No shared levels found between `names(values)` of the manual scale and the
+data's fill values. 
+3: No shared levels found between `names(values)` of the manual scale and the
+data's fill values. 
+4: No shared levels found between `names(values)` of the manual scale and the
+data's fill values. 
+5: No shared levels found between `names(values)` of the manual scale and the
+data's fill values. 
+6: No shared levels found between `names(values)` of the manual scale and the
+data's fill values. 
+7: No shared levels found between `names(values)` of the manual scale and the
+data's fill values. 
+8: No shared levels found between `names(values)` of the manual scale and the
+data's fill values. 
+9: No shared levels found between `names(values)` of the manual scale and the
+data's fill values. 
 
 Saving tables...
   Saved: 91_cosignificance_by_subcompartment.tsv
@@ -2276,7 +3073,7 @@ Running section_85_qc_pca_sex...
 ================================================================================
 BIOMODAL DUET evoC DIFFERENTIAL METHYLATION VISUALIZATION
 ================================================================================
-Date: 2026-10-08 22:05:23 
+Date: 2026-10-13 02:32:12 
 Base directory: /Users/zakiralibhai/early-modality 
 Output directory: /Users/zakiralibhai/early-modality/plots/visualizations 
 
@@ -2298,7 +3095,7 @@ Loading gene body hmC DMRs...
 Loading Biological QC data...
   Loaded QC data successfully
 Loading upstream sequencing metrics...
-  WARNING: Upstream CSV not found, skipping QC plots
+  Loaded 8 samples
 
 Loading regional DMR data for comparison...
   Gene bodies: 5080 significant / 20972 total (24.2%)
@@ -2312,7 +3109,15 @@ Data loading complete.
 
 Dominant pattern: mC decreases (4549 vs 531), hmC increases (252 vs 2516)
 Coordinated pattern: mC decreases + hmC increases
-Mechanism: active TET-mediated conversion of 5mC to 5hmC
+
+Direction gene sets:
+  mc_hypo         4549 genes
+  mc_hyper        531 genes
+  hmc_hyper       2516 genes
+  hmc_hypo        252 genes
+  coord_dominant  1404 genes
+  coord_opposite  96 genes
+KEY_GENES_P12 (top 10 mC↓/hmC↑ by -log10(mC q) + -log10(hmC q)): Tenm4, Sgcz, Galnt2l, Ntn1, Fgfr2, Zfhx3, Agap1, Pard3, Wwox, Shb
 
 Loaded _figure_config.R - consolidated section utilities available:
   - theme_pub(base_size = 8)
@@ -2339,7 +3144,7 @@ Running section_85b_bioqc_pca...
 ================================================================================
 BIOMODAL DUET evoC DIFFERENTIAL METHYLATION VISUALIZATION
 ================================================================================
-Date: 2026-10-08 22:06:52 
+Date: 2026-10-13 02:32:22 
 Base directory: /Users/zakiralibhai/early-modality 
 Output directory: /Users/zakiralibhai/early-modality/plots/visualizations 
 
@@ -2361,7 +3166,7 @@ Loading gene body hmC DMRs...
 Loading Biological QC data...
   Loaded QC data successfully
 Loading upstream sequencing metrics...
-  WARNING: Upstream CSV not found, skipping QC plots
+  Loaded 8 samples
 
 Loading regional DMR data for comparison...
   Gene bodies: 5080 significant / 20972 total (24.2%)
@@ -2375,7 +3180,15 @@ Data loading complete.
 
 Dominant pattern: mC decreases (4549 vs 531), hmC increases (252 vs 2516)
 Coordinated pattern: mC decreases + hmC increases
-Mechanism: active TET-mediated conversion of 5mC to 5hmC
+
+Direction gene sets:
+  mc_hypo         4549 genes
+  mc_hyper        531 genes
+  hmc_hyper       2516 genes
+  hmc_hypo        252 genes
+  coord_dominant  1404 genes
+  coord_opposite  96 genes
+KEY_GENES_P12 (top 10 mC↓/hmC↑ by -log10(mC q) + -log10(hmC q)): Tenm4, Sgcz, Galnt2l, Ntn1, Fgfr2, Zfhx3, Agap1, Pard3, Wwox, Shb
 
 Loaded _figure_config.R - consolidated section utilities available:
   - theme_pub(base_size = 8)
@@ -2396,6 +3209,6 @@ Section 85b complete.
 section_85b_bioqc_pca OK
 
 ========================================
-Failed sections: section_11_mecp2_correlation
+All sections completed successfully.
 Logs in: logs/
 Plots in: plots/visualizations/

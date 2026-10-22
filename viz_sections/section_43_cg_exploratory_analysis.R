@@ -1,11 +1,14 @@
-# biomodal/downstream/scripts/viz_sections/section_43_cg_exploratory_analysis.R
+# viz_sections/section_43_cg_exploratory_analysis.R
 # Section 43: CG Context Exploratory Analysis
-# Chromosome distribution, direction breakdown, mC/hmC overlap, and regional analyses
-# for the primary CG methylation context (run-4, deep-seq, 8 samples)
+# Chromosome distribution, direction breakdown, mC/hmC overlap, and regional
+# analyses of the CG gene-body DMRs (mc_dmr, hmc_dmr) and the regional mC DMRs
+# (region_dmrs) loaded by _shared_config.R.
 # Standalone script - sources shared config for all dependencies and data
+#
+# Run from the repo root:
+#   Rscript viz_sections/section_43_cg_exploratory_analysis.R
 
-# Run from downstream/ directory
-source("scripts/viz_sections/_shared_config.R")
+source("viz_sections/_shared_config.R")
 
 # =============================================================================
 # SECTION 43: CG CONTEXT EXPLORATORY ANALYSIS
@@ -331,18 +334,14 @@ p_oe_heatmap <- pheatmap(
   silent = TRUE
 )
 
-pdf(file.path(OUTPUT_DIR, SECTION_DIR, "43f_cg_chr_obs_exp_heatmap.pdf"), width = 6, height = 10)
-grid::grid.newpage()
-grid::grid.draw(p_oe_heatmap$gtable)
-dev.off()
-
-png(file.path(OUTPUT_DIR, SECTION_DIR, "43f_cg_chr_obs_exp_heatmap.png"),
-    width = 6, height = 10, units = "in", res = 300)
-grid::grid.newpage()
-grid::grid.draw(p_oe_heatmap$gtable)
-dev.off()
-
-cat("  Saved 43f_cg_chr_obs_exp_heatmap\n")
+save_multiformat_pheatmap(
+  quote({
+    grid::grid.newpage()
+    grid::grid.draw(p_oe_heatmap$gtable)
+  }),
+  file.path(OUTPUT_DIR, SECTION_DIR, "43f_cg_chr_obs_exp_heatmap"),
+  width = 6, height = 10
+)
 
 # =============================================================================
 # FIGURE 43g: CHROMOSOME DIRECTION SPLIT (mC)
@@ -442,11 +441,11 @@ region_chr_results <- list()
 
 for (region_name in names(region_dmrs)) {
   rdf <- region_dmrs[[region_name]]
-  if (is.null(rdf) || sum(rdf$significant) < 10) next
+  cat(sprintf("  %s: %d significant of %d rows\n", region_name, sum(rdf$significant), nrow(rdf)))
 
+  # region_dmrs rows are already one per coordinate set (dedup_by_coordinates)
   sig_df <- rdf %>%
-    dplyr::filter(significant) %>%
-    dplyr::distinct(gene, .keep_all = TRUE)
+    dplyr::filter(significant)
 
   chr_dist_r <- compute_chr_distribution(sig_df, rdf, region_name)
 
@@ -486,7 +485,7 @@ if (length(region_chr_results) > 0) {
                           width = 12, height = 7)
   cat("  Saved 43i_cg_regional_chr_enrichment\n")
 } else {
-  cat("  No significantly enriched chromosomes across regions (skipping)\n")
+  cat("  No chromosome is enriched (Fisher p < 0.05) in any region; 43i has nothing to draw\n")
 }
 
 # =============================================================================
@@ -556,7 +555,7 @@ p_density <- ggplot(chr_rates, aes(x = total_genes, y = sig_rate * 100)) +
            hjust = 1.1, vjust = 1.5, size = 4.5, fontface = "italic") +
   labs(
     title = "CG mC: Significance Rate vs Total Genes per Chromosome",
-    subtitle = "Are enriched chromosomes simply gene-dense?",
+    subtitle = "Per chromosome: genes tested vs % significant (Spearman)",
     x = "Total Genes Tested", y = "Significance Rate (%)"
   ) +
   theme_biomodal()
@@ -595,7 +594,7 @@ p_effect_chr <- ggplot(mc_sig_chr, aes(x = chr, y = mod_difference * 100)) +
   scale_fill_manual(values = rep(c("grey80", "grey90"), length.out = nlevels(mc_sig_chr$chr))) +
   labs(
     title = "CG mC Effect Size Distribution by Chromosome",
-    subtitle = sprintf("%d significant DMRs | Do certain chromosomes show stronger effects?",
+    subtitle = sprintf("%d significant DMRs | Kruskal-Wallis across chromosomes",
                        nrow(mc_sig_chr)),
     x = "Chromosome", y = "mC Difference (%)"
   ) +
@@ -662,7 +661,7 @@ p_chrx_direction <- ggplot(direction_chrx,
   scale_y_continuous(limits = c(0, 108), expand = c(0, 0)) +
   labs(
     title = "Effect of Removing chrX on Direction Asymmetry",
-    subtitle = sprintf("chrX contributes %d/%d mC DMRs (%.1f%%) and %d/%d hmC DMRs (%.1f%%) -- minimal impact",
+    subtitle = sprintf("chrX contributes %d/%d mC DMRs (%.1f%%) and %d/%d hmC DMRs (%.1f%%)",
                        n_mc_x, nrow(mc_all_sig),
                        100 * n_mc_x / nrow(mc_all_sig),
                        n_hmc_x, nrow(hmc_all_sig),

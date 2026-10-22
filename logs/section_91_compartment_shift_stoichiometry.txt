@@ -2,7 +2,7 @@
 ================================================================================
 BIOMODAL DUET evoC DIFFERENTIAL METHYLATION VISUALIZATION
 ================================================================================
-Date: 2026-10-08 22:02:56 
+Date: 2026-10-13 15:57:39 
 Base directory: /Users/zakiralibhai/early-modality 
 Output directory: /Users/zakiralibhai/early-modality/plots/visualizations 
 
@@ -24,7 +24,7 @@ Loading gene body hmC DMRs...
 Loading Biological QC data...
   Loaded QC data successfully
 Loading upstream sequencing metrics...
-  WARNING: Upstream CSV not found, skipping QC plots
+  Loaded 8 samples
 
 Loading regional DMR data for comparison...
   Gene bodies: 5080 significant / 20972 total (24.2%)
@@ -38,7 +38,15 @@ Data loading complete.
 
 Dominant pattern: mC decreases (4549 vs 531), hmC increases (252 vs 2516)
 Coordinated pattern: mC decreases + hmC increases
-Mechanism: active TET-mediated conversion of 5mC to 5hmC
+
+Direction gene sets:
+  mc_hypo         4549 genes
+  mc_hyper        531 genes
+  hmc_hyper       2516 genes
+  hmc_hypo        252 genes
+  coord_dominant  1404 genes
+  coord_opposite  96 genes
+KEY_GENES_P12 (top 10 mC↓/hmC↑ by -log10(mC q) + -log10(hmC q)): Tenm4, Sgcz, Galnt2l, Ntn1, Fgfr2, Zfhx3, Agap1, Pard3, Wwox, Shb
 
 ================================================================================
 SECTION 91: COMPARTMENT SHIFT STOICHIOMETRY
@@ -73,25 +81,6 @@ Panel 91b: Compartment Transition Methylation
     Stable      : n=15245, mean Δ5mC=-0.563%, mean Δ5hmC=+0.186%, total=-0.377%, 4230 sig (440 hyper / 3790 hypo = 10.4%)
     A to B      : n=495, mean Δ5mC=-0.428%, mean Δ5hmC=+0.060%, total=-0.368%, 122 sig (14 hyper / 108 hypo = 11.5%)
   Saved: 91b_compartment_transition_methylation/{pdf,svg,jpg}
-Warning messages:
-1: No shared levels found between `names(values)` of the manual scale and the
-data's fill values. 
-2: No shared levels found between `names(values)` of the manual scale and the
-data's fill values. 
-3: No shared levels found between `names(values)` of the manual scale and the
-data's fill values. 
-4: No shared levels found between `names(values)` of the manual scale and the
-data's fill values. 
-5: No shared levels found between `names(values)` of the manual scale and the
-data's fill values. 
-6: No shared levels found between `names(values)` of the manual scale and the
-data's fill values. 
-7: No shared levels found between `names(values)` of the manual scale and the
-data's fill values. 
-8: No shared levels found between `names(values)` of the manual scale and the
-data's fill values. 
-9: No shared levels found between `names(values)` of the manual scale and the
-data's fill values. 
 
 ================================================================================
 Panel 91c: Stoichiometric Ratio by Shift
@@ -103,17 +92,6 @@ Panel 91c: Stoichiometric Ratio by Shift
     A to B      : ratio=716.1%, total change=-0.368%
     100% = perfectly stoichiometric (total modC conserved)
   Saved: 91c_stoichiometric_ratio_by_shift/{pdf,svg,jpg}
-Warning messages:
-1: In grid.Call.graphics(C_text, as.graphicsAnnot(x$label), x$x, x$y,  :
-  conversion failure on '|Δ5mC| / |Δ5hmC| × 100 (%)' in 'mbcsToSbcs': for Δ (U+0394)
-2: In grid.Call.graphics(C_text, as.graphicsAnnot(x$label), x$x, x$y,  :
-  conversion failure on '|Δ5mC| / |Δ5hmC| × 100 (%)' in 'mbcsToSbcs': for Δ (U+0394)
-3: In grid.Call.graphics(C_text, as.graphicsAnnot(x$label), x$x, x$y,  :
-  for 'Early (P12) | A→B: 716.1% stoichiometric ratio' in 'mbcsToSbcs': -> substituted for → (U+2192)
-4: In grid.Call.graphics(C_text, as.graphicsAnnot(x$label), x$x, x$y,  :
-  conversion failure on 'Stoichiometric Ratio: |Δ5mC| / |Δ5hmC|' in 'mbcsToSbcs': for Δ (U+0394)
-5: In grid.Call.graphics(C_text, as.graphicsAnnot(x$label), x$x, x$y,  :
-  conversion failure on 'Stoichiometric Ratio: |Δ5mC| / |Δ5hmC|' in 'mbcsToSbcs': for Δ (U+0394)
 
 ================================================================================
 Panel 91d: Total modC Balance Per Gene
@@ -123,37 +101,19 @@ Panel 91d: Total modC Balance Per Gene
   Stable: median total_diff=-0.00337, p < 2.2e-16 (n=15245)
   A to B: median total_diff=-0.00393, p < 2.2e-16 (n=495)
   Saved: 91d_total_modc_balance_by_shift/{pdf,svg,jpg}
-Warning messages:
-1: In grid.Call.graphics(C_text, as.graphicsAnnot(x$label), x$x, x$y,  :
-  conversion failure on 'Total modC Change (Δ5mC + Δ5hmC) (%)' in 'mbcsToSbcs': for Δ (U+0394)
-2: In grid.Call.graphics(C_text, as.graphicsAnnot(x$label), x$x, x$y,  :
-  conversion failure on 'Total modC Change (Δ5mC + Δ5hmC) (%)' in 'mbcsToSbcs': for Δ (U+0394)
-3: In grid.Call.graphics(C_text, as.graphicsAnnot(x$label), x$x, x$y,  :
-  conversion failure on 'Total Modified Cytosine Change (Δ5mC + Δ5hmC) Per Gene' in 'mbcsToSbcs': for Δ (U+0394)
-4: In grid.Call.graphics(C_text, as.graphicsAnnot(x$label), x$x, x$y,  :
-  conversion failure on 'Total Modified Cytosine Change (Δ5mC + Δ5hmC) Per Gene' in 'mbcsToSbcs': for Δ (U+0394)
 
 ================================================================================
-Panel 91e: 5hmC Depletion vs Baseline Level
+Panel 91e: Δ5hmC vs Baseline 5hmC Level
 ================================================================================
 
   Spearman(baseline hmC, Δ5hmC): rho=0.0948, p < 2.2e-16
   Median 5hmC retention (mut/ctrl): 103.6%
   Genes with >50% hmC retained: 15963 / 16028 (99.6%)
-  Genes with <10% hmC retained (near-complete depletion): 18 (0.1%)
+  Genes with <10% hmC retained (mut/ctrl < 0.1): 18 (0.1%)
 `geom_smooth()` using formula = 'y ~ x'
 `geom_smooth()` using formula = 'y ~ x'
 `geom_smooth()` using formula = 'y ~ x'
   Saved: 91e_hmc_depletion_vs_baseline/{pdf,svg,jpg}
-Warning messages:
-1: In grid.Call.graphics(C_text, as.graphicsAnnot(x$label), x$x, x$y,  :
-  for 'higher baseline → larger loss' in 'mbcsToSbcs': -> substituted for → (U+2192)
-2: In grid.Call.graphics(C_text, as.graphicsAnnot(x$label), x$x, x$y,  :
-  conversion failure on 'Δ5hmC (Mutant − Control, %)' in 'mbcsToSbcs': for Δ (U+0394)
-3: In grid.Call.graphics(C_text, as.graphicsAnnot(x$label), x$x, x$y,  :
-  for 'Δ5hmC (Mutant − Control, %)' in 'mbcsToSbcs': - substituted for − (U+2212)
-4: In grid.Call.graphics(C_text, as.graphicsAnnot(x$label), x$x, x$y,  :
-  for 'Genes with more 5hmC substrate show larger decreases — production blocked, not active removal' in 'mbcsToSbcs': - substituted for — (U+2014)
 
 ================================================================================
 Panel 91f: Residual 5hmC in Mutant by Subcompartment
@@ -165,24 +125,12 @@ Panel 91f: Residual 5hmC in Mutant by Subcompartment
     B.1: ctrl=3.83%, mut=3.99%, Δ=+0.19%, retained=104%, p < 2.2e-16 (n=1830)
     B.2: ctrl=1.94%, mut=1.99%, Δ=+0.08%, retained=103%, p < 2.2e-16 (n=3730)
   Saved: 91f_residual_hmc_by_subcompartment/{pdf,svg,jpg}
-Warning messages:
-1: In grid.Call.graphics(C_text, as.graphicsAnnot(x$label), x$x, x$y,  :
-  conversion failure on 'Δ = +0.16%' in 'mbcsToSbcs': for Δ (U+0394)
-2: In grid.Call.graphics(C_text, as.graphicsAnnot(x$label), x$x, x$y,  :
-  conversion failure on 'Δ = +0.18%' in 'mbcsToSbcs': for Δ (U+0394)
-3: In grid.Call.graphics(C_text, as.graphicsAnnot(x$label), x$x, x$y,  :
-  conversion failure on 'Δ = +0.19%' in 'mbcsToSbcs': for Δ (U+0394)
-4: In grid.Call.graphics(C_text, as.graphicsAnnot(x$label), x$x, x$y,  :
-  conversion failure on 'Δ = +0.08%' in 'mbcsToSbcs': for Δ (U+0394)
-5: In grid.Call.graphics(C_text, as.graphicsAnnot(x$label), x$x, x$y,  :
-  for '5hmC is reduced but NOT eliminated — consistent with blocked production, not active removal' in 'mbcsToSbcs': - substituted for — (U+2014)
 
 Creating combined Figure 91g...
 `geom_smooth()` using formula = 'y ~ x'
 `geom_smooth()` using formula = 'y ~ x'
 `geom_smooth()` using formula = 'y ~ x'
   Saved: 91g_combined_shift_stoichiometry/{pdf,svg,jpg}
-There were 27 warnings (use warnings() to see them)
 
 Saving tables...
   Saved: 91_cosignificance_by_subcompartment.tsv

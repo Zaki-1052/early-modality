@@ -1,0 +1,40 @@
+# viz_sections/browser_configs/79f_tenm4_methylation.yaml
+# Section 79 panel F: P12 merged CG 5mC and 5hmC at Tenm4 (first gene of KEY_GENES_P12).
+# Tracks: one merged bigwig per condition per mark, from /Users/zakiralibhai/Documents/young-bws/.
+# Region: Tenm4 gene body from mc_dmr (chr7:96,171,245-96,911,092) plus about 40 kb on each side.
+# Condition labels: the upstream CSV `genotype` values (control = Bap1-ff, mutant = Bap1-ff-cre).
+#
+# Run from the repo root:
+#   Rscript /Users/zakiralibhai/Documents/GitHub/mariner_hi-c/poster/pub_browser/pub_browser.R --config viz_sections/browser_configs/79f_tenm4_methylation.yaml
+
+genome: mm10
+region: 'chr7:96130000-96950000'
+gene_symbol: Tenm4
+focal_genes: [Tenm4]
+
+labels:
+  - 'control'
+  - 'Bap1-ff-cre'
+genotype_italic: false
+
+output: plots/visualizations/79_methylation_phenotype/79f_tenm4_browser
+scale_bar_kb: 100
+width: 10
+track_height: 0.32
+
+marks:
+  - name: '5mC'
+    color: '#E41A1C'
+    sparse: true
+    diff: true
+    ctrl: /Users/zakiralibhai/Documents/young-bws/CG_mc_ctrl.bw
+    mut:  /Users/zakiralibhai/Documents/young-bws/CG_mc_mut.bw
+    average: true
+
+  - name: '5hmC'
+    color: '#377EB8'
+    sparse: true
+    diff: true
+    ctrl: /Users/zakiralibhai/Documents/young-bws/CG_hmc_ctrl.bw
+    mut:  /Users/zakiralibhai/Documents/young-bws/CG_hmc_mut.bw
+    average: true

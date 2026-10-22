@@ -100,7 +100,7 @@
 <rect x='406.75' y='48.42' width='16.43' height='16.43' style='stroke-width: 0.64; stroke-linecap: butt; stroke-linejoin: miter; fill: #2C7BB6;' />
 <text x='327.89' y='60.07' style='font-size: 9.60px; font-family: "Arial";' textLength='72.45px' lengthAdjust='spacingAndGlyphs'>Hypermethylated</text>
 <text x='429.58' y='60.07' style='font-size: 9.60px; font-family: "Arial";' textLength='69.27px' lengthAdjust='spacingAndGlyphs'>Hypomethylated</text>
-<text x='375.07' y='33.52' text-anchor='middle' style='font-size: 12.00px; font-family: "Arial";' textLength='453.98px' lengthAdjust='spacingAndGlyphs'>Constitutive het (B.2) is stable; active regions (A.1) most affected | Chi² p = 1.32e-136</text>
+<text x='375.07' y='33.52' text-anchor='middle' style='font-size: 12.00px; font-family: "Arial";' textLength='502.94px' lengthAdjust='spacingAndGlyphs'>Early (P12) CALDER2 subcompartments | Chi² (subcompartment x significance) p = 1.32e-136</text>
 <text x='375.07' y='16.00' text-anchor='middle' style='font-size: 14.00px; font-weight: bold; font-family: "Arial";' textLength='288.52px' lengthAdjust='spacingAndGlyphs'>Significant 5mC DMRs by Subcompartment</text>
 </g>
 </g>

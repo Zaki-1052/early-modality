@@ -50,8 +50,6 @@
 <text x='209.59' y='339.78' text-anchor='middle' style='font-size: 12.80px; font-family: "Arial";' textLength='37.70px' lengthAdjust='spacingAndGlyphs'>Obs: 5</text>
 <text x='209.59' y='358.21' text-anchor='middle' style='font-size: 12.80px; font-family: "Arial";' textLength='43.39px' lengthAdjust='spacingAndGlyphs'>Exp: 70</text>
 <text x='209.59' y='376.65' text-anchor='middle' style='font-size: 12.80px; font-family: "Arial";' textLength='51.20px' lengthAdjust='spacingAndGlyphs'>OR: 0.07</text>
-<rect x='315.92' y='259.81' width='212.67' height='187.65' style='stroke-width: 3.20; stroke-linecap: butt; stroke-linejoin: miter;' />
-<rect x='103.25' y='72.16' width='212.67' height='187.65' style='stroke-width: 3.20; stroke-linecap: butt; stroke-linejoin: miter;' />
 </g>
 <g clip-path='url(#cpMC4wMHw2NDguMDB8MC4wMHw1MDQuMDA=)'>
 <text x='76.16' y='357.93' text-anchor='end' style='font-size: 12.00px; font-weight: bold;fill: #4D4D4D; font-family: "Arial";' textLength='38.67px' lengthAdjust='spacingAndGlyphs'>mC Up</text>
@@ -72,7 +70,7 @@
 <text x='593.04' y='301.91' style='font-size: 10.40px; font-family: "Arial";' textLength='14.45px' lengthAdjust='spacingAndGlyphs'>0.5</text>
 <text x='593.04' y='277.94' style='font-size: 10.40px; font-family: "Arial";' textLength='14.45px' lengthAdjust='spacingAndGlyphs'>1.0</text>
 <text x='593.04' y='253.97' style='font-size: 10.40px; font-family: "Arial";' textLength='14.45px' lengthAdjust='spacingAndGlyphs'>1.5</text>
-<text x='315.92' y='34.02' text-anchor='middle' style='font-size: 10.00px;fill: #666666; font-family: "Arial";' textLength='314.47px' lengthAdjust='spacingAndGlyphs'>Fisher's OR = 0.02, p = 6.03e-41 | Black borders = predicted quadrants</text>
+<text x='315.92' y='34.02' text-anchor='middle' style='font-size: 10.00px;fill: #666666; font-family: "Arial";' textLength='145.36px' lengthAdjust='spacingAndGlyphs'>Fisher's OR = 0.02, p = 6.03e-41</text>
 <text x='315.92' y='44.82' text-anchor='middle' style='font-size: 10.00px;fill: #666666; font-family: "Arial";' textLength='255.73px' lengthAdjust='spacingAndGlyphs'>(among 589 genes significant in both mC and expression)</text>
 <text x='315.92' y='17.22' text-anchor='middle' style='font-size: 15.00px; font-weight: bold; font-family: "Arial";' textLength='268.44px' lengthAdjust='spacingAndGlyphs'>5mC Direction x Expression Direction</text>
 </g>

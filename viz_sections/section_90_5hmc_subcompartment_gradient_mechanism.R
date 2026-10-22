@@ -1,11 +1,11 @@
 # biomodal/downstream/scripts/viz_sections/section_90_5hmc_subcompartment_gradient_mechanism.R
 # Section 90: 5hmC Subcompartment Analysis + 5mC/5hmC Gradient Comparison
-#              + Continuous PC1 Regression + TET vs DNMT3A Mechanism Differentiation
+#              + Continuous PC1 Regression + Mediation Comparison
 #
 # Extends Section 66 (which only plots 5mC DMR fractions by subcompartment)
 # to analyze 5hmC DMRs by subcompartment, compare gradient steepness between
-# the two modalities, overlay continuous Homer PC1 eigenvalues, and use
-# mediation analysis to differentiate TET impediment from DNMT3A recruitment.
+# the two modalities, overlay continuous Homer PC1 eigenvalues, and compare
+# two mediation paths (PC1 -> hmC -> mC and PC1 -> mC -> hmC).
 #
 #   Part 1 (90a-b): 5hmC DMR fractions and directions by subcompartment
 #   Part 2 (90c-d): 5mC vs 5hmC gradient comparison
@@ -23,7 +23,7 @@ source("viz_sections/_shared_config.R")
 # =============================================================================
 
 cat("================================================================================\n")
-cat("SECTION 90: 5hmC SUBCOMPARTMENT + MECHANISM DIFFERENTIATION\n")
+cat("SECTION 90: 5hmC SUBCOMPARTMENT + GRADIENT AND MEDIATION COMPARISON\n")
 cat("================================================================================\n\n")
 
 # ---- Constants --------------------------------------------------------------
@@ -254,8 +254,8 @@ p_90c <- ggplot(gradient_df, aes(x = ctrl_label, y = net_direction,
   geom_text(aes(label = sprintf("%.0f%%", net_direction)),
             vjust = -1.2, size = 3.5, show.legend = FALSE) +
   geom_hline(yintercept = 0, linetype = "dashed", color = "grey40") +
-  scale_color_manual(values = c("5mC" = COLORS$methylation["5mC"],
-                                 "5hmC" = COLORS$methylation["5hmC"]),
+  scale_color_manual(values = c("5mC" = COLORS$methylation[["5mC"]],
+                                 "5hmC" = COLORS$methylation[["5hmC"]]),
                      name = "Modality") +
   scale_x_discrete(labels = SUBCMPT_LABELS) +
   labs(
@@ -303,8 +303,8 @@ p_90d <- ggplot(effect_df, aes(x = ctrl_label, y = median_diff * 100,
             vjust = ifelse(effect_df$median_diff > 0, -0.5, 1.5),
             size = 3) +
   geom_hline(yintercept = 0, linewidth = 0.5) +
-  scale_fill_manual(values = c("5mC" = COLORS$methylation["5mC"],
-                                "5hmC" = COLORS$methylation["5hmC"]),
+  scale_fill_manual(values = c("5mC" = COLORS$methylation[["5mC"]],
+                                "5hmC" = COLORS$methylation[["5hmC"]]),
                     name = "Modality") +
   scale_x_discrete(labels = SUBCMPT_LABELS) +
   labs(
@@ -335,8 +335,8 @@ combined_bar_df <- rbind(
     dplyr::mutate(pct_of_sig = 100 * count / sig)
 ) %>%
   dplyr::mutate(
-    direction = factor(ifelse(dir == "hyper", "Hyper", "Hypo"),
-                       levels = c("Hyper", "Hypo")),
+    direction = factor(ifelse(dir == "hyper", "Hypermethylated", "Hypomethylated"),
+                       levels = c("Hypermethylated", "Hypomethylated")),
     modality = factor(modality, levels = c("5mC", "5hmC")),
     ctrl_label = factor(ctrl_label, levels = SUBCMPT_ORDER)
   )
@@ -450,7 +450,7 @@ cat(sprintf("  5hmC ~ PC1: beta=%.5f, R²=%.4f, %s, Spearman rho=%.4f\n",
             hmc_beta, hmc_r2, fmt_p(hmc_pval), hmc_spearman$estimate))
 
 p_90f_mc <- ggplot(gene_df, aes(x = mean_ctrl_pc1, y = mc_diff)) +
-  geom_point(alpha = 0.1, size = 0.3, color = COLORS$methylation["5mC"]) +
+  geom_point(alpha = 0.1, size = 0.3, color = COLORS$methylation[["5mC"]]) +
   geom_smooth(method = "loess", se = TRUE, color = "black", linewidth = 0.8) +
   geom_smooth(method = "lm", se = FALSE, color = "grey30",
               linewidth = 0.5, linetype = "dashed") +
@@ -466,7 +466,7 @@ p_90f_mc <- ggplot(gene_df, aes(x = mean_ctrl_pc1, y = mc_diff)) +
   theme_biomodal()
 
 p_90f_hmc <- ggplot(gene_df, aes(x = mean_ctrl_pc1, y = hmc_diff)) +
-  geom_point(alpha = 0.1, size = 0.3, color = COLORS$methylation["5hmC"]) +
+  geom_point(alpha = 0.1, size = 0.3, color = COLORS$methylation[["5hmC"]]) +
   geom_smooth(method = "loess", se = TRUE, color = "black", linewidth = 0.8) +
   geom_smooth(method = "lm", se = FALSE, color = "grey30",
               linewidth = 0.5, linetype = "dashed") +
@@ -533,9 +533,9 @@ cat(sprintf("    95%% CI: [%+.4f, %+.4f]\n", boot_ci[1], boot_ci[2]))
 cat(sprintf("    p = %.4f\n", boot_p))
 
 if (abs(std_beta_hmc) > abs(std_beta_mc)) {
-  cat("  --> 5hmC has STEEPER compartment gradient → consistent with TET impediment\n")
+  cat("  --> 5hmC has the steeper compartment gradient (larger |std_beta|)\n")
 } else {
-  cat("  --> 5mC has STEEPER compartment gradient → consistent with DNMT3A recruitment\n")
+  cat("  --> 5mC has the steeper compartment gradient (larger |std_beta|)\n")
 }
 
 # Interaction test
@@ -567,8 +567,8 @@ p_90g <- ggplot(slope_df, aes(x = modality, y = std_beta,
   geom_col(width = 0.5, color = "black", linewidth = 0.3) +
   geom_errorbar(aes(ymin = ci_lo, ymax = ci_hi), width = 0.15, linewidth = 0.5) +
   geom_hline(yintercept = 0, linewidth = 0.5) +
-  scale_fill_manual(values = c("5mC" = COLORS$methylation["5mC"],
-                                "5hmC" = COLORS$methylation["5hmC"]),
+  scale_fill_manual(values = c("5mC" = COLORS$methylation[["5mC"]],
+                                "5hmC" = COLORS$methylation[["5hmC"]]),
                     guide = "none") +
   annotate("text", x = 1.5, y = max(slope_df$ci_hi) * 1.3,
            label = sprintf("|hmC| - |mC| = %+.4f\n95%% CI [%+.4f, %+.4f]\np = %.4f",
@@ -592,7 +592,7 @@ save_multiformat_ggplot(p_90g,
 
 cat("\n")
 cat("================================================================================\n")
-cat("PART 4: Mechanism Differentiation (Mediation + Variance Partition)\n")
+cat("PART 4: Mediation Comparison + Variance Partition\n")
 cat("================================================================================\n\n")
 
 # ---- Panel 90g: Mediation analysis ------------------------------------------
@@ -669,38 +669,38 @@ run_mediation <- function(gene_df, exposure, mediator, outcome, label, B = 5000)
   )
 }
 
-# Model 1 (TET-first): PC1 → Δ5hmC → Δ5mC
-med_tet <- run_mediation(gene_df,
+# Model 1 (hmC-mediated): PC1 → Δ5hmC → Δ5mC
+med_via_hmc <- run_mediation(gene_df,
   exposure = "mean_ctrl_pc1", mediator = "hmc_diff", outcome = "mc_diff",
-  label = "Model 1: TET-first (PC1 -> hmC -> mC)")
+  label = "Model 1: hmC-mediated (PC1 -> hmC -> mC)")
 
-# Model 2 (DNMT3A-first): PC1 → Δ5mC → Δ5hmC
-med_dnmt <- run_mediation(gene_df,
+# Model 2 (mC-mediated): PC1 → Δ5mC → Δ5hmC
+med_via_mc <- run_mediation(gene_df,
   exposure = "mean_ctrl_pc1", mediator = "mc_diff", outcome = "hmc_diff",
-  label = "Model 2: DNMT3A-first (PC1 -> mC -> hmC)")
+  label = "Model 2: mC-mediated (PC1 -> mC -> hmC)")
 
 # Compare
-prop_tet <- med_tet$proportion_mediated[med_tet$path == "indirect (a*b)"]
-prop_dnmt <- med_dnmt$proportion_mediated[med_dnmt$path == "indirect (a*b)"]
+prop_via_hmc <- med_via_hmc$proportion_mediated[med_via_hmc$path == "indirect (a*b)"]
+prop_via_mc <- med_via_mc$proportion_mediated[med_via_mc$path == "indirect (a*b)"]
 
 cat(sprintf("\n  MEDIATION COMPARISON:\n"))
-cat(sprintf("    TET-first proportion mediated:   %.1f%%\n", 100 * prop_tet))
-cat(sprintf("    DNMT3A-first proportion mediated: %.1f%%\n", 100 * prop_dnmt))
+cat(sprintf("    hmC-mediated (PC1->hmC->mC) proportion mediated: %.1f%%\n", 100 * prop_via_hmc))
+cat(sprintf("    mC-mediated (PC1->mC->hmC) proportion mediated:  %.1f%%\n", 100 * prop_via_mc))
 
-if (abs(prop_tet) > abs(prop_dnmt)) {
-  cat("  --> TET-first path shows STRONGER mediation\n")
+if (abs(prop_via_hmc) > abs(prop_via_mc)) {
+  cat("  --> hmC-mediated path has the larger |proportion mediated|\n")
 } else {
-  cat("  --> DNMT3A-first path shows STRONGER mediation\n")
+  cat("  --> mC-mediated path has the larger |proportion mediated|\n")
 }
 
 med_compare <- data.frame(
-  model = c("TET-first (PC1->hmC->mC)", "DNMT3A-first (PC1->mC->hmC)"),
-  indirect_effect = c(med_tet$coefficient[5], med_dnmt$coefficient[5]),
-  indirect_ci_lo = c(med_tet$ci_lo[5], med_dnmt$ci_lo[5]),
-  indirect_ci_hi = c(med_tet$ci_hi[5], med_dnmt$ci_hi[5]),
-  indirect_p = c(med_tet$p_value[5], med_dnmt$p_value[5]),
-  proportion_mediated = c(prop_tet, prop_dnmt),
-  vif = c(med_tet$vif[5], med_dnmt$vif[5]),
+  model = c("hmC-mediated (PC1->hmC->mC)", "mC-mediated (PC1->mC->hmC)"),
+  indirect_effect = c(med_via_hmc$coefficient[5], med_via_mc$coefficient[5]),
+  indirect_ci_lo = c(med_via_hmc$ci_lo[5], med_via_mc$ci_lo[5]),
+  indirect_ci_hi = c(med_via_hmc$ci_hi[5], med_via_mc$ci_hi[5]),
+  indirect_p = c(med_via_hmc$p_value[5], med_via_mc$p_value[5]),
+  proportion_mediated = c(prop_via_hmc, prop_via_mc),
+  vif = c(med_via_hmc$vif[5], med_via_mc$vif[5]),
   stringsAsFactors = FALSE
 )
 
@@ -712,13 +712,13 @@ p_90h <- ggplot(med_compare, aes(x = model, y = 100 * proportion_mediated,
                 width = 0.15, linewidth = 0.5) +
   geom_text(aes(label = sprintf("%.1f%%\np=%.4f", 100 * proportion_mediated, indirect_p)),
             vjust = -0.5, size = 3.5) +
-  scale_fill_manual(values = c("TET-first (PC1->hmC->mC)" = COLORS$methylation["5hmC"],
-                                "DNMT3A-first (PC1->mC->hmC)" = COLORS$methylation["5mC"]),
+  scale_fill_manual(values = c("hmC-mediated (PC1->hmC->mC)" = COLORS$methylation[["5hmC"]],
+                                "mC-mediated (PC1->mC->hmC)" = COLORS$methylation[["5mC"]]),
                     guide = "none") +
   scale_y_continuous(expand = expansion(mult = c(0, 0.3))) +
   labs(
-    title = "Mediation Analysis: Which Mechanism Mediates the PC1 → Methylation Link?",
-    subtitle = "Higher proportion mediated = stronger evidence for that causal path",
+    title = "Mediation Analysis: Proportion of PC1 → Methylation Effect Mediated",
+    subtitle = "Indirect (a*b) / total effect, per mediation path",
     x = NULL, y = "Proportion of Total Effect Mediated (%)"
   ) +
   theme_biomodal() +
@@ -846,8 +846,8 @@ p_90j <- ggplot(b_violin_df, aes(x = modality, y = delta * 100, fill = modality)
   geom_hline(yintercept = 0, linetype = "dashed", color = "grey40") +
   facet_wrap(~ subcmpt, labeller = labeller(
     subcmpt = c("B.1" = "B.1 (Fac. Het)", "B.2" = "B.2 (Constit. Het)"))) +
-  scale_fill_manual(values = c("Δ5mC" = COLORS$methylation["5mC"],
-                                "Δ5hmC" = COLORS$methylation["5hmC"]),
+  scale_fill_manual(values = c("Δ5mC" = COLORS$methylation[["5mC"]],
+                                "Δ5hmC" = COLORS$methylation[["5hmC"]]),
                     guide = "none") +
   labs(
     title = "Methylation Changes in B-Compartment Genes",
@@ -883,7 +883,7 @@ p_90_mechanism <- (p_90f) /
   p_90j +
   plot_layout(heights = c(1, 1, 0.8)) +
   plot_annotation(
-    title = "Mechanism Differentiation: TET Impediment vs DNMT3A Recruitment",
+    title = "5mC vs 5hmC: Compartment Gradients, Mediation, and Variance Partition",
     subtitle = "Compartment-dependent gradients, mediation, and variance partition",
     theme = theme(
       plot.title = element_text(hjust = 0.5, face = "bold", size = 14),
@@ -934,7 +934,7 @@ boot_stats <- data.frame(
   boot_ci_hi = boot_ci[2],
   boot_p = boot_p,
   interpretation = ifelse(abs(std_beta_hmc) > abs(std_beta_mc),
-                          "5hmC steeper -> TET impediment", "5mC steeper -> DNMT3A recruitment"),
+                          "5hmC gradient steeper", "5mC gradient steeper"),
   stringsAsFactors = FALSE
 )
 write.table(boot_stats,
@@ -957,12 +957,12 @@ write.table(int_results,
 cat("  Saved: 90_interaction_test.tsv\n")
 
 # Mediation results
-write.table(med_tet,
+write.table(med_via_hmc,
             file.path(TABLES_DIR, "90_mediation_tet_first.tsv"),
             sep = "\t", quote = FALSE, row.names = FALSE)
 cat("  Saved: 90_mediation_tet_first.tsv\n")
 
-write.table(med_dnmt,
+write.table(med_via_mc,
             file.path(TABLES_DIR, "90_mediation_dnmt3a_first.tsv"),
             sep = "\t", quote = FALSE, row.names = FALSE)
 cat("  Saved: 90_mediation_dnmt3a_first.tsv\n")
@@ -979,10 +979,12 @@ write.table(vp,
 cat("  Saved: 90_variance_partition.tsv\n")
 
 # B-compartment contingency
+# as.data.frame(table) labels each count from the table's dimnames
+b_cont_counts <- as.data.frame(b_contingency, stringsAsFactors = FALSE)
 b_cont_df <- data.frame(
-  mc_sig = c(TRUE, TRUE, FALSE, FALSE),
-  hmc_sig = c(TRUE, FALSE, TRUE, FALSE),
-  count = as.vector(b_contingency),
+  mc_sig = as.logical(b_cont_counts$mC_sig),
+  hmc_sig = as.logical(b_cont_counts$hmC_sig),
+  count = b_cont_counts$Freq,
   fisher_or = b_fisher$estimate,
   fisher_p = b_fisher$p.value,
   stringsAsFactors = FALSE
@@ -1006,14 +1008,14 @@ cat(sprintf("  Saved: 90_per_gene_pc1_assignment.tsv (%d genes)\n", nrow(gene_ex
 
 cat("\n")
 cat("================================================================================\n")
-cat("MECHANISM DIFFERENTIATION SUMMARY\n")
+cat("GRADIENT AND MEDIATION SUMMARY\n")
 cat("================================================================================\n\n")
 
 mechanism_summary <- data.frame(
   test = c("Gradient steepness (|std_beta|)",
            "Interaction (PC1 x modality)",
-           "Mediation proportion (TET-first)",
-           "Mediation proportion (DNMT3A-first)",
+           "Mediation proportion (hmC-mediated, PC1->hmC->mC)",
+           "Mediation proportion (mC-mediated, PC1->mC->hmC)",
            "Variance: PC1 unique for Δ5mC",
            "Variance: PC1 unique for Δ5hmC",
            "B-cmpt median Δ5mC",
@@ -1021,23 +1023,23 @@ mechanism_summary <- data.frame(
   mc_value = c(abs(std_beta_mc),
                NA,
                NA,
-               100 * prop_dnmt,
+               100 * prop_via_mc,
                100 * (r2_mc_both - r2_mc_hmc),
                NA,
                100 * median(b_genes$mc_diff),
                NA),
   hmc_value = c(abs(std_beta_hmc),
                 NA,
-                100 * prop_tet,
+                100 * prop_via_hmc,
                 NA,
                 NA,
                 100 * (r2_hmc_both - r2_hmc_mc),
                 NA,
                 100 * median(b_genes$hmc_diff)),
-  favors = c(ifelse(abs(std_beta_hmc) > abs(std_beta_mc), "TET impediment", "DNMT3A recruitment"),
+  favors = c(ifelse(abs(std_beta_hmc) > abs(std_beta_mc), "5hmC gradient steeper", "5mC gradient steeper"),
              ifelse(int_coef["pc1:modality5hmC", 4] < 0.05, "Different slopes (sig interaction)", "Similar slopes"),
-             ifelse(abs(prop_tet) > abs(prop_dnmt), "TET impediment", "DNMT3A recruitment"),
-             ifelse(abs(prop_dnmt) > abs(prop_tet), "DNMT3A recruitment", "TET impediment"),
+             ifelse(abs(prop_via_hmc) > abs(prop_via_mc), "hmC-mediated larger", "mC-mediated larger"),
+             ifelse(abs(prop_via_mc) > abs(prop_via_hmc), "mC-mediated larger", "hmC-mediated larger"),
              "See values",
              "See values",
              "See values",

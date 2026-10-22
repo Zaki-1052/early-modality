@@ -2,8 +2,7 @@
 # Section 85: QC PCA with Sex Stratification
 #
 # PCA of per-sample gene-body methylation fractions for 5mC and 5hmC,
-# showing PC1=condition and PC2=sex. Demonstrates that the sex covariate
-# is properly handled and samples cluster by condition, not sex.
+# with points coloured by condition and shaped by sex.
 #
 # Panels:
 #   85a: 5mC PCA (colored by condition, shaped by sex)
@@ -59,7 +58,6 @@ build_sample_meta <- function(frac_cols, suffix) {
     sample_id = meta$sample_id,
     condition = factor(meta$condition, levels = c("Control", "Mutant")),
     sex       = factor(meta$sex, levels = c("Female", "Male")),
-    batch     = factor(paste("Batch", meta$batch), levels = c("Batch 1", "Batch 2")),
     short     = meta$short_name,
     stringsAsFactors = FALSE
   )
@@ -90,7 +88,7 @@ run_methylation_pca <- function(frac, sample_cols, meta, meth_label) {
   pca_df <- data.frame(
     PC1 = pca$x[, 1], PC2 = pca$x[, 2],
     condition = meta$condition, sex = meta$sex,
-    batch = meta$batch, label = meta$short
+    label = meta$short
   )
 
   cat(sprintf("  %s PCA: PC1 = %.1f%% variance, PC2 = %.1f%% variance\n",

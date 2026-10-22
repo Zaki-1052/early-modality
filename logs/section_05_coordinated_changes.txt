@@ -2,7 +2,7 @@
 ================================================================================
 BIOMODAL DUET evoC DIFFERENTIAL METHYLATION VISUALIZATION
 ================================================================================
-Date: 2026-10-08 21:56:40 
+Date: 2026-10-13 02:13:12 
 Base directory: /Users/zakiralibhai/early-modality 
 Output directory: /Users/zakiralibhai/early-modality/plots/visualizations 
 
@@ -24,7 +24,7 @@ Loading gene body hmC DMRs...
 Loading Biological QC data...
   Loaded QC data successfully
 Loading upstream sequencing metrics...
-  WARNING: Upstream CSV not found, skipping QC plots
+  Loaded 8 samples
 
 Loading regional DMR data for comparison...
   Gene bodies: 5080 significant / 20972 total (24.2%)
@@ -38,7 +38,15 @@ Data loading complete.
 
 Dominant pattern: mC decreases (4549 vs 531), hmC increases (252 vs 2516)
 Coordinated pattern: mC decreases + hmC increases
-Mechanism: active TET-mediated conversion of 5mC to 5hmC
+
+Direction gene sets:
+  mc_hypo         4549 genes
+  mc_hyper        531 genes
+  hmc_hyper       2516 genes
+  hmc_hypo        252 genes
+  coord_dominant  1404 genes
+  coord_opposite  96 genes
+KEY_GENES_P12 (top 10 mC↓/hmC↑ by -log10(mC q) + -log10(hmC q)): Tenm4, Sgcz, Galnt2l, Ntn1, Fgfr2, Zfhx3, Agap1, Pard3, Wwox, Shb
 
 ================================================================================
 SECTION 5: COORDINATED CHANGES ANALYSIS (KEY INSIGHT)
@@ -50,29 +58,20 @@ Identifying genes with coordinated mC/hmC changes...
   Saved coordinated_changes.tsv
 Creating mC vs hmC scatter plot...
   Saved: 05a_mc_hmc_scatter/{pdf,svg,jpg}
-Warning messages:
-1: In grid.Call.graphics(C_text, as.graphicsAnnot(x$label), x$x, x$y,  :
-  conversion failure on 'mC↓/hmC↑' in 'mbcsToSbcs': for ↓ (U+2193)
-2: In grid.Call.graphics(C_text, as.graphicsAnnot(x$label), x$x, x$y,  :
-  conversion failure on 'mC↓/hmC↑' in 'mbcsToSbcs': for ↑ (U+2191)
-3: In grid.Call.graphics(C_text, as.graphicsAnnot(x$label), x$x, x$y,  :
-  conversion failure on 'mC↓/hmC↑' in 'mbcsToSbcs': for ↓ (U+2193)
-4: In grid.Call.graphics(C_text, as.graphicsAnnot(x$label), x$x, x$y,  :
-  conversion failure on 'mC↓/hmC↑' in 'mbcsToSbcs': for ↑ (U+2191)
-5: In grid.Call.graphics(C_text, as.graphicsAnnot(x$label), x$x, x$y,  :
-  conversion failure on '1586 genes significant in both | 89% show mC↓/hmC↑ pattern' in 'mbcsToSbcs': for ↓ (U+2193)
-6: In grid.Call.graphics(C_text, as.graphicsAnnot(x$label), x$x, x$y,  :
-  conversion failure on '1586 genes significant in both | 89% show mC↓/hmC↑ pattern' in 'mbcsToSbcs': for ↑ (U+2191)
 Creating top coordinated genes bar chart...
   Saved: 05b_top_coordinated_genes/{pdf,svg,jpg}
-Warning messages:
-1: In grid.Call.graphics(C_text, as.graphicsAnnot(x$label), x$x, x$y,  :
-  conversion failure on 'Top 20 Genes with Coordinated mC↓/hmC↑ Pattern' in 'mbcsToSbcs': for ↓ (U+2193)
-2: In grid.Call.graphics(C_text, as.graphicsAnnot(x$label), x$x, x$y,  :
-  conversion failure on 'Top 20 Genes with Coordinated mC↓/hmC↑ Pattern' in 'mbcsToSbcs': for ↑ (U+2191)
 Creating detailed locus plots...
-  Saved: 05c_syt1_detail/{pdf,svg,jpg}
-  Saved: 05d_zbtb20_detail/{pdf,svg,jpg}
+  Saved: 05e_Tenm4_detail/{pdf,svg,jpg}
+  Saved: 05e_Sgcz_detail/{pdf,svg,jpg}
+  Saved: 05e_Galnt2l_detail/{pdf,svg,jpg}
+  Saved: 05e_Ntn1_detail/{pdf,svg,jpg}
+  Saved: 05e_Fgfr2_detail/{pdf,svg,jpg}
+  Saved: 05e_Zfhx3_detail/{pdf,svg,jpg}
+  Saved: 05e_Agap1_detail/{pdf,svg,jpg}
+  Saved: 05e_Pard3_detail/{pdf,svg,jpg}
+  Saved: 05e_Wwox_detail/{pdf,svg,jpg}
+  Saved: 05e_Shb_detail/{pdf,svg,jpg}
   Saved: 05_coordinated_changes/{pdf,svg,jpg}
+  Saved: 05f_adult_key_genes_at_p12/{pdf,svg,jpg}
 Section 5 complete.
 

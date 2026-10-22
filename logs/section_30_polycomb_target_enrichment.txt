@@ -1,0 +1,416 @@
+
+================================================================================
+BIOMODAL DUET evoC DIFFERENTIAL METHYLATION VISUALIZATION
+================================================================================
+Date: 2026-10-13 16:31:31 
+Base directory: /Users/zakiralibhai/early-modality 
+Output directory: /Users/zakiralibhai/early-modality/plots/visualizations 
+
+Loading required packages...
+Loaded multi_format_output.R - Functions available:
+  - save_multiformat_ggplot(plot, base_path, width, height, dpi)
+  - save_multiformat_base(plot_expr, base_path, width, height, dpi)
+  - save_multiformat_pheatmap(pheatmap_call, base_path, width, height, dpi)
+Packages loaded successfully.
+
+================================================================================
+LOADING DATA
+================================================================================
+
+Loading gene body mC DMRs...
+  Loaded 20994 rows, deduplicated to 20972 unique genes
+Loading gene body hmC DMRs...
+  Loaded 20994 rows, deduplicated to 20972 unique genes
+Loading Biological QC data...
+  Loaded QC data successfully
+Loading upstream sequencing metrics...
+  Loaded 8 samples
+
+Loading regional DMR data for comparison...
+  Gene bodies: 5080 significant / 20972 total (24.2%)
+  CpG islands: 155 significant / 7626 total (2.0%)
+  CpG shores: 2038 significant / 32416 total (6.3%)
+  CpG shelves: 722 significant / 29064 total (2.5%)
+  Promoters: 240 significant / 20286 total (1.2%)
+  TSS regions: 36 significant / 12999 total (0.3%)
+
+Data loading complete.
+
+Dominant pattern: mC decreases (4549 vs 531), hmC increases (252 vs 2516)
+Coordinated pattern: mC decreases + hmC increases
+
+Direction gene sets:
+  mc_hypo         4549 genes
+  mc_hyper        531 genes
+  hmc_hyper       2516 genes
+  hmc_hypo        252 genes
+  coord_dominant  1404 genes
+  coord_opposite  96 genes
+KEY_GENES_P12 (top 10 mC↓/hmC↑ by -log10(mC q) + -log10(hmC q)): Tenm4, Sgcz, Galnt2l, Ntn1, Fgfr2, Zfhx3, Agap1, Pard3, Wwox, Shb
+
+
+================================================================================
+SECTION 30: POLYCOMB TARGET GENE SYSTEMATIC ENRICHMENT
+================================================================================
+
+================================================================================
+STEP 1: Load and validate data
+================================================================================
+
+  Loaded 20902 genes from demethylation_ratio_all_genes.tsv
+  Chromatin state breakdown:
+    Active_Promoter: 8876
+    Unmarked: 5820
+    Repressed_Promoter: 2494
+    Poised_Enhancer: 1693
+    Active_Enhancer: 944
+    Polycomb: 588
+    Bivalent_Promoter: 487
+
+================================================================================
+STEP 2: Define Polycomb gene sets
+================================================================================
+
+  Computing H3K27me3 gene body overlaps...
+  H3K27me3: 12473 peaks
+
+  Polycomb gene set summary:
+    Chromatin State Polycomb (Rep+Pol+Biv): 3569 genes
+    Strict Polycomb (Rep+Pol only):          3082 genes
+    Broad H3K27me3 (gene body overlap):     3791 genes
+    Strict ∩ H3K27me3: 3038 genes
+    Broad chromatin ∩ H3K27me3: 3515 genes
+
+================================================================================
+STEP 3: Define DMR categories
+================================================================================
+
+  Dominant pattern: mC↓/hmC↑ (mC dominant set: mC hypo, hmC dominant set: hmC hyper)
+  mC hyper: 531 | mC hypo: 4549 | mC not-sig: 15822
+  hmC hyper: 2516 | hmC hypo: 252 | hmC not-sig: 18134
+  Universe: 20902 genes
+
+================================================================================
+STEP 4: Fisher's exact tests — Polycomb x DMR enrichment
+================================================================================
+
+  Chromatin State × mC hypo:
+    OR = 1.488 (95% CI: 1.370-1.617), p < 2.2e-16
+    Polycomb+ DMR rate: 27.8% | Non-Polycomb DMR rate: 20.5%
+    2x2: a=991, b=3558, c=2578, d=13775
+
+  Chromatin State × mC hyper:
+    OR = 1.277 (95% CI: 1.023-1.585), p = 2.64e-02
+    Polycomb+ DMR rate: 3.1% | Non-Polycomb DMR rate: 2.4%
+    2x2: a=110, b=421, c=3459, d=16912
+
+  Chromatin State × hmC hyper:
+    OR = 4.674 (95% CI: 4.269-5.117), p < 2.2e-16
+    Polycomb+ DMR rate: 29.9% | Non-Polycomb DMR rate: 8.4%
+    2x2: a=1067, b=1449, c=2502, d=15884
+
+  Chromatin State × hmC hypo:
+    OR = 0.555 (95% CI: 0.355-0.837), p = 3.10e-03
+    Polycomb+ DMR rate: 0.7% | Non-Polycomb DMR rate: 1.3%
+    2x2: a=26, b=226, c=3543, d=17107
+
+  Strict (no Bivalent) × mC hypo:
+    OR = 1.454 (95% CI: 1.331-1.587), p < 2.2e-16
+    Polycomb+ DMR rate: 27.6% | Non-Polycomb DMR rate: 20.8%
+    2x2: a=850, b=3699, c=2232, d=14121
+
+  Strict (no Bivalent) × mC hyper:
+    OR = 0.965 (95% CI: 0.744-1.237), p = 8.52e-01
+    Polycomb+ DMR rate: 2.5% | Non-Polycomb DMR rate: 2.6%
+    2x2: a=76, b=455, c=3006, d=17365
+
+  Strict (no Bivalent) × hmC hyper:
+    OR = 4.563 (95% CI: 4.155-5.010), p < 2.2e-16
+    Polycomb+ DMR rate: 30.6% | Non-Polycomb DMR rate: 8.8%
+    2x2: a=944, b=1572, c=2138, d=16248
+
+  Strict (no Bivalent) × hmC hypo:
+    OR = 0.261 (95% CI: 0.129-0.477), p = 1.47e-07
+    Polycomb+ DMR rate: 0.4% | Non-Polycomb DMR rate: 1.4%
+    2x2: a=11, b=241, c=3071, d=17579
+
+  H3K27me3 overlap × mC hypo:
+    OR = 1.646 (95% CI: 1.519-1.783), p < 2.2e-16
+    Polycomb+ DMR rate: 29.3% | Non-Polycomb DMR rate: 20.1%
+    2x2: a=1110, b=3439, c=2681, d=13672
+
+  H3K27me3 overlap × mC hyper:
+    OR = 1.299 (95% CI: 1.046-1.603), p = 1.64e-02
+    Polycomb+ DMR rate: 3.1% | Non-Polycomb DMR rate: 2.4%
+    2x2: a=118, b=413, c=3673, d=16698
+
+  H3K27me3 overlap × hmC hyper:
+    OR = 5.112 (95% CI: 4.673-5.591), p < 2.2e-16
+    Polycomb+ DMR rate: 30.6% | Non-Polycomb DMR rate: 7.9%
+    2x2: a=1159, b=1357, c=2632, d=15754
+
+  H3K27me3 overlap × hmC hypo:
+    OR = 0.725 (95% CI: 0.492-1.042), p = 8.39e-02
+    Polycomb+ DMR rate: 0.9% | Non-Polycomb DMR rate: 1.3%
+    2x2: a=35, b=217, c=3756, d=16894
+
+  --- Per-chromatin-state enrichment, each DMR set ---
+
+  State:Active_Promoter × mC hypo:
+    OR = 1.999 (95% CI: 1.869-2.137), p < 2.2e-16
+    Polycomb+ DMR rate: 28.6% | Non-Polycomb DMR rate: 16.7%
+    2x2: a=2540, b=2009, c=6336, d=10017
+
+  State:Repressed_Promoter × mC hypo:
+    OR = 1.422 (95% CI: 1.291-1.565), p = 1.05e-12
+    Polycomb+ DMR rate: 27.4% | Non-Polycomb DMR rate: 21.0%
+    2x2: a=684, b=3865, c=1810, d=14543
+
+  State:Bivalent_Promoter × mC hypo:
+    OR = 1.480 (95% CI: 1.204-1.810), p = 1.88e-04
+    Polycomb+ DMR rate: 29.0% | Non-Polycomb DMR rate: 21.6%
+    2x2: a=141, b=4408, c=346, d=16007
+
+  State:Polycomb × mC hypo:
+    OR = 1.430 (95% CI: 1.184-1.721), p = 1.72e-04
+    Polycomb+ DMR rate: 28.2% | Non-Polycomb DMR rate: 21.6%
+    2x2: a=166, b=4383, c=422, d=15931
+
+  State:Active_Enhancer × mC hypo:
+    OR = 1.181 (95% CI: 1.010-1.376), p = 3.57e-02
+    Polycomb+ DMR rate: 24.6% | Non-Polycomb DMR rate: 21.6%
+    2x2: a=232, b=4317, c=712, d=15641
+
+  State:Poised_Enhancer × mC hypo:
+    OR = 1.036 (95% CI: 0.917-1.169), p = 5.59e-01
+    Polycomb+ DMR rate: 22.3% | Non-Polycomb DMR rate: 21.7%
+    2x2: a=378, b=4171, c=1315, d=15038
+
+  State:Unmarked × mC hypo:
+    OR = 0.199 (95% CI: 0.179-0.222), p < 2.2e-16
+    Polycomb+ DMR rate: 7.0% | Non-Polycomb DMR rate: 27.5%
+    2x2: a=408, b=4141, c=5412, d=10941
+
+  State:Active_Promoter × mC hyper:
+    OR = 1.382 (95% CI: 1.158-1.648), p = 2.60e-04
+    Polycomb+ DMR rate: 3.0% | Non-Polycomb DMR rate: 2.2%
+    2x2: a=267, b=264, c=8609, d=11762
+
+  State:Repressed_Promoter × mC hyper:
+    OR = 0.867 (95% CI: 0.643-1.150), p = 3.43e-01
+    Polycomb+ DMR rate: 2.2% | Non-Polycomb DMR rate: 2.6%
+    2x2: a=56, b=475, c=2438, d=17933
+
+  State:Bivalent_Promoter × mC hyper:
+    OR = 3.008 (95% CI: 2.034-4.321), p = 1.19e-07
+    Polycomb+ DMR rate: 7.0% | Non-Polycomb DMR rate: 2.4%
+    2x2: a=34, b=497, c=453, d=19918
+
+  State:Polycomb × mC hyper:
+    OR = 1.365 (95% CI: 0.820-2.150), p = 1.82e-01
+    Polycomb+ DMR rate: 3.4% | Non-Polycomb DMR rate: 2.5%
+    2x2: a=20, b=511, c=568, d=19803
+
+  State:Active_Enhancer × mC hyper:
+    OR = 3.209 (95% CI: 2.424-4.194), p = 2.49e-14
+    Polycomb+ DMR rate: 7.1% | Non-Polycomb DMR rate: 2.3%
+    2x2: a=67, b=464, c=877, d=19494
+
+  State:Poised_Enhancer × mC hyper:
+    OR = 1.026 (95% CI: 0.733-1.405), p = 8.72e-01
+    Polycomb+ DMR rate: 2.6% | Non-Polycomb DMR rate: 2.5%
+    2x2: a=44, b=487, c=1649, d=18722
+
+  State:Unmarked × mC hyper:
+    OR = 0.223 (95% CI: 0.159-0.305), p < 2.2e-16
+    Polycomb+ DMR rate: 0.7% | Non-Polycomb DMR rate: 3.2%
+    2x2: a=43, b=488, c=5777, d=14594
+
+  State:Active_Promoter × hmC hyper:
+    OR = 0.583 (95% CI: 0.533-0.638), p < 2.2e-16
+    Polycomb+ DMR rate: 8.9% | Non-Polycomb DMR rate: 14.4%
+    2x2: a=790, b=1726, c=8086, d=10300
+
+  State:Repressed_Promoter × hmC hyper:
+    OR = 3.861 (95% CI: 3.492-4.267), p < 2.2e-16
+    Polycomb+ DMR rate: 29.3% | Non-Polycomb DMR rate: 9.7%
+    2x2: a=731, b=1785, c=1763, d=16623
+
+  State:Bivalent_Promoter × hmC hyper:
+    OR = 2.545 (95% CI: 2.048-3.145), p = 6.01e-16
+    Polycomb+ DMR rate: 25.3% | Non-Polycomb DMR rate: 11.7%
+    2x2: a=123, b=2393, c=364, d=18022
+
+  State:Polycomb × hmC hyper:
+    OR = 4.442 (95% CI: 3.715-5.300), p < 2.2e-16
+    Polycomb+ DMR rate: 36.2% | Non-Polycomb DMR rate: 11.3%
+    2x2: a=213, b=2303, c=375, d=18011
+
+  State:Active_Enhancer × hmC hyper:
+    OR = 1.751 (95% CI: 1.471-2.076), p = 6.27e-10
+    Polycomb+ DMR rate: 18.9% | Non-Polycomb DMR rate: 11.7%
+    2x2: a=178, b=2338, c=766, d=17620
+
+  State:Poised_Enhancer × hmC hyper:
+    OR = 1.853 (95% CI: 1.624-2.110), p < 2.2e-16
+    Polycomb+ DMR rate: 19.3% | Non-Polycomb DMR rate: 11.4%
+    2x2: a=326, b=2190, c=1367, d=17019
+
+  State:Unmarked × hmC hyper:
+    OR = 0.147 (95% CI: 0.124-0.174), p < 2.2e-16
+    Polycomb+ DMR rate: 2.7% | Non-Polycomb DMR rate: 15.7%
+    2x2: a=155, b=2361, c=5665, d=12721
+
+  State:Active_Promoter × hmC hypo:
+    OR = 3.878 (95% CI: 2.910-5.224), p < 2.2e-16
+    Polycomb+ DMR rate: 2.1% | Non-Polycomb DMR rate: 0.5%
+    2x2: a=186, b=66, c=8690, d=11960
+
+  State:Repressed_Promoter × hmC hypo:
+    OR = 0.209 (95% CI: 0.083-0.437), p = 2.35e-07
+    Polycomb+ DMR rate: 0.3% | Non-Polycomb DMR rate: 1.3%
+    2x2: a=7, b=245, c=2487, d=18163
+
+  State:Bivalent_Promoter × hmC hypo:
+    OR = 2.705 (95% CI: 1.479-4.599), p = 8.90e-04
+    Polycomb+ DMR rate: 3.1% | Non-Polycomb DMR rate: 1.2%
+    2x2: a=15, b=237, c=472, d=20178
+
+  State:Polycomb × hmC hypo:
+    OR = 0.554 (95% CI: 0.149-1.445), p = 3.34e-01
+    Polycomb+ DMR rate: 0.7% | Non-Polycomb DMR rate: 1.2%
+    2x2: a=4, b=248, c=584, d=20066
+
+  State:Active_Enhancer × hmC hypo:
+    OR = 2.257 (95% CI: 1.410-3.466), p = 5.92e-04
+    Polycomb+ DMR rate: 2.5% | Non-Polycomb DMR rate: 1.1%
+    2x2: a=24, b=228, c=920, d=19730
+
+  State:Poised_Enhancer × hmC hypo:
+    OR = 0.321 (95% CI: 0.128-0.674), p = 6.78e-04
+    Polycomb+ DMR rate: 0.4% | Non-Polycomb DMR rate: 1.3%
+    2x2: a=7, b=245, c=1686, d=18964
+
+  State:Unmarked × hmC hypo:
+    OR = 0.095 (95% CI: 0.043-0.183), p < 2.2e-16
+    Polycomb+ DMR rate: 0.2% | Non-Polycomb DMR rate: 1.6%
+    2x2: a=9, b=243, c=5811, d=14839
+
+  Total Fisher's tests: 40 (BH-corrected)
+
+  Saved: polycomb_fisher_tests.tsv (40 tests)
+
+================================================================================
+STEP 5: Methylation magnitude comparison — Polycomb vs Non-Polycomb
+================================================================================
+
+  MC hyper: Polycomb median=0.0100 (n=110) vs Non-Polycomb median=0.0129 (n=421), p = 7.96e-02
+  MC hypo: Polycomb median=0.0127 (n=991) vs Non-Polycomb median=0.0127 (n=3558), p = 8.98e-02
+  HMC hyper: Polycomb median=0.0054 (n=1067) vs Non-Polycomb median=0.0054 (n=1449), p = 4.22e-01
+  HMC hypo: Polycomb median=0.0053 (n=26) vs Non-Polycomb median=0.0057 (n=226), p = 6.96e-01
+
+  Saved: polycomb_methylation_magnitude.tsv (4 comparisons)
+
+================================================================================
+STEP 6: Generating visualizations
+================================================================================
+
+  30a: Stacked bar — Polycomb vs Non-Polycomb...
+  Saved: 30a_polycomb_vs_non_polycomb_stacked_bar/{pdf,svg,jpg}
+  30b: Forest plot — Fisher's ORs...
+  Saved: 30b_fisher_forest_plot/{pdf,svg,jpg}
+  30c: mC magnitude violin...
+  Saved: 30c_mc_magnitude_violin/{pdf,svg,jpg}
+  30d: Per-chromatin-state DMR rates, each DMR set...
+  Saved: 30d_per_state_dmr_rate/{pdf,svg,jpg}
+  Saved: polycomb_per_chromatin_state_enrichment.tsv
+  30e: hmC magnitude violin...
+  Saved: 30e_hmc_magnitude_violin/{pdf,svg,jpg}
+  30f: Composite panel...
+  Saved: 30f_composite_polycomb_summary/{pdf,svg,jpg}
+
+================================================================================
+STEP 7: Exporting gene classification table
+================================================================================
+
+  Saved: polycomb_gene_classification.tsv (20902 genes)
+
+================================================================================
+SECTION 30 SUMMARY: POLYCOMB TARGET GENE ENRICHMENT
+================================================================================
+
+Universe: 20902 genes with chromatin state and DMR data
+
+--- Polycomb Gene Set Sizes ---
+  Chromatin State (Rep+Pol+Biv): 3569 genes (17.1%)
+  Strict (Rep+Pol):              3082 genes (14.7%)
+  H3K27me3 gene body overlap:    3791 genes (18.1%)
+
+--- Fisher's Tests (Polycomb definition × mC hypo) ---
+  Chromatin State × mC hypo: OR = 1.488 (1.370-1.617), p < 2.2e-16, q = 3.01e-20
+  Strict (no Bivalent) × mC hypo: OR = 1.454 (1.331-1.587), p < 2.2e-16, q = 3.40e-16
+  H3K27me3 overlap × mC hypo: OR = 1.646 (1.519-1.783), p < 2.2e-16, q = 7.59e-33
+
+--- Fisher's Tests (Polycomb definition × mC hyper) ---
+  Chromatin State × mC hyper: OR = 1.277 (1.023-1.585), p = 2.64e-02, q = 3.30e-02
+  Strict (no Bivalent) × mC hyper: OR = 0.965 (0.744-1.237), p = 8.52e-01, q = 8.72e-01
+  H3K27me3 overlap × mC hyper: OR = 1.299 (1.046-1.603), p = 1.64e-02, q = 2.12e-02
+
+--- Fisher's Tests (Polycomb definition × hmC hyper) ---
+  Chromatin State × hmC hyper: OR = 4.674 (4.269-5.117), p < 2.2e-16, q = 2.66e-229
+  Strict (no Bivalent) × hmC hyper: OR = 4.563 (4.155-5.010), p < 2.2e-16, q = 6.39e-205
+  H3K27me3 overlap × hmC hyper: OR = 5.112 (4.673-5.591), p < 2.2e-16, q = 1.03e-265
+
+--- Fisher's Tests (Polycomb definition × hmC hypo) ---
+  Chromatin State × hmC hypo: OR = 0.555 (0.355-0.837), p = 3.10e-03, q = 4.14e-03
+  Strict (no Bivalent) × hmC hypo: OR = 0.261 (0.129-0.477), p = 1.47e-07, q = 2.67e-07
+  H3K27me3 overlap × hmC hypo: OR = 0.725 (0.492-1.042), p = 8.39e-02, q = 9.87e-02
+
+--- Per-Chromatin-State Rates (mC hypo) ---
+  State                   N genes N in set % in set     OR
+  Active_Promoter            8876     2540    28.6%   2.00 ***
+  Repressed_Promoter         2494      684    27.4%   1.42 ***
+  Bivalent_Promoter           487      141    29.0%   1.48 ***
+  Polycomb                    588      166    28.2%   1.43 ***
+  Active_Enhancer             944      232    24.6%   1.18 *
+  Poised_Enhancer            1693      378    22.3%   1.04 ns
+  Unmarked                   5820      408     7.0%   0.20 ***
+  ALL GENES                 20902     4549    21.8%
+
+--- Per-Chromatin-State Rates (mC hyper) ---
+  State                   N genes N in set % in set     OR
+  Active_Promoter            8876      267     3.0%   1.38 ***
+  Repressed_Promoter         2494       56     2.2%   0.87 ns
+  Bivalent_Promoter           487       34     7.0%   3.01 ***
+  Polycomb                    588       20     3.4%   1.36 ns
+  Active_Enhancer             944       67     7.1%   3.21 ***
+  Poised_Enhancer            1693       44     2.6%   1.03 ns
+  Unmarked                   5820       43     0.7%   0.22 ***
+  ALL GENES                 20902      531     2.5%
+
+--- Per-Chromatin-State Rates (hmC hyper) ---
+  State                   N genes N in set % in set     OR
+  Active_Promoter            8876      790     8.9%   0.58 ***
+  Repressed_Promoter         2494      731    29.3%   3.86 ***
+  Bivalent_Promoter           487      123    25.3%   2.54 ***
+  Polycomb                    588      213    36.2%   4.44 ***
+  Active_Enhancer             944      178    18.9%   1.75 ***
+  Poised_Enhancer            1693      326    19.3%   1.85 ***
+  Unmarked                   5820      155     2.7%   0.15 ***
+  ALL GENES                 20902     2516    12.0%
+
+--- Per-Chromatin-State Rates (hmC hypo) ---
+  State                   N genes N in set % in set     OR
+  Active_Promoter            8876      186     2.1%   3.88 ***
+  Repressed_Promoter         2494        7     0.3%   0.21 ***
+  Bivalent_Promoter           487       15     3.1%   2.71 **
+  Polycomb                    588        4     0.7%   0.55 ns
+  Active_Enhancer             944       24     2.5%   2.26 ***
+  Poised_Enhancer            1693        7     0.4%   0.32 ***
+  Unmarked                   5820        9     0.2%   0.09 ***
+  ALL GENES                 20902      252     1.2%
+
+  Plots saved to: /Users/zakiralibhai/early-modality/plots/visualizations/30_polycomb_enrichment
+  Tables saved to: /Users/zakiralibhai/early-modality/plots/visualizations/tables
+
+Section 30 complete.

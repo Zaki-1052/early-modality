@@ -2,7 +2,7 @@
 ================================================================================
 BIOMODAL DUET evoC DIFFERENTIAL METHYLATION VISUALIZATION
 ================================================================================
-Date: 2026-10-08 21:58:58 
+Date: 2026-10-13 15:55:12 
 Base directory: /Users/zakiralibhai/early-modality 
 Output directory: /Users/zakiralibhai/early-modality/plots/visualizations 
 
@@ -24,7 +24,7 @@ Loading gene body hmC DMRs...
 Loading Biological QC data...
   Loaded QC data successfully
 Loading upstream sequencing metrics...
-  WARNING: Upstream CSV not found, skipping QC plots
+  Loaded 8 samples
 
 Loading regional DMR data for comparison...
   Gene bodies: 5080 significant / 20972 total (24.2%)
@@ -38,7 +38,15 @@ Data loading complete.
 
 Dominant pattern: mC decreases (4549 vs 531), hmC increases (252 vs 2516)
 Coordinated pattern: mC decreases + hmC increases
-Mechanism: active TET-mediated conversion of 5mC to 5hmC
+
+Direction gene sets:
+  mc_hypo         4549 genes
+  mc_hyper        531 genes
+  hmc_hyper       2516 genes
+  hmc_hypo        252 genes
+  coord_dominant  1404 genes
+  coord_opposite  96 genes
+KEY_GENES_P12 (top 10 mC↓/hmC↑ by -log10(mC q) + -log10(hmC q)): Tenm4, Sgcz, Galnt2l, Ntn1, Fgfr2, Zfhx3, Agap1, Pard3, Wwox, Shb
 
 ================================================================================
 SECTION 14: H2AK119ub CORRELATION AT DMRs
@@ -54,36 +62,56 @@ Deriving differential K119ub peaks...
   Shared:            14227 peaks
 
 Creating Figure 14a: Condition-specific K119ub overlap at DMRs...
+Warning message:
+In .merge_two_Seqinfo_objects(x, y) :
+  Each of the 2 combined objects has sequence levels not in the other:
+  - in 'x': chrY
+  - in 'y': chrM, chrUn_JH584304
+  Make sure to always combine/compare objects based on the same reference
+  genome (use suppressWarnings() to suppress this warning).
   Hypermethylated DMRs: 60.3% ctrl K119ub, 65.3% mut K119ub
   Hypomethylated DMRs: 43.9% ctrl K119ub, 44.4% mut K119ub
   Fisher's exact test: OR = 0.93, p = 4.27e-01
   Saved: 14a_k119ub_condition_overlap/{pdf,svg,jpg}
+Warning message:
+In data.frame(DMR_Direction = c("Hypermethylated", "Hypermethylated",  :
+  row names were found from a short variable and have been discarded
   Saved: k119ub_condition_dmr_overlap_summary.tsv
 
 Creating Figure 14b: Gained/lost K119ub overlap at DMRs...
+Warning message:
+In .merge_two_Seqinfo_objects(x, y) :
+  Each of the 2 combined objects has sequence levels not in the other:
+  - in 'x': chrY
+  - in 'y': chrM, chrUn_JH584304
+  Make sure to always combine/compare objects based on the same reference
+  genome (use suppressWarnings() to suppress this warning).
   Hypermethylated DMRs: 194/531 (36.5%) K119ub Gained, 127/531 (23.9%) K119ub Lost
   Hypomethylated DMRs: 779/4549 (17.1%) K119ub Gained, 980/4549 (21.5%) K119ub Lost
   Fisher's exact test: OR = 1.92, p = 1.07e-07
   Saved: 14b_k119ub_differential_overlap/{pdf,svg,jpg}
+Warning message:
+In data.frame(DMR_Direction = c("Hypermethylated", "Hypermethylated",  :
+  row names were found from a short variable and have been discarded
   Saved: k119ub_differential_dmr_overlap_summary.tsv
 
 Creating Figure 14c: K119ub at coordinated genes...
   Annotating K119ub Control peaks to genes...
->> preparing features information...		 2026-10-08 21:59:07 
->> identifying nearest features...		 2026-10-08 21:59:07 
->> calculating distance from peak to TSS...	 2026-10-08 21:59:08 
->> assigning genomic annotation...		 2026-10-08 21:59:08 
->> adding gene annotation...			 2026-10-08 21:59:15 
->> assigning chromosome lengths			 2026-10-08 21:59:15 
->> done...					 2026-10-08 21:59:15 
+>> preparing features information...		 2026-10-13 15:55:20 
+>> identifying nearest features...		 2026-10-13 15:55:21 
+>> calculating distance from peak to TSS...	 2026-10-13 15:55:21 
+>> assigning genomic annotation...		 2026-10-13 15:55:21 
+>> adding gene annotation...			 2026-10-13 15:55:28 
+>> assigning chromosome lengths			 2026-10-13 15:55:28 
+>> done...					 2026-10-13 15:55:28 
   Annotating K119ub Mutant peaks to genes...
->> preparing features information...		 2026-10-08 21:59:15 
->> identifying nearest features...		 2026-10-08 21:59:15 
->> calculating distance from peak to TSS...	 2026-10-08 21:59:15 
->> assigning genomic annotation...		 2026-10-08 21:59:15 
->> adding gene annotation...			 2026-10-08 21:59:16 
->> assigning chromosome lengths			 2026-10-08 21:59:17 
->> done...					 2026-10-08 21:59:17 
+>> preparing features information...		 2026-10-13 15:55:28 
+>> identifying nearest features...		 2026-10-13 15:55:28 
+>> calculating distance from peak to TSS...	 2026-10-13 15:55:28 
+>> assigning genomic annotation...		 2026-10-13 15:55:28 
+>> adding gene annotation...			 2026-10-13 15:55:29 
+>> assigning chromosome lengths			 2026-10-13 15:55:29 
+>> done...					 2026-10-13 15:55:29 
   K119ub Control peaks mapped to 7778 unique genes
   K119ub Mutant peaks mapped to 8073 unique genes
   Wilcoxon K119ub Mut peaks at coordinated vs other: p = 1.32e-17
@@ -92,6 +120,9 @@ Creating Figure 14c: K119ub at coordinated genes...
 
 Creating Figure 14d: mC change vs net K119ub change scatter...
   1724 significant DMR genes with non-zero net K119ub change
+Warning message:
+In cor.test.default(scatter_data$mc_pct, scatter_data$net_k119ub,  :
+  Cannot compute exact p-value with ties
   Spearman rho = 0.268, p = 8.32e-30
 `geom_smooth()` using formula = 'y ~ x'
 `geom_smooth()` using formula = 'y ~ x'
@@ -121,7 +152,7 @@ Derived differential peaks:
 Genes with K119ub Control peaks: 7778
 Genes with K119ub Mutant peaks: 8073
 Significant DMR genes with non-zero net K119ub: 1724
-Coordinated genes (mC↑/hmC↓) with K119ub data: 943
+Coordinated genes (mC↓/hmC↑) with K119ub data: 943
 
 Condition overlap (14a): Fisher OR = 0.93, p = 4.27e-01
 Differential overlap (14b): Fisher OR = 1.92, p = 1.07e-07
@@ -136,7 +167,6 @@ Condition-specific K119ub overlap at DMRs:
 Differential K119ub overlap at DMRs:
   Hypermethylated: 36.5% gained, 23.9% lost
   Hypomethylated:  17.1% gained, 21.5% lost
-There were 26 warnings (use warnings() to see them)
 
 Section 14 complete.
 

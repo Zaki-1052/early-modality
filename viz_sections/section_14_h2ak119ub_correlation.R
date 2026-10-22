@@ -1,20 +1,16 @@
 # biomodal/downstream/scripts/viz_sections/section_14_h2ak119ub_correlation.R
 # Section 14: H2AK119ub Correlation at DMRs
 # Standalone script - sources shared config for all dependencies and data
-# Tests whether DMR methylation changes correlate with H2AK119ub changes.
-#
-# Biological prediction (Conway et al. 2021):
-#   BAP1 (PR-DUB) removes H2AK119ub. In BAP1-KO, H2AK119ub accumulates,
-#   causing chromatin compaction that blocks TET access -> 5mC up / 5hmC down.
-#   Therefore:
-#     - Hypermethylated DMRs should show INCREASED H2AK119ub (gained in mutant)
-#     - Hypomethylated DMRs should show DECREASED H2AK119ub (lost in mutant)
+# Compares gene-body DMR methylation changes with H2AK119ub peaks
+# (K119UB_FILES, P51): condition overlap and gained/lost overlap by DMR
+# direction, and K119ub at genes with the coordinated pattern
+# (COORD_MC_SIGN / COORD_HMC_SIGN from _shared_config.R).
 #
 # Data: Condition-specific peaks (ctrl and mut BEDs), not pre-computed differential.
 #   Gained/lost peaks derived via GenomicRanges set operations.
 #
-# Run from downstream/ directory:
-#   Rscript scripts/viz_sections/section_14_h2ak119ub_correlation.R
+# Run from the repo root:
+#   Rscript viz_sections/section_14_h2ak119ub_correlation.R
 
 # Run from downstream/ directory
 source("viz_sections/_shared_config.R")
@@ -114,10 +110,6 @@ cat("===========================================================================
 cat("Loading H2AK119ub condition-specific peaks...\n")
 k119ub_ctrl_gr <- load_chip_peaks(K119UB_FILES$ctrl, "K119ub Control")
 k119ub_mut_gr <- load_chip_peaks(K119UB_FILES$mut, "K119ub Mutant")
-
-if (is.null(k119ub_ctrl_gr) || is.null(k119ub_mut_gr)) {
-  cat("  ERROR: K119ub peak files not found. Skipping Section 14.\n")
-} else {
 
   # Derive gained/lost peaks
   cat("\nDeriving differential K119ub peaks...\n")
@@ -293,7 +285,7 @@ if (is.null(k119ub_ctrl_gr) || is.null(k119ub_mut_gr)) {
   cat("  Saved: k119ub_differential_dmr_overlap_summary.tsv\n")
 
   # -----------------------------------------------------------------------
-  # FIGURE 14c: K119ub at Coordinated mC up / hmC down Genes
+  # FIGURE 14c: K119ub at coordinated-pattern genes (COORD_MC_SIGN / COORD_HMC_SIGN)
   # -----------------------------------------------------------------------
   cat("\nCreating Figure 14c: K119ub at coordinated genes...\n")
 
@@ -394,8 +386,8 @@ if (is.null(k119ub_ctrl_gr) || is.null(k119ub_mut_gr)) {
   p_14c <- p_14c_box + p_14c_bar +
     plot_layout(widths = c(1, 2)) +
     plot_annotation(
-      title = "H2AK119ub Signal at Coordinated mC\u2191/hmC\u2193 Genes",
-      subtitle = sprintf("K119ub: late timepoint | Coordinated pattern: %s", MECHANISM_TEXT),
+      title = sprintf("H2AK119ub Signal at Coordinated %s Genes", COORD_ARROW_LABEL),
+      subtitle = sprintf("K119ub: late timepoint | Coordinated pattern: %s", COORD_TEXT_LABEL),
       theme = theme(
         plot.title = element_text(hjust = 0.5, face = "bold", size = 16),
         plot.subtitle = element_text(hjust = 0.5, size = 11, color = "grey40")
@@ -436,7 +428,7 @@ if (is.null(k119ub_ctrl_gr) || is.null(k119ub_mut_gr)) {
     dplyr::filter(net_k119ub != 0) %>%
     mutate(
       mc_pct = mod_difference * 100,
-      label_gene = ifelse(gene %in% KEY_GENES, gene, ""),
+      label_gene = ifelse(gene %in% KEY_GENES_P12, gene, ""),
       dmr_category = ifelse(mod_difference > 0, "Hypermethylated", "Hypomethylated")
     )
 
@@ -461,8 +453,8 @@ if (is.null(k119ub_ctrl_gr) || is.null(k119ub_mut_gr)) {
     geom_text_repel(aes(label = label_gene), size = 3, max.overlaps = 15,
                     fontface = "italic", color = "grey20",
                     segment.color = "grey60", segment.size = 0.3) +
-    scale_color_manual(values = c("Hypermethylated" = COLORS$direction["Hypermethylated"],
-                                  "Hypomethylated" = COLORS$direction["Hypomethylated"]),
+    scale_color_manual(values = c("Hypermethylated" = COLORS$direction[["Hypermethylated"]],
+                                  "Hypomethylated" = COLORS$direction[["Hypomethylated"]]),
                        name = "DMR Direction") +
     # Quadrant annotations - predicted quadrants in bold color
     annotate("text", x = max(scatter_data$mc_pct) * 0.7, y = max(scatter_data$net_k119ub) * 0.9,
@@ -599,7 +591,7 @@ if (is.null(k119ub_ctrl_gr) || is.null(k119ub_mut_gr)) {
   cat(sprintf("\nGenes with K119ub Control peaks: %d\n", nrow(k119ub_ctrl_gene)))
   cat(sprintf("Genes with K119ub Mutant peaks: %d\n", nrow(k119ub_mut_gene)))
   cat(sprintf("Significant DMR genes with non-zero net K119ub: %d\n", nrow(scatter_data)))
-  cat(sprintf("Coordinated genes (mC\u2191/hmC\u2193) with K119ub data: %d\n",
+  cat(sprintf("Coordinated genes (%s) with K119ub data: %d\n", COORD_ARROW_LABEL,
               sum(coordinated_k119ub$gene %in% k119ub_gene$SYMBOL)))
   cat(sprintf("\nCondition overlap (14a): Fisher OR = %.2f, p = %.2e\n",
               fisher_14a$estimate, fisher_14a$p.value))
@@ -620,6 +612,5 @@ if (is.null(k119ub_ctrl_gr) || is.null(k119ub_mut_gr)) {
               100 * hyper_gained / n_hyper, 100 * hyper_lost / n_hyper))
   cat(sprintf("  Hypomethylated:  %.1f%% gained, %.1f%% lost\n",
               100 * hypo_gained / n_hypo, 100 * hypo_lost / n_hypo))
-}
 
 cat("\nSection 14 complete.\n\n")

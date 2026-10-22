@@ -1,23 +1,28 @@
-# biomodal/downstream/scripts/viz_sections/section_30_polycomb_target_enrichment.R
-# Section 30: Polycomb Target Gene Systematic Enrichment (TODO #17)
-# Tests whether classic Polycomb target genes (H3K27me3-marked, repressed)
-# are the primary hypermethylation targets in BAP1-KO. The dual-mechanism
-# model predicts they should NOT be — heterochromatin is inaccessible to
-# DNMT3A, so normally active genes gaining ectopic H2AK119ub should be
-# hypermethylated instead.
+# viz_sections/section_30_polycomb_target_enrichment.R
+# Section 30: Polycomb Target Genes and Methylation Changes
+# Tests whether Polycomb target genes are enriched or depleted in each DMR set
+# (mC hyper, mC hypo, hmC hyper, hmC hypo), with Fisher's exact tests.
+#
+# Input: tables/demethylation_ratio_all_genes.tsv (section 22). Its genes are the
+# universe, and its chromatin_state column is the two-window gene-body state.
+#
+# Polycomb definitions:
+#   Chromatin State: Repressed_Promoter + Polycomb + Bivalent_Promoter
+#   Strict:          Repressed_Promoter + Polycomb
+#   H3K27me3:        gene body overlaps a CHIP_PEAK_FILES$h3k27me3 peak
 #
 # Sub-analyses:
-#   30a: Stacked bar — Polycomb vs Non-Polycomb hyper/hypo proportions
-#   30b: Forest plot — Fisher's OR across all Polycomb definitions
+#   30a: Stacked bar — mC DMR status, Polycomb vs Non-Polycomb
+#   30b: Forest plot — Fisher's OR, each Polycomb definition x each DMR set
 #   30c: Violin — mC change magnitude, Polycomb vs Non-Polycomb by direction
-#   30d: Bar chart — % hypermethylated per chromatin state (all 7)
+#   30d: Bar chart — % genes in each DMR set per chromatin state (one facet per set)
 #   30e: Violin — hmC change magnitude, same layout as 30c
 #   30f: Composite summary panel (30a + 30b + 30d)
 #
-# Run from downstream/ directory:
-#   Rscript scripts/viz_sections/section_30_polycomb_target_enrichment.R
+# Run from the repo root:
+#   Rscript viz_sections/section_30_polycomb_target_enrichment.R
 
-source("scripts/viz_sections/_shared_config.R")
+source("viz_sections/_shared_config.R")
 
 cat("\n")
 cat("================================================================================\n")
@@ -103,28 +108,6 @@ gene_gr <- GRanges(
 )
 all_genes$h3k27me3_overlap <- countOverlaps(gene_gr, h3k27me3_gr) > 0
 
-# --- Optional: published Polycomb gene lists ---
-polycomb_list_dir <- file.path(BASE_DIR, "data/polycomb_gene_lists")
-published_lists <- list()
-if (dir.exists(polycomb_list_dir)) {
-  list_files <- list.files(polycomb_list_dir, pattern = "\\.txt$", full.names = TRUE)
-  if (length(list_files) > 0) {
-    for (f in list_files) {
-      list_name <- tools::file_path_sans_ext(basename(f))
-      genes_in_list <- readLines(f)
-      genes_in_list <- genes_in_list[genes_in_list != ""]
-      matched <- all_genes$gene %in% genes_in_list
-      published_lists[[list_name]] <- matched
-      cat(sprintf("  Published list '%s': %d genes, %d matched in data\n",
-                  list_name, length(genes_in_list), sum(matched)))
-    }
-  } else {
-    cat("  No published Polycomb gene lists found in data/polycomb_gene_lists/\n")
-  }
-} else {
-  cat("  Directory data/polycomb_gene_lists/ does not exist — skipping published lists\n")
-}
-
 # Print summary
 cat(sprintf("\n  Polycomb gene set summary:\n"))
 cat(sprintf("    Chromatin State Polycomb (Rep+Pol+Biv): %d genes\n",
@@ -154,6 +137,22 @@ all_genes$mc_hypo  <- all_genes$mc_sig & all_genes$mc_diff < 0
 all_genes$hmc_hyper <- all_genes$hmc_sig & all_genes$hmc_diff > 0
 all_genes$hmc_hypo  <- all_genes$hmc_sig & all_genes$hmc_diff < 0
 
+# DMR sets in plot order: dominant direction (COORD signs) first for each mark
+MC_DOMINANT_SET   <- if (COORD_MC_SIGN > 0) "mC hyper" else "mC hypo"
+MC_MINORITY_SET   <- if (COORD_MC_SIGN > 0) "mC hypo" else "mC hyper"
+HMC_DOMINANT_SET  <- if (COORD_HMC_SIGN > 0) "hmC hyper" else "hmC hypo"
+HMC_MINORITY_SET  <- if (COORD_HMC_SIGN > 0) "hmC hypo" else "hmC hyper"
+DMR_SET_ORDER <- c(MC_DOMINANT_SET, MC_MINORITY_SET, HMC_DOMINANT_SET, HMC_MINORITY_SET)
+
+dmr_sets <- list(
+  "mC hyper"  = all_genes$mc_hyper,
+  "mC hypo"   = all_genes$mc_hypo,
+  "hmC hyper" = all_genes$hmc_hyper,
+  "hmC hypo"  = all_genes$hmc_hypo
+)[DMR_SET_ORDER]
+
+cat(sprintf("  Dominant pattern: %s (mC dominant set: %s, hmC dominant set: %s)\n",
+            COORD_ARROW_LABEL, MC_DOMINANT_SET, HMC_DOMINANT_SET))
 cat(sprintf("  mC hyper: %d | mC hypo: %d | mC not-sig: %d\n",
             sum(all_genes$mc_hyper), sum(all_genes$mc_hypo),
             sum(!all_genes$mc_sig)))
@@ -221,40 +220,30 @@ polycomb_defs <- list(
 
 for (def_name in names(polycomb_defs)) {
   pc_flag <- polycomb_defs[[def_name]]
-
-  fisher_results <- c(fisher_results, list(
-    run_polycomb_fisher(all_genes, pc_flag, all_genes$mc_hyper,
-                        sprintf("%s × mC hyper", def_name)),
-    run_polycomb_fisher(all_genes, pc_flag, all_genes$mc_hypo,
-                        sprintf("%s × mC hypo", def_name)),
-    run_polycomb_fisher(all_genes, pc_flag, all_genes$hmc_hyper,
-                        sprintf("%s × hmC hyper", def_name)),
-    run_polycomb_fisher(all_genes, pc_flag, all_genes$hmc_hypo,
-                        sprintf("%s × hmC hypo", def_name))
-  ))
+  for (set_name in DMR_SET_ORDER) {
+    res <- run_polycomb_fisher(all_genes, pc_flag, dmr_sets[[set_name]],
+                               sprintf("%s × %s", def_name, set_name))
+    res$polycomb_def <- def_name
+    res$dmr_set <- set_name
+    res$chromatin_state <- NA_character_
+    fisher_results <- c(fisher_results, list(res))
+  }
 }
 
-# --- Published lists (if any) ---
-for (list_name in names(published_lists)) {
-  pc_flag <- published_lists[[list_name]]
-  fisher_results <- c(fisher_results, list(
-    run_polycomb_fisher(all_genes, pc_flag, all_genes$mc_hyper,
-                        sprintf("Published:%s × mC hyper", list_name)),
-    run_polycomb_fisher(all_genes, pc_flag, all_genes$mc_hypo,
-                        sprintf("Published:%s × mC hypo", list_name))
-  ))
-}
-
-# --- Per-chromatin-state tests (Task 17d) ---
-cat("  --- Per-chromatin-state hypermethylation enrichment ---\n\n")
+# --- Per-chromatin-state tests: each state vs all other states, each DMR set ---
+cat("  --- Per-chromatin-state enrichment, each DMR set ---\n\n")
 
 per_state_results <- list()
-for (state in CHROMATIN_STATE_ORDER) {
-  is_state <- all_genes$chromatin_state == state
-  per_state_results <- c(per_state_results, list(
-    run_polycomb_fisher(all_genes, is_state, all_genes$mc_hyper,
-                        sprintf("State:%s × mC hyper", state))
-  ))
+for (set_name in DMR_SET_ORDER) {
+  for (state in CHROMATIN_STATE_ORDER) {
+    is_state <- all_genes$chromatin_state == state
+    res <- run_polycomb_fisher(all_genes, is_state, dmr_sets[[set_name]],
+                               sprintf("State:%s × %s", state, set_name))
+    res$polycomb_def <- NA_character_
+    res$dmr_set <- set_name
+    res$chromatin_state <- state
+    per_state_results <- c(per_state_results, list(res))
+  }
 }
 
 # Combine all Fisher's results
@@ -294,18 +283,12 @@ for (mark in c("mc", "hmc")) {
       subset_idx <- all_genes[[sig_col]] & all_genes[[diff_col]] < 0
     }
 
-    if (sum(subset_idx) < 5) {
-      cat(sprintf("  %s %s: too few genes (%d), skipping\n", mark, direction, sum(subset_idx)))
-      next
-    }
-
     polycomb_vals <- abs(all_genes[[diff_col]][subset_idx & all_genes$is_polycomb_broad])
     non_polycomb_vals <- abs(all_genes[[diff_col]][subset_idx & !all_genes$is_polycomb_broad])
 
     if (length(polycomb_vals) < 3 || length(non_polycomb_vals) < 3) {
-      cat(sprintf("  %s %s: insufficient Polycomb (%d) or Non-Polycomb (%d) genes\n",
-                  mark, direction, length(polycomb_vals), length(non_polycomb_vals)))
-      next
+      stop(sprintf("%s %s: fewer than 3 Polycomb (%d) or Non-Polycomb (%d) genes for the Wilcoxon test",
+                   mark, direction, length(polycomb_vals), length(non_polycomb_vals)))
     }
 
     wilcox_res <- wilcox.test(polycomb_vals, non_polycomb_vals)
@@ -362,9 +345,12 @@ all_genes$mc_status <- case_when(
 all_genes$mc_status <- factor(all_genes$mc_status,
                                levels = c("Hypermethylated", "Hypomethylated", "Not significant"))
 
-# Fisher's result for annotation
+# Fisher's results for annotation (Chromatin State definition, both mC sets)
 fisher_broad_hyper <- fisher_all %>%
   dplyr::filter(test == "Chromatin State × mC hyper")
+fisher_broad_hypo <- fisher_all %>%
+  dplyr::filter(test == "Chromatin State × mC hypo")
+stopifnot(nrow(fisher_broad_hyper) == 1, nrow(fisher_broad_hypo) == 1)
 
 bar_data_30a <- all_genes %>%
   dplyr::count(polycomb_label, mc_status) %>%
@@ -377,13 +363,13 @@ p_30a <- ggplot(bar_data_30a, aes(x = polycomb_label, y = pct, fill = mc_status)
   geom_col(position = "stack", width = 0.7) +
   geom_text(aes(label = sprintf("%d\n(%.1f%%)", n, pct)),
             position = position_stack(vjust = 0.5), size = 3) +
-  scale_fill_manual(values = c("Hypermethylated" = "#D7191C",
-                                "Hypomethylated" = "#2C7BB6",
-                                "Not significant" = "grey80")) +
-  annotate("text", x = 1.5, y = 102,
-           label = sprintf("Fisher's hyper: OR=%.2f, %s",
+  scale_fill_manual(values = c(COLORS$direction, "Not significant" = "grey80")) +
+  annotate("text", x = 1.5, y = 104,
+           label = sprintf("Fisher's mC hyper: OR=%.2f, %s\nFisher's mC hypo: OR=%.2f, %s",
                             fisher_broad_hyper$odds_ratio,
-                            fmt_p(fisher_broad_hyper$p_value)),
+                            fmt_p(fisher_broad_hyper$p_value),
+                            fisher_broad_hypo$odds_ratio,
+                            fmt_p(fisher_broad_hypo$p_value)),
            size = 3.2, fontface = "italic") +
   labs(
     title = "mC DMR Status: Polycomb Targets vs Non-Polycomb",
@@ -412,8 +398,7 @@ core_tests$sig_label <- sapply(core_tests$q_value, sig_stars)
 core_tests$test_clean <- core_tests$test %>%
   gsub("Chromatin State", "ChrmSt", .) %>%
   gsub("Strict \\(no Bivalent\\)", "Strict", .) %>%
-  gsub("H3K27me3 overlap", "H3K27me3", .) %>%
-  gsub("Published:", "Pub:", .)
+  gsub("H3K27me3 overlap", "H3K27me3", .)
 
 p_30b <- ggplot(core_tests, aes(x = odds_ratio, y = reorder(test_clean, odds_ratio))) +
   geom_vline(xintercept = 1, linetype = "dashed", color = "grey50") +
@@ -482,61 +467,57 @@ p_30c <- ggplot(mc_sig_genes, aes(x = polycomb_group, y = abs_mc_diff, fill = po
 save_multiformat_ggplot(p_30c, file.path(SECTION_DIR, "30c_mc_magnitude_violin"),
                         width = 10, height = 7)
 
-# --- 30d: Bar chart — % hypermethylated per chromatin state ---
-cat("  30d: Per-chromatin-state hypermethylation rates...\n")
+# --- 30d: Bar chart — % genes in each DMR set per chromatin state ---
+cat("  30d: Per-chromatin-state DMR rates, each DMR set...\n")
 
-per_state_enrichment <- all_genes %>%
-  dplyr::group_by(chromatin_state) %>%
-  dplyr::summarise(
-    n_total = dplyr::n(),
-    n_mc_hyper = sum(mc_hyper),
-    n_mc_hypo = sum(mc_hypo),
-    n_mc_sig = sum(mc_sig),
-    pct_hyper = 100 * sum(mc_hyper) / dplyr::n(),
-    pct_hypo = 100 * sum(mc_hypo) / dplyr::n(),
-    pct_sig = 100 * sum(mc_sig) / dplyr::n(),
-    .groups = "drop"
-  ) %>%
-  dplyr::mutate(chromatin_state = factor(chromatin_state, levels = CHROMATIN_STATE_ORDER))
-
-# Add Fisher's test results (per-state tests from Step 4)
-per_state_fisher <- fisher_all %>%
-  dplyr::filter(grepl("^State:", test)) %>%
-  dplyr::mutate(chromatin_state = gsub("State:(.*) × mC hyper", "\\1", test)) %>%
-  dplyr::select(chromatin_state, or_state = odds_ratio, p_state = p_value, q_state = q_value)
-
-per_state_enrichment <- per_state_enrichment %>%
-  dplyr::left_join(per_state_fisher, by = "chromatin_state")
+# One row per (DMR set, chromatin state): gene counts and the per-state Fisher's test
+per_state_enrichment <- fisher_all %>%
+  dplyr::filter(!is.na(chromatin_state)) %>%
+  dplyr::transmute(
+    dmr_set = factor(dmr_set, levels = DMR_SET_ORDER),
+    chromatin_state = factor(chromatin_state, levels = CHROMATIN_STATE_ORDER),
+    n_total = a + c,
+    n_dmr = a,
+    pct_dmr = 100 * a / (a + c),
+    or_state = odds_ratio,
+    p_state = p_value,
+    q_state = q_value
+  )
 
 per_state_enrichment$sig_label <- sapply(per_state_enrichment$q_state, sig_stars)
 
-# Genome-wide hypermethylation rate
-genome_wide_hyper_rate <- 100 * sum(all_genes$mc_hyper) / nrow(all_genes)
+# Rate of each DMR set across all genes (dashed line in each facet)
+genome_wide_rates <- data.frame(
+  dmr_set = factor(DMR_SET_ORDER, levels = DMR_SET_ORDER),
+  rate = sapply(DMR_SET_ORDER, function(s) 100 * mean(dmr_sets[[s]]))
+)
 
 p_30d <- ggplot(per_state_enrichment,
-                aes(x = chromatin_state, y = pct_hyper, fill = chromatin_state)) +
+                aes(x = chromatin_state, y = pct_dmr, fill = chromatin_state)) +
   geom_col(width = 0.7) +
-  geom_hline(yintercept = genome_wide_hyper_rate, linetype = "dashed",
-             color = "grey30", linewidth = 0.7) +
-  annotate("text", x = 0.7, y = genome_wide_hyper_rate + 1.5,
-           label = sprintf("Genome-wide: %.1f%%", genome_wide_hyper_rate),
-           hjust = 0, size = 3, fontface = "italic") +
-  geom_text(aes(label = sprintf("%.1f%%\n(n=%d)\n%s", pct_hyper, n_total, sig_label)),
-            vjust = -0.2, size = 2.8) +
+  geom_hline(data = genome_wide_rates, aes(yintercept = rate),
+             linetype = "dashed", color = "grey30", linewidth = 0.7) +
+  geom_text(data = genome_wide_rates,
+            aes(x = 0.6, y = rate, label = sprintf("All genes: %.1f%%", rate)),
+            inherit.aes = FALSE, hjust = 0, vjust = -0.5, size = 3, fontface = "italic") +
+  geom_text(aes(label = sprintf("%.1f%%\n(n=%d)\n%s", pct_dmr, n_total, sig_label)),
+            vjust = -0.2, size = 2.6) +
+  facet_wrap(~dmr_set, ncol = 2, scales = "free_y") +
+  scale_y_continuous(expand = expansion(mult = c(0, 0.35))) +
   scale_fill_manual(values = CHROMATIN_STATE_COLORS) +
   labs(
-    title = "Hypermethylation Rate by Chromatin State",
-    subtitle = "Fisher's exact test vs all other states (BH-corrected: *** <0.001, ** <0.01, * <0.05)",
-    x = NULL, y = "% genes hypermethylated (mC)",
+    title = "DMR Rate by Chromatin State",
+    subtitle = sprintf("Dominant pattern %s | Fisher's exact test, each state vs all other states (BH-corrected: *** <0.001, ** <0.01, * <0.05)",
+                       COORD_ARROW_LABEL),
+    x = NULL, y = "% genes in DMR set",
     fill = "Chromatin state"
   ) +
   theme_biomodal() +
   theme(axis.text.x = element_text(angle = 30, hjust = 1),
-        legend.position = "none") +
-  coord_cartesian(ylim = c(0, max(per_state_enrichment$pct_hyper) * 1.25))
+        legend.position = "none")
 
-save_multiformat_ggplot(p_30d, file.path(SECTION_DIR, "30d_per_state_hypermethylation_rate"),
-                        width = 10, height = 7)
+save_multiformat_ggplot(p_30d, file.path(SECTION_DIR, "30d_per_state_dmr_rate"),
+                        width = 14, height = 10)
 
 # Save per-state enrichment table
 write.table(per_state_enrichment,
@@ -560,30 +541,16 @@ hmc_sig_genes$polycomb_group <- factor(hmc_sig_genes$polycomb_group,
 hmc_sig_genes$hmc_direction <- factor(hmc_sig_genes$hmc_direction,
                                        levels = c("hmC gain", "hmC loss"))
 
-# Check if there are enough genes in each group for Wilcoxon tests
-hmc_gain_counts <- table(hmc_sig_genes$polycomb_group[hmc_sig_genes$hmc_direction == "hmC gain"])
-hmc_loss_counts <- table(hmc_sig_genes$polycomb_group[hmc_sig_genes$hmc_direction == "hmC loss"])
-
-subtitle_parts <- c()
-if (all(hmc_gain_counts >= 3)) {
-  wilcox_hmc_gain <- wilcox.test(
-    abs_hmc_diff ~ polycomb_group,
-    data = hmc_sig_genes %>% dplyr::filter(hmc_direction == "hmC gain")
-  )
-  subtitle_parts <- c(subtitle_parts, sprintf("Gain Wilcoxon %s", fmt_p(wilcox_hmc_gain$p.value)))
-} else {
-  subtitle_parts <- c(subtitle_parts, "Gain: too few Polycomb genes")
-}
-
-if (all(hmc_loss_counts >= 3)) {
-  wilcox_hmc_loss <- wilcox.test(
-    abs_hmc_diff ~ polycomb_group,
-    data = hmc_sig_genes %>% dplyr::filter(hmc_direction == "hmC loss")
-  )
-  subtitle_parts <- c(subtitle_parts, sprintf("Loss Wilcoxon %s", fmt_p(wilcox_hmc_loss$p.value)))
-} else {
-  subtitle_parts <- c(subtitle_parts, "Loss: too few Polycomb genes")
-}
+wilcox_hmc_gain <- wilcox.test(
+  abs_hmc_diff ~ polycomb_group,
+  data = hmc_sig_genes %>% dplyr::filter(hmc_direction == "hmC gain")
+)
+wilcox_hmc_loss <- wilcox.test(
+  abs_hmc_diff ~ polycomb_group,
+  data = hmc_sig_genes %>% dplyr::filter(hmc_direction == "hmC loss")
+)
+subtitle_parts <- c(sprintf("Gain Wilcoxon %s", fmt_p(wilcox_hmc_gain$p.value)),
+                    sprintf("Loss Wilcoxon %s", fmt_p(wilcox_hmc_loss$p.value)))
 
 p_30e <- ggplot(hmc_sig_genes, aes(x = polycomb_group, y = abs_hmc_diff, fill = polycomb_group)) +
   geom_violin(alpha = 0.7, scale = "width") +
@@ -606,10 +573,11 @@ save_multiformat_ggplot(p_30e, file.path(SECTION_DIR, "30e_hmc_magnitude_violin"
 cat("  30f: Composite panel...\n")
 
 p_30f <- (p_30a | p_30b) / p_30d +
-  plot_layout(heights = c(1, 0.8)) +
+  plot_layout(heights = c(1, 1.2)) +
   plot_annotation(
-    title = "Polycomb Target Gene Enrichment in BAP1-KO Methylation Changes",
-    subtitle = "Dual-mechanism prediction: Polycomb targets depleted from hypermethylation (heterochromatin inaccessible to DNMT3A)",
+    title = "Polycomb Target Genes and BAP1-KO Methylation Changes",
+    subtitle = sprintf("Dominant pattern %s | Polycomb = Repressed_Promoter + Polycomb + Bivalent_Promoter (two-window gene-body state)",
+                       COORD_ARROW_LABEL),
     theme = theme(
       plot.title = element_text(hjust = 0.5, face = "bold", size = 14),
       plot.subtitle = element_text(hjust = 0.5, size = 11, face = "italic")
@@ -617,7 +585,7 @@ p_30f <- (p_30a | p_30b) / p_30d +
   )
 
 save_multiformat_ggplot(p_30f, file.path(SECTION_DIR, "30f_composite_polycomb_summary"),
-                        width = 18, height = 14)
+                        width = 18, height = 18)
 
 # =============================================================================
 # STEP 7: EXPORT GENE CLASSIFICATION TABLE
@@ -662,66 +630,33 @@ cat(sprintf("  H3K27me3 gene body overlap:    %d genes (%.1f%%)\n",
             sum(all_genes$h3k27me3_overlap),
             100 * mean(all_genes$h3k27me3_overlap)))
 
-cat("\n--- Key Fisher's Tests (Polycomb × mC hyper) ---\n")
-hyper_tests <- fisher_all %>%
-  dplyr::filter(grepl("× mC hyper", test) & !grepl("^State:", test))
-for (i in seq_len(nrow(hyper_tests))) {
-  row <- hyper_tests[i, ]
-  cat(sprintf("  %s: OR = %.3f (%.3f-%.3f), %s, q = %.2e\n",
-              row$test, row$odds_ratio, row$ci_lower, row$ci_upper,
-              fmt_p(row$p_value), row$q_value))
+for (set_name in DMR_SET_ORDER) {
+  cat(sprintf("\n--- Fisher's Tests (Polycomb definition × %s) ---\n", set_name))
+  set_tests <- fisher_all %>%
+    dplyr::filter(dmr_set == set_name & !is.na(polycomb_def))
+  for (i in seq_len(nrow(set_tests))) {
+    row <- set_tests[i, ]
+    cat(sprintf("  %s: OR = %.3f (%.3f-%.3f), %s, q = %.2e\n",
+                row$test, row$odds_ratio, row$ci_lower, row$ci_upper,
+                fmt_p(row$p_value), row$q_value))
+  }
 }
 
-cat("\n--- Key Fisher's Tests (Polycomb × mC hypo) ---\n")
-hypo_tests <- fisher_all %>%
-  dplyr::filter(grepl("× mC hypo", test) & !grepl("^State:", test))
-for (i in seq_len(nrow(hypo_tests))) {
-  row <- hypo_tests[i, ]
-  cat(sprintf("  %s: OR = %.3f (%.3f-%.3f), %s, q = %.2e\n",
-              row$test, row$odds_ratio, row$ci_lower, row$ci_upper,
-              fmt_p(row$p_value), row$q_value))
-}
-
-cat("\n--- Per-Chromatin-State Hypermethylation Rates ---\n")
-cat(sprintf("  %-22s %8s %8s %8s %6s\n", "State", "N genes", "N hyper", "% hyper", "OR"))
-for (i in seq_len(nrow(per_state_enrichment))) {
-  row <- per_state_enrichment[i, ]
-  cat(sprintf("  %-22s %8d %8d %7.1f%% %6.2f %s\n",
-              as.character(row$chromatin_state), row$n_total, row$n_mc_hyper,
-              row$pct_hyper, row$or_state, row$sig_label))
-}
-cat(sprintf("  %-22s %8d %8d %7.1f%%\n",
-            "GENOME-WIDE", nrow(all_genes), sum(all_genes$mc_hyper),
-            genome_wide_hyper_rate))
-
-cat("\n--- Biological Interpretation ---\n")
-# Check if Polycomb targets are depleted from hypermethylation
-cs_hyper_or <- fisher_all %>%
-  dplyr::filter(test == "Chromatin State × mC hyper")
-cs_hypo_or <- fisher_all %>%
-  dplyr::filter(test == "Chromatin State × mC hypo")
-
-if (cs_hyper_or$odds_ratio < 1 && cs_hyper_or$q_value < 0.05) {
-  cat("  CONFIRMED: Polycomb target genes are DEPLETED from hypermethylation\n")
-  cat(sprintf("    OR = %.3f (q = %.2e) — consistent with dual-mechanism model\n",
-              cs_hyper_or$odds_ratio, cs_hyper_or$q_value))
-  cat("    Interpretation: heterochromatin is inaccessible to DNMT3A;\n")
-  cat("    hypermethylation occurs at normally active genes gaining ectopic H2AK119ub\n")
-} else if (cs_hyper_or$odds_ratio > 1 && cs_hyper_or$q_value < 0.05) {
-  cat("  UNEXPECTED: Polycomb targets are ENRICHED in hypermethylation\n")
-  cat(sprintf("    OR = %.3f (q = %.2e) — inconsistent with dual-mechanism model\n",
-              cs_hyper_or$odds_ratio, cs_hyper_or$q_value))
-  cat("    This would suggest DNMT3A can access Polycomb-marked chromatin,\n")
-  cat("    or that Polycomb derepression precedes hypermethylation\n")
-} else {
-  cat("  INCONCLUSIVE: Polycomb targets show no significant enrichment/depletion\n")
-  cat(sprintf("    OR = %.3f (q = %.2e)\n", cs_hyper_or$odds_ratio, cs_hyper_or$q_value))
-}
-
-if (cs_hypo_or$odds_ratio > 1 && cs_hypo_or$q_value < 0.05) {
-  cat(sprintf("\n  Polycomb targets are ENRICHED in hypomethylation (OR = %.3f, q = %.2e)\n",
-              cs_hypo_or$odds_ratio, cs_hypo_or$q_value))
-  cat("    Consistent with Polycomb-mediated repression maintaining low mC baseline\n")
+for (set_name in DMR_SET_ORDER) {
+  cat(sprintf("\n--- Per-Chromatin-State Rates (%s) ---\n", set_name))
+  cat(sprintf("  %-22s %8s %8s %8s %6s\n", "State", "N genes", "N in set", "% in set", "OR"))
+  set_rows <- per_state_enrichment %>%
+    dplyr::filter(dmr_set == set_name) %>%
+    dplyr::arrange(chromatin_state)
+  for (i in seq_len(nrow(set_rows))) {
+    row <- set_rows[i, ]
+    cat(sprintf("  %-22s %8d %8d %7.1f%% %6.2f %s\n",
+                as.character(row$chromatin_state), row$n_total, row$n_dmr,
+                row$pct_dmr, row$or_state, row$sig_label))
+  }
+  cat(sprintf("  %-22s %8d %8d %7.1f%%\n",
+              "ALL GENES", nrow(all_genes), sum(dmr_sets[[set_name]]),
+              100 * mean(dmr_sets[[set_name]])))
 }
 
 cat(sprintf("\n  Plots saved to: %s\n", SECTION_DIR))

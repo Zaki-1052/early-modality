@@ -19,13 +19,7 @@
 #   save_multiformat_base(quote({ plot(x, y); lines(x, y) }), "path/to/output/filename", width = 10, height = 8)
 #
 # Note: Requires svglite package for high-quality SVG output
-#   install.packages("svglite")
 
-# Load svglite for Illustrator-friendly SVG output
-if (!requireNamespace("svglite", quietly = TRUE)) {
-  message("Installing svglite package for SVG output...")
-  install.packages("svglite", repos = "https://cloud.r-project.org")
-}
 library(svglite)
 
 #' Save ggplot object in multiple formats (PDF, SVG, JPEG)
@@ -64,7 +58,7 @@ save_multiformat_ggplot <- function(plot, base_path, width = 10, height = 8, dpi
 
   # PDF (publication standard)
   pdf_path <- paste0(file_prefix, ".pdf")
-  ggplot2::ggsave(pdf_path, plot, width = width, height = height)
+  ggplot2::ggsave(pdf_path, plot, width = width, height = height, device = grDevices::cairo_pdf)
 
   # SVG (Illustrator-friendly with editable text)
   svg_path <- paste0(file_prefix, ".svg")
@@ -127,7 +121,7 @@ save_multiformat_base <- function(plot_expr, base_path, width = 10, height = 8, 
 
   # PDF
   pdf_path <- paste0(file_prefix, ".pdf")
-  pdf(pdf_path, width = width, height = height)
+  grDevices::cairo_pdf(pdf_path, width = width, height = height)
   tryCatch({
     eval(plot_expr)
   }, finally = {
@@ -204,7 +198,7 @@ save_multiformat_pheatmap <- function(pheatmap_call, base_path, width = 8, heigh
 
   # PDF
   pdf_path <- paste0(file_prefix, ".pdf")
-  pdf(pdf_path, width = width, height = height)
+  grDevices::cairo_pdf(pdf_path, width = width, height = height)
   tryCatch({
     eval(pheatmap_call)
   }, finally = {

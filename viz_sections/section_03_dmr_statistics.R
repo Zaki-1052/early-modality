@@ -23,15 +23,14 @@ region_stats <- data.frame(
 )
 
 for (region in names(region_dmrs)) {
-  if (!is.null(region_dmrs[[region]])) {
-    region_stats <- rbind(region_stats, data.frame(
-      Region = region,
-      Total = nrow(region_dmrs[[region]]),
-      Significant = sum(region_dmrs[[region]]$significant),
-      Percentage = 100 * sum(region_dmrs[[region]]$significant) / nrow(region_dmrs[[region]])
-    ))
-  }
+  region_stats <- rbind(region_stats, data.frame(
+    Region = region,
+    Total = nrow(region_dmrs[[region]]),
+    Significant = sum(region_dmrs[[region]]$significant),
+    Percentage = 100 * sum(region_dmrs[[region]]$significant) / nrow(region_dmrs[[region]])
+  ))
 }
+top_region <- as.character(region_stats$Region[which.max(region_stats$Significant)])
 
 # Order by significant count
 region_stats <- region_stats %>%
@@ -47,7 +46,7 @@ p_region <- ggplot(region_stats, aes(x = Region, y = Significant, fill = Region)
   scale_fill_brewer(palette = "Set2") +
   labs(
     title = "Significant mC DMRs by Genomic Region (CG Context)",
-    subtitle = sprintf("q-value < %.2f | Gene bodies dominate differential methylation", Q_THRESHOLD),
+    subtitle = sprintf("q-value < %.2f | Most significant DMRs: %s", Q_THRESHOLD, top_region),
     x = "", y = "Number of Significant DMRs"
   ) +
   theme_biomodal() +
@@ -82,62 +81,67 @@ p_mc_hmc <- ggplot(mc_hmc_compare, aes(x = Type, y = Significant, fill = Type)) 
   theme_biomodal() +
   theme(legend.position = "none")
 
-# Context comparison (CG vs CHG vs CHH) — requires upstream summary CSV
-if (!is.null(upstream)) {
-  cat("Creating methylation context comparison...\n")
+# Context comparison (CG vs CHG vs CHH) from the upstream summary CSV.
+# CG uses modality_summary_cg_autosomes_mc; CHG/CHH use *_autosomes_modc
+# (the CSV reports only modC for non-CpG contexts).
+cat("Creating methylation context comparison...\n")
 
-  ctrl_rows <- upstream[upstream$condition == "control", ]
-  cg_baseline <- mean(ctrl_rows$modality_summary_cg_autosomes_mc)
-  chg_baseline <- mean(ctrl_rows$modality_summary_chg_autosomes_modc)
-  chh_baseline <- mean(ctrl_rows$modality_summary_chh_autosomes_modc)
-  cat(sprintf("  Baseline methylation (control): CG=%.1f%%, CHG=%.2f%%, CHH=%.2f%%\n",
-              cg_baseline, chg_baseline, chh_baseline))
+ctrl_rows <- upstream[upstream$condition == "control", ]
+stopifnot(nrow(ctrl_rows) == sum(SAMPLES$condition == "Control"))
+cg_baseline <- mean(ctrl_rows$modality_summary_cg_autosomes_mc)
+chg_baseline <- mean(ctrl_rows$modality_summary_chg_autosomes_modc)
+chh_baseline <- mean(ctrl_rows$modality_summary_chh_autosomes_modc)
+cat(sprintf("  Baseline methylation (control): CG=%.1f%%, CHG=%.2f%%, CHH=%.2f%%\n",
+            cg_baseline, chg_baseline, chh_baseline))
 
-  context_data <- data.frame(
-    Context = c("CG (CpG)", "CHG", "CHH"),
-    Baseline_Methylation = c(cg_baseline, chg_baseline, chh_baseline),
-    Significant_DMRs = c(sum(mc_dmr$significant), 0, 0),
-    Label = c("Primary Signal", "No Signal", "No Signal")
+context_data <- data.frame(
+  Context = c("CG (CpG)", "CHG", "CHH"),
+  Baseline_Methylation = c(cg_baseline, chg_baseline, chh_baseline)
+)
+
+p_context_meth <- ggplot(context_data, aes(x = Context, y = Baseline_Methylation, fill = Context)) +
+  geom_bar(stat = "identity", width = 0.6) +
+  geom_text(aes(label = sprintf("%.2f%%", Baseline_Methylation)), vjust = -0.3, size = 4) +
+  scale_fill_manual(values = c("CG (CpG)" = "#E41A1C", "CHG" = "#999999", "CHH" = "#CCCCCC")) +
+  labs(
+    title = "Baseline Methylation by Context (Control Mean)",
+    subtitle = sprintf("CG mC / CHG modC = %.0fx | CG mC / CHH modC = %.0fx",
+                       cg_baseline / chg_baseline, cg_baseline / chh_baseline),
+    x = "Methylation Context", y = "Methylation Level (%)"
+  ) +
+  theme_biomodal() +
+  theme(legend.position = "none")
+
+# Only CG DMRs were tested for P12; CHG/CHH bars are absent and labelled "not tested"
+context_dmr <- data.frame(
+  Context = c("CG (CpG)", "CHG", "CHH"),
+  Significant_DMRs = c(sum(mc_dmr$significant), NA, NA),
+  Label = c(as.character(sum(mc_dmr$significant)), "not tested", "not tested")
+)
+
+p_context_dmr <- ggplot(context_dmr, aes(x = Context, fill = Context)) +
+  geom_col(data = context_dmr[!is.na(context_dmr$Significant_DMRs), ],
+           aes(y = Significant_DMRs), width = 0.6) +
+  geom_text(aes(y = ifelse(is.na(Significant_DMRs), 0, Significant_DMRs), label = Label),
+            vjust = -0.3, size = 4) +
+  scale_fill_manual(values = c("CG (CpG)" = "#E41A1C", "CHG" = "#999999", "CHH" = "#CCCCCC")) +
+  scale_y_continuous(expand = expansion(mult = c(0, 0.12))) +
+  labs(
+    title = "Significant Gene Body mC DMRs by Context",
+    subtitle = "CHG/CHH DMRs were not run for this dataset",
+    x = "Methylation Context", y = "Significant Gene Body DMRs"
+  ) +
+  theme_biomodal() +
+  theme(legend.position = "none")
+
+p_region_combined <- (p_region | p_mc_hmc) / (p_context_meth | p_context_dmr) +
+  plot_annotation(
+    title = "DMR Statistics Summary",
+    theme = theme(plot.title = element_text(hjust = 0.5, face = "bold", size = 16))
   )
 
-  p_context_meth <- ggplot(context_data, aes(x = Context, y = Baseline_Methylation, fill = Context)) +
-    geom_bar(stat = "identity", width = 0.6) +
-    geom_text(aes(label = sprintf("%.1f%%", Baseline_Methylation)), vjust = -0.3, size = 4) +
-    scale_fill_manual(values = c("CG (CpG)" = "#E41A1C", "CHG" = "#999999", "CHH" = "#CCCCCC")) +
-    labs(
-      title = "Baseline Methylation by Context",
-      subtitle = "CpG methylation is ~100x more abundant than non-CpG",
-      x = "Methylation Context", y = "Methylation Level (%)"
-    ) +
-    theme_biomodal() +
-    theme(legend.position = "none")
-
-  p_context_dmr <- ggplot(context_data, aes(x = Context, y = Significant_DMRs, fill = Context)) +
-    geom_bar(stat = "identity", width = 0.6) +
-    geom_text(aes(label = Label), vjust = -0.3, size = 4) +
-    scale_fill_manual(values = c("CG (CpG)" = "#E41A1C", "CHG" = "#999999", "CHH" = "#CCCCCC")) +
-    labs(
-      title = "Significant DMRs by Context",
-      subtitle = "No significant changes in non-CpG methylation",
-      x = "Methylation Context", y = "Significant Gene Body DMRs"
-    ) +
-    theme_biomodal() +
-    theme(legend.position = "none")
-
-  p_region_combined <- (p_region | p_mc_hmc) / (p_context_meth | p_context_dmr) +
-    plot_annotation(
-      title = "DMR Statistics Summary",
-      theme = theme(plot.title = element_text(hjust = 0.5, face = "bold", size = 16))
-    )
-
-  save_multiformat_ggplot(p_region_combined, file.path(OUTPUT_DIR, "03_dmr_region_statistics"),
-                          width = 14, height = 12)
-} else {
-  cat("  Skipping context comparison (upstream summary not available)\n")
-  p_region_combined <- p_region | p_mc_hmc
-  save_multiformat_ggplot(p_region_combined, file.path(OUTPUT_DIR, "03_dmr_region_statistics"),
-                          width = 14, height = 7)
-}
+save_multiformat_ggplot(p_region_combined, file.path(OUTPUT_DIR, "03_dmr_region_statistics"),
+                        width = 14, height = 12)
 
 # -------------------------------------------------------------------------
 # FIGURE 3b: Direction comparison - mC vs hmC asymmetry

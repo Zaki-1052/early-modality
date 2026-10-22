@@ -1,0 +1,222 @@
+
+================================================================================
+BIOMODAL DUET evoC DIFFERENTIAL METHYLATION VISUALIZATION
+================================================================================
+Date: 2026-10-15 12:42:04 
+Base directory: /Users/zakiralibhai/early-modality 
+Output directory: /Users/zakiralibhai/early-modality/plots/visualizations 
+
+Loading required packages...
+Loaded multi_format_output.R - Functions available:
+  - save_multiformat_ggplot(plot, base_path, width, height, dpi)
+  - save_multiformat_base(plot_expr, base_path, width, height, dpi)
+  - save_multiformat_pheatmap(pheatmap_call, base_path, width, height, dpi)
+Packages loaded successfully.
+
+================================================================================
+LOADING DATA
+================================================================================
+
+Loading gene body mC DMRs...
+  Loaded 20994 rows, deduplicated to 20972 unique genes
+Loading gene body hmC DMRs...
+  Loaded 20994 rows, deduplicated to 20972 unique genes
+Loading Biological QC data...
+  Loaded QC data successfully
+Loading upstream sequencing metrics...
+  Loaded 8 samples
+
+Loading regional DMR data for comparison...
+  Gene bodies: 5080 significant / 20972 total (24.2%)
+  CpG islands: 155 significant / 7626 total (2.0%)
+  CpG shores: 2038 significant / 32416 total (6.3%)
+  CpG shelves: 722 significant / 29064 total (2.5%)
+  Promoters: 240 significant / 20286 total (1.2%)
+  TSS regions: 36 significant / 12999 total (0.3%)
+
+Data loading complete.
+
+Dominant pattern: mC decreases (4549 vs 531), hmC increases (252 vs 2516)
+Coordinated pattern: mC decreases + hmC increases
+
+Direction gene sets:
+  mc_hypo         4549 genes
+  mc_hyper        531 genes
+  hmc_hyper       2516 genes
+  hmc_hypo        252 genes
+  coord_dominant  1404 genes
+  coord_opposite  96 genes
+KEY_GENES_P12 (top 10 mC↓/hmC↑ by -log10(mC q) + -log10(hmC q)): Tenm4, Sgcz, Galnt2l, Ntn1, Fgfr2, Zfhx3, Agap1, Pard3, Wwox, Shb
+
+================================================================================
+SECTION 2128: mC/hmC QUADRANT CHARACTERIZATION
+================================================================================
+
+Dominant quadrant: mC down / hmC up | Opposite quadrant: mC up / hmC down
+
+--- Quadrants (genes significant for both mC and hmC) ---
+  mC down / hmC up: 1404 genes
+  mC up / hmC down: 96 genes
+  mC up / hmC up: 70 genes
+  mC down / hmC down: 16 genes
+  Total: 1586 genes
+
+--- Loading data sources ---
+  RNA-seq: 15704 genes (BAP1_WT_KO_P12_Results_5ctrl5mut (1).xlsx)
+  CTCF: 32487 peaks
+  H3K27ac: 18178 peaks
+  H3K27me3: 12473 peaks
+  H3K4me1: 93859 peaks
+  H3K4me3: 10370 peaks
+  Bivalent: 931 peaks
+  Early loops: 165 (92 down_in_mutant, 73 up_in_mutant)
+
+--- Annotating genes ---
+  Genes with TSS at an early loop anchor (+/- 5000 bp): 18 / 1586 (lost 12, gained 6)
+  Genes with RNA-seq data: 1377 / 1586
+
+--- Comparison dominant_vs_other: mC down / hmC up (n=1404) vs Other quadrants (n=182) ---
+  |mc_diff| medians 0.0116 vs 0.0088, p = 2.64e-04
+  |hmc_diff| medians 0.0055 vs 0.0048, p = 6.54e-04
+  log2FC medians 0.0887 (n=1223) vs -0.4011 (n=154), p < 2.2e-16
+  RNA padj<0.05: 128 up / 65 down vs 6 up / 76 down, OR = 24.66, p < 2.2e-16
+  Chromatin state: Fisher p = 1.00e-04
+  Early loop anchor: 14/1404 (1.0%) vs 4/182 (2.2%), OR = 0.45, p = 1.43e-01
+'select()' returned 1:1 mapping between keys and columns
+'select()' returned 1:1 mapping between keys and columns
+  GO (dominant_vs_other): 1365 / 1404 test genes and 1547 / 1586 universe genes mapped to Entrez
+  GO BP terms (p < 0.10, q < 0.20): 0
+Warning messages:
+1: In bitr(test_genes, fromType = "SYMBOL", toType = "ENTREZID", OrgDb = org.Mm.eg.db) :
+  2.78% of input gene IDs are fail to map...
+2: In bitr(universe_genes, fromType = "SYMBOL", toType = "ENTREZID",  :
+  2.46% of input gene IDs are fail to map...
+  Saved: 2128a_dominant_vs_other_composite/{pdf,svg,jpg}
+  Saved: 2128a_dominant_vs_other_panel_mc/{pdf,svg,jpg}
+  Saved: 2128a_dominant_vs_other_panel_hmc/{pdf,svg,jpg}
+  Saved: 2128a_dominant_vs_other_panel_lfc/{pdf,svg,jpg}
+  Saved: 2128a_dominant_vs_other_panel_rna_dir/{pdf,svg,jpg}
+  Saved: 2128a_dominant_vs_other_panel_chrom/{pdf,svg,jpg}
+  Saved: 2128a_dominant_vs_other_panel_loop/{pdf,svg,jpg}
+  Saved: 2128a_dominant_vs_other_go_bp.tsv (0 terms)
+
+--- Comparison opposite_vs_dominant: mC up / hmC down (n=96) vs mC down / hmC up (n=1404) ---
+  |mc_diff| medians 0.0099 vs 0.0116, p = 2.90e-01
+  |hmc_diff| medians 0.0058 vs 0.0055, p = 6.13e-01
+  log2FC medians -0.5387 (n=92) vs 0.0887 (n=1223), p < 2.2e-16
+  RNA padj<0.05: 0 up / 58 down vs 128 up / 65 down, OR = 0.00, p < 2.2e-16
+  Chromatin state: Fisher p = 1.00e-04
+  Early loop anchor: 1/96 (1.0%) vs 14/1404 (1.0%), OR = 1.05, p = 1.00e+00
+'select()' returned 1:1 mapping between keys and columns
+'select()' returned 1:1 mapping between keys and columns
+  GO (opposite_vs_dominant): 96 / 96 test genes and 1461 / 1500 universe genes mapped to Entrez
+  GO BP terms (p < 0.10, q < 0.20): 0
+Warning message:
+In bitr(universe_genes, fromType = "SYMBOL", toType = "ENTREZID",  :
+  2.6% of input gene IDs are fail to map...
+  Saved: 2128b_opposite_vs_dominant_composite/{pdf,svg,jpg}
+  Saved: 2128b_opposite_vs_dominant_panel_mc/{pdf,svg,jpg}
+  Saved: 2128b_opposite_vs_dominant_panel_hmc/{pdf,svg,jpg}
+  Saved: 2128b_opposite_vs_dominant_panel_lfc/{pdf,svg,jpg}
+  Saved: 2128b_opposite_vs_dominant_panel_rna_dir/{pdf,svg,jpg}
+  Saved: 2128b_opposite_vs_dominant_panel_chrom/{pdf,svg,jpg}
+  Saved: 2128b_opposite_vs_dominant_panel_loop/{pdf,svg,jpg}
+  Saved: 2128b_opposite_vs_dominant_go_bp.tsv (0 terms)
+
+--- Comparison all_quadrants ---
+  |mc_diff| Kruskal-Wallis p = 2.73e-07
+  |hmc_diff| Kruskal-Wallis p = 1.95e-09
+  log2FC Kruskal-Wallis p < 2.2e-16
+  RNA up/down/not significant: Fisher (Monte Carlo) p = 1.00e-04
+  Chromatin state: Fisher (Monte Carlo) p = 1.00e-04
+  Early loop anchor: Fisher (Monte Carlo) p = 1.21e-01
+  Per-quadrant counts:
+            quadrant    n n_rna rna_up rna_down loop_involved median_abs_mc
+1   mC down / hmC up 1404  1223    128       65            14   0.011580918
+2   mC up / hmC down   96    92      0       58             1   0.009875851
+3     mC up / hmC up   70    49      3       17             3   0.006636599
+4 mC down / hmC down   16    13      3        1             0   0.018247284
+  median_abs_hmc
+1    0.005539206
+2    0.005827009
+3    0.003103120
+4    0.005806193
+  Saved: 2128c_all_quadrants/{pdf,svg,jpg}
+
+--- 2128d: mC vs hmC scatter ---
+  Saved: 2128d_mc_hmc_quadrant_scatter/{pdf,svg,jpg}
+
+--- 2128e: mC change vs expression per quadrant ---
+  mC down / hmC up: Spearman rho = -0.234, p < 2.2e-16, n = 1223
+  mC up / hmC down: Spearman rho = -0.057, p = 5.87e-01, n = 92
+  mC up / hmC up: Spearman rho = 0.268, p = 6.24e-02, n = 49
+  mC down / hmC down: Spearman rho = -0.687, p = 1.20e-02, n = 13
+`geom_smooth()` using formula = 'y ~ x'
+`geom_smooth()` using formula = 'y ~ x'
+`geom_smooth()` using formula = 'y ~ x'
+  Saved: 2128e_mc_vs_expression_by_quadrant/{pdf,svg,jpg}
+
+--- Tables ---
+  Saved: 2128_quadrant_comparison_tests.tsv (22 rows)
+  Saved: 2128_quadrant_gene_characteristics.tsv (1586 rows)
+
+================================================================================
+SECTION 2128 SUMMARY
+================================================================================
+
+  mC down / hmC up: 1404 genes
+  mC up / hmC down: 96 genes
+  mC up / hmC up: 70 genes
+  mC down / hmC down: 16 genes
+
+All tests:
+           comparison            group_a         dimension
+    dominant_vs_other   mC down / hmC up       abs_mc_diff
+    dominant_vs_other   mC down / hmC up      abs_hmc_diff
+    dominant_vs_other   mC down / hmC up        rna_log2FC
+    dominant_vs_other   mC down / hmC up    rna_up_vs_down
+    dominant_vs_other   mC down / hmC up   chromatin_state
+    dominant_vs_other   mC down / hmC up     loop_involved
+ opposite_vs_dominant   mC up / hmC down       abs_mc_diff
+ opposite_vs_dominant   mC up / hmC down      abs_hmc_diff
+ opposite_vs_dominant   mC up / hmC down        rna_log2FC
+ opposite_vs_dominant   mC up / hmC down    rna_up_vs_down
+ opposite_vs_dominant   mC up / hmC down   chromatin_state
+ opposite_vs_dominant   mC up / hmC down     loop_involved
+        all_quadrants           all four       abs_mc_diff
+        all_quadrants           all four      abs_hmc_diff
+        all_quadrants           all four        rna_log2FC
+        all_quadrants           all four     rna_direction
+        all_quadrants           all four   chromatin_state
+        all_quadrants           all four     loop_involved
+        all_quadrants   mC down / hmC up mc_diff_vs_log2FC
+        all_quadrants   mC up / hmC down mc_diff_vs_log2FC
+        all_quadrants     mC up / hmC up mc_diff_vs_log2FC
+        all_quadrants mC down / hmC down mc_diff_vs_log2FC
+                          test    estimate      p_value
+            Wilcoxon (medians)          NA 2.639612e-04
+            Wilcoxon (medians)          NA 6.539836e-04
+            Wilcoxon (medians)          NA 7.426594e-43
+       Fisher (up/down counts) 24.65533555 3.306909e-21
+ Fisher (Monte Carlo, B=10000)          NA 9.999000e-05
+      Fisher (at anchor / not)  0.44850437 1.426044e-01
+            Wilcoxon (medians)          NA 2.899053e-01
+            Wilcoxon (medians)          NA 6.130508e-01
+            Wilcoxon (medians)          NA 1.553652e-41
+       Fisher (up/down counts)  0.00000000 1.243471e-22
+ Fisher (Monte Carlo, B=10000)          NA 9.999000e-05
+      Fisher (at anchor / not)  1.04509670 1.000000e+00
+                Kruskal-Wallis          NA 2.725945e-07
+                Kruskal-Wallis          NA 1.950046e-09
+                Kruskal-Wallis          NA 1.618885e-46
+ Fisher (Monte Carlo, B=10000)          NA 9.999000e-05
+ Fisher (Monte Carlo, B=10000)          NA 9.999000e-05
+ Fisher (Monte Carlo, B=10000)          NA 1.208879e-01
+                      Spearman -0.23355218 1.600211e-16
+                      Spearman -0.05734938 5.865027e-01
+                      Spearman  0.26846939 6.242439e-02
+                      Spearman -0.68681319 1.201335e-02
+
+Figures: /Users/zakiralibhai/early-modality/plots/visualizations/2128_quadrant_characterization
+
+=== Section 2128 complete ===

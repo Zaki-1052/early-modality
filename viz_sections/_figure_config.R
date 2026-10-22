@@ -1,4 +1,4 @@
-# scripts/viz_sections/_figure_config.R
+# viz_sections/_figure_config.R
 # =============================================================================
 # Shared utilities for consolidated section scripts (sections 79-88).
 #
@@ -10,7 +10,7 @@
 #   - save_multiformat_ggplot()/_base()/_pheatmap()  (multi_format_output.R)
 #   - mc_dmr, hmc_dmr, region_dmrs, bioqc, upstream, SAMPLES, KEY_GENES
 #
-# Working directory MUST be downstream/ (BASE_DIR == getwd()).
+# Working directory must be the repo root (BASE_DIR == getwd()).
 #
 # This file provides, in order:
 #   1. theme_pub(base_size = 8)   - publication theme extending theme_biomodal()
@@ -30,7 +30,7 @@
 if (!exists("BASE_DIR") || !exists("TABLES_DIR") || !exists("COLORS") ||
     !exists("theme_biomodal") || !exists("save_multiformat_ggplot")) {
   stop(
-    "_figure_config.R requires scripts/viz_sections/_shared_config.R to be ",
+    "_figure_config.R requires viz_sections/_shared_config.R to be ",
     "sourced first (provides BASE_DIR, TABLES_DIR, COLORS, theme_biomodal(), ",
     "and save_multiformat_ggplot())."
   )

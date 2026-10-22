@@ -240,8 +240,8 @@
 <text x='877.74' y='625.36' style='font-size: 9.60px; font-family: "Arial";' textLength='48.48px' lengthAdjust='spacingAndGlyphs'>No Change</text>
 <text x='759.44' y='74.98' text-anchor='middle' style='font-size: 12.00px; font-family: "Arial";' textLength='285.88px' lengthAdjust='spacingAndGlyphs'>mC↓/hmC↑ genes with net K119ub change annotation</text>
 <text x='759.44' y='57.46' text-anchor='middle' style='font-size: 14.00px; font-weight: bold; font-family: "Arial";' textLength='177.03px' lengthAdjust='spacingAndGlyphs'>Top 20 Coordinated Genes</text>
-<text x='540.00' y='33.66' text-anchor='middle' style='font-size: 11.00px;fill: #666666; font-family: "Arial";' textLength='461.36px' lengthAdjust='spacingAndGlyphs'>K119ub: late timepoint | Coordinated pattern: active TET-mediated conversion of 5mC to 5hmC</text>
-<text x='540.00' y='16.93' text-anchor='middle' style='font-size: 16.00px; font-weight: bold; font-family: "Arial";' textLength='398.62px' lengthAdjust='spacingAndGlyphs'>H2AK119ub Signal at Coordinated mC↑/hmC↓ Genes</text>
+<text x='540.00' y='33.66' text-anchor='middle' style='font-size: 11.00px;fill: #666666; font-family: "Arial";' textLength='378.03px' lengthAdjust='spacingAndGlyphs'>K119ub: late timepoint | Coordinated pattern: mC decreases + hmC increases</text>
+<text x='540.00' y='16.93' text-anchor='middle' style='font-size: 16.00px; font-weight: bold; font-family: "Arial";' textLength='398.62px' lengthAdjust='spacingAndGlyphs'>H2AK119ub Signal at Coordinated mC↓/hmC↑ Genes</text>
 </g>
 </g>
 </svg>

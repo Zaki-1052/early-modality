@@ -1,10 +1,9 @@
 # biomodal/downstream/scripts/viz_sections/section_29_ab_compartment_methylation_mapping.R
-# Section 29: A/B Compartment Methylation Mapping (TODO Task 2)
-# Tests whether BAP1-KO methylation changes follow the Lopez-Moyado TET-KO
-# signature: hypermethylation in A compartment (euchromatin) + hypomethylation
-# in B compartment (heterochromatin), indicating DNMT3A redistribution.
-# A match supports "convergent mechanisms" with TET-KO; a mismatch suggests
-# a distinct BAP1-mediated pathway.
+# Section 29: A/B Compartment Methylation Mapping
+# Fisher's tests of DMR direction (mC and hmC, hyper and hypo) against A/B
+# compartment and against compartment shift (B->A, A->B), using early Homer
+# diffcompartments. The four compartment tests match the directions of the
+# Lopez-Moyado TET-KO comparison (mC hyper/A, mC hypo/B, hmC hypo/A, hmC hyper/B).
 #
 # Sub-analyses:
 #   29a-b: mC/hmC mod_difference violins by A vs B compartment
@@ -242,21 +241,17 @@ run_compartment_fisher <- function(df, test_name, positive_set, compartment_expe
   )
 }
 
-# Four directional tests (TET-KO signature predictions)
+# Four directional tests, in the directions of the TET-KO comparison
 fisher_results <- dplyr::bind_rows(
-  # mC hypermethylation enriched in A? (TET-KO: DNMT3A shifts to euchromatin)
   run_compartment_fisher(merged, "mC hyper -> A enriched",
                          positive_set = merged$mc_sig & merged$mc_diff > 0,
                          compartment_expected = "A"),
-  # mC hypomethylation enriched in B? (TET-KO: DNMT3A depleted from heterochromatin)
   run_compartment_fisher(merged, "mC hypo -> B enriched",
                          positive_set = merged$mc_sig & merged$mc_diff < 0,
                          compartment_expected = "B"),
-  # hmC loss enriched in A? (TET impairment -> hmC loss where TET is active)
   run_compartment_fisher(merged, "hmC hypo -> A enriched",
                          positive_set = merged$hmc_sig & merged$hmc_diff < 0,
                          compartment_expected = "A"),
-  # hmC gain enriched in B? (less likely, but tests reciprocal)
   run_compartment_fisher(merged, "hmC hyper -> B enriched",
                          positive_set = merged$hmc_sig & merged$hmc_diff > 0,
                          compartment_expected = "B")
@@ -279,7 +274,7 @@ if (nrow(shifted_genes) > 0) {
               sum(shifted_genes$shift == "B to A"),
               sum(shifted_genes$shift == "A to B")))
 
-  # Fisher's: B->A genes enriched for mC hypermethylation?
+  # Fisher's: shifted genes (B->A or A->B) vs all other genes, for mC and hmC direction
   shift_fisher_results <- dplyr::bind_rows(
     run_compartment_fisher(
       df = merged %>% dplyr::mutate(compartment = factor(ifelse(shift == "B to A", "A", "B"),
@@ -293,6 +288,20 @@ if (nrow(shifted_genes) > 0) {
                                                           levels = c("A", "B"))),
       test_name = "A->B shift -> mC hypo enriched",
       positive_set = merged$mc_sig & merged$mc_diff < 0,
+      compartment_expected = "A"  # A->B bins
+    ),
+    run_compartment_fisher(
+      df = merged %>% dplyr::mutate(compartment = factor(ifelse(shift == "B to A", "A", "B"),
+                                                          levels = c("A", "B"))),
+      test_name = "B->A shift -> hmC hyper enriched",
+      positive_set = merged$hmc_sig & merged$hmc_diff > 0,
+      compartment_expected = "A"  # B->A bins
+    ),
+    run_compartment_fisher(
+      df = merged %>% dplyr::mutate(compartment = factor(ifelse(shift == "A to B", "A", "B"),
+                                                          levels = c("A", "B"))),
+      test_name = "A->B shift -> hmC hypo enriched",
+      positive_set = merged$hmc_sig & merged$hmc_diff < 0,
       compartment_expected = "A"  # A->B bins
     )
   )
@@ -533,7 +542,7 @@ cat("  29g: Composite summary panel...\n")
 p_29g <- (p_29a + p_29b + p_29e) +
   plot_layout(widths = c(1, 1, 1.5)) +
   plot_annotation(
-    title = "A/B Compartment Methylation Mapping: BAP1-KO vs TET-KO Prediction",
+    title = "A/B Compartment Methylation Mapping: BAP1-KO (Early P12 Compartments)",
     theme = theme(plot.title = element_text(hjust = 0.5, face = "bold", size = 14))
   )
 
@@ -650,24 +659,16 @@ cat(sprintf("\n--- PC1 x mC Correlation ---\n"))
 cat(sprintf("  Spearman rho = %.3f, %s\n",
             spearman_res$estimate, fmt_p(spearman_res$p.value)))
 
-# Biological interpretation
-cat("\n--- Biological Interpretation ---\n")
-mc_hyper_a_fisher <- fisher_results[fisher_results$test == "mC hyper -> A enriched", ]
-mc_hypo_b_fisher <- fisher_results[fisher_results$test == "mC hypo -> B enriched", ]
-
-tet_ko_match <- (mc_hyper_a_fisher$odds_ratio > 1 & mc_hyper_a_fisher$p_value < 0.05) ||
-                (mc_hypo_b_fisher$odds_ratio > 1 & mc_hypo_b_fisher$p_value < 0.05)
-
-if (tet_ko_match) {
-  cat("  RESULT: BAP1-KO methylation changes show A/B compartment asymmetry\n")
-  cat("  consistent with the Lopez-Moyado TET-KO signature.\n")
-  cat("  This supports CONVERGENT MECHANISMS: BAP1 loss -> TET impairment ->\n")
-  cat("  DNMT3A redistribution from B (heterochromatin) to A (euchromatin).\n")
-} else {
-  cat("  RESULT: BAP1-KO methylation changes do NOT show the expected TET-KO\n")
-  cat("  compartment asymmetry pattern.\n")
-  cat("  This suggests a DISTINCT BAP1-mediated pathway that does not involve\n")
-  cat("  the same DNMT3A redistribution mechanism as TET-KO.\n")
+# Match against the TET-KO test directions (OR > 1 and p < 0.05), reported per test
+TET_KO_TESTS <- c("mC hyper -> A enriched", "mC hypo -> B enriched",
+                  "hmC hypo -> A enriched", "hmC hyper -> B enriched")
+tet_ko_rows <- fisher_results[fisher_results$test %in% TET_KO_TESTS, ]
+stopifnot(nrow(tet_ko_rows) == length(TET_KO_TESTS))
+cat("\n--- TET-KO direction match per test (OR > 1 and p < 0.05) ---\n")
+for (i in seq_len(nrow(tet_ko_rows))) {
+  r <- tet_ko_rows[i, ]
+  cat(sprintf("  %-26s OR = %.2f, p = %.2e -> %s\n", r$test, r$odds_ratio, r$p_value,
+              if (r$odds_ratio > 1 && r$p_value < 0.05) "matches" else "does not match"))
 }
 
 cat(sprintf("\n  Plots saved to: %s\n", SECTION_DIR))

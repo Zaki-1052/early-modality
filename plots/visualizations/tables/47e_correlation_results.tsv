@@ -1,0 +1,6 @@
+test	rho	p_value	n
+mC_vs_logFC_all	-0.246258128995312	0.269266781855681	22
+mC_vs_logFC_lost	0.183789389489812	0.465373470442515	18
+mC_vs_logFC_gained	-0.4	0.6	4
+hmC_vs_logFC_all	0.0530923489118333	0.814477182403637	22
+partial_mC_vs_logFC_adj_distance (lm beta)	-10.2172501732887	0.136574204999375	22

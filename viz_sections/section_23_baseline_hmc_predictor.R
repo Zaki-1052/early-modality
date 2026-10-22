@@ -1,29 +1,28 @@
-# biomodal/downstream/scripts/viz_sections/section_23_baseline_hmc_predictor.R
-# Section 23: Baseline 5hmC as Predictor of DMR Susceptibility
+# viz_sections/section_23_baseline_hmc_predictor.R
+# Section 23: Baseline 5hmC as a Predictor of hmC DMR Status (Model A)
 # Standalone script - sources shared config for all dependencies and data
 #
-# Tests the "substrate availability" hypothesis: do genes with higher
-# wildtype 5hmC levels have higher probability of becoming hmC DMRs?
-# Compares predictive power of baseline 5hmC vs K119ub signal, and
-# combined model. A stronger 5hmC effect confirms TET-mediated
-# demethylation block interpretation.
+# Fits significant ~ wt_hmc (logistic regression), where wt_hmc is the mean
+# gene-body 5hmC regional fraction of the control samples and significant is
+# the hmC DMR status (q < Q_THRESHOLD, either direction). Also reports the
+# Spearman correlation of wt_hmc with hmC mod_difference.
 #
 # Data sources:
-#   1. hmC feature extraction (per-sample regional fractions) — WT 5hmC levels
-#   2. hmC DMR BED (from _shared_config.R) — binary DMR status + effect sizes
-#   3. K119ub gene signal TSV — WT gene body K119ub signal
+#   1. hmC feature extraction (EXTRACT_PATHS$hmc_regional_frac): per-sample
+#      columns matched to SAMPLES$sample_id by name
+#   2. hmc_dmr (from _shared_config.R): DMR status and effect sizes
+#   3. Early ChIP peaks (CHIP_PEAK_FILES): two-window chromatin state for 23e
 #
 # Figures:
-#   23a: ROC curves (3 logistic regression models overlaid)
-#   23b: Predicted probability curve (Model A: baseline 5hmC)
-#   23c: Model comparison (AIC + AUC bar/dot chart)
-#   23d: Dose-response scatter (baseline 5hmC vs hmC mod_difference)
-#   23e: Dose-response by chromatin state (faceted)
+#   23a: ROC curve (Model A)
+#   23b: Predicted probability curve (Model A)
+#   23d: Baseline 5hmC vs hmC mod_difference scatter
+#   23e: Same scatter faceted by chromatin state
 #
-# Run from downstream/ directory:
-#   Rscript scripts/viz_sections/section_23_baseline_hmc_predictor.R
+# Run from the repo root:
+#   Rscript viz_sections/section_23_baseline_hmc_predictor.R
 
-source("scripts/viz_sections/_shared_config.R")
+source("viz_sections/_shared_config.R")
 
 suppressPackageStartupMessages({
   library(pROC)
@@ -36,15 +35,8 @@ suppressPackageStartupMessages({
 # Feature extraction file path (per-sample hmC regional fractions, from _shared_config.R)
 HMC_EXTRACT_FILE <- EXTRACT_PATHS$hmc_regional_frac
 
-# K119ub gene signal file
-K119UB_SIGNAL_FILE <- file.path(BASE_DIR, "data/k119ub_gene_signal.tsv")
-
-# Model colors
-MODEL_COLORS <- c(
-  "Model A: Baseline 5hmC"  = "#377EB8",
-  "Model B: K119ub signal"  = "#756BB1",
-  "Model C: Combined"       = "#E41A1C"
-)
+# Model color
+MODEL_A_COLOR <- "#377EB8"
 
 # Section output subdirectory
 SECTION_DIR <- file.path(OUTPUT_DIR, "23_baseline_hmc_predictor")
@@ -63,13 +55,12 @@ fmt_p <- function(p) {
 
 cat("\n")
 cat("========================================================================\n")
-cat("SECTION 23: BASELINE 5hmC AS PREDICTOR OF DMR SUSCEPTIBILITY\n")
+cat("SECTION 23: BASELINE 5hmC AS PREDICTOR OF hmC DMR STATUS (MODEL A)\n")
 cat("========================================================================\n\n")
 
 cat("Validating inputs...\n")
 stopifnot("hmc_dmr not loaded from shared config" = exists("hmc_dmr") && !is.null(hmc_dmr))
 stopifnot("hmC extract file not found" = file.exists(HMC_EXTRACT_FILE))
-stopifnot("K119ub gene signal file not found" = file.exists(K119UB_SIGNAL_FILE))
 cat("  All inputs validated.\n\n")
 
 # =============================================================================
@@ -79,20 +70,29 @@ cat("  All inputs validated.\n\n")
 cat("--- Step 1: Loading baseline WT 5hmC from feature extraction ---\n")
 
 hmc_extract <- read.table(gzfile(HMC_EXTRACT_FILE), header = TRUE, sep = "\t",
-                          stringsAsFactors = FALSE, na.strings = c("", "NA"))
+                          stringsAsFactors = FALSE, na.strings = c("", "NA"),
+                          check.names = FALSE)
 cat(sprintf("  hmC extract: %d genes x %d columns\n", nrow(hmc_extract), ncol(hmc_extract)))
 
-# Rename sample columns by position
-# Column order: Chromosome, Start, End, ctrl-M, mut-M, ctrl-F, mut-F, Annotation, Name
-names(hmc_extract)[4:7] <- c("hmc_ctrl_M", "hmc_mut_M", "hmc_ctrl_F", "hmc_mut_F")
+# Control sample columns, matched by name: <sample_id>_num_hmc_region_frac
+CTRL_SAMPLES <- SAMPLES %>% dplyr::filter(condition == "Control")
+ctrl_cols <- paste0(CTRL_SAMPLES$sample_id, "_num_hmc_region_frac")
+missing_cols <- setdiff(ctrl_cols, colnames(hmc_extract))
+if (length(missing_cols) > 0) {
+  stop("hmC extract is missing control columns: ", paste(missing_cols, collapse = ", "))
+}
+ctrl_hmc_names <- paste0("hmc_", gsub("-", "_", CTRL_SAMPLES$short_name))
+cat(sprintf("  Control columns: %s\n", paste(ctrl_cols, collapse = ", ")))
 
+# wt_hmc = mean of the control samples; genes with NA in any control are dropped
 hmc_baseline <- hmc_extract %>%
-  dplyr::select(gene = Name, hmc_ctrl_M, hmc_ctrl_F) %>%
-  dplyr::mutate(wt_hmc = (hmc_ctrl_M + hmc_ctrl_F) / 2) %>%
-  dplyr::distinct(gene, .keep_all = TRUE) %>%
-  dplyr::filter(complete.cases(wt_hmc))
+  dplyr::select(gene = Name, dplyr::all_of(setNames(ctrl_cols, ctrl_hmc_names))) %>%
+  dplyr::distinct(gene, .keep_all = TRUE)
+hmc_baseline$wt_hmc <- rowMeans(hmc_baseline[, ctrl_hmc_names])
+hmc_baseline <- hmc_baseline %>% dplyr::filter(!is.na(wt_hmc))
 
-cat(sprintf("  Baseline WT 5hmC computed for %d genes\n", nrow(hmc_baseline)))
+cat(sprintf("  Baseline WT 5hmC computed for %d genes (mean of %d controls)\n",
+            nrow(hmc_baseline), length(ctrl_cols)))
 cat(sprintf("  Median WT 5hmC: %.4f, Mean: %.4f, Range: [%.4f, %.4f]\n",
             median(hmc_baseline$wt_hmc), mean(hmc_baseline$wt_hmc),
             min(hmc_baseline$wt_hmc), max(hmc_baseline$wt_hmc)))
@@ -115,80 +115,31 @@ cat(sprintf("  DMR+ (q<0.05): %d genes (%.1f%%)\n",
 cat(sprintf("  DMR-: %d genes\n", sum(!merged$significant)))
 
 # =============================================================================
-# STEP 3: LOAD K119ub SIGNAL
+# STEP 3: FIT LOGISTIC REGRESSION (MODEL A)
 # =============================================================================
 
-cat("\n--- Step 3: Loading K119ub gene signal ---\n")
+cat("\n--- Step 3: Fitting logistic regression (Model A) ---\n")
 
-k119ub_raw <- read.table(K119UB_SIGNAL_FILE, header = TRUE, sep = "\t",
-                         stringsAsFactors = FALSE)
-cat(sprintf("  K119ub signal: %d genes\n", nrow(k119ub_raw)))
+model_data <- merged
 
-k119ub <- k119ub_raw %>%
-  dplyr::select(gene = symbol, gb_ctrl_signal) %>%
-  dplyr::filter(is.finite(gb_ctrl_signal)) %>%
-  dplyr::distinct(gene, .keep_all = TRUE)
-cat(sprintf("  After filtering: %d genes with finite WT K119ub signal\n", nrow(k119ub)))
-
-# Combined dataset for Model C
-combined <- dplyr::inner_join(merged, k119ub, by = "gene")
-cat(sprintf("  Combined (5hmC + K119ub + DMR): %d genes\n", nrow(combined)))
-cat(sprintf("  DMR+ in combined set: %d genes (%.1f%%)\n",
-            sum(combined$significant), 100 * mean(combined$significant)))
-
-# =============================================================================
-# STEP 4: FIT LOGISTIC REGRESSION MODELS
-# =============================================================================
-
-cat("\n--- Step 4: Fitting logistic regression models ---\n")
-
-# Use combined dataset for all models so they're comparable on same N
-model_data <- combined
-
-# Model A: significant ~ wt_hmc
 cat("  Model A: significant ~ wt_hmc\n")
 model_a <- glm(significant ~ wt_hmc, data = model_data, family = binomial)
-coef_a <- summary(model_a)$coefficients
 
-# Model B: significant ~ gb_ctrl_signal
-cat("  Model B: significant ~ gb_ctrl_signal\n")
-model_b <- glm(significant ~ gb_ctrl_signal, data = model_data, family = binomial)
-coef_b <- summary(model_b)$coefficients
-
-# Model C: significant ~ wt_hmc + gb_ctrl_signal
-cat("  Model C: significant ~ wt_hmc + gb_ctrl_signal\n")
-model_c <- glm(significant ~ wt_hmc + gb_ctrl_signal, data = model_data, family = binomial)
-coef_c <- summary(model_c)$coefficients
-
-# Standardized versions (z-scored predictors) for comparable coefficients
+# Standardized version (z-scored predictor): coefficient per SD of wt_hmc
 model_data_z <- model_data %>%
-  dplyr::mutate(
-    wt_hmc_z = as.numeric(scale(wt_hmc)),
-    gb_ctrl_signal_z = as.numeric(scale(gb_ctrl_signal))
-  )
-
+  dplyr::mutate(wt_hmc_z = as.numeric(scale(wt_hmc)))
 model_a_z <- glm(significant ~ wt_hmc_z, data = model_data_z, family = binomial)
-model_b_z <- glm(significant ~ gb_ctrl_signal_z, data = model_data_z, family = binomial)
-model_c_z <- glm(significant ~ wt_hmc_z + gb_ctrl_signal_z, data = model_data_z, family = binomial)
 
 # McFadden pseudo-R²
 null_ll <- logLik(glm(significant ~ 1, data = model_data, family = binomial))
 mcfadden <- function(model) {
   1 - as.numeric(logLik(model)) / as.numeric(null_ll)
 }
-
 r2_a <- mcfadden(model_a)
-r2_b <- mcfadden(model_b)
-r2_c <- mcfadden(model_c)
 
 # ROC/AUC
 roc_a <- roc(model_data$significant, predict(model_a, type = "response"), quiet = TRUE)
-roc_b <- roc(model_data$significant, predict(model_b, type = "response"), quiet = TRUE)
-roc_c <- roc(model_data$significant, predict(model_c, type = "response"), quiet = TRUE)
-
 ci_a <- ci.auc(roc_a, quiet = TRUE)
-ci_b <- ci.auc(roc_b, quiet = TRUE)
-ci_c <- ci.auc(roc_c, quiet = TRUE)
 
 # Extract odds ratios with 95% CI
 extract_or <- function(model) {
@@ -207,42 +158,22 @@ extract_or <- function(model) {
 }
 
 or_a <- extract_or(model_a)
-or_b <- extract_or(model_b)
-or_c <- extract_or(model_c)
+or_a_z <- extract_or(model_a_z)
 
-# Print summaries
+# Print summary
 cat(sprintf("\n  Model A (Baseline 5hmC):\n"))
-cat(sprintf("    OR = %.2f [%.2f, %.2f], %s\n",
+cat(sprintf("    OR per unit wt_hmc = %.2f [%.2f, %.2f], %s\n",
             or_a$or[2], or_a$or_lower[2], or_a$or_upper[2], fmt_p(or_a$p_value[2])))
+cat(sprintf("    OR per SD wt_hmc   = %.2f [%.2f, %.2f] (beta = %.3f)\n",
+            or_a_z$or[2], or_a_z$or_lower[2], or_a_z$or_upper[2], or_a_z$estimate[2]))
 cat(sprintf("    AIC = %.1f, McFadden R² = %.4f\n", AIC(model_a), r2_a))
 cat(sprintf("    AUC = %.3f [%.3f, %.3f]\n", auc(roc_a), ci_a[1], ci_a[3]))
 
-cat(sprintf("\n  Model B (K119ub signal):\n"))
-cat(sprintf("    OR = %.2f [%.2f, %.2f], %s\n",
-            or_b$or[2], or_b$or_lower[2], or_b$or_upper[2], fmt_p(or_b$p_value[2])))
-cat(sprintf("    AIC = %.1f, McFadden R² = %.4f\n", AIC(model_b), r2_b))
-cat(sprintf("    AUC = %.3f [%.3f, %.3f]\n", auc(roc_b), ci_b[1], ci_b[3]))
-
-cat(sprintf("\n  Model C (Combined):\n"))
-cat(sprintf("    wt_hmc:        OR = %.2f [%.2f, %.2f], %s\n",
-            or_c$or[2], or_c$or_lower[2], or_c$or_upper[2], fmt_p(or_c$p_value[2])))
-cat(sprintf("    gb_ctrl_signal: OR = %.2f [%.2f, %.2f], %s\n",
-            or_c$or[3], or_c$or_lower[3], or_c$or_upper[3], fmt_p(or_c$p_value[3])))
-cat(sprintf("    AIC = %.1f, McFadden R² = %.4f\n", AIC(model_c), r2_c))
-cat(sprintf("    AUC = %.3f [%.3f, %.3f]\n", auc(roc_c), ci_c[1], ci_c[3]))
-
-# Standardized coefficient comparison
-cat(sprintf("\n  Standardized coefficients (Model C, z-scored predictors):\n"))
-cat(sprintf("    wt_hmc_z:        beta=%.3f, OR=%.2f\n",
-            coef(model_c_z)["wt_hmc_z"], exp(coef(model_c_z)["wt_hmc_z"])))
-cat(sprintf("    gb_ctrl_signal_z: beta=%.3f, OR=%.2f\n",
-            coef(model_c_z)["gb_ctrl_signal_z"], exp(coef(model_c_z)["gb_ctrl_signal_z"])))
-
 # =============================================================================
-# STEP 5: CHROMATIN STATE ANNOTATION (for 23e)
+# STEP 4: CHROMATIN STATE ANNOTATION (for 23e)
 # =============================================================================
 
-cat("\n--- Step 5: Annotating chromatin states ---\n")
+cat("\n--- Step 4: Annotating chromatin states ---\n")
 
 chip_peaks <- list(
   ctcf     = load_chip_peaks(CHIP_PEAK_FILES$ctcf, "CTCF"),
@@ -252,25 +183,13 @@ chip_peaks <- list(
   h3k4me3  = load_chip_peaks(CHIP_PEAK_FILES$h3k4me3, "H3K4me3"),
   bivalent = load_chip_peaks(CHIP_PEAK_FILES$bivalent, "Bivalent")
 )
-stopifnot("Missing ChIP peak files" = all(!sapply(chip_peaks, is.null)))
-
-# Convert merged data to GRanges
-merged_gr <- GRanges(
-  seqnames = merged$chr,
-  ranges = IRanges(start = merged$start, end = merged$end)
-)
-
-# Compute TSS distances
-txdb <- TxDb.Mmusculus.UCSC.mm10.knownGene
-gene_gr <- genes(txdb)
-tss_gr <- resize(gene_gr, width = 1, fix = "start")
-nearest_hits <- distanceToNearest(merged_gr, tss_gr)
-distance_to_tss <- rep(NA_real_, length(merged_gr))
-distance_to_tss[queryHits(nearest_hits)] <- mcols(nearest_hits)$distance
-
-# Compute overlaps and classify
-chip_overlaps <- compute_chip_overlaps(merged_gr, chip_peaks)
-merged$chromatin_state <- classify_chromatin_state(chip_overlaps, distance_to_tss, TSS_THRESHOLD)
+# Two-window classification (annotate_gene_body_chromatin in _shared_config.R):
+# promoter states from the gene's own TSS +/- TSS_THRESHOLD, distal states from
+# the rest of the gene body. Row order is preserved.
+merged_windows <- annotate_gene_body_chromatin(
+  merged %>% dplyr::select(gene, chr, start, end), chip_peaks)
+stopifnot(identical(merged_windows$gene, merged$gene))
+merged$chromatin_state <- merged_windows$chromatin_state
 
 cat("  Chromatin state breakdown:\n")
 state_counts <- table(merged$chromatin_state)
@@ -281,61 +200,34 @@ for (s in CHROMATIN_STATE_ORDER) {
 }
 
 # =============================================================================
-# FIGURE 23a: ROC CURVES (3 MODELS OVERLAID)
+# FIGURE 23a: ROC CURVE (MODEL A)
 # =============================================================================
 
-cat("\n--- Figure 23a: ROC curves ---\n")
+cat("\n--- Figure 23a: ROC curve ---\n")
 
-# Build ROC data frames for ggplot
-roc_to_df <- function(roc_obj, model_name) {
-  data.frame(
-    specificity = roc_obj$specificities,
-    sensitivity = roc_obj$sensitivities,
-    model = model_name,
-    stringsAsFactors = FALSE
-  )
-}
-
-roc_df <- rbind(
-  roc_to_df(roc_a, "Model A: Baseline 5hmC"),
-  roc_to_df(roc_b, "Model B: K119ub signal"),
-  roc_to_df(roc_c, "Model C: Combined")
-)
-roc_df$model <- factor(roc_df$model, levels = names(MODEL_COLORS))
-
-# Legend labels with AUC
-legend_labels <- c(
-  sprintf("Model A: Baseline 5hmC (AUC=%.3f)", auc(roc_a)),
-  sprintf("Model B: K119ub signal (AUC=%.3f)", auc(roc_b)),
-  sprintf("Model C: Combined (AUC=%.3f)", auc(roc_c))
+roc_df <- data.frame(
+  specificity = roc_a$specificities,
+  sensitivity = roc_a$sensitivities
 )
 
-# Annotation text for AIC + R²
 annot_text <- sprintf(
-  "Model A: AIC=%.0f, R\u00B2=%.4f\nModel B: AIC=%.0f, R\u00B2=%.4f\nModel C: AIC=%.0f, R\u00B2=%.4f\nN=%s genes (%d DMR+)",
-  AIC(model_a), r2_a,
-  AIC(model_b), r2_b,
-  AIC(model_c), r2_c,
+  "AUC = %.3f [%.3f, %.3f]\nAIC = %.0f, McFadden R\u00B2 = %.4f\nN = %s genes (%d DMR+)",
+  auc(roc_a), ci_a[1], ci_a[3], AIC(model_a), r2_a,
   format(nrow(model_data), big.mark = ","), sum(model_data$significant)
 )
 
-p_23a <- ggplot(roc_df, aes(x = 1 - specificity, y = sensitivity, color = model)) +
-  geom_line(linewidth = 1.0) +
+p_23a <- ggplot(roc_df, aes(x = 1 - specificity, y = sensitivity)) +
+  geom_line(linewidth = 1.0, color = MODEL_A_COLOR) +
   geom_abline(slope = 1, intercept = 0, linetype = "dashed", color = "grey50") +
-  scale_color_manual(values = MODEL_COLORS, labels = legend_labels, name = NULL) +
-  annotate("text", x = 0.05, y = 0.45, hjust = 0, vjust = 1, size = 3.2,
+  annotate("text", x = 0.05, y = 0.95, hjust = 0, vjust = 1, size = 3.2,
            label = annot_text) +
   labs(
-    title = "ROC Curves: Predicting hmC DMR Status",
-    subtitle = "Logistic regression models comparing baseline 5hmC vs K119ub as predictors",
+    title = "ROC Curve: Predicting hmC DMR Status from Baseline 5hmC",
+    subtitle = "Logistic regression: significant ~ wt_hmc (hmC DMR, either direction)",
     x = "1 \u2212 Specificity (False Positive Rate)",
-    y = "Sensitivity (True Positive Rate)",
-    caption = "A: sig ~ Baseline WT 5hmC | B: sig ~ WT K119ub gene body signal | C: sig ~ 5hmC + K119ub"
+    y = "Sensitivity (True Positive Rate)"
   ) +
   theme_biomodal() +
-  theme(legend.position = c(0.65, 0.25),
-        legend.background = element_rect(fill = "white", color = "grey80"),
-        legend.text = element_text(size = 9)) +
   coord_equal()
 
 save_multiformat_ggplot(p_23a, file.path(OUTPUT_DIR, "23a_roc_curves"), 9, 9)
@@ -358,7 +250,7 @@ or_label <- sprintf("OR = %.2f [%.2f, %.2f]\n%s\nAUC = %.3f",
 p_23b <- ggplot(model_data, aes(x = wt_hmc, y = as.numeric(significant))) +
   geom_point(aes(color = significant), alpha = 0.08, size = 0.8) +
   geom_smooth(method = "glm", method.args = list(family = binomial),
-              color = MODEL_COLORS["Model A: Baseline 5hmC"],
+              color = MODEL_A_COLOR,
               linewidth = 1.2, se = TRUE, fill = "#377EB844") +
   geom_rug(sides = "b", alpha = 0.02) +
   scale_color_manual(values = c("TRUE" = "#E41A1C", "FALSE" = "grey70"),
@@ -370,69 +262,13 @@ p_23b <- ggplot(model_data, aes(x = wt_hmc, y = as.numeric(significant))) +
            label = or_label) +
   labs(
     title = "Predicted Probability of hmC DMR by Baseline WT 5hmC",
-    subtitle = "Logistic regression: higher baseline 5hmC \u2192 higher DMR probability",
-    x = "Baseline WT 5hmC (regional fraction, average of ctrl-M and ctrl-F)",
+    subtitle = "Logistic regression: significant ~ wt_hmc (hmC DMR, either direction)",
+    x = sprintf("Baseline WT 5hmC (regional fraction, mean of %d controls)", length(ctrl_cols)),
     y = "P(hmC DMR)"
   ) +
   theme_biomodal()
 
 save_multiformat_ggplot(p_23b, file.path(OUTPUT_DIR, "23b_predicted_probability"), 10, 7)
-
-# =============================================================================
-# FIGURE 23c: MODEL COMPARISON (AIC + AUC)
-# =============================================================================
-
-cat("--- Figure 23c: Model comparison ---\n")
-
-comparison_df <- data.frame(
-  model = factor(c("A: Baseline 5hmC", "B: K119ub signal", "C: Combined"),
-                 levels = c("A: Baseline 5hmC", "B: K119ub signal", "C: Combined")),
-  aic = c(AIC(model_a), AIC(model_b), AIC(model_c)),
-  auc = c(auc(roc_a), auc(roc_b), auc(roc_c)),
-  auc_lower = c(ci_a[1], ci_b[1], ci_c[1]),
-  auc_upper = c(ci_a[3], ci_b[3], ci_c[3]),
-  r2 = c(r2_a, r2_b, r2_c),
-  color = c("#377EB8", "#756BB1", "#E41A1C"),
-  stringsAsFactors = FALSE
-)
-
-# Left panel: AIC bars (lower = better)
-p_23c_left <- ggplot(comparison_df, aes(x = model, y = aic, fill = model)) +
-  geom_col(alpha = 0.8, width = 0.6) +
-  geom_text(aes(label = sprintf("%.0f", aic)), vjust = -0.5, size = 3.5) +
-  scale_fill_manual(values = setNames(comparison_df$color, comparison_df$model)) +
-  labs(title = "AIC (lower = better)", x = NULL, y = "AIC") +
-  theme_biomodal() +
-  theme(legend.position = "none",
-        axis.text.x = element_text(angle = 25, hjust = 1))
-
-# Right panel: AUC point + CI whiskers
-p_23c_right <- ggplot(comparison_df, aes(x = model, y = auc, color = model)) +
-  geom_point(size = 4) +
-  geom_errorbar(aes(ymin = auc_lower, ymax = auc_upper), width = 0.2, linewidth = 0.8) +
-  geom_text(aes(label = sprintf("%.3f", auc)), vjust = -1.5, size = 3.5) +
-  scale_color_manual(values = setNames(comparison_df$color, comparison_df$model)) +
-  geom_hline(yintercept = 0.5, linetype = "dashed", color = "grey50") +
-  labs(title = "AUC (higher = better)", x = NULL, y = "AUC (95% CI)") +
-  theme_biomodal() +
-  theme(legend.position = "none",
-        axis.text.x = element_text(angle = 25, hjust = 1))
-
-p_23c <- (p_23c_left | p_23c_right) +
-  plot_annotation(
-    title = "Logistic Regression Model Comparison",
-    subtitle = sprintf("Predicting hmC DMR status (N=%s genes, %d DMR+)",
-                       format(nrow(model_data), big.mark = ","),
-                       sum(model_data$significant)),
-    caption = "A: sig ~ Baseline WT 5hmC | B: sig ~ WT K119ub signal | C: sig ~ 5hmC + K119ub",
-    theme = theme(
-      plot.title = element_text(hjust = 0.5, face = "bold", size = 14),
-      plot.subtitle = element_text(hjust = 0.5, size = 12),
-      plot.caption = element_text(hjust = 0.5, size = 9, color = "grey40")
-    )
-  )
-
-save_multiformat_ggplot(p_23c, file.path(OUTPUT_DIR, "23c_model_comparison"), 12, 7)
 
 # =============================================================================
 # FIGURE 23d: DOSE-RESPONSE SCATTER (BASELINE 5hmC vs mod_difference)
@@ -445,18 +281,20 @@ rho_dose <- cor.test(merged$wt_hmc, merged$mod_difference, method = "spearman")
 cat(sprintf("  Spearman rho (wt_hmc vs mod_difference): %.3f (%s)\n",
             rho_dose$estimate, fmt_p(rho_dose$p.value)))
 
-# Identify top genes to label (most extreme mod_difference among DMRs)
+# Genes to label: the 10 DMRs with the largest change in the dominant hmC
+# direction (COORD_HMC_SIGN), the 5 largest in the other direction, and
+# KEY_GENES_P12
 merged <- merged %>%
-  dplyr::mutate(is_key_gene = gene %in% KEY_GENES)
+  dplyr::mutate(is_key_gene = gene %in% KEY_GENES_P12)
 
 top_label <- merged %>%
   dplyr::filter(significant) %>%
-  dplyr::arrange(mod_difference) %>%
+  dplyr::arrange(dplyr::desc(COORD_HMC_SIGN * mod_difference)) %>%
   dplyr::slice_head(n = 10) %>%
   dplyr::bind_rows(
     merged %>%
       dplyr::filter(significant) %>%
-      dplyr::arrange(dplyr::desc(mod_difference)) %>%
+      dplyr::arrange(COORD_HMC_SIGN * mod_difference) %>%
       dplyr::slice_head(n = 5)
   ) %>%
   dplyr::bind_rows(
@@ -480,8 +318,9 @@ p_23d <- ggplot(merged, aes(x = wt_hmc, y = mod_difference)) +
                            rho_dose$estimate, fmt_p(rho_dose$p.value),
                            format(nrow(merged), big.mark = ","))) +
   labs(
-    title = "Dose-Response: Baseline WT 5hmC vs hmC Change in BAP1-KO",
-    subtitle = "Higher baseline 5hmC \u2192 more hmC loss (negative mod_difference)",
+    title = "Baseline WT 5hmC vs hmC Change in BAP1-KO",
+    subtitle = sprintf("All genes, linear fit | labels: 10 largest hmC %s, 5 largest in the other direction, KEY_GENES_P12",
+                       if (COORD_HMC_SIGN > 0) "increases" else "decreases"),
     x = "Baseline WT 5hmC (regional fraction)",
     y = "hmC mod_difference (KO \u2212 WT)"
   ) +
@@ -500,14 +339,8 @@ state_rhos <- merged %>%
   dplyr::group_by(chromatin_state) %>%
   dplyr::summarise(
     n = dplyr::n(),
-    rho = tryCatch(
-      cor.test(wt_hmc, mod_difference, method = "spearman")$estimate,
-      error = function(e) NA_real_
-    ),
-    p_value = tryCatch(
-      cor.test(wt_hmc, mod_difference, method = "spearman")$p.value,
-      error = function(e) NA_real_
-    ),
+    rho = cor.test(wt_hmc, mod_difference, method = "spearman")$estimate,
+    p_value = cor.test(wt_hmc, mod_difference, method = "spearman")$p.value,
     .groups = "drop"
   ) %>%
   dplyr::mutate(
@@ -534,8 +367,8 @@ p_23e <- ggplot(merged, aes(x = wt_hmc, y = mod_difference)) +
             hjust = -0.05, vjust = 1.3, size = 2.8, inherit.aes = FALSE) +
   facet_wrap(~chromatin_state, scales = "free_y", ncol = 4) +
   labs(
-    title = "Dose-Response by Chromatin State",
-    subtitle = "Baseline WT 5hmC vs hmC change, faceted by chromatin environment",
+    title = "Baseline WT 5hmC vs hmC Change by Chromatin State",
+    subtitle = "Two-window gene-body chromatin state (early peaks) | per-state Spearman rho",
     x = "Baseline WT 5hmC (regional fraction)",
     y = "hmC mod_difference (KO \u2212 WT)"
   ) +
@@ -551,21 +384,11 @@ save_multiformat_ggplot(p_23e, file.path(OUTPUT_DIR, "23e_dose_response_by_chrom
 
 cat("\n--- Exporting tables ---\n")
 
-# Table 1: Full merged data with predictions
+# Table 1: Full merged data with Model A predictions
 export_all <- merged %>%
-  dplyr::left_join(
-    k119ub %>% dplyr::rename(gb_ctrl_signal = gb_ctrl_signal),
-    by = "gene"
-  ) %>%
-  dplyr::mutate(
-    pred_prob_a = predict(
-      glm(significant ~ wt_hmc, data = merged, family = binomial),
-      newdata = ., type = "response"
-    )
-  ) %>%
+  dplyr::mutate(pred_prob_a = predict(model_a, type = "response")) %>%
   dplyr::select(gene, chr, start, end,
-                wt_hmc, hmc_ctrl_M, hmc_ctrl_F,
-                gb_ctrl_signal,
+                wt_hmc, dplyr::all_of(ctrl_hmc_names),
                 dmr_qvalue, mod_difference, significant,
                 chromatin_state, pred_prob_a) %>%
   dplyr::arrange(dplyr::desc(wt_hmc))
@@ -575,54 +398,30 @@ write.table(export_all,
             sep = "\t", quote = FALSE, row.names = FALSE)
 cat(sprintf("  Saved baseline_hmc_predictor_all_genes.tsv (%d rows)\n", nrow(export_all)))
 
-# Table 2: Model comparison summary
-model_comparison <- data.frame(
-  model = c("A: Baseline 5hmC", "B: K119ub signal", "C: Combined"),
-  n_genes = rep(nrow(model_data), 3),
-  n_dmr = rep(sum(model_data$significant), 3),
-  aic = c(AIC(model_a), AIC(model_b), AIC(model_c)),
-  auc = c(as.numeric(auc(roc_a)), as.numeric(auc(roc_b)), as.numeric(auc(roc_c))),
-  auc_ci_lower = c(ci_a[1], ci_b[1], ci_c[1]),
-  auc_ci_upper = c(ci_a[3], ci_b[3], ci_c[3]),
-  mcfadden_r2 = c(r2_a, r2_b, r2_c),
+# Table 2: Model A summary
+model_summary <- data.frame(
+  model = "A: Baseline 5hmC",
+  n_genes = nrow(model_data),
+  n_dmr = sum(model_data$significant),
+  aic = AIC(model_a),
+  auc = as.numeric(auc(roc_a)),
+  auc_ci_lower = ci_a[1],
+  auc_ci_upper = ci_a[3],
+  mcfadden_r2 = r2_a,
   stringsAsFactors = FALSE
 )
 
-write.table(model_comparison,
+write.table(model_summary,
             file.path(TABLES_DIR, "baseline_hmc_model_comparison.tsv"),
             sep = "\t", quote = FALSE, row.names = FALSE)
-cat(sprintf("  Saved baseline_hmc_model_comparison.tsv (%d rows)\n", nrow(model_comparison)))
+cat(sprintf("  Saved baseline_hmc_model_comparison.tsv (%d row)\n", nrow(model_summary)))
 
-# Table 3: Detailed coefficient table (raw + standardized)
-build_coef_table <- function(model, model_z, model_name) {
-  raw_or <- extract_or(model)
-  z_coefs <- coef(model_z)
-  z_se <- summary(model_z)$coefficients[, 2]
-
-  raw_or$model <- model_name
-  raw_or$standardized_beta <- z_coefs[raw_or$term]
-  raw_or$standardized_se <- z_se[raw_or$term]
-
-  # Match z-scored term names back to raw terms
-  term_map <- c("(Intercept)" = "(Intercept)",
-                "wt_hmc" = "wt_hmc_z",
-                "gb_ctrl_signal" = "gb_ctrl_signal_z")
-  for (i in seq_len(nrow(raw_or))) {
-    z_name <- term_map[raw_or$term[i]]
-    if (!is.na(z_name) && z_name %in% names(z_coefs)) {
-      raw_or$standardized_beta[i] <- z_coefs[z_name]
-      raw_or$standardized_se[i] <- z_se[z_name]
-    }
-  }
-
-  return(raw_or)
-}
-
-coef_table <- rbind(
-  build_coef_table(model_a, model_a_z, "A: Baseline 5hmC"),
-  build_coef_table(model_b, model_b_z, "B: K119ub signal"),
-  build_coef_table(model_c, model_c_z, "C: Combined")
-)
+# Table 3: Coefficients, raw (per unit wt_hmc) and standardized (per SD)
+coef_table <- extract_or(model_a)
+coef_table$model <- "A: Baseline 5hmC"
+stopifnot(identical(coef_table$term, c("(Intercept)", "wt_hmc")))
+coef_table$standardized_beta <- unname(coef(model_a_z)[c("(Intercept)", "wt_hmc_z")])
+coef_table$standardized_se <- unname(summary(model_a_z)$coefficients[c("(Intercept)", "wt_hmc_z"), 2])
 
 write.table(coef_table,
             file.path(TABLES_DIR, "baseline_hmc_model_coefficients.tsv"),
@@ -635,52 +434,28 @@ cat(sprintf("  Saved baseline_hmc_model_coefficients.tsv (%d rows)\n", nrow(coef
 
 cat("\n")
 cat("========================================================================\n")
-cat("SECTION 23 SUMMARY: BASELINE 5hmC AS PREDICTOR OF DMR SUSCEPTIBILITY\n")
+cat("SECTION 23 SUMMARY: BASELINE 5hmC AS PREDICTOR OF hmC DMR STATUS (MODEL A)\n")
 cat("========================================================================\n\n")
 
 cat(sprintf("Total genes with baseline WT 5hmC: %d\n", nrow(hmc_baseline)))
 cat(sprintf("Merged with hmC DMR status: %d genes\n", nrow(merged)))
-cat(sprintf("Combined with K119ub signal: %d genes\n", nrow(combined)))
-cat(sprintf("DMR+ (q<0.05): %d genes (%.1f%%)\n",
-            sum(merged$significant), 100 * mean(merged$significant)))
+cat(sprintf("DMR+ (q<0.05): %d genes (%.1f%%): %d increased, %d decreased\n",
+            sum(merged$significant), 100 * mean(merged$significant),
+            sum(merged$significant & merged$mod_difference > 0),
+            sum(merged$significant & merged$mod_difference < 0)))
 
-cat(sprintf("\nLogistic Regression Model Comparison:\n"))
-cat(sprintf("  %-25s AIC=%-9.0f AUC=%.3f [%.3f, %.3f] R\u00B2=%.4f\n",
-            "Model A (Baseline 5hmC):", AIC(model_a), auc(roc_a), ci_a[1], ci_a[3], r2_a))
-cat(sprintf("  %-25s AIC=%-9.0f AUC=%.3f [%.3f, %.3f] R\u00B2=%.4f\n",
-            "Model B (K119ub):", AIC(model_b), auc(roc_b), ci_b[1], ci_b[3], r2_b))
-cat(sprintf("  %-25s AIC=%-9.0f AUC=%.3f [%.3f, %.3f] R\u00B2=%.4f\n",
-            "Model C (Combined):", AIC(model_c), auc(roc_c), ci_c[1], ci_c[3], r2_c))
+cat(sprintf("\nModel A (significant ~ wt_hmc):\n"))
+cat(sprintf("  AIC=%.0f AUC=%.3f [%.3f, %.3f] McFadden R\u00B2=%.4f\n",
+            AIC(model_a), auc(roc_a), ci_a[1], ci_a[3], r2_a))
+cat(sprintf("  OR per SD wt_hmc = %.2f (beta = %.3f), %s\n",
+            or_a_z$or[2], or_a_z$estimate[2], fmt_p(or_a_z$p_value[2])))
 
-cat(sprintf("\nStandardized coefficients (Model C):\n"))
-cat(sprintf("  wt_hmc_z:         beta=%.3f (OR=%.2f per SD)\n",
-            coef(model_c_z)["wt_hmc_z"], exp(coef(model_c_z)["wt_hmc_z"])))
-cat(sprintf("  gb_ctrl_signal_z: beta=%.3f (OR=%.2f per SD)\n",
-            coef(model_c_z)["gb_ctrl_signal_z"], exp(coef(model_c_z)["gb_ctrl_signal_z"])))
-
-cat(sprintf("\nDose-response (all genes):\n"))
-cat(sprintf("  Spearman rho (wt_hmc vs mod_difference): %.3f (%s)\n",
+cat(sprintf("\nBaseline 5hmC vs hmC mod_difference (all genes):\n"))
+cat(sprintf("  Spearman rho: %.3f (%s)\n",
             rho_dose$estimate, fmt_p(rho_dose$p.value)))
 
-cat(sprintf("\nInterpretation:\n"))
-if (auc(roc_a) > auc(roc_b)) {
-  cat("  Baseline 5hmC is a STRONGER predictor of DMR status than K119ub signal.\n")
-  cat("  This supports the substrate availability hypothesis: genes with more 5hmC\n")
-  cat("  have more substrate for TET impairment to affect in BAP1-KO.\n")
-} else {
-  cat("  K119ub signal is a STRONGER predictor of DMR status than baseline 5hmC.\n")
-  cat("  This suggests chromatin-level PRC1 occupancy is more predictive than\n")
-  cat("  substrate abundance alone.\n")
-}
-
-if (as.numeric(rho_dose$estimate) < 0) {
-  cat(sprintf("  Negative dose-response (rho=%.3f) confirms: higher baseline 5hmC\n",
-              rho_dose$estimate))
-  cat("  leads to more 5hmC loss in BAP1-KO, consistent with TET impairment.\n")
-}
-
 cat("\n--- Output files ---\n")
-cat(sprintf("  Figures: %s/23{a-e}_*/\n", OUTPUT_DIR))
+cat(sprintf("  Figures: %s/23{a,b,d,e}_*/\n", OUTPUT_DIR))
 cat(sprintf("  Tables:  %s/baseline_hmc_*.tsv (3 files)\n", TABLES_DIR))
 
 cat("\n=== Section 23 complete ===\n")

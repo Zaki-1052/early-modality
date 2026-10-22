@@ -1,0 +1,140 @@
+Region: chr7:96500000-96505000 (5001 bp)
+Output: scripts/verify/output/probe_bigwig_intervals_20261014_174306
+
+================================================================
+/Users/zakiralibhai/Documents/young-bws/CG_mc_ctrl.bw
+================================================================
+  Intervals in region: 99
+  bp covered by intervals: 5001 of 5001 (100.0%)
+  Interval width counts:
+
+       1        2     3-10   11-100 101-1000    >1000 
+       0        0       57       30       12        0 
+  Score summary:
+    Min.  1st Qu.   Median     Mean  3rd Qu.     Max. 
+0.000000 0.000000 0.008325 0.032497 0.071762 0.177150 
+  Zero-score intervals: 48 (48.5%), covering 4491 bp
+  sparse_value (pub_browser.R sparse, whole region): 0.006433
+  mean_score_per_interval: 0.032497
+  mean_score_nonzero: 0.063083
+  First 15 intervals:
+    chr    start      end width    score
+1  chr7 96500000 96500030    31 0.000000
+2  chr7 96500031 96500040    10 0.034400
+3  chr7 96500041 96500050    10 0.000000
+4  chr7 96500051 96500060    10 0.067600
+5  chr7 96500061 96500110    50 0.000000
+6  chr7 96500111 96500120    10 0.067450
+7  chr7 96500121 96500180    60 0.000000
+8  chr7 96500181 96500190    10 0.014625
+9  chr7 96500191 96500200    10 0.013100
+10 chr7 96500201 96500370   170 0.000000
+11 chr7 96500371 96500380    10 0.025000
+12 chr7 96500381 96500390    10 0.000000
+13 chr7 96500391 96500400    10 0.040000
+14 chr7 96500401 96500710   310 0.000000
+15 chr7 96500711 96500720    10 0.088725
+
+================================================================
+/Users/zakiralibhai/Documents/young-bws/CG_mc_mut.bw
+================================================================
+  Intervals in region: 99
+  bp covered by intervals: 5001 of 5001 (100.0%)
+  Interval width counts:
+
+       1        2     3-10   11-100 101-1000    >1000 
+       0        0       57       30       12        0 
+  Score summary:
+   Min. 1st Qu.  Median    Mean 3rd Qu.    Max. 
+0.00000 0.00000 0.01095 0.02986 0.05993 0.15653 
+  Zero-score intervals: 48 (48.5%), covering 4491 bp
+  sparse_value (pub_browser.R sparse, whole region): 0.005912
+  mean_score_per_interval: 0.029864
+  mean_score_nonzero: 0.057971
+  First 15 intervals:
+    chr    start      end width    score
+1  chr7 96500000 96500030    31 0.000000
+2  chr7 96500031 96500040    10 0.027575
+3  chr7 96500041 96500050    10 0.000000
+4  chr7 96500051 96500060    10 0.058825
+5  chr7 96500061 96500110    50 0.000000
+6  chr7 96500111 96500120    10 0.053375
+7  chr7 96500121 96500180    60 0.000000
+8  chr7 96500181 96500190    10 0.023100
+9  chr7 96500191 96500200    10 0.017300
+10 chr7 96500201 96500370   170 0.000000
+11 chr7 96500371 96500380    10 0.021875
+12 chr7 96500381 96500390    10 0.000000
+13 chr7 96500391 96500400    10 0.024850
+14 chr7 96500401 96500710   310 0.000000
+15 chr7 96500711 96500720    10 0.077025
+
+================================================================
+/Users/zakiralibhai/Documents/young-bws/CG_hmc_ctrl.bw
+================================================================
+  Intervals in region: 92
+  bp covered by intervals: 5001 of 5001 (100.0%)
+  Interval width counts:
+
+       1        2     3-10   11-100 101-1000    >1000 
+       0        0       52       29       11        0 
+  Score summary:
+     Min.   1st Qu.    Median      Mean   3rd Qu.      Max. 
+0.0000000 0.0000000 0.0007125 0.0060522 0.0111750 0.0325000 
+  Zero-score intervals: 45 (48.9%), covering 4531 bp
+  sparse_value (pub_browser.R sparse, whole region): 0.001113
+  mean_score_per_interval: 0.006052
+  mean_score_nonzero: 0.011847
+  First 15 intervals:
+    chr    start      end width    score
+1  chr7 96500000 96500030    31 0.000000
+2  chr7 96500031 96500040    10 0.031525
+3  chr7 96500041 96500050    10 0.000000
+4  chr7 96500051 96500060    10 0.017525
+5  chr7 96500061 96500110    50 0.000000
+6  chr7 96500111 96500120    10 0.017600
+7  chr7 96500121 96500180    60 0.000000
+8  chr7 96500181 96500190    10 0.005575
+9  chr7 96500191 96500710   520 0.000000
+10 chr7 96500711 96500720    10 0.007125
+11 chr7 96500721 96500910   190 0.000000
+12 chr7 96500911 96500920    10 0.011475
+13 chr7 96500921 96500940    20 0.000000
+14 chr7 96500941 96500950    10 0.014350
+15 chr7 96500951 96500980    30 0.000000
+
+================================================================
+/Users/zakiralibhai/Documents/young-bws/CG_hmc_mut.bw
+================================================================
+  Intervals in region: 99
+  bp covered by intervals: 5001 of 5001 (100.0%)
+  Interval width counts:
+
+       1        2     3-10   11-100 101-1000    >1000 
+       0        0       57       30       12        0 
+  Score summary:
+    Min.  1st Qu.   Median     Mean  3rd Qu.     Max. 
+0.000000 0.000000 0.003000 0.006672 0.011500 0.044925 
+  Zero-score intervals: 48 (48.5%), covering 4491 bp
+  sparse_value (pub_browser.R sparse, whole region): 0.001321
+  mean_score_per_interval: 0.006672
+  mean_score_nonzero: 0.012952
+  First 15 intervals:
+    chr    start      end width    score
+1  chr7 96500000 96500030    31 0.000000
+2  chr7 96500031 96500040    10 0.036500
+3  chr7 96500041 96500050    10 0.000000
+4  chr7 96500051 96500060    10 0.018675
+5  chr7 96500061 96500110    50 0.000000
+6  chr7 96500111 96500120    10 0.025650
+7  chr7 96500121 96500180    60 0.000000
+8  chr7 96500181 96500190    10 0.007500
+9  chr7 96500191 96500200    10 0.005750
+10 chr7 96500201 96500370   170 0.000000
+11 chr7 96500371 96500380    10 0.006250
+12 chr7 96500381 96500390    10 0.000000
+13 chr7 96500391 96500400    10 0.014575
+14 chr7 96500401 96500710   310 0.000000
+15 chr7 96500711 96500720    10 0.022975
+
+Saved: scripts/verify/output/probe_bigwig_intervals_20261014_174306/bigwig_interval_summary.tsv

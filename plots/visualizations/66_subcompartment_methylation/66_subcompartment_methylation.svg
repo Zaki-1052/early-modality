@@ -162,7 +162,7 @@
 <rect x='340.15' y='88.95' width='16.43' height='16.43' style='stroke-width: 0.64; stroke-linecap: butt; stroke-linejoin: miter; fill: #2C7BB6;' />
 <text x='261.29' y='100.60' style='font-size: 9.60px; font-family: "Arial";' textLength='72.45px' lengthAdjust='spacingAndGlyphs'>Hypermethylated</text>
 <text x='362.98' y='100.60' style='font-size: 9.60px; font-family: "Arial";' textLength='69.27px' lengthAdjust='spacingAndGlyphs'>Hypomethylated</text>
-<text x='308.47' y='74.05' text-anchor='middle' style='font-size: 12.00px; font-family: "Arial";' textLength='453.98px' lengthAdjust='spacingAndGlyphs'>Constitutive het (B.2) is stable; active regions (A.1) most affected | Chi² p = 1.32e-136</text>
+<text x='308.47' y='74.05' text-anchor='middle' style='font-size: 12.00px; font-family: "Arial";' textLength='502.94px' lengthAdjust='spacingAndGlyphs'>Early (P12) CALDER2 subcompartments | Chi² (subcompartment x significance) p = 1.32e-136</text>
 <text x='308.47' y='56.53' text-anchor='middle' style='font-size: 14.00px; font-weight: bold; font-family: "Arial";' textLength='288.52px' lengthAdjust='spacingAndGlyphs'>Significant 5mC DMRs by Subcompartment</text>
 </g>
 <defs>
@@ -3288,9 +3288,9 @@
 <rect x='625.41' y='910.07' width='16.43' height='16.43' style='stroke-width: 0.64; stroke-linecap: butt; stroke-linejoin: miter; fill: #2C7BB6;' />
 <text x='546.56' y='921.72' style='font-size: 9.60px; font-family: "Arial";' textLength='72.45px' lengthAdjust='spacingAndGlyphs'>Hypermethylated</text>
 <text x='648.24' y='921.72' style='font-size: 9.60px; font-family: "Arial";' textLength='69.27px' lengthAdjust='spacingAndGlyphs'>Hypomethylated</text>
-<text x='593.73' y='895.17' text-anchor='middle' style='font-size: 12.00px; font-family: "Arial";' textLength='433.42px' lengthAdjust='spacingAndGlyphs'>H3K27me3 (fac. het) genes mirror B.1 pattern; H3K27ac (active) genes mirror A.1</text>
+<text x='593.73' y='895.17' text-anchor='middle' style='font-size: 12.00px; font-family: "Arial";' textLength='414.83px' lengthAdjust='spacingAndGlyphs'>All assigned genes by gene-body H3K27me3 / H3K27ac overlap (early peaks)</text>
 <text x='593.73' y='877.65' text-anchor='middle' style='font-size: 14.00px; font-weight: bold; font-family: "Arial";' textLength='317.27px' lengthAdjust='spacingAndGlyphs'>Significant 5mC DMRs by Histone Mark Context</text>
-<text x='576.00' y='32.95' text-anchor='middle' style='font-size: 10.00px; font-family: "Arial";' textLength='415.39px' lengthAdjust='spacingAndGlyphs'>Early (P12) subcompartments | Mechanism: active TET-mediated conversion of 5mC to 5hmC</text>
+<text x='576.00' y='32.95' text-anchor='middle' style='font-size: 10.00px; font-family: "Arial";' textLength='365.28px' lengthAdjust='spacingAndGlyphs'>Early (P12) subcompartments | Dominant pattern: mC decreases + hmC increases</text>
 <text x='576.00' y='16.93' text-anchor='middle' style='font-size: 16.00px; font-weight: bold; font-family: "Arial";' textLength='366.86px' lengthAdjust='spacingAndGlyphs'>Methylation Changes Are Compartment-Specific</text>
 </g>
 </g>

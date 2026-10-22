@@ -2,7 +2,7 @@
 ================================================================================
 BIOMODAL DUET evoC DIFFERENTIAL METHYLATION VISUALIZATION
 ================================================================================
-Date: 2026-10-08 21:58:19 
+Date: 2026-10-13 02:27:02 
 Base directory: /Users/zakiralibhai/early-modality 
 Output directory: /Users/zakiralibhai/early-modality/plots/visualizations 
 
@@ -24,7 +24,7 @@ Loading gene body hmC DMRs...
 Loading Biological QC data...
   Loaded QC data successfully
 Loading upstream sequencing metrics...
-  WARNING: Upstream CSV not found, skipping QC plots
+  Loaded 8 samples
 
 Loading regional DMR data for comparison...
   Gene bodies: 5080 significant / 20972 total (24.2%)
@@ -38,7 +38,15 @@ Data loading complete.
 
 Dominant pattern: mC decreases (4549 vs 531), hmC increases (252 vs 2516)
 Coordinated pattern: mC decreases + hmC increases
-Mechanism: active TET-mediated conversion of 5mC to 5hmC
+
+Direction gene sets:
+  mc_hypo         4549 genes
+  mc_hyper        531 genes
+  hmc_hyper       2516 genes
+  hmc_hypo        252 genes
+  coord_dominant  1404 genes
+  coord_opposite  96 genes
+KEY_GENES_P12 (top 10 mC↓/hmC↑ by -log10(mC q) + -log10(hmC q)): Tenm4, Sgcz, Galnt2l, Ntn1, Fgfr2, Zfhx3, Agap1, Pard3, Wwox, Shb
 
 ================================================================================
 SECTION 10: HISTONE MARK CHROMATIN STATE ANALYSIS
@@ -52,54 +60,26 @@ Loading histone mark peak files...
   H3K4me3: 10370 peaks
   Bivalent: 931 peaks
 
-Creating GRanges from mC DMR data...
-  5080 significant mC DMRs
+Annotating significant mC and hmC DMRs (7 chromatin states, promoter + body windows)...
 
-Computing TSS distances...
-  66 genes were dropped because they have exons located on both strands of the
-  same reference sequence or on more than one reference sequence, so cannot be
-  represented by a single genomic range.
-  Use 'single.strand.genes.only=FALSE' to get all the genes in a GRangesList
-  object, or use suppressMessages() to suppress this message.
-  Loaded 24528 genes
-  DMRs <= 2kb from TSS: 5009 (98.6%)
+  5080 significant 5mC DMRs
+  5mC whole-gene overlap summary:
+    CTCF_overlap        3180 DMRs (62.6%)
+    H3K27ac_overlap     3035 DMRs (59.7%)
+    H3K27me3_overlap    1228 DMRs (24.2%)
+    H3K4me1_overlap     4518 DMRs (88.9%)
+    H3K4me3_overlap     3361 DMRs (66.2%)
+    Bivalent_overlap     348 DMRs (6.9%)
+  5mC genes with a body window beyond TSS + 2000 bp: 5015 (98.7%)
 
-Computing histone mark overlaps...
-  Overlap summary:
-    CTCF:     3180 DMRs (62.6%)
-    H3K27ac:  3035 DMRs (59.7%)
-    H3K27me3: 1228 DMRs (24.2%)
-    H3K4me1:  4518 DMRs (88.9%)
-    H3K4me3:  3361 DMRs (66.2%)
-    Bivalent: 348 DMRs (6.9%)
-
-Classifying chromatin states (7 categories)...
-
-  Chromatin state distribution (significant mC DMRs):
-    Active_Promoter     :  2816 (55.4%)
-    Repressed_Promoter  :   703 (13.8%)
-    Bivalent_Promoter   :   250 (4.9%)
-    Polycomb            :     6 (0.1%)
-    Active_Enhancer     :    22 (0.4%)
-    Poised_Enhancer     :    15 (0.3%)
-    Unmarked            :  1268 (25.0%)
-
-Creating Figure 10a: Chromatin state distribution...
-  Saved: 10a_chromatin_state_distribution/{pdf,svg,jpg}
-Creating Figure 10b: Chromatin state by direction...
-  Saved: 10b_chromatin_by_methylation_direction/{pdf,svg,jpg}
-Creating Figure 10f: Presentation stacked bar...
-  Saved: 10f_chromatin_stacked_presentation/{pdf,svg,jpg}
-Creating Figure 10c: Histone mark overlap heatmap...
-  Saved: 10c_chip_mark_overlap_heatmap/{pdf,svg,jpg}
-Creating Figure 10d: Coordinated genes chromatin state...
-  Saved: 10d_coordinated_genes_chromatin/{pdf,svg,jpg}
-Creating Figure 10e: Top genes with chromatin annotations...
-  Saved: 10e_top_genes_chromatin_annotation/{pdf,svg,jpg}
-
-Saving chromatin state annotation tables...
-  Saved: dmr_chromatin_state_annotation.tsv
-  Saved: chromatin_state_summary.tsv
+  Chromatin state distribution (significant 5mC DMRs):
+    Active_Promoter     :  2807 (55.3%)
+    Repressed_Promoter  :   740 (14.6%)
+    Bivalent_Promoter   :   175 (3.4%)
+    Polycomb            :   186 (3.7%)
+    Active_Enhancer     :   299 (5.9%)
+    Poised_Enhancer     :   422 (8.3%)
+    Unmarked            :   451 (8.9%)
 Warning messages:
 1: In .merge_two_Seqinfo_objects(x, y) :
   Each of the 2 combined objects has sequence levels not in the other:
@@ -113,10 +93,74 @@ Warning messages:
   - in 'y': chrUn_JH584304
   Make sure to always combine/compare objects based on the same reference
   genome (use suppressWarnings() to suppress this warning).
-3: In grid.Call.graphics(C_text, as.graphicsAnnot(x$label), x$x, x$y,  :
-  conversion failure on 'Chromatin State of Coordinated mC↑/hmC↓ Genes' in 'mbcsToSbcs': for ↑ (U+2191)
-4: In grid.Call.graphics(C_text, as.graphicsAnnot(x$label), x$x, x$y,  :
-  conversion failure on 'Chromatin State of Coordinated mC↑/hmC↓ Genes' in 'mbcsToSbcs': for ↓ (U+2193)
+3: In .merge_two_Seqinfo_objects(x, y) :
+  Each of the 2 combined objects has sequence levels not in the other:
+  - in 'x': chrY
+  - in 'y': chrUn_GL456392, chrUn_GL456393, chrUn_JH584304, chrUn_GL456239, chrUn_GL456366, chrUn_GL456359
+  Make sure to always combine/compare objects based on the same reference
+  genome (use suppressWarnings() to suppress this warning).
+4: In .merge_two_Seqinfo_objects(x, y) :
+  Each of the 2 combined objects has sequence levels not in the other:
+  - in 'x': chrY
+  - in 'y': chrUn_JH584304
+  Make sure to always combine/compare objects based on the same reference
+  genome (use suppressWarnings() to suppress this warning).
+5: In .merge_two_Seqinfo_objects(x, y) :
+  Each of the 2 combined objects has sequence levels not in the other:
+  - in 'x': chrY
+  - in 'y': chrUn_GL456392, chrUn_GL456393, chrUn_JH584304, chrUn_GL456239, chrUn_GL456366, chrUn_GL456359
+  Make sure to always combine/compare objects based on the same reference
+  genome (use suppressWarnings() to suppress this warning).
+6: In .merge_two_Seqinfo_objects(x, y) :
+  Each of the 2 combined objects has sequence levels not in the other:
+  - in 'x': chrY
+  - in 'y': chrUn_JH584304
+  Make sure to always combine/compare objects based on the same reference
+  genome (use suppressWarnings() to suppress this warning).
+
+  2768 significant 5hmC DMRs
+  5hmC whole-gene overlap summary:
+    CTCF_overlap        1896 DMRs (68.5%)
+    H3K27ac_overlap     1438 DMRs (52.0%)
+    H3K27me3_overlap    1194 DMRs (43.1%)
+    H3K4me1_overlap     2585 DMRs (93.4%)
+    H3K4me3_overlap     1409 DMRs (50.9%)
+    Bivalent_overlap     307 DMRs (11.1%)
+  5hmC genes with a body window beyond TSS + 2000 bp: 2753 (99.5%)
+
+  Chromatin state distribution (significant 5hmC DMRs):
+    Active_Promoter     :   977 (35.3%)
+    Repressed_Promoter  :   738 (26.7%)
+    Bivalent_Promoter   :   137 (4.9%)
+    Polycomb            :   217 (7.8%)
+    Active_Enhancer     :   202 (7.3%)
+    Poised_Enhancer     :   333 (12.0%)
+    Unmarked            :   164 (5.9%)
+
+Creating Figure 10a: Chromatin state distribution...
+  Saved: 10a_chromatin_state_distribution/{pdf,svg,jpg}
+Creating Figure 10b: Chromatin state by direction...
+  Saved: 10b_chromatin_by_methylation_direction/{pdf,svg,jpg}
+Creating Figure 10f: Presentation stacked bar...
+  Saved: 10f_chromatin_stacked_presentation/{pdf,svg,jpg}
+Creating Figure 10c: Histone mark overlap heatmap...
+  Saved: 10c_chip_mark_overlap_heatmap/{pdf,svg,jpg}
+Creating Figure 10d: Coordinated genes chromatin state...
+  Saved: 10d_coordinated_genes_chromatin/{pdf,svg,jpg}
+Creating Figure 10d2: Opposite-quadrant genes chromatin state...
+  Saved: 10d2_opposite_quadrant_genes_chromatin/{pdf,svg,jpg}
+Creating Figure 10e: Top genes with chromatin annotations...
+  Saved: 10e_top_genes_chromatin_annotation/{pdf,svg,jpg}
+
+Saving chromatin state annotation tables...
+  Saved: dmr_chromatin_state_annotation.tsv
+  Saved: chromatin_state_summary.tsv
+
+Creating Figure 10g: 5hmC chromatin state distribution...
+  Saved: 10g_hmc_chromatin_state_distribution/{pdf,svg,jpg}
+Creating Figure 10h: 5hmC histone mark overlap heatmap...
+  Saved: 10h_hmc_chip_mark_overlap_heatmap/{pdf,svg,jpg}
+  Saved: dmr_chromatin_state_annotation_hmc.tsv
 
 Section 10 complete.
 

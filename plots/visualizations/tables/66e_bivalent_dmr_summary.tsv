@@ -1,0 +1,15 @@
+bivalent_category	total	sig	hyper	hypo	modification
+Bivalent
+(K4me3+K27me3)	1243	520	65	455	5mC
+K27me3 only
+(Repressed)	2554	708	53	655	5mC
+K4me3 only
+(Active)	9136	2841	289	2552	5mC
+Neither	8039	1011	124	887	5mC
+Bivalent
+(K4me3+K27me3)	1243	448	418	30	5hmC
+K27me3 only
+(Repressed)	2553	746	741	5	5hmC
+K4me3 only
+(Active)	9138	961	770	191	5hmC
+Neither	8038	613	587	26	5hmC

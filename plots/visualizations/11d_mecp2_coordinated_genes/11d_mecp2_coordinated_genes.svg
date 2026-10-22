@@ -233,7 +233,7 @@
 <text x='843.76' y='625.36' style='font-size: 9.60px; font-family: "Arial";' textLength='12.25px' lengthAdjust='spacingAndGlyphs'>Up</text>
 <text x='763.05' y='74.98' text-anchor='middle' style='font-size: 12.00px; font-family: "Arial";' textLength='288.09px' lengthAdjust='spacingAndGlyphs'>mC↓/hmC↑ genes with MeCP2 fold change annotation</text>
 <text x='763.05' y='57.46' text-anchor='middle' style='font-size: 14.00px; font-weight: bold; font-family: "Arial";' textLength='177.03px' lengthAdjust='spacingAndGlyphs'>Top 20 Coordinated Genes</text>
-<text x='540.00' y='33.66' text-anchor='middle' style='font-size: 11.00px;fill: #666666; font-family: "Arial";' textLength='460.89px' lengthAdjust='spacingAndGlyphs'>MeCP2: late timepoint | Coordinated pattern: active TET-mediated conversion of 5mC to 5hmC</text>
+<text x='540.00' y='33.66' text-anchor='middle' style='font-size: 11.00px;fill: #666666; font-family: "Arial";' textLength='377.56px' lengthAdjust='spacingAndGlyphs'>MeCP2: late timepoint | Coordinated pattern: mC decreases + hmC increases</text>
 <text x='540.00' y='16.93' text-anchor='middle' style='font-size: 16.00px; font-weight: bold; font-family: "Arial";' textLength='363.00px' lengthAdjust='spacingAndGlyphs'>MeCP2 Signal at Coordinated mC↓/hmC↑ Genes</text>
 </g>
 </g>

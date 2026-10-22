@@ -1,0 +1,9 @@
+test_label	ref_label	test_n	test_pos	test_pct	ref_n	ref_pos	ref_pct	odds_ratio	ci_lower	ci_upper	p_value	region	modality	test_type	not_tested_reason	fdr
+Lost	Gained	40	2	5	3	0	0	Inf	0.0121148702406986	Inf	1	CpG islands	mc	mC_dominant	NA	1
+Lost	Gained	40	0	0	3	0	0	0	0	Inf	1	CpG islands	hmc	hmC_dominant	NA	1
+Lost	Gained	142	5	3.52112676056338	18	1	5.55555555555556	0.622635519356872	0.0638718788014121	31.0510023287276	0.517252755345619	CpG shores	mc	mC_dominant	NA	1
+Lost	Gained	142	0	0	18	0	0	0	0	Inf	1	CpG shores	hmc	hmC_dominant	NA	1
+Lost	Gained	84	4	4.76190476190476	14	2	14.2857142857143	0.305228999839275	0.0386024364646199	3.71682623510323	0.203234738843514	CpG shelves	mc	mC_dominant	NA	1
+Lost	Gained	84	0	0	14	0	0	0	0	Inf	1	CpG shelves	hmc	hmC_dominant	NA	1
+Lost	Gained	22	0	0	7	0	0	0	0	Inf	1	Promoters	mc	mC_dominant	NA	1
+Lost	Gained	22	0	0	7	0	0	0	0	Inf	1	Promoters	hmc	hmC_dominant	NA	1

@@ -49,18 +49,18 @@
 <polyline points='649.45,433.44 649.45,42.02 ' style='stroke-width: 1.16; stroke: #EBEBEB; stroke-linecap: butt;' />
 <rect x='73.68' y='83.96' width='75.33' height='349.49' style='stroke-width: 1.16; stroke: none; stroke-linecap: butt; stroke-linejoin: miter; fill: #66C2A5;' />
 <rect x='504.16' y='422.78' width='75.33' height='10.66' style='stroke-width: 1.16; stroke: none; stroke-linecap: butt; stroke-linejoin: miter; fill: #A6D854;' />
-<rect x='181.30' y='293.23' width='75.33' height='140.21' style='stroke-width: 1.16; stroke: none; stroke-linecap: butt; stroke-linejoin: miter; fill: #FC8D62;' />
-<rect x='288.92' y='383.77' width='75.33' height='49.67' style='stroke-width: 1.16; stroke: none; stroke-linecap: butt; stroke-linejoin: miter; fill: #8DA0CB;' />
+<rect x='181.30' y='296.33' width='75.33' height='137.11' style='stroke-width: 1.16; stroke: none; stroke-linecap: butt; stroke-linejoin: miter; fill: #FC8D62;' />
+<rect x='288.92' y='384.25' width='75.33' height='49.19' style='stroke-width: 1.16; stroke: none; stroke-linecap: butt; stroke-linejoin: miter; fill: #8DA0CB;' />
 <rect x='396.54' y='416.93' width='75.33' height='16.51' style='stroke-width: 1.16; stroke: none; stroke-linecap: butt; stroke-linejoin: miter; fill: #E78AC3;' />
 <rect x='611.78' y='430.96' width='75.33' height='2.48' style='stroke-width: 1.16; stroke: none; stroke-linecap: butt; stroke-linejoin: miter; fill: #FFD92F;' />
 <text x='111.35' y='63.17' text-anchor='middle' style='font-size: 9.96px; font-family: "Arial";' textLength='22.12px' lengthAdjust='spacingAndGlyphs'>5080</text>
 <text x='111.35' y='77.51' text-anchor='middle' style='font-size: 9.96px; font-family: "Arial";' textLength='34.83px' lengthAdjust='spacingAndGlyphs'>(24.2%)</text>
 <text x='541.83' y='402.00' text-anchor='middle' style='font-size: 9.96px; font-family: "Arial";' textLength='16.59px' lengthAdjust='spacingAndGlyphs'>155</text>
 <text x='541.83' y='416.34' text-anchor='middle' style='font-size: 9.96px; font-family: "Arial";' textLength='29.30px' lengthAdjust='spacingAndGlyphs'>(2.0%)</text>
-<text x='218.97' y='272.45' text-anchor='middle' style='font-size: 9.96px; font-family: "Arial";' textLength='22.12px' lengthAdjust='spacingAndGlyphs'>2038</text>
-<text x='218.97' y='286.79' text-anchor='middle' style='font-size: 9.96px; font-family: "Arial";' textLength='29.30px' lengthAdjust='spacingAndGlyphs'>(6.3%)</text>
-<text x='326.59' y='362.99' text-anchor='middle' style='font-size: 9.96px; font-family: "Arial";' textLength='16.59px' lengthAdjust='spacingAndGlyphs'>722</text>
-<text x='326.59' y='377.33' text-anchor='middle' style='font-size: 9.96px; font-family: "Arial";' textLength='29.30px' lengthAdjust='spacingAndGlyphs'>(2.5%)</text>
+<text x='218.97' y='275.55' text-anchor='middle' style='font-size: 9.96px; font-family: "Arial";' textLength='22.12px' lengthAdjust='spacingAndGlyphs'>1993</text>
+<text x='218.97' y='289.89' text-anchor='middle' style='font-size: 9.96px; font-family: "Arial";' textLength='29.30px' lengthAdjust='spacingAndGlyphs'>(6.3%)</text>
+<text x='326.59' y='363.47' text-anchor='middle' style='font-size: 9.96px; font-family: "Arial";' textLength='16.59px' lengthAdjust='spacingAndGlyphs'>715</text>
+<text x='326.59' y='377.81' text-anchor='middle' style='font-size: 9.96px; font-family: "Arial";' textLength='29.30px' lengthAdjust='spacingAndGlyphs'>(2.5%)</text>
 <text x='434.21' y='396.15' text-anchor='middle' style='font-size: 9.96px; font-family: "Arial";' textLength='16.59px' lengthAdjust='spacingAndGlyphs'>240</text>
 <text x='434.21' y='410.49' text-anchor='middle' style='font-size: 9.96px; font-family: "Arial";' textLength='29.30px' lengthAdjust='spacingAndGlyphs'>(1.2%)</text>
 <text x='649.45' y='410.18' text-anchor='middle' style='font-size: 9.96px; font-family: "Arial";' textLength='11.06px' lengthAdjust='spacingAndGlyphs'>36</text>
@@ -93,7 +93,7 @@
 <text transform='translate(546.69,443.68) rotate(-45)' text-anchor='end' style='font-size: 9.60px;fill: #4D4D4D; font-family: "Arial";' textLength='52.22px' lengthAdjust='spacingAndGlyphs'>CpG islands</text>
 <text transform='translate(654.31,443.68) rotate(-45)' text-anchor='end' style='font-size: 9.60px;fill: #4D4D4D; font-family: "Arial";' textLength='52.77px' lengthAdjust='spacingAndGlyphs'>TSS regions</text>
 <text transform='translate(14.57,237.73) rotate(-90)' text-anchor='middle' style='font-size: 12.00px; font-weight: bold; font-family: "Arial";' textLength='161.98px' lengthAdjust='spacingAndGlyphs'>Number of Significant DMRs</text>
-<text x='380.40' y='33.52' text-anchor='middle' style='font-size: 12.00px; font-family: "Arial";' textLength='330.03px' lengthAdjust='spacingAndGlyphs'>q-value &lt; 0.05 | Gene bodies dominate differential methylation</text>
+<text x='380.40' y='33.52' text-anchor='middle' style='font-size: 12.00px; font-family: "Arial";' textLength='280.20px' lengthAdjust='spacingAndGlyphs'>q-value &lt; 0.05 | Most significant DMRs: Gene bodies</text>
 <text x='380.40' y='16.00' text-anchor='middle' style='font-size: 14.00px; font-weight: bold; font-family: "Arial";' textLength='367.02px' lengthAdjust='spacingAndGlyphs'>Significant mC DMRs by Genomic Region (CG Context)</text>
 </g>
 </g>

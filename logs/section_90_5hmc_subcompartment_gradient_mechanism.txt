@@ -2,7 +2,7 @@
 ================================================================================
 BIOMODAL DUET evoC DIFFERENTIAL METHYLATION VISUALIZATION
 ================================================================================
-Date: 2026-10-08 22:00:13 
+Date: 2026-10-13 16:11:16 
 Base directory: /Users/zakiralibhai/early-modality 
 Output directory: /Users/zakiralibhai/early-modality/plots/visualizations 
 
@@ -24,7 +24,7 @@ Loading gene body hmC DMRs...
 Loading Biological QC data...
   Loaded QC data successfully
 Loading upstream sequencing metrics...
-  WARNING: Upstream CSV not found, skipping QC plots
+  Loaded 8 samples
 
 Loading regional DMR data for comparison...
   Gene bodies: 5080 significant / 20972 total (24.2%)
@@ -38,10 +38,18 @@ Data loading complete.
 
 Dominant pattern: mC decreases (4549 vs 531), hmC increases (252 vs 2516)
 Coordinated pattern: mC decreases + hmC increases
-Mechanism: active TET-mediated conversion of 5mC to 5hmC
+
+Direction gene sets:
+  mc_hypo         4549 genes
+  mc_hyper        531 genes
+  hmc_hyper       2516 genes
+  hmc_hypo        252 genes
+  coord_dominant  1404 genes
+  coord_opposite  96 genes
+KEY_GENES_P12 (top 10 mC↓/hmC↑ by -log10(mC q) + -log10(hmC q)): Tenm4, Sgcz, Galnt2l, Ntn1, Fgfr2, Zfhx3, Agap1, Pard3, Wwox, Shb
 
 ================================================================================
-SECTION 90: 5hmC SUBCOMPARTMENT + MECHANISM DIFFERENTIATION
+SECTION 90: 5hmC SUBCOMPARTMENT + GRADIENT AND MEDIATION COMPARISON
 ================================================================================
 
 Loading CALDER2 subcompartment labels...
@@ -76,49 +84,10 @@ Creating Figure 90c: gradient comparison (net direction)...
   5mC net direction gradient: rho=0.400
   5hmC net direction gradient: rho=0.800
   Saved: 90c_gradient_comparison_net_direction/{pdf,svg,jpg}
-There were 12 warnings (use warnings() to see them)
 Creating Figure 90d: median effect size by subcompartment...
   Saved: 90d_median_effect_by_subcompartment/{pdf,svg,jpg}
-Warning messages:
-1: No shared levels found between `names(values)` of the manual scale and the
-data's fill values. 
-2: No shared levels found between `names(values)` of the manual scale and the
-data's fill values. 
-3: No shared levels found between `names(values)` of the manual scale and the
-data's fill values. 
-4: No shared levels found between `names(values)` of the manual scale and the
-data's fill values. 
-5: No shared levels found between `names(values)` of the manual scale and the
-data's fill values. 
-6: No shared levels found between `names(values)` of the manual scale and the
-data's fill values. 
-7: No shared levels found between `names(values)` of the manual scale and the
-data's fill values. 
-8: No shared levels found between `names(values)` of the manual scale and the
-data's fill values. 
-9: No shared levels found between `names(values)` of the manual scale and the
-data's fill values. 
 Creating Figure 90e: combined 5mC/5hmC direction by subcompartment...
   Saved: 90e_combined_direction_by_subcompartment/{pdf,svg,jpg}
-Warning messages:
-1: No shared levels found between `names(values)` of the manual scale and the
-data's fill values. 
-2: No shared levels found between `names(values)` of the manual scale and the
-data's fill values. 
-3: No shared levels found between `names(values)` of the manual scale and the
-data's fill values. 
-4: No shared levels found between `names(values)` of the manual scale and the
-data's fill values. 
-5: No shared levels found between `names(values)` of the manual scale and the
-data's fill values. 
-6: No shared levels found between `names(values)` of the manual scale and the
-data's fill values. 
-7: No shared levels found between `names(values)` of the manual scale and the
-data's fill values. 
-8: No shared levels found between `names(values)` of the manual scale and the
-data's fill values. 
-9: No shared levels found between `names(values)` of the manual scale and the
-data's fill values. 
 
 ================================================================================
 PART 3: Continuous PC1 Regression
@@ -143,15 +112,6 @@ Creating Figure 90f: PC1 regression scatters...
 `geom_smooth()` using formula = 'y ~ x'
 `geom_smooth()` using formula = 'y ~ x'
   Saved: 90f_pc1_regression_scatter/{pdf,svg,jpg}
-Warning messages:
-1: In grid.Call.graphics(C_text, as.graphicsAnnot(x$label), x$x, x$y,  :
-  conversion failure on 'Δ5mC (mut − ctrl)' in 'mbcsToSbcs': for Δ (U+0394)
-2: In grid.Call.graphics(C_text, as.graphicsAnnot(x$label), x$x, x$y,  :
-  for 'Δ5mC (mut − ctrl)' in 'mbcsToSbcs': - substituted for − (U+2212)
-3: In grid.Call.graphics(C_text, as.graphicsAnnot(x$label), x$x, x$y,  :
-  conversion failure on 'Δ5hmC (mut − ctrl)' in 'mbcsToSbcs': for Δ (U+0394)
-4: In grid.Call.graphics(C_text, as.graphicsAnnot(x$label), x$x, x$y,  :
-  for 'Δ5hmC (mut − ctrl)' in 'mbcsToSbcs': - substituted for − (U+2212)
 Creating Figure 90g: gradient steepness comparison...
   Standardized betas:
     5mC:  std_beta = -0.1212
@@ -161,34 +121,19 @@ Creating Figure 90g: gradient steepness comparison...
     Observed: -0.0564
     95% CI: [-0.0755, -0.0373]
     p = 0.0000
-  --> 5mC has STEEPER compartment gradient → consistent with DNMT3A recruitment
+  --> 5mC has the steeper compartment gradient (larger |std_beta|)
 
   Interaction test (delta ~ pc1 * modality):
     pc1:modality5hmC coefficient: 0.00192, p < 2.2e-16
   Saved: 90g_gradient_steepness_comparison/{pdf,svg,jpg}
-Warning messages:
-1: No shared levels found between `names(values)` of the manual scale and the
-data's fill values. 
-2: No shared levels found between `names(values)` of the manual scale and the
-data's fill values. 
-3: In grid.Call.graphics(C_text, as.graphicsAnnot(x$label), x$x, x$y,  :
-  conversion failure on 'Standardized Beta (Δmethylation ~ PC1)' in 'mbcsToSbcs': for Δ (U+0394)
-4: No shared levels found between `names(values)` of the manual scale and the
-data's fill values. 
-5: No shared levels found between `names(values)` of the manual scale and the
-data's fill values. 
-6: No shared levels found between `names(values)` of the manual scale and the
-data's fill values. 
-7: No shared levels found between `names(values)` of the manual scale and the
-data's fill values. 
 
 ================================================================================
-PART 4: Mechanism Differentiation (Mediation + Variance Partition)
+PART 4: Mediation Comparison + Variance Partition
 ================================================================================
 
 Running mediation analysis (following Section 61 bootstrap pattern)...
 
-  Model 1: TET-first (PC1 -> hmC -> mC):
+  Model 1: hmC-mediated (PC1 -> hmC -> mC):
     Path a (mean_ctrl_pc1 → hmc_diff):       beta = +0.000351, p < 2.2e-16
     Path b (hmc_diff → mc_diff|mean_ctrl_pc1): beta = -0.714718, p < 2.2e-16
     Total (c):              beta = -0.001571
@@ -199,7 +144,7 @@ Running mediation analysis (following Section 61 bootstrap pattern)...
     Bootstrap 95% CI: [-0.000325, -0.000188]
     Bootstrap p = 0.0000
 
-  Model 2: DNMT3A-first (PC1 -> mC -> hmC):
+  Model 2: mC-mediated (PC1 -> mC -> hmC):
     Path a (mean_ctrl_pc1 → mc_diff):       beta = -0.001571, p < 2.2e-16
     Path b (mc_diff → hmc_diff|mean_ctrl_pc1): beta = -0.126246, p < 2.2e-16
     Total (c):              beta = +0.000351
@@ -211,31 +156,10 @@ Running mediation analysis (following Section 61 bootstrap pattern)...
     Bootstrap p = 0.0000
 
   MEDIATION COMPARISON:
-    TET-first proportion mediated:   16.0%
-    DNMT3A-first proportion mediated: 56.5%
-  --> DNMT3A-first path shows STRONGER mediation
+    hmC-mediated (PC1->hmC->mC) proportion mediated: 16.0%
+    mC-mediated (PC1->mC->hmC) proportion mediated:  56.5%
+  --> mC-mediated path has the larger |proportion mediated|
   Saved: 90h_mediation_comparison/{pdf,svg,jpg}
-Warning messages:
-1: No shared levels found between `names(values)` of the manual scale and the
-data's fill values. 
-2: No shared levels found between `names(values)` of the manual scale and the
-data's fill values. 
-3: No shared levels found between `names(values)` of the manual scale and the
-data's fill values. 
-4: In grid.Call.graphics(C_text, as.graphicsAnnot(x$label), x$x, x$y,  :
-  for 'Mediation Analysis: Which Mechanism Mediates the PC1 → Methylation Link?' in 'mbcsToSbcs': -> substituted for → (U+2192)
-5: No shared levels found between `names(values)` of the manual scale and the
-data's fill values. 
-6: No shared levels found between `names(values)` of the manual scale and the
-data's fill values. 
-7: No shared levels found between `names(values)` of the manual scale and the
-data's fill values. 
-8: No shared levels found between `names(values)` of the manual scale and the
-data's fill values. 
-9: No shared levels found between `names(values)` of the manual scale and the
-data's fill values. 
-10: No shared levels found between `names(values)` of the manual scale and the
-data's fill values. 
 
 Computing variance partition...
   Variance partition:
@@ -248,11 +172,6 @@ Computing variance partition...
     [Predicting Δ5hmC] Shared                 0.0034 (0.3%)
     [Predicting Δ5hmC] Unexplained            0.9060 (90.6%)
   Saved: 90i_variance_partition/{pdf,svg,jpg}
-Warning messages:
-1: In grid.Call.graphics(C_text, as.graphicsAnnot(x$label), x$x, x$y,  :
-  conversion failure on 'Predicting Δ5hmC' in 'mbcsToSbcs': for Δ (U+0394)
-2: In grid.Call.graphics(C_text, as.graphicsAnnot(x$label), x$x, x$y,  :
-  conversion failure on 'Predicting Δ5mC' in 'mbcsToSbcs': for Δ (U+0394)
 
 ================================================================================
 PART 5: B-Compartment Behavior
@@ -272,31 +191,9 @@ mC_sig  FALSE TRUE
     Δ5mC: median=-0.00321, p < 2.2e-16
     Δ5hmC: median=0.00125, p < 2.2e-16
   Saved: 90j_b_compartment_behavior/{pdf,svg,jpg}
-Warning messages:
-1: No shared levels found between `names(values)` of the manual scale and the
-data's fill values. 
-2: No shared levels found between `names(values)` of the manual scale and the
-data's fill values. 
-3: In grid.Call.graphics(C_text, as.graphicsAnnot(x$label), x$x, x$y,  :
-  conversion failure on 'Δ5mC' in 'mbcsToSbcs': for Δ (U+0394)
-4: In grid.Call.graphics(C_text, as.graphicsAnnot(x$label), x$x, x$y,  :
-  conversion failure on 'Δ5hmC' in 'mbcsToSbcs': for Δ (U+0394)
-5: In grid.Call.graphics(C_text, as.graphicsAnnot(x$label), x$x, x$y,  :
-  conversion failure on 'Δ5mC' in 'mbcsToSbcs': for Δ (U+0394)
-6: In grid.Call.graphics(C_text, as.graphicsAnnot(x$label), x$x, x$y,  :
-  conversion failure on 'Δ5hmC' in 'mbcsToSbcs': for Δ (U+0394)
-7: No shared levels found between `names(values)` of the manual scale and the
-data's fill values. 
-8: No shared levels found between `names(values)` of the manual scale and the
-data's fill values. 
-9: No shared levels found between `names(values)` of the manual scale and the
-data's fill values. 
-10: No shared levels found between `names(values)` of the manual scale and the
-data's fill values. 
 
 Creating combined figures...
   Saved: 90k_descriptive_composite/{pdf,svg,jpg}
-There were 30 warnings (use warnings() to see them)
 `geom_smooth()` using formula = 'y ~ x'
 `geom_smooth()` using formula = 'y ~ x'
 `geom_smooth()` using formula = 'y ~ x'
@@ -310,7 +207,6 @@ There were 30 warnings (use warnings() to see them)
 `geom_smooth()` using formula = 'y ~ x'
 `geom_smooth()` using formula = 'y ~ x'
   Saved: 90k_mechanism_composite/{pdf,svg,jpg}
-There were 33 warnings (use warnings() to see them)
 
 Saving tables...
   Saved: 90_5hmc_subcompartment_dmr_summary.tsv
@@ -323,20 +219,20 @@ Saving tables...
   Saved: 90_mediation_comparison.tsv
   Saved: 90_variance_partition.tsv
 Warning message:
-In data.frame(mc_sig = c(TRUE, TRUE, FALSE, FALSE), hmc_sig = c(TRUE,  :
+In data.frame(mc_sig = as.logical(b_cont_counts$mC_sig), hmc_sig = as.logical(b_cont_counts$hmC_sig),  :
   row names were found from a short variable and have been discarded
   Saved: 90_b_compartment_contingency.tsv
   Saved: 90_per_gene_pc1_assignment.tsv (16076 genes)
 
 ================================================================================
-MECHANISM DIFFERENTIATION SUMMARY
+GRADIENT AND MEDIATION SUMMARY
 ================================================================================
 
   Saved: 90_mechanism_summary.tsv
-  Gradient steepness (|std_beta|)               mC=0.1212  hmC=0.0647  → DNMT3A recruitment
+  Gradient steepness (|std_beta|)               mC=0.1212  hmC=0.0647  → 5mC gradient steeper
   Interaction (PC1 x modality)                  mC=NA  hmC=NA  → Different slopes (sig interaction)
-  Mediation proportion (TET-first)              mC=NA  hmC=15.9616  → DNMT3A recruitment
-  Mediation proportion (DNMT3A-first)           mC=56.5298  hmC=NA  → DNMT3A recruitment
+  Mediation proportion (hmC-mediated, PC1->hmC->mC) mC=NA  hmC=15.9616  → mC-mediated larger
+  Mediation proportion (mC-mediated, PC1->mC->hmC) mC=56.5298  hmC=NA  → mC-mediated larger
   Variance: PC1 unique for Δ5mC                mC=1.0326  hmC=NA  → See values
   Variance: PC1 unique for Δ5hmC               mC=NA  hmC=0.0780  → See values
   B-cmpt median Δ5mC                           mC=-0.3205  hmC=NA  → See values

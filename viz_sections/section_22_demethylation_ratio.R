@@ -1,14 +1,14 @@
-# biomodal/downstream/scripts/viz_sections/section_22_demethylation_ratio.R
-# Section 22: 5hmC/(5mC+5hmC) Demethylation Efficiency Ratio
+# viz_sections/section_22_demethylation_ratio.R
+# Section 22: 5hmC/(5mC+5hmC) Demethylation Ratio
 # Standalone script - sources shared config for all dependencies and data
 #
-# Computes the TET conversion efficiency ratio per gene: the fraction of
-# modified cytosines that have been oxidized to 5hmC. A decrease in BAP1-KO
-# indicates impaired active demethylation via the TET pathway.
+# Computes, per gene body, the ratio 5hmC / (5mC + 5hmC) in control and mutant,
+# and delta_ratio = ratio_mut - ratio_ctrl.
 #
 # Data sources:
-#   1. Group-level means from DMR BED files (mc_dmr, hmc_dmr) — ~20,979 genes
-#   2. Per-sample regional fractions from feature extraction TSVs — ~21,673 genes
+#   1. Group-level means from DMR BED files (mc_dmr, hmc_dmr)
+#   2. Per-sample regional fractions from feature extraction TSVs (EXTRACT_PATHS),
+#      sample columns matched to SAMPLES$sample_id by name
 #
 # Figures:
 #   22a: WT ratio density distribution
@@ -17,13 +17,13 @@
 #   22d: 2-panel scatter (delta-ratio vs mc_diff, vs hmc_diff)
 #   22e: Delta-ratio by DMR status (4 groups)
 #   22f: Delta-ratio by chromatin state (7 categories)
-#   22g: Top 30 genes lollipop (most negative delta-ratio)
-#   22h: Per-sample ratio distributions (4 samples)
+#   22g: Top 30 genes lollipop, ordered in DELTA_RATIO_DOMINANT_SIGN direction
+#   22h: Per-sample ratio distributions (all samples in SAMPLES)
 #
-# Run from downstream/ directory:
-#   Rscript scripts/viz_sections/section_22_demethylation_ratio.R
+# Run from the repo root:
+#   Rscript viz_sections/section_22_demethylation_ratio.R
 
-source("scripts/viz_sections/_shared_config.R")
+source("viz_sections/_shared_config.R")
 
 # =============================================================================
 # SECTION 22 CONFIGURATION
@@ -39,6 +39,17 @@ MIN_TOTAL_METHYLATION <- 0.01
 # Colors for delta-ratio sign
 DELTA_COLORS <- c("Decreased" = "#B2182B", "Increased" = "#2166AC")
 
+# Expected sign of delta_ratio from the dominant pattern: hmC/(mC+hmC) rises when
+# mC falls and hmC rises, and falls in the reverse case. Same-sign patterns do not
+# fix the ratio direction.
+if (COORD_MC_SIGN == COORD_HMC_SIGN) {
+  stop("COORD_MC_SIGN == COORD_HMC_SIGN: the dominant pattern does not set a delta_ratio direction")
+}
+DELTA_RATIO_DOMINANT_SIGN <- COORD_HMC_SIGN
+DELTA_RATIO_DOMINANT_WORD <- if (DELTA_RATIO_DOMINANT_SIGN > 0) "increased" else "decreased"
+cat(sprintf("Delta-ratio dominant direction (from %s): %s\n",
+            COORD_ARROW_LABEL, DELTA_RATIO_DOMINANT_WORD))
+
 # DMR status colors and order
 DMR_STATUS_COLORS <- c(
   "Both mC+hmC DMR" = "#984EA3",
@@ -47,12 +58,6 @@ DMR_STATUS_COLORS <- c(
   "Not DMR"         = "grey70"
 )
 DMR_STATUS_ORDER <- c("Both mC+hmC DMR", "mC DMR only", "hmC DMR only", "Not DMR")
-
-# Per-sample colors (condition-based, lighter/darker for sex)
-SAMPLE_COLORS <- c(
-  "ctrl-M" = "#4393C3", "ctrl-F" = "#92C5DE",
-  "mut-M"  = "#D6604D", "mut-F"  = "#F4A582"
-)
 
 # Helper: format p-value
 fmt_p <- function(p) {
@@ -80,7 +85,7 @@ paired_cliffs_delta <- function(x, y) {
 
 cat("\n")
 cat("========================================================================\n")
-cat("SECTION 22: 5hmC/(5mC+5hmC) DEMETHYLATION EFFICIENCY RATIO\n")
+cat("SECTION 22: 5hmC/(5mC+5hmC) DEMETHYLATION RATIO\n")
 cat("========================================================================\n\n")
 
 cat("Validating inputs...\n")
@@ -97,37 +102,50 @@ cat("  All inputs validated.\n\n")
 cat("--- Loading per-sample feature extraction data ---\n")
 
 mc_extract <- read.table(gzfile(MC_EXTRACT_FILE), header = TRUE, sep = "\t",
-                         stringsAsFactors = FALSE, na.strings = c("", "NA"))
+                         stringsAsFactors = FALSE, na.strings = c("", "NA"),
+                         check.names = FALSE)
 cat(sprintf("  mC extract: %d genes x %d columns\n", nrow(mc_extract), ncol(mc_extract)))
 
 hmc_extract <- read.table(gzfile(HMC_EXTRACT_FILE), header = TRUE, sep = "\t",
-                          stringsAsFactors = FALSE, na.strings = c("", "NA"))
+                          stringsAsFactors = FALSE, na.strings = c("", "NA"),
+                          check.names = FALSE)
 cat(sprintf("  hmC extract: %d genes x %d columns\n", nrow(hmc_extract), ncol(hmc_extract)))
 
-# Rename sample columns by position (R converts hyphens to dots in headers)
-# Column order: Chromosome, Start, End, ctrl-M, mut-M, ctrl-F, mut-F, Annotation, Name
-names(mc_extract)[4:7]  <- c("mc_ctrl_M", "mc_mut_M", "mc_ctrl_F", "mc_mut_F")
-names(hmc_extract)[4:7] <- c("hmc_ctrl_M", "hmc_mut_M", "hmc_ctrl_F", "hmc_mut_F")
+#' Long table (gene, sample_id, value) of one extract's per-sample columns.
+#' Columns are matched by name: <sample_id><suffix> for every SAMPLES$sample_id.
+#' Genes are deduplicated by first occurrence.
+extract_to_long <- function(extract, suffix, value_name) {
+  sample_cols <- paste0(SAMPLES$sample_id, suffix)
+  missing <- setdiff(sample_cols, colnames(extract))
+  if (length(missing) > 0) {
+    stop("Extract is missing per-sample columns: ", paste(missing, collapse = ", "))
+  }
+  extract %>%
+    dplyr::select(gene = Name, dplyr::all_of(sample_cols)) %>%
+    dplyr::distinct(gene, .keep_all = TRUE) %>%
+    tidyr::pivot_longer(-gene, names_to = "sample_id", values_to = value_name) %>%
+    dplyr::mutate(sample_id = sub(suffix, "", sample_id, fixed = TRUE))
+}
 
-mc_renamed <- mc_extract %>%
-  dplyr::select(gene = Name, mc_ctrl_M, mc_mut_M, mc_ctrl_F, mc_mut_F)
-
-hmc_renamed <- hmc_extract %>%
-  dplyr::select(gene = Name, hmc_ctrl_M, hmc_mut_M, hmc_ctrl_F, hmc_mut_F)
-
-# Deduplicate genes (keep first occurrence for genes with multiple entries)
-mc_renamed  <- mc_renamed  %>% dplyr::distinct(gene, .keep_all = TRUE)
-hmc_renamed <- hmc_renamed %>% dplyr::distinct(gene, .keep_all = TRUE)
+mc_long  <- extract_to_long(mc_extract,  "_num_mc_region_frac",  "mc")
+hmc_long <- extract_to_long(hmc_extract, "_num_hmc_region_frac", "hmc")
 
 # Join mC and hmC per-sample data
-per_sample_raw <- dplyr::inner_join(mc_renamed, hmc_renamed, by = "gene")
-cat(sprintf("  Joined: %d genes with both mC and hmC data\n", nrow(per_sample_raw)))
+per_sample_raw <- dplyr::inner_join(mc_long, hmc_long, by = c("gene", "sample_id")) %>%
+  dplyr::left_join(SAMPLES %>% dplyr::select(sample_id, condition, sex, short_name),
+                   by = "sample_id")
+stopifnot(!anyNA(per_sample_raw$condition))
+cat(sprintf("  Joined: %d genes x %d samples with both mC and hmC data\n",
+            length(unique(per_sample_raw$gene)), length(unique(per_sample_raw$sample_id))))
 
-# Filter complete cases
-n_before <- nrow(per_sample_raw)
-per_sample <- per_sample_raw %>% dplyr::filter(complete.cases(.))
-n_excluded <- n_before - nrow(per_sample)
-cat(sprintf("  Excluded %d genes with NA values (%d retained)\n", n_excluded, nrow(per_sample)))
+# Keep genes with values in every sample
+complete_genes <- per_sample_raw %>%
+  dplyr::group_by(gene) %>%
+  dplyr::summarise(complete = all(!is.na(mc) & !is.na(hmc)), .groups = "drop")
+per_sample <- per_sample_raw %>%
+  dplyr::filter(gene %in% complete_genes$gene[complete_genes$complete])
+cat(sprintf("  Excluded %d genes with NA values (%d retained)\n",
+            sum(!complete_genes$complete), sum(complete_genes$complete)))
 
 # =============================================================================
 # STEP 2: COMPUTE GROUP-LEVEL RATIOS (from DMR BED)
@@ -196,44 +214,41 @@ for (s in DMR_STATUS_ORDER) {
 
 cat("\n--- Computing per-sample demethylation ratios ---\n")
 
-per_sample_ratios <- per_sample %>%
-  dplyr::mutate(
-    ratio_ctrl_M = hmc_ctrl_M / (mc_ctrl_M + hmc_ctrl_M),
-    ratio_mut_M  = hmc_mut_M  / (mc_mut_M  + hmc_mut_M),
-    ratio_ctrl_F = hmc_ctrl_F / (mc_ctrl_F + hmc_ctrl_F),
-    ratio_mut_F  = hmc_mut_F  / (mc_mut_F  + hmc_mut_F),
-    ratio_ctrl_avg = (ratio_ctrl_M + ratio_ctrl_F) / 2,
-    ratio_mut_avg  = (ratio_mut_M + ratio_mut_F) / 2
-  )
+per_sample_long <- per_sample %>%
+  dplyr::mutate(total = mc + hmc, ratio = hmc / total)
 
-# Filter genes where any per-sample denominator is near zero
-per_sample_ratios <- per_sample_ratios %>%
-  dplyr::filter(
-    (mc_ctrl_M + hmc_ctrl_M) >= MIN_TOTAL_METHYLATION,
-    (mc_mut_M  + hmc_mut_M)  >= MIN_TOTAL_METHYLATION,
-    (mc_ctrl_F + hmc_ctrl_F) >= MIN_TOTAL_METHYLATION,
-    (mc_mut_F  + hmc_mut_F)  >= MIN_TOTAL_METHYLATION
-  ) %>%
-  dplyr::filter(complete.cases(ratio_ctrl_M, ratio_mut_M, ratio_ctrl_F, ratio_mut_F))
+# Keep genes where every sample's denominator is >= MIN_TOTAL_METHYLATION
+valid_genes <- per_sample_long %>%
+  dplyr::group_by(gene) %>%
+  dplyr::summarise(valid = all(total >= MIN_TOTAL_METHYLATION & is.finite(ratio)),
+                   .groups = "drop")
+per_sample_long <- per_sample_long %>%
+  dplyr::filter(gene %in% valid_genes$gene[valid_genes$valid]) %>%
+  dplyr::mutate(short_name = factor(short_name, levels = SAMPLES$short_name))
 
-cat(sprintf("  Valid per-sample ratios: %d genes\n", nrow(per_sample_ratios)))
+cat(sprintf("  Valid per-sample ratios: %d genes\n", sum(valid_genes$valid)))
 
-sample_medians <- data.frame(
-  sample = c("ctrl-M", "ctrl-F", "mut-M", "mut-F"),
-  condition = c("Control", "Control", "Mutant", "Mutant"),
-  median_ratio = c(
-    median(per_sample_ratios$ratio_ctrl_M, na.rm = TRUE),
-    median(per_sample_ratios$ratio_ctrl_F, na.rm = TRUE),
-    median(per_sample_ratios$ratio_mut_M, na.rm = TRUE),
-    median(per_sample_ratios$ratio_mut_F, na.rm = TRUE)
-  ),
-  stringsAsFactors = FALSE
-)
+sample_medians <- per_sample_long %>%
+  dplyr::group_by(short_name, condition) %>%
+  dplyr::summarise(median_ratio = median(ratio), .groups = "drop")
 
 cat("  Per-sample median ratios:\n")
-for (i in 1:nrow(sample_medians)) {
-  cat(sprintf("    %s: %.4f\n", sample_medians$sample[i], sample_medians$median_ratio[i]))
+for (i in seq_len(nrow(sample_medians))) {
+  cat(sprintf("    %s: %.4f\n", as.character(sample_medians$short_name[i]),
+              sample_medians$median_ratio[i]))
 }
+
+# Wide per-gene table: one ratio column per sample, plus condition means
+per_sample_ratios <- per_sample_long %>%
+  dplyr::select(gene, short_name, ratio) %>%
+  tidyr::pivot_wider(names_from = short_name, values_from = ratio, names_prefix = "ratio_") %>%
+  dplyr::left_join(
+    per_sample_long %>%
+      dplyr::group_by(gene) %>%
+      dplyr::summarise(ratio_ctrl_avg = mean(ratio[condition == "Control"]),
+                       ratio_mut_avg  = mean(ratio[condition == "Mutant"]),
+                       .groups = "drop"),
+    by = "gene")
 
 # =============================================================================
 # STEP 4: CHROMATIN STATE ANNOTATION
@@ -249,28 +264,17 @@ chip_peaks <- list(
   h3k4me3  = load_chip_peaks(CHIP_PEAK_FILES$h3k4me3, "H3K4me3"),
   bivalent = load_chip_peaks(CHIP_PEAK_FILES$bivalent, "Bivalent")
 )
-stopifnot("Missing ChIP peak files" = all(!sapply(chip_peaks, is.null)))
 
-# Convert to GRanges for overlap analysis
-ratio_gr <- GRanges(
-  seqnames = ratio_data$chr,
-  ranges = IRanges(start = ratio_data$start, end = ratio_data$end)
-)
-
-# Compute TSS distances
-txdb <- TxDb.Mmusculus.UCSC.mm10.knownGene
-gene_gr <- genes(txdb)
-tss_gr <- resize(gene_gr, width = 1, fix = "start")
-nearest_hits <- distanceToNearest(ratio_gr, tss_gr)
-distance_to_tss <- rep(NA_real_, length(ratio_gr))
-distance_to_tss[queryHits(nearest_hits)] <- mcols(nearest_hits)$distance
-
-cat(sprintf("  TSS distance: %d genes with distance=0 (contain TSS)\n",
-            sum(distance_to_tss == 0, na.rm = TRUE)))
-
-# Compute overlaps and classify
-chip_overlaps <- compute_chip_overlaps(ratio_gr, chip_peaks)
-ratio_data$chromatin_state <- classify_chromatin_state(chip_overlaps, distance_to_tss, TSS_THRESHOLD)
+# Two-window classification (annotate_gene_body_chromatin in _shared_config.R):
+# promoter states from the gene's own TSS +/- TSS_THRESHOLD, distal states from
+# the rest of the gene body. Row order is preserved.
+ratio_windows <- annotate_gene_body_chromatin(
+  ratio_data %>% dplyr::select(gene, chr, start, end), chip_peaks)
+stopifnot(identical(ratio_windows$gene, ratio_data$gene))
+ratio_data$chromatin_state <- ratio_windows$chromatin_state
+cat(sprintf("  Genes with a body window beyond TSS + %d bp: %d (%.1f%%)\n",
+            TSS_THRESHOLD, sum(ratio_windows$has_body_window),
+            100 * mean(ratio_windows$has_body_window)))
 
 cat("  Chromatin state breakdown:\n")
 state_counts <- table(ratio_data$chromatin_state)
@@ -302,8 +306,9 @@ cat(sprintf("  Cliff's delta: %.4f (%s)\n", cd$delta, cd$magnitude))
 # Proportion with decreased ratio
 pct_decreased <- mean(ratio_data$delta_ratio < 0, na.rm = TRUE) * 100
 pct_increased <- mean(ratio_data$delta_ratio > 0, na.rm = TRUE) * 100
-cat(sprintf("  Genes with decreased ratio (impaired TET): %.1f%%\n", pct_decreased))
+cat(sprintf("  Genes with decreased ratio: %.1f%%\n", pct_decreased))
 cat(sprintf("  Genes with increased ratio: %.1f%%\n", pct_increased))
+pct_dominant <- if (DELTA_RATIO_DOMINANT_SIGN > 0) pct_increased else pct_decreased
 
 # Spearman correlations
 rho_mc  <- cor.test(ratio_data$delta_ratio, ratio_data$mc_diff, method = "spearman")
@@ -339,7 +344,7 @@ p_22a <- ggplot(ratio_data, aes(x = ratio_ctrl)) +
                            ratio_q25_wt, ratio_q75_wt)) +
   labs(
     title = "Wildtype 5hmC/(5mC+5hmC) Ratio Distribution",
-    subtitle = "TET conversion efficiency across all genes (gene body CG context)",
+    subtitle = "Control 5hmC fraction of modified C, all genes (gene body CG context)",
     x = "5hmC / (5mC + 5hmC) ratio",
     y = "Density"
   ) +
@@ -374,7 +379,7 @@ p_22b <- ggplot(ratio_long, aes(x = condition, y = ratio, fill = condition)) +
                            fmt_p(wilcox_paired$p.value), cd$delta, cd$magnitude),
            size = 3.5, hjust = 0.5) +
   labs(
-    title = "Demethylation Efficiency: Wildtype vs BAP1-KO",
+    title = "5hmC/(5mC+5hmC) Ratio: Wildtype vs BAP1-KO",
     subtitle = "5hmC/(5mC+5hmC) ratio per gene (paired comparison)",
     x = "Condition",
     y = "5hmC / (5mC + 5hmC) ratio"
@@ -400,12 +405,13 @@ p_22c <- ggplot(ratio_data, aes(x = delta_ratio, fill = delta_sign)) +
              linetype = "dotted", color = "grey30", linewidth = 0.6) +
   scale_fill_manual(values = DELTA_COLORS, name = "Direction") +
   annotate("text", x = -Inf, y = Inf, hjust = -0.05, vjust = 1.5, size = 3.5,
-           label = sprintf("%.1f%% decreased (impaired TET)\n%s\nMedian = %.4f",
-                           pct_decreased, fmt_p(wilcox_delta$p.value),
+           label = sprintf("%.1f%% decreased | %.1f%% increased\n%s\nMedian = %.4f",
+                           pct_decreased, pct_increased, fmt_p(wilcox_delta$p.value),
                            median(ratio_data$delta_ratio, na.rm = TRUE))) +
   labs(
     title = "Distribution of Delta Demethylation Ratio (KO - WT)",
-    subtitle = "Negative values indicate impaired TET conversion in BAP1-KO",
+    subtitle = sprintf("Positive = higher 5hmC/(5mC+5hmC) in BAP1-KO | Dominant pattern %s",
+                       COORD_ARROW_LABEL),
     x = expression(Delta ~ "ratio (Mutant - Control)"),
     y = "Number of genes"
   ) +
@@ -420,7 +426,7 @@ save_multiformat_ggplot(p_22c, file.path(OUTPUT_DIR, "22c_delta_ratio_histogram"
 cat("--- Figure 22d: Delta-ratio vs methylation changes ---\n")
 
 ratio_data <- ratio_data %>%
-  dplyr::mutate(is_key_gene = gene %in% KEY_GENES)
+  dplyr::mutate(is_key_gene = gene %in% KEY_GENES_P12)
 
 # Left panel: delta-ratio vs mc_diff
 p_22d_left <- ggplot(ratio_data, aes(x = mc_diff, y = delta_ratio)) +
@@ -533,10 +539,7 @@ state_tests <- ratio_data %>%
     n = dplyr::n(),
     median_delta = median(delta_ratio, na.rm = TRUE),
     iqr_delta = IQR(delta_ratio, na.rm = TRUE),
-    p_value = tryCatch(
-      wilcox.test(delta_ratio, mu = 0)$p.value,
-      error = function(e) NA_real_
-    ),
+    p_value = wilcox.test(delta_ratio, mu = 0)$p.value,
     .groups = "drop"
   ) %>%
   dplyr::mutate(
@@ -588,13 +591,13 @@ save_multiformat_ggplot(p_22f, file.path(OUTPUT_DIR, "22f_delta_ratio_by_chromat
 # FIGURE 22g: TOP 30 GENES LOLLIPOP
 # =============================================================================
 
-cat("--- Figure 22g: Top 30 genes by most negative delta-ratio ---\n")
+cat(sprintf("--- Figure 22g: Top 30 genes by most %s delta-ratio ---\n", DELTA_RATIO_DOMINANT_WORD))
 
 top30 <- ratio_data %>%
-  dplyr::arrange(delta_ratio) %>%
+  dplyr::arrange(dplyr::desc(DELTA_RATIO_DOMINANT_SIGN * delta_ratio)) %>%
   dplyr::slice_head(n = 30) %>%
   dplyr::mutate(
-    is_key = gene %in% KEY_GENES,
+    is_key = gene %in% KEY_GENES_P12,
     gene_label = factor(gene, levels = rev(gene))
   )
 
@@ -611,15 +614,18 @@ p_22g <- ggplot(top30, aes(x = delta_ratio, y = gene_label, color = chromatin_st
   geom_vline(xintercept = 0, linetype = "dashed", linewidth = 0.5) +
   scale_color_manual(values = CHROMATIN_STATE_COLORS, name = "Chromatin State") +
   labs(
-    title = "Top 30 Genes with Most Decreased Demethylation Ratio",
-    subtitle = "Largest decrease in 5hmC/(5mC+5hmC) in BAP1-KO vs wildtype",
+    title = sprintf("Top 30 Genes with Most %s Demethylation Ratio",
+                    tools::toTitleCase(DELTA_RATIO_DOMINANT_WORD)),
+    subtitle = sprintf("Largest %s in 5hmC/(5mC+5hmC) in BAP1-KO vs wildtype | red = KEY_GENES_P12",
+                       if (DELTA_RATIO_DOMINANT_SIGN > 0) "increase" else "decrease"),
     x = expression(Delta ~ "ratio (Mutant - Control)"),
     y = NULL
   ) +
   theme_biomodal() +
   theme(axis.text.y = element_text(face = y_face, color = y_color, size = 9))
 
-save_multiformat_ggplot(p_22g, file.path(OUTPUT_DIR, "22g_top30_decreased_ratio"), 10, 10)
+save_multiformat_ggplot(p_22g, file.path(OUTPUT_DIR, sprintf("22g_top30_%s_ratio", DELTA_RATIO_DOMINANT_WORD)),
+                        10, 10)
 
 # =============================================================================
 # FIGURE 22h: PER-SAMPLE RATIO DISTRIBUTIONS
@@ -627,36 +633,23 @@ save_multiformat_ggplot(p_22g, file.path(OUTPUT_DIR, "22g_top30_decreased_ratio"
 
 cat("--- Figure 22h: Per-sample ratio distributions ---\n")
 
-per_sample_long <- per_sample_ratios %>%
-  dplyr::select(gene, ratio_ctrl_M, ratio_ctrl_F, ratio_mut_M, ratio_mut_F) %>%
-  tidyr::pivot_longer(
-    cols = starts_with("ratio_"),
-    names_to = "sample",
-    values_to = "ratio",
-    names_prefix = "ratio_"
-  ) %>%
-  dplyr::mutate(
-    sample = factor(sample,
-                    levels = c("ctrl_M", "ctrl_F", "mut_M", "mut_F"),
-                    labels = c("ctrl-M", "ctrl-F", "mut-M", "mut-F")),
-    condition = ifelse(grepl("ctrl", sample), "Control", "Mutant")
-  )
-
-p_22h <- ggplot(per_sample_long, aes(x = sample, y = ratio, fill = sample)) +
+p_22h <- ggplot(per_sample_long, aes(x = short_name, y = ratio, fill = condition)) +
   geom_violin(alpha = 0.6, width = 0.8) +
   geom_boxplot(width = 0.12, outlier.shape = NA, fill = "white", alpha = 0.8) +
-  scale_fill_manual(values = SAMPLE_COLORS) +
+  scale_fill_manual(values = COLORS$condition) +
   geom_text(data = sample_medians,
-            aes(x = sample, y = -Inf, label = sprintf("med=%.4f", median_ratio)),
+            aes(x = short_name, y = -Inf, label = sprintf("med=%.4f", median_ratio)),
             vjust = -0.3, size = 3, inherit.aes = FALSE) +
   labs(
     title = "Per-Sample Demethylation Ratio Distributions",
-    subtitle = "5hmC/(5mC+5hmC) per gene for each biological replicate",
+    subtitle = sprintf("5hmC/(5mC+5hmC) per gene for each sample (%d genes)",
+                       length(unique(per_sample_long$gene))),
     x = "Sample",
     y = "5hmC / (5mC + 5hmC) ratio"
   ) +
   theme_biomodal() +
-  theme(legend.position = "none")
+  theme(legend.position = "none",
+        axis.text.x = element_text(angle = 30, hjust = 1))
 
 save_multiformat_ggplot(p_22h, file.path(OUTPUT_DIR, "22h_per_sample_ratio"), 10, 8)
 
@@ -673,31 +666,26 @@ export_all <- ratio_data %>%
                 hmc_ctrl, hmc_mut, hmc_diff, hmc_q, hmc_sig,
                 total_ctrl, total_mut, ratio_ctrl, ratio_mut, delta_ratio,
                 dmr_status, chromatin_state) %>%
-  dplyr::arrange(delta_ratio)
+  dplyr::arrange(dplyr::desc(DELTA_RATIO_DOMINANT_SIGN * delta_ratio))
 
 write.table(export_all,
             file.path(TABLES_DIR, "demethylation_ratio_all_genes.tsv"),
             sep = "\t", quote = FALSE, row.names = FALSE)
 cat(sprintf("  Saved demethylation_ratio_all_genes.tsv (%d rows)\n", nrow(export_all)))
 
-# Table 2: Per-sample ratios
+# Table 2: Per-sample ratios (one ratio_<short_name> column per sample)
 export_per_sample <- per_sample_ratios %>%
-  dplyr::select(gene,
-                mc_ctrl_M, mc_ctrl_F, mc_mut_M, mc_mut_F,
-                hmc_ctrl_M, hmc_ctrl_F, hmc_mut_M, hmc_mut_F,
-                ratio_ctrl_M, ratio_ctrl_F, ratio_mut_M, ratio_mut_F,
-                ratio_ctrl_avg, ratio_mut_avg) %>%
   dplyr::mutate(delta_ratio_avg = ratio_mut_avg - ratio_ctrl_avg) %>%
-  dplyr::arrange(delta_ratio_avg)
+  dplyr::arrange(dplyr::desc(DELTA_RATIO_DOMINANT_SIGN * delta_ratio_avg))
 
 write.table(export_per_sample,
             file.path(TABLES_DIR, "demethylation_ratio_per_sample.tsv"),
             sep = "\t", quote = FALSE, row.names = FALSE)
 cat(sprintf("  Saved demethylation_ratio_per_sample.tsv (%d rows)\n", nrow(export_per_sample)))
 
-# Table 3: Top 50 most decreased
+# Table 3: Top 50 in the dominant delta-ratio direction
 export_top <- ratio_data %>%
-  dplyr::arrange(delta_ratio) %>%
+  dplyr::arrange(dplyr::desc(DELTA_RATIO_DOMINANT_SIGN * delta_ratio)) %>%
   dplyr::slice_head(n = 50) %>%
   dplyr::select(gene, chr, start, end,
                 mc_ctrl, mc_mut, mc_diff, mc_q, mc_sig,
@@ -722,7 +710,7 @@ cat(sprintf("  Saved demethylation_ratio_by_chromatin_state.tsv (%d rows)\n", nr
 
 cat("\n")
 cat("========================================================================\n")
-cat("SECTION 22 SUMMARY: DEMETHYLATION EFFICIENCY RATIO\n")
+cat("SECTION 22 SUMMARY: DEMETHYLATION RATIO\n")
 cat("========================================================================\n\n")
 
 cat(sprintf("Total genes in mc_dmr: %d\n", nrow(mc_dmr)))
@@ -736,6 +724,8 @@ cat(sprintf("  Delta median:     %.4f\n", median(ratio_data$delta_ratio, na.rm =
 cat(sprintf("  Paired Wilcoxon:  %s\n", fmt_p(wilcox_paired$p.value)))
 cat(sprintf("  Cliff's delta:    %.4f (%s)\n", cd$delta, cd$magnitude))
 cat(sprintf("  %% decreased:      %.1f%%\n", pct_decreased))
+cat(sprintf("  %% increased:      %.1f%%\n", pct_increased))
+cat(sprintf("  %% in dominant direction (%s): %.1f%%\n", DELTA_RATIO_DOMINANT_WORD, pct_dominant))
 
 cat(sprintf("\nCorrelations:\n"))
 cat(sprintf("  delta-ratio vs mc_diff:  rho=%.3f (%s)\n",
@@ -743,8 +733,10 @@ cat(sprintf("  delta-ratio vs mc_diff:  rho=%.3f (%s)\n",
 cat(sprintf("  delta-ratio vs hmc_diff: rho=%.3f (%s)\n",
             rho_hmc$estimate, fmt_p(rho_hmc$p.value)))
 
-cat(sprintf("\nTop 5 genes (most decreased ratio):\n"))
-top5 <- ratio_data %>% dplyr::arrange(delta_ratio) %>% dplyr::slice_head(n = 5)
+cat(sprintf("\nTop 5 genes (most %s ratio):\n", DELTA_RATIO_DOMINANT_WORD))
+top5 <- ratio_data %>%
+  dplyr::arrange(dplyr::desc(DELTA_RATIO_DOMINANT_SIGN * delta_ratio)) %>%
+  dplyr::slice_head(n = 5)
 for (i in 1:5) {
   cat(sprintf("  %d. %s: delta=%.4f (WT=%.4f, KO=%.4f) [%s]\n",
               i, top5$gene[i], top5$delta_ratio[i],
@@ -759,23 +751,14 @@ for (i in 1:nrow(state_tests)) {
               state_tests$n[i], state_tests$sig_label[i]))
 }
 
-cat(sprintf("\nLiterature comparison (TET triple-KO):\n"))
-cat("  Published TET1/2/3 triple-KO: near-complete 5hmC loss (ratio -> 0)\n")
-cat("  BAP1-KO effect is indirect (via PRC1/H2AK119ub -> TET recruitment)\n")
-cat(sprintf("  Observed WT median ratio: %.4f\n",
-            median(ratio_data$ratio_ctrl, na.rm = TRUE)))
-cat(sprintf("  Observed KO median ratio: %.4f\n",
-            median(ratio_data$ratio_mut, na.rm = TRUE)))
-cat("  Partial reduction consistent with indirect TET impairment, not ablation\n")
-
 cat(sprintf("\nPer-sample analysis (%d genes):\n", nrow(per_sample_ratios)))
-for (i in 1:nrow(sample_medians)) {
+for (i in seq_len(nrow(sample_medians))) {
   cat(sprintf("  %s: median ratio = %.4f\n",
-              sample_medians$sample[i], sample_medians$median_ratio[i]))
+              as.character(sample_medians$short_name[i]), sample_medians$median_ratio[i]))
 }
 
 cat(sprintf("\nDelta-ratio column exported in demethylation_ratio_all_genes.tsv\n"))
-cat("for reuse as response variable by other sections (Sections 1, 3, 8, 11).\n")
+cat("(read by sections 08 and 11).\n")
 
 cat("\n--- Output files ---\n")
 cat(sprintf("  Figures: %s/22{a-h}_*/\n", OUTPUT_DIR))

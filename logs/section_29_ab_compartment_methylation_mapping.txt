@@ -2,7 +2,7 @@
 ================================================================================
 BIOMODAL DUET evoC DIFFERENTIAL METHYLATION VISUALIZATION
 ================================================================================
-Date: 2026-10-08 21:59:28 
+Date: 2026-10-13 02:28:11 
 Base directory: /Users/zakiralibhai/early-modality 
 Output directory: /Users/zakiralibhai/early-modality/plots/visualizations 
 
@@ -24,7 +24,7 @@ Loading gene body hmC DMRs...
 Loading Biological QC data...
   Loaded QC data successfully
 Loading upstream sequencing metrics...
-  WARNING: Upstream CSV not found, skipping QC plots
+  Loaded 8 samples
 
 Loading regional DMR data for comparison...
   Gene bodies: 5080 significant / 20972 total (24.2%)
@@ -38,7 +38,15 @@ Data loading complete.
 
 Dominant pattern: mC decreases (4549 vs 531), hmC increases (252 vs 2516)
 Coordinated pattern: mC decreases + hmC increases
-Mechanism: active TET-mediated conversion of 5mC to 5hmC
+
+Direction gene sets:
+  mc_hypo         4549 genes
+  mc_hyper        531 genes
+  hmc_hyper       2516 genes
+  hmc_hypo        252 genes
+  coord_dominant  1404 genes
+  coord_opposite  96 genes
+KEY_GENES_P12 (top 10 mC↓/hmC↑ by -log10(mC q) + -log10(hmC q)): Tenm4, Sgcz, Galnt2l, Ntn1, Fgfr2, Zfhx3, Agap1, Pard3, Wwox, Shb
 
 
 ================================================================================
@@ -120,6 +128,16 @@ STEP 3: Compartment shift x DMR direction overlap
     % positive in A: 21.8%, in B: 24.7%
     Contingency: a=108, b=3854, c=387, d=11727
 
+  B->A shift -> hmC hyper enriched:
+    OR = 2.30 (95% CI: 1.78-2.94), p = 3.94e-10
+    % positive in A: 27.1%, in B: 13.9%
+    Contingency: a=91, b=2192, c=245, d=13548
+
+  A->B shift -> hmC hypo enriched:
+    OR = 2.70 (95% CI: 1.55-4.41), p = 3.31e-04
+    % positive in A: 3.6%, in B: 1.4%
+    Contingency: a=18, b=215, c=477, d=15366
+
 
   Observed/Expected ratios (shift x DMR direction):
     B to A x Hypermethylated: O=6, E=7.3, O/E=0.82
@@ -156,7 +174,7 @@ STEP 5: Exporting tables
 ================================================================================
 
   Saved: compartment_gene_assignment.tsv (16076 genes)
-  Saved: compartment_fisher_tests.tsv (6 tests)
+  Saved: compartment_fisher_tests.tsv (8 tests)
   Saved: compartment_methylation_summary.tsv (5 rows)
 
 ================================================================================
@@ -182,11 +200,11 @@ Input: 101684 HOMER 25kb bins -> 22055 deduplicated genes -> 16076 matched to DM
 --- PC1 x mC Correlation ---
   Spearman rho = -0.156, p < 2.2e-16
 
---- Biological Interpretation ---
-  RESULT: BAP1-KO methylation changes do NOT show the expected TET-KO
-  compartment asymmetry pattern.
-  This suggests a DISTINCT BAP1-mediated pathway that does not involve
-  the same DNMT3A redistribution mechanism as TET-KO.
+--- TET-KO direction match per test (OR > 1 and p < 0.05) ---
+  mC hyper -> A enriched     OR = 1.01, p = 9.58e-01 -> does not match
+  mC hypo -> B enriched      OR = 0.45, p = 1.96e-76 -> does not match
+  hmC hypo -> A enriched     OR = 1.76, p = 4.63e-04 -> matches
+  hmC hyper -> B enriched    OR = 0.95, p = 3.31e-01 -> does not match
 
   Plots saved to: /Users/zakiralibhai/early-modality/plots/visualizations/29_ab_compartment_methylation
   Tables saved to: /Users/zakiralibhai/early-modality/plots/visualizations/tables
