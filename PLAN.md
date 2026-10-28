@@ -192,7 +192,7 @@ Two read-only agents read every unported script. Problems that affect all of the
 - **93:** grant figures.
 - **`poster_syt1_crop.R`.**
 - **`compare_shallow_vs_deep.R`:** run-4 vs run-5.
-- **Runners** `run_all_sections.sb`, `run_browser.sb`, `run_permutation.sb`: Expanse paths. Use the root `run_sections_01_10_pca.sh` pattern instead.
+- **Runners** `run_all_sections.sb`, `run_browser.sb`, `run_permutation.sb`: Expanse paths. Use the root `run_viz_sections.sh` pattern instead.
 
 ### D3. Good in principle; needs P12 data that does not exist yet
 
@@ -245,7 +245,7 @@ Two read-only agents read every unported script. Problems that affect all of the
   - Section 08 is rewritten. Its delta-ratio `tryCatch` is also removed.
   - Section 10 now has 10d2, 10g, 10h and `dmr_chromatin_state_annotation_hmc.tsv`.
   - Section 10f now has `10f_expanded_chip_heatmap_hmc`.
-- [x] Phase 3: `section_01b_upstream_qc_metrics.R` is written and added to `run_sections_01_10_pca.sh`.
+- [x] Phase 3: `section_01b_upstream_qc_metrics.R` is written and added to `run_viz_sections.sh`.
 - [x] Phase 4: neutral wording in 29, 90 and 91. The output file names `90k_mechanism_composite`, `90_mediation_tet_first.tsv` and `90_mediation_dnmt3a_first.tsv` are unchanged.
 - [x] Phase 5: `CONTEXT.md` rewritten from the 2026-10-13 logs.
   - `early_modality_walkthrough.html` updated:
@@ -259,7 +259,7 @@ Two read-only agents read every unported script. Problems that affect all of the
   - `89_switching_concordance.tsv` and `90_b_compartment_contingency.tsv` now label counts from the table's dimnames (`as.data.frame(table)`).
   - The section 11 logistic summary uses `tidy(conf.int = TRUE)`.
   - Manual-scale colour names: `c("x" = COLORS$...["x"])` produced names like "5mC.5mC"; it now uses `[[ ]]` in 11, 14, 90 and 91.
-- [x] `run_sections_01_10_pca.sh` takes optional section IDs to run a subset, in pipeline order.
+- [x] `run_viz_sections.sh` takes optional section IDs to run a subset, in pipeline order.
 - [x] After the 2026-10-13 partial run:
   - The 89/90 TSV labels are correct (TRUE/TRUE = 946 and 270).
   - The section 11 OR line prints.
@@ -271,7 +271,7 @@ Two read-only agents read every unported script. Problems that affect all of the
   - [x] 08e–h. Your words: "A is fine". Labels are now neutral and match the data: D10 = highest `delta_ratio`, D1 = lowest.
     - A `stopifnot` checks that D10 min > D1 max.
     - The "section 22 missing → skip" branch is now a `stopifnot`.
-    - Section 22 is added to `run_sections_01_10_pca.sh` before 08 and 11.
+    - Section 22 is added to `run_viz_sections.sh` before 08 and 11.
   - [x] 08e–h universe. Your words: "I agree with your rec". All four calls use `universe = decile_universe`, built from the genes in `demethylation_ratio_all_genes.tsv`.
   - [x] Section 30 ported. Your run passed with 0 warnings ("it passed"). `CONTEXT.md` and the walkthrough (new "Polycomb target genes" section) are updated from `logs/section_30_polycomb_target_enrichment.txt`.
     - Source path, header and neutral text. The verdict block ("CONFIRMED"/"UNEXPECTED", DNMT3A wording) and the 30f "dual-mechanism" subtitle are removed.
@@ -279,14 +279,14 @@ Two read-only agents read every unported script. Problems that affect all of the
     - Fisher's tests cover all four DMR sets for each Polycomb definition and each chromatin state. BH correction is over all 40 tests (adult: 19).
     - 30d is now `30d_per_state_dmr_rate`, one facet per DMR set, dominant set first. The old `30d_per_state_hypermethylation_rate` name is not written.
     - Skip branches with too few genes (step 5, 30e) now call `stop()`.
-    - Added to `run_sections_01_10_pca.sh` after 29.
+    - Added to `run_viz_sections.sh` after 29.
   - [x] Section 64 ported. Your run passed with 0 warnings ("it passed"). `CONTEXT.md` and the walkthrough (new "Global CpG methylation" section) are updated from `logs/section_64_global_methylation_levels.txt`.
     - Done: source path, condition/sex/short_name taken from `SAMPLES` by `sample_id`, y-axis zoom from the data, and neutral 64c and combined subtitles. The combined subtitle prints the mean deltas.
     - Pairing: nothing in the data records one (batch = 3 for all samples; `mice_pooled` and `original_sample_name` are empty in the upstream CSV). Your words: "C and remove the unused code".
       - Stats: Welch t-test, Wilcoxon rank-sum, `lm(value ~ condition + sex)` conditionMutant coefficient, Cohen's d. `64_statistics.tsv` keeps `modality`, `delta_mean` and `cohens_d` (section 79 reads them). The paired `wilcox_p`/`wilcox_V`/`ttest_p` columns are gone.
       - 64b is now `64b_mutant_vs_sex_control_mean`: each mutant minus the mean of its 2 same-sex controls. New table `64_mutant_vs_sex_control_mean.tsv`.
     - Removed: unused `p_64a`, `p_annot` and `legend_plot`.
-    - Added to `run_sections_01_10_pca.sh` after 01b.
+    - Added to `run_viz_sections.sh` after 01b.
     - For section 79: it builds its own `pair = paste(sex, batch)` key from `64_global_methylation_summary.tsv`. With batch = 3 for all samples, that key does not identify pairs. This comes up again when 79 is ported.
     - Found: the 64b labels "F-B1, M-B1, F-B2, M-B2" assume a row order that P12 data does not have. The rows sort F-1, F-2, M-1, M-2, so the second label would name the wrong pair.
     - Found: the adult zoom ranges (5mC 71.5–73.0, 5hmC 9.4–10.5, modC 82.0–83.0) are outside every P12 value. P12 values: 5mC 74.0–74.8, 5hmC 4.63–4.94, modC 79.2–79.7.
@@ -304,7 +304,7 @@ Two read-only agents read every unported script. Problems that affect all of the
       - Not verified: whether the merged bigwig values are fractions (0–1) or percent. `pub_browser.R` multiplies sparse difference tracks by 100.
     - The repo's `bw/` directory is gone, including the per-sample `bw/bigwig/{mc,hmc}/` tracks. Your words: "just use the merged tracks, per sample takes too much space". Section 46 uses the merged tracks in `young-bws`.
     - Walkthrough: "Methylation phenotype composite" section added before the run finished, at your request. Its captions carry no values. Check `logs/section_79_methylation_phenotype.txt` and the browser log, then add values.
-    - Added to `run_sections_01_10_pca.sh` after 07.
+    - Added to `run_viz_sections.sh` after 07.
   - [x] Section 23 (model A only) ported. Your run passed. `CONTEXT.md` and the walkthrough (new "Baseline 5hmC and hmC DMR status" section) are updated from `logs/section_23_baseline_hmc_predictor.txt`. Warnings in the log: Seqinfo merge (chrY vs chrUn contigs, also in the section 10 and 22 logs) and Spearman "Cannot compute exact p-value with ties".
     - Control columns matched by name. `wt_hmc` = mean of the 4 control `<sample_id>_num_hmc_region_frac` columns. The adult code renamed columns 4:7 by position, which in P12 order would have averaged ctrl-M-1 with ctrl-F-1 under the labels "ctrl_M"/"ctrl_F" and ignored ctrl-M-2/ctrl-F-2.
     - Models B and C (K119ub) and figure 23c (model comparison) removed. With one model, 23c compared nothing. 23a shows one ROC curve. `baseline_hmc_model_comparison.tsv` keeps its name, with one row.
@@ -312,7 +312,7 @@ Two read-only agents read every unported script. Problems that affect all of the
     - The `tryCatch(..., NA)` around the per-state Spearman tests in 23e is removed. An error now stops the run.
     - 23d labels: the 10 largest changes in the dominant hmC direction (`COORD_HMC_SIGN`), the 5 largest in the other direction, and `KEY_GENES_P12`. Adult version: 10 most negative, 5 most positive, adult `KEY_GENES`.
     - Neutral text: the "Interpretation" block, the "higher baseline → more hmC loss" subtitle and the TET wording are removed.
-    - Added to `run_sections_01_10_pca.sh` after 22.
+    - Added to `run_viz_sections.sh` after 22.
   - [x] Section 27 (27a, 27b, 27d) ported. Your rerun passed; all 378 anchor-gene pairs used in both 27d models. `CONTEXT.md` and the walkthrough ("Methylation at early differential loop anchors") are updated from `logs/section_27_methylation_hic_loop_anchor_integration.txt`.
     - Loops: new `LOOP_FILES$early_characterized` (`loops/outputs/250831-early_outputs/merged_loops/characterized_loops.tsv`, 165 loops: 92 down_in_mutant, 73 up_in_mutant). `LOOP_FILES$early` (the extended annotation, same 165 loop_ids) lacks the nearest-gene Entrez, `loop_distance`, `logFC` and `anchor{1,2}_type` columns that 27 uses.
     - `coordinated` uses COORD signs (any significance, as in the adult code). The 27b/27d outcome `is_hyper` became `is_mc_dominant`: mC significant in the `COORD_MC_SIGN` direction.
@@ -329,20 +329,20 @@ Two read-only agents read every unported script. Problems that affect all of the
     - Monte Carlo Fisher tests use `set.seed(42)`. The adult code was not seeded.
     - Checked: the P12 RNA-seq column `ensembl_gene_id` holds gene symbols (210 of 15,704 rows are ENSMUSG IDs), so the join by symbol is correct. The script stops if the RNA-seq table has duplicate symbols.
   - [x] Section 43 ported. Your rerun of 03, 09, 43 and 79 passed. Rows removed by `dedup_by_coordinates` (from the log): shores 942, shelves 456, promoters 13, TSS 12, islands 0. The earlier counts of 850 and 430 were duplicated coordinate sets, not rows. Walkthrough: new "DMRs by chromosome" section; the section 03 region counts are updated.
-    - Done: source path, header, neutral subtitles. "-- minimal impact" is removed from 43m, and the question-style subtitles from 43k and 43l. 43f is saved with `save_multiformat_pheatmap` (pdf/svg/jpg in a subfolder) instead of raw `pdf()`/`png()`. The silent "< 10 significant → skip region" in 43i is removed, and each region's counts are printed. Added to `run_sections_01_10_pca.sh` after 07.
+    - Done: source path, header, neutral subtitles. "-- minimal impact" is removed from 43m, and the question-style subtitles from 43k and 43l. 43f is saved with `save_multiformat_pheatmap` (pdf/svg/jpg in a subfolder) instead of raw `pdf()`/`png()`. The silent "< 10 significant → skip region" in 43i is removed, and each region's counts are printed. Added to `run_viz_sections.sh` after 07.
     - Bug fixed: 43i deduped significant regional rows with `distinct(gene)`. For CpG islands, shores and shelves, the BEDs have 13 columns, so `load_dmr_bed` sets `gene` = `annotation` ("CpG_island", "CpG_shore", "CpG_shelf") for every row. All significant rows of those regions collapsed to 1 row, while the denominator kept every row.
     - Your words: "no, B and fix it if we forgot to dedup elsewhere". New `dedup_by_coordinates()` in `_shared_config.R` is applied to the five regional BEDs in `region_dmrs`. It keeps one row per (chr, start, end) and stops if rows with the same coordinates have different DMR statistics. Duplicate-coordinate rows before the fix: CpG islands 0 of 7,626; shores 850 of 32,416; shelves 430 of 29,064; promoters 13 of 20,286; TSS regions 12 of 12,999. 43i no longer dedupes by gene.
     - `region_dmrs` users that counted the duplicates: section 03 (region table), section 09 (region counts), section 79 panel B, and the config's own loading printout. Gene bodies (`mc_dmr`, `hmc_dmr`) were already one row per gene (`dedup_by_gene`). No other ported section reads the regional BEDs.
     - Section 45 skipped. Your words: "also you can skip the chr8 thing we figured it out elsewhere so the question is no longer relevant".
     - Section 36 skipped for now; see "TODO: permutation tests (section 36)".
-  - [ ] Section 47 code ported; waiting on your run of `bash run_sections_01_10_pca.sh 47`.
+  - [x] Section 47 ported. Your run (2026-10-15) passed; no group was empty, so no NA rows. Walkthrough: new "Regional DMRs at CTCF loop anchors" section.
     - Skip thresholds: your words "B is fine sure". The 11 adult "skip if n < 5 / 10 / 20" branches and the CMH `tryCatch` are removed. Every test runs at its own n, and n is printed and stored. A test that cannot compute stops the run (for example `cor.test` with n < 3).
     - Two cases get an NA row with a reason instead of a stop, because there is nothing to test: a 47b region/mark or a 47d distance bin with 0 regions on the lost or gained side. The CMH test needs at least 2 tested bins and prints why when it is not computed.
     - Inputs: `LOOP_FILES$early` (has `anchor{1,2}_CTCF_overlap` / `_CTCF_motif_overlap`). All 8 regional mC/hmC BEDs go through `dedup_by_coordinates`.
     - Direction: tests use `MC_DOM_DIR` / `HMC_DOM_DIR` from the COORD signs (P12: mC decrease, hmC increase); the adult code tested mC hyper / hmC hypo. 47c "coordinated" uses the COORD signs. `*_hyper` / `*_hypo` names renamed to `*_dom` / `mC_dominant` / `hmC_dominant`.
     - Added: 47e Spearman for gained loops only (adult had lost only).
     - Neutral text: IDH-glioma framing, "constitutively unmethylated / expected null", "(TET blockade)" and "Methylation Enrichment at Lost CTCF Anchors" removed.
-    - Added to `run_sections_01_10_pca.sh` after 27.
+    - Added to `run_viz_sections.sh` after 27.
   - [x] Neutral wording (O5). Your words: "Yes it should".
     - `MECHANISM_TEXT` is removed from `_shared_config.R`. Its uses in 05, 09, 11, 14, 66, 66e and 91 now print `COORD_TEXT_LABEL` or are dropped.
     - 11f/11g labels and log lines describe the regression only.
@@ -384,6 +384,41 @@ Steps:
 - [ ] Rule fix in `bw/scripts/bedgraph_to_bigwig_single.sb`: three `rm -f "$TMP_BDG"` lines. Replace with a timestamped scratch directory for `TMP_BDG`, printed in the log.
 - [ ] Copy the 4 new files to `young-bws/` (or a new folder) and point `viz_sections/browser_configs/79f_tenm4_methylation.yaml` at them. Rerun the browser, then rerun `scripts/verify/probe_bigwig_intervals.R` on the new files. Expect 1–2 bp intervals and 5mC values near 0.75.
 - [ ] Section 46 uses the same new merged files.
+
+## P12 H2AK119ub bigwigs (open)
+
+Your words: "A and (ii), i ran the probe - my main goal is to have the k119ub plots that currently use late timepoint stuff in @early_modality_walkthrough.html now use the proper early data (the stuff at the end mainly)".
+
+- Data: 8 per-sample P12 bigwigs in `/Users/zakiralibhai/bigwigs/k119ub/`. Batch 230815 (2 ctrl, 2 mut, suffix `_norm_rnorm_rnorm.bw`) and batch 241206 (2 ctrl, 2 mut, suffix `_norm_rnorm.bw`). The meaning of the suffixes is not known.
+- Probe (`logs/probe_k119ub_bigwigs.txt`, chr6:52,150,000–52,160,000): all 8 files are 50 bp bins covering every base, with scores 0 to 26.6. Mean score per interval (not weighted by width): ctrl 7.12, 9.95, 6.87, 6.83; mut 5.14, 4.67, 4.40, 3.80. Mean score per bp (`sparse_value`): ctrl 7.05, 9.99, 6.30, 6.72; mut 5.04, 4.52, 4.04, 3.57. Order in both lists: 230815 rep 1, rep 2, then 241206 rep 1, rep 2. One window only.
+- Chosen: A (port the adult bigwig path, section 18) and (ii) (per-sample preprocess with 8 replicate columns).
+- The walkthrough's K119ub plots (section 14: 14a–14e; section 10f: the H2AK119ub mark) use P51 peak BEDs (`K119UB_FILES`), not bigwigs. A alone does not change them.
+- Your words: "sure your reccs are fine". Decided:
+  - Section 14: signal route (S) now, as a new P12 script; the P51 section 14 stays. Peak route (P) later if P12 K119ub BAMs or peak calls exist (not answered yet). Section 10f's K119ub column stays P51 until P12 peaks exist.
+  - Gained/lost per gene: per-gene replicate test (limma on log2 signal with `batch` as a covariate); model details to confirm before writing.
+  - Order: (1) per-sample preprocess script, (2) P12 section 14, (3) section 18 port.
+- Second planning session (plan file `~/.claude/plans/docs-handoff-k119ub-md-nifty-pie.md`). The items below are my proposals, not your decisions, unless quoted. Your words: "im mostly agreeing with whatever youre saying because i want to move on already", "just do the simplest correct thing that works", and "you shouldnt cite my clicks as my decisions because i am putting little to no thought into them".
+  - Step 1 regions: gene, promoter and body windows from `build_gene_body_windows()` (`gb_`, `pr_`, `body_` columns).
+  - Score step: checked by a separate probe, `scripts/verify/probe_bigwig_score_step.R`.
+  - P12 BAMs and peaks, your words: "they exist im sure, we'll get them eventually ill need to ask someone". The peak route waits; section 10f keeps P51.
+  - Bigwig suffixes: not known.
+  - limma runs in its own script, `scripts/k119ub_p12_limma.R`, with per-gene tables for `gb`, `pr` and `body`. The gene window drives the figures.
+  - New `viz_sections/section_14p12_h2ak119ub_signal.R` (14p12a–e), mapped as in the plan file, with no "predicted" borders or labels.
+  - Walkthrough: P12 first; the P51 plots and numbers go in a collapsed `<details>` block.
+- Probe observation (10 printed rows per file, one window; not verified genome-wide): every score is a whole multiple of one step per file. Steps read from the 2-decimal values: 230815 ctrl1 0.691, ctrl2 0.648, mut1 0.432, mut2 0.691; 241206 ctrl1 0.864, ctrl2 0.546, mut1 0.741, mut2 0.943.
+- No local P12 K119ub BAM or peak file: a name search of `/Users/zakiralibhai` (Library excluded) for `*k119ub*` / `*h2aub*` found none.
+- Your words: "fix all those things yes" and "make a [New] marker in the sidebar of the html for any section that wasnt an original port from when it was first written":
+  - Observed/expected tiles are labeled "Obs/Exp" (sections 11e, 12, 14e, 20d).
+  - Peak-overlap Fisher tests count each DMR once: they use DMRs that overlap one category only (14a control-only / mutant-only, 14b gained-only / lost-only, 11a up-only / down-only, 12a up-only / down-only, 19f control-only / mutant-only). Sections 12 and 19 are not ported. Sections 11, 14 and 20 rerun (`logs/run_11_14_20.txt`): 11a OR = 7.62, p = 6.81e-16; 14a OR = 0.51, p = 9.71e-03; 14b OR = 2.86, p = 3.85e-11. The walkthrough quotes these.
+  - The run script name is `run_viz_sections.sh` in every doc that points at the file.
+  - The walkthrough's H2AK119ub section and sidebar link sit under Chromatin Context, after Polycomb targets.
+  - Sidebar "[New]" = sections absent from the first version of the walkthrough (Write in session `9eeb4774`, 2026-10-09 08:08 UTC, 18 sections). 10 sections have it: upstream-qc, global-methylation, chromosomes, phenotype-composite, ratio, baseline-hmc, polycomb, quadrants, loop-anchors, ctcf-anchors.
+- Steps:
+  - [ ] Phase 1: `data/k119ub_p12_samples.tsv`, `scripts/verify/probe_bigwig_score_step.R`, `scripts/preprocess_k119ub_p12_gene_signal.R`. You run the probe and the preprocess.
+  - [x] Phase 1 ran (`logs/probe_bigwig_score_step.txt`, `logs/preprocess_k119ub_p12_gene_signal.txt`). Your words: "fix the probe first". The probe tests whether every distinct positive score equals `round(k × step, 2)` for one step per file (`logs/probe_bigwig_score_step_fit.txt`, chr19). Scores are stored with 2 decimals (`max_dev_from_decimals` ≤ 5.9e-05). No file fits exactly: the 230815 files fail at the 2nd–7th distinct score (k ≤ 7); the 241206 files fit their first 67–140 distinct scores (k up to 124–736), then fail.
+  - [x] Phase 2 (`logs/k119ub_p12_limma.txt`, `logs/run_14p12_logfc_sign.txt`): `scripts/k119ub_p12_limma.R` and `viz_sections/section_14p12_h2ak119ub_signal.R`, with 14p12 in `run_viz_sections.sh`. limma settings (my proposal, simplest version): one median-ratio size factor per sample from gb, applied to all windows; `log2(x + 0.69)`; tested if ≥ 0.69 in ≥ 4 samples; `~ batch + condition`; `eBayes(trend = TRUE)`; Gained / Lost at adj.P.Val < 0.05. 14p12e uses the sign of logFC for all tested significant mC genes, with no FDR cut (your words: "sure wtv use the sign of logFC for 14p12e"); it stops if its 2×2 table has an empty row or column. You run the two commands.
+  - [x] Phase 3: walkthrough section `k119ub` (P12 first, P51 in a collapsed "P51 peaks" block), the warning box above MeCP2, and `CONTEXT.md` (14p12 table, P12 bigwig data source).
+  - [ ] Phase 4: section 18 port (separate approval). Handoff: `docs/handoff-section-18-port.md`.
 
 ## TODO: permutation tests (section 36)
 
@@ -429,7 +464,7 @@ You run every command. I edit with the Edit tool and show the changed lines.
 - **Phase 0.** Copy this plan to `PLAN.md`. Rule-decided fixes from A4. Device fix from A3, after your `capabilities("cairo")` output.
 - **Phase 1.** A2 fixes in 05, 07, 09, 10, 11/14 comments, 20 renames, 29, 66e, 85 comment, 91e, 02, 01, 03.
 - **Phase 2.** Config: `upstream_csv`, `metrics_definitions_csv`, `build_direction_gene_sets()`. Section 08 rewrite. hmC blocks 10g/10h and 10d2.
-- **Phase 3.** New `section_01b_upstream_qc_metrics.R`. Add 01b to `run_sections_01_10_pca.sh`.
+- **Phase 3.** New `section_01b_upstream_qc_metrics.R`. Add 01b to `run_viz_sections.sh`.
 - **Phase 4.** Wording in 90/91/29 per question 4.
 - **Phase 5.** Fix `CONTEXT.md` and `early_modality_walkthrough.html` from the new logs you paste back. Nothing gets written before those logs exist.
 - **Phase 6** (separate approval). D1 ports, starting with 22 → 30 → 64 → 79.
@@ -444,7 +479,7 @@ Rscript viz_sections/section_08_enrichment.R 2>&1 | tee logs/section_08_enrichme
 Rscript viz_sections/section_10_chromatin_state.R 2>&1 | tee logs/section_10_chromatin_state.txt
 Rscript viz_sections/section_66e_bivalent_methylation.R 2>&1 | tee logs/section_66e.txt
 Rscript viz_sections/section_01b_upstream_qc_metrics.R 2>&1 | tee logs/section_01b_upstream_qc_metrics.txt
-bash run_sections_01_10_pca.sh 2>&1 | tee logs/run_all.txt
+bash run_viz_sections.sh 2>&1 | tee logs/run_all.txt
 grep -l "conversion failure" logs/*.txt
 ```
 

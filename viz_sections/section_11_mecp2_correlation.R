@@ -126,11 +126,15 @@ mecp2_down_gr <- load_chip_peaks(MECP2_FILES$down, "MeCP2 Down")
   hyper_gr <- dmr_to_granges(mc_hyper)
   hypo_gr <- dmr_to_granges(mc_hypo)
 
-  # Compute overlaps with MeCP2 peaks
-  hyper_up <- sum(countOverlaps(hyper_gr, mecp2_up_gr) > 0)
-  hyper_down <- sum(countOverlaps(hyper_gr, mecp2_down_gr) > 0)
-  hypo_up <- sum(countOverlaps(hypo_gr, mecp2_up_gr) > 0)
-  hypo_down <- sum(countOverlaps(hypo_gr, mecp2_down_gr) > 0)
+  # Per-DMR overlap flags with MeCP2 up and down peaks, and their counts
+  hyper_up_hit <- countOverlaps(hyper_gr, mecp2_up_gr) > 0
+  hyper_down_hit <- countOverlaps(hyper_gr, mecp2_down_gr) > 0
+  hypo_up_hit <- countOverlaps(hypo_gr, mecp2_up_gr) > 0
+  hypo_down_hit <- countOverlaps(hypo_gr, mecp2_down_gr) > 0
+  hyper_up <- sum(hyper_up_hit)
+  hyper_down <- sum(hyper_down_hit)
+  hypo_up <- sum(hypo_up_hit)
+  hypo_down <- sum(hypo_down_hit)
 
   n_hyper <- length(hyper_gr)
   n_hypo <- length(hypo_gr)
@@ -142,10 +146,15 @@ mecp2_down_gr <- load_chip_peaks(MECP2_FILES$down, "MeCP2 Down")
               hypo_up, n_hypo, 100 * hypo_up / n_hypo,
               hypo_down, n_hypo, 100 * hypo_down / n_hypo))
 
-  # Fisher's exact test: hyper/hypo x up/down
-  fisher_mat <- matrix(c(hyper_up, hyper_down, hypo_up, hypo_down), nrow = 2, byrow = TRUE,
+  # Fisher's exact test on DMRs that overlap up peaks only or down peaks only:
+  # DMR direction x (up-only vs down-only). Each DMR is counted once.
+  fisher_mat <- matrix(c(sum(hyper_up_hit & !hyper_down_hit), sum(hyper_down_hit & !hyper_up_hit),
+                         sum(hypo_up_hit & !hypo_down_hit), sum(hypo_down_hit & !hypo_up_hit)),
+                       nrow = 2, byrow = TRUE,
                        dimnames = list(c("Hypermethylated", "Hypomethylated"),
-                                       c("MeCP2 Up", "MeCP2 Down")))
+                                       c("MeCP2 Up only", "MeCP2 Down only")))
+  cat("  DMRs overlapping up peaks only or down peaks only:\n")
+  print(fisher_mat)
   fisher_result <- fisher.test(fisher_mat)
 
   cat(sprintf("  Fisher's exact test: OR = %.2f, p = %.2e\n",
@@ -175,7 +184,7 @@ mecp2_down_gr <- load_chip_peaks(MECP2_FILES$down, "MeCP2 Down")
     scale_y_continuous(limits = c(0, max(overlap_df$Percentage) * 1.3), expand = c(0, 0)) +
     labs(
       title = "MeCP2 Peak Overlap at Differentially Methylated Regions",
-      subtitle = sprintf("Fisher's exact test: OR = %.2f, p = %.2e",
+      subtitle = sprintf("Fisher's exact test, DMRs with up-only or down-only peaks: OR = %.2f, p = %.2e",
                          fisher_result$estimate, fisher_result$p.value),
       x = "DMR Direction (5mC)", y = "% of DMRs Overlapping MeCP2 Peaks"
     ) +
@@ -683,7 +692,7 @@ mecp2_down_gr <- load_chip_peaks(MECP2_FILES$down, "MeCP2 Down")
     left_join(expected_df, by = c("mc_direction", "mecp2_direction")) %>%
     left_join(enrichment_df, by = c("mc_direction", "mecp2_direction")) %>%
     mutate(
-      label = sprintf("Obs: %d\nExp: %.0f\nOR: %.2f", Observed, Expected, Enrichment),
+      label = sprintf("Obs: %d\nExp: %.0f\nObs/Exp: %.2f", Observed, Expected, Enrichment),
       mc_direction = factor(mc_direction, levels = c("mC Up", "mC Down")),
       mecp2_direction = factor(mecp2_direction, levels = c("MeCP2 Up", "MeCP2 Down")),
       is_predicted = (mc_direction == "mC Up" & mecp2_direction == "MeCP2 Up") |

@@ -81,7 +81,7 @@
 <rect x='358.78' y='48.42' width='16.43' height='16.43' style='stroke-width: 0.64; stroke-linecap: butt; stroke-linejoin: miter; fill: #74C476;' />
 <text x='286.47' y='60.07' style='font-size: 9.60px; font-family: "Arial";' textLength='65.91px' lengthAdjust='spacingAndGlyphs'>K119ub Gained</text>
 <text x='381.61' y='60.07' style='font-size: 9.60px; font-family: "Arial";' textLength='53.12px' lengthAdjust='spacingAndGlyphs'>K119ub Lost</text>
-<text x='303.07' y='33.52' text-anchor='middle' style='font-size: 12.00px; font-family: "Arial";' textLength='360.59px' lengthAdjust='spacingAndGlyphs'>Fisher's exact test: OR = 1.92, p = 1.07e-07 | K119ub: late timepoint</text>
+<text x='303.07' y='33.52' text-anchor='middle' style='font-size: 12.00px; font-family: "Arial";' textLength='587.11px' lengthAdjust='spacingAndGlyphs'>Fisher's exact test, DMRs with gained-only or lost-only peaks: OR = 2.86, p = 3.85e-11 | K119ub: late timepoint</text>
 <text x='303.07' y='16.00' text-anchor='middle' style='font-size: 14.00px; font-weight: bold; font-family: "Arial";' textLength='307.23px' lengthAdjust='spacingAndGlyphs'>Differential H2AK119ub Peak Overlap at DMRs</text>
 </g>
 </g>

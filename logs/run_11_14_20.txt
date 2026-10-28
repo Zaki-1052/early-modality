@@ -1,0 +1,538 @@
+Sections to run: section_11_mecp2_correlation section_14_h2ak119ub_correlation section_20_coordinated_rnaseq
+
+========================================
+Running section_11_mecp2_correlation...
+========================================
+
+================================================================================
+BIOMODAL DUET evoC DIFFERENTIAL METHYLATION VISUALIZATION
+================================================================================
+Date: 2026-10-22 03:10:04 
+Base directory: /Users/zakiralibhai/early-modality 
+Output directory: /Users/zakiralibhai/early-modality/plots/visualizations 
+
+Loading required packages...
+Loaded multi_format_output.R - Functions available:
+  - save_multiformat_ggplot(plot, base_path, width, height, dpi)
+  - save_multiformat_base(plot_expr, base_path, width, height, dpi)
+  - save_multiformat_pheatmap(pheatmap_call, base_path, width, height, dpi)
+Packages loaded successfully.
+
+================================================================================
+LOADING DATA
+================================================================================
+
+Loading gene body mC DMRs...
+  Loaded 20994 rows, deduplicated to 20972 unique genes
+Loading gene body hmC DMRs...
+  Loaded 20994 rows, deduplicated to 20972 unique genes
+Loading Biological QC data...
+  Loaded QC data successfully
+Loading upstream sequencing metrics...
+  Loaded 8 samples
+
+Loading regional DMR data for comparison...
+  CpG islands: 7626 rows, 7626 after removing 0 duplicate-coordinate rows
+  CpG shores: 32416 rows, 31474 after removing 942 duplicate-coordinate rows
+  CpG shelves: 29064 rows, 28608 after removing 456 duplicate-coordinate rows
+  Promoters: 20286 rows, 20273 after removing 13 duplicate-coordinate rows
+  TSS regions: 12999 rows, 12987 after removing 12 duplicate-coordinate rows
+  Gene bodies: 5080 significant / 20972 total (24.2%)
+  CpG islands: 155 significant / 7626 total (2.0%)
+  CpG shores: 1993 significant / 31474 total (6.3%)
+  CpG shelves: 715 significant / 28608 total (2.5%)
+  Promoters: 240 significant / 20273 total (1.2%)
+  TSS regions: 36 significant / 12987 total (0.3%)
+
+Data loading complete.
+
+Dominant pattern: mC decreases (4549 vs 531), hmC increases (252 vs 2516)
+Coordinated pattern: mC decreases + hmC increases
+
+Direction gene sets:
+  mc_hypo         4549 genes
+  mc_hyper        531 genes
+  hmc_hyper       2516 genes
+  hmc_hypo        252 genes
+  coord_dominant  1404 genes
+  coord_opposite  96 genes
+KEY_GENES_P12 (top 10 mC↓/hmC↑ by -log10(mC q) + -log10(hmC q)): Tenm4, Sgcz, Galnt2l, Ntn1, Fgfr2, Zfhx3, Agap1, Pard3, Wwox, Shb
+
+================================================================================
+SECTION 11: MeCP2 CORRELATION AT DMRs
+================================================================================
+
+Loading MeCP2 differential binding data...
+  Loaded 202650 MeCP2 peaks
+  Significant (FDR < 0.05): 7686 up, 1200 down
+  MeCP2 Up: 7686 peaks
+  MeCP2 Down: 1200 peaks
+
+Aggregating MeCP2 peaks per gene...
+  21195 unique genes with MeCP2 peaks
+
+Creating Figure 11a: MeCP2 peak overlap at DMRs...
+  Hypermethylated DMRs: 138/531 (26.0%) overlap MeCP2 Up, 32/531 (6.0%) overlap MeCP2 Down
+  Hypomethylated DMRs: 259/4549 (5.7%) overlap MeCP2 Up, 235/4549 (5.2%) overlap MeCP2 Down
+  DMRs overlapping up peaks only or down peaks only:
+                MeCP2 Up only MeCP2 Down only
+Hypermethylated           120              14
+Hypomethylated            222             198
+  Fisher's exact test: OR = 7.62, p = 6.81e-16
+  Saved: 11a_mecp2_overlap/{pdf,svg,jpg}
+Warning message:
+In data.frame(DMR_Direction = c("Hypermethylated", "Hypermethylated",  :
+  row names were found from a short variable and have been discarded
+  Saved: mecp2_dmr_overlap_summary.tsv
+
+Creating Figure 11b: MeCP2 fold change by DMR direction...
+  16931 DMR genes matched to MeCP2 data
+  Median MeCP2 fold change - Hyper: -0.013, Hypo: -0.021, NS: -0.018
+  Wilcoxon Hyper vs Hypo: p = 2.41e-04
+  Wilcoxon Hyper vs NS: p = 1.82e-02
+Warning message:
+The `draw_quantiles` argument of `geom_violin()` is deprecated as of ggplot2
+4.0.0.
+ℹ Please use the `quantiles.linetype` argument instead. 
+  Saved: 11b_mecp2_fold_by_dmr_direction/{pdf,svg,jpg}
+
+Creating Figure 11c: mC change vs MeCP2 fold change scatter...
+  Spearman rho = 0.062, p = 2.45e-05
+`geom_smooth()` using formula = 'y ~ x'
+`geom_smooth()` using formula = 'y ~ x'
+`geom_smooth()` using formula = 'y ~ x'
+  Saved: 11c_mc_vs_mecp2_scatter/{pdf,svg,jpg}
+  Saved: mecp2_gene_level_correlation.tsv
+
+Creating Figure 11d: MeCP2 at coordinated genes...
+  1352 coordinated genes matched to MeCP2 data
+  Wilcoxon coordinated vs other: p = 1.93e-03
+  Saved: 11d_mecp2_coordinated_genes/{pdf,svg,jpg}
+  Saved: mecp2_coordinated_genes.tsv
+
+Creating Figure 11h: Fisher's exact on binary MeCP2 gain...
+  Coordinated: 9/1352 (0.7%) with MeCP2 sig gain
+  Non-coordinated: 154/19843 (0.8%) with MeCP2 sig gain
+  Fisher's exact test: OR = 0.86, p = 8.71e-01
+  Saved: 11h_mecp2_binary_gain_fisher/{pdf,svg,jpg}
+Warning message:
+In data.frame(gene_category = c("Coordinated", "Coordinated", "Non-coordinated",  :
+  row names were found from a short variable and have been discarded
+  Saved: mecp2_binary_gain_coordinated_fisher.tsv
+
+Creating Figure 11i: mC vs MeCP2 scatter stratified by coordination status...
+  Coordinated
+(mC↓/hmC↑) (n=1352): rho = 0.035, p = 2.01e-01
+  Discordant (n=179): rho = -0.021, p = 7.82e-01
+  mC-only (n=3165): rho = 0.063, p = 4.23e-04
+`geom_smooth()` using formula = 'y ~ x'
+`geom_smooth()` using formula = 'y ~ x'
+`geom_smooth()` using formula = 'y ~ x'
+  Saved: 11i_mc_vs_mecp2_stratified/{pdf,svg,jpg}
+  Saved: mecp2_stratified_correlations.tsv
+
+Creating Figure 11e: Integration heatmap...
+  Contingency table:
+         
+          MeCP2 Down MeCP2 Up
+  mC Down       2945     1257
+  mC Up          314      180
+  Fisher's exact test: OR = 1.34, p = 3.26e-03
+  Saved: 11e_mecp2_integration_heatmap/{pdf,svg,jpg}
+
+================================================================================
+DELTA-RATIO REGRESSION MODELS (Figures 11f-11g)
+================================================================================
+
+Loaded 20902 genes with delta_ratio values
+Regression dataset: 4696 significant DMR genes with delta_ratio + MeCP2 data
+
+Fitting linear model: nearest_fold ~ delta_ratio + mean_coverage...
+  R-squared: 0.0067, Adj R-squared: 0.0062
+  F-statistic: 15.75, p = 1.52e-07
+  Coefficients:
+    (Intercept): -0.0867 (SE=0.0170, p=3.78e-07)
+    delta_ratio: -0.8273 (SE=0.3311, p=1.25e-02)
+    mean_coverage: 0.0030 (SE=0.0007, p=3.72e-05)
+  Saved: mecp2_delta_ratio_lm_coefficients.tsv
+`geom_smooth()` using formula = 'y ~ x'
+`geom_smooth()` using formula = 'y ~ x'
+`geom_smooth()` using formula = 'y ~ x'
+  Saved: 11f_mecp2_delta_ratio_lm/{pdf,svg,jpg}
+
+Fitting logistic model: mecp2_up ~ delta_ratio + mean_coverage...
+  MeCP2 significant up: 36, other: 4660
+  AIC: 414.4, Deviance: 408.4
+  Odds ratios:
+    (Intercept): OR = 0.0009 (95% CI: 0.0002-0.0036, p = 2.50e-23)
+    delta_ratio: OR = 0.0000 (95% CI: 0.0000-1.2714, p = 9.35e-03)
+    mean_coverage: OR = 1.0989 (95% CI: 1.0381-1.1650, p = 6.63e-04)
+  Saved: mecp2_delta_ratio_glm_odds_ratios.tsv
+  Saved: 11g_mecp2_delta_ratio_glm/{pdf,svg,jpg}
+
+================================================================================
+SECTION 11 SUMMARY
+================================================================================
+Total MeCP2 peaks analyzed: 202650
+Genes with MeCP2 peaks: 21195
+DMR genes matched to MeCP2: 4696
+Coordinated genes with MeCP2 data: 1352
+
+Overlap analysis: Fisher OR = 7.62, p = 6.81e-16
+Fold change correlation: Spearman rho = 0.062, p = 2.45e-05
+Coordinated vs other: Wilcoxon p = 1.93e-03
+Binary MeCP2 gain (coordinated vs other): Fisher OR = 0.86, p = 8.71e-01
+Integration: Fisher OR = 1.34, p = 3.26e-03
+
+Median MeCP2 fold change:
+  Hypermethylated DMRs: -0.013
+  Hypomethylated DMRs:  -0.021
+  Not significant:      -0.018
+
+Delta-ratio linear model:
+  R-squared: 0.0067, F-statistic p = 1.52e-07
+  delta_ratio coefficient: -0.8273 (p = 1.25e-02)
+  Direction: NEGATIVE (lower delta_ratio -> higher MeCP2 fold)
+
+Delta-ratio logistic model:
+  delta_ratio OR: 0.0000 (95% CI: 0.0000-1.2714, p = 9.35e-03)
+  Direction: OR < 1 (lower delta_ratio -> higher probability of significant MeCP2 increase)
+
+Section 11 complete.
+
+section_11_mecp2_correlation OK
+
+========================================
+Running section_14_h2ak119ub_correlation...
+========================================
+
+================================================================================
+BIOMODAL DUET evoC DIFFERENTIAL METHYLATION VISUALIZATION
+================================================================================
+Date: 2026-10-22 03:11:39 
+Base directory: /Users/zakiralibhai/early-modality 
+Output directory: /Users/zakiralibhai/early-modality/plots/visualizations 
+
+Loading required packages...
+Loaded multi_format_output.R - Functions available:
+  - save_multiformat_ggplot(plot, base_path, width, height, dpi)
+  - save_multiformat_base(plot_expr, base_path, width, height, dpi)
+  - save_multiformat_pheatmap(pheatmap_call, base_path, width, height, dpi)
+Packages loaded successfully.
+
+================================================================================
+LOADING DATA
+================================================================================
+
+Loading gene body mC DMRs...
+  Loaded 20994 rows, deduplicated to 20972 unique genes
+Loading gene body hmC DMRs...
+  Loaded 20994 rows, deduplicated to 20972 unique genes
+Loading Biological QC data...
+  Loaded QC data successfully
+Loading upstream sequencing metrics...
+  Loaded 8 samples
+
+Loading regional DMR data for comparison...
+  CpG islands: 7626 rows, 7626 after removing 0 duplicate-coordinate rows
+  CpG shores: 32416 rows, 31474 after removing 942 duplicate-coordinate rows
+  CpG shelves: 29064 rows, 28608 after removing 456 duplicate-coordinate rows
+  Promoters: 20286 rows, 20273 after removing 13 duplicate-coordinate rows
+  TSS regions: 12999 rows, 12987 after removing 12 duplicate-coordinate rows
+  Gene bodies: 5080 significant / 20972 total (24.2%)
+  CpG islands: 155 significant / 7626 total (2.0%)
+  CpG shores: 1993 significant / 31474 total (6.3%)
+  CpG shelves: 715 significant / 28608 total (2.5%)
+  Promoters: 240 significant / 20273 total (1.2%)
+  TSS regions: 36 significant / 12987 total (0.3%)
+
+Data loading complete.
+
+Dominant pattern: mC decreases (4549 vs 531), hmC increases (252 vs 2516)
+Coordinated pattern: mC decreases + hmC increases
+
+Direction gene sets:
+  mc_hypo         4549 genes
+  mc_hyper        531 genes
+  hmc_hyper       2516 genes
+  hmc_hypo        252 genes
+  coord_dominant  1404 genes
+  coord_opposite  96 genes
+KEY_GENES_P12 (top 10 mC↓/hmC↑ by -log10(mC q) + -log10(hmC q)): Tenm4, Sgcz, Galnt2l, Ntn1, Fgfr2, Zfhx3, Agap1, Pard3, Wwox, Shb
+
+================================================================================
+SECTION 14: H2AK119ub CORRELATION AT DMRs
+================================================================================
+
+Loading H2AK119ub condition-specific peaks...
+  K119ub Control: 20592 peaks
+  K119ub Mutant: 20399 peaks
+
+Deriving differential K119ub peaks...
+  Gained (mut-only): 6172 peaks
+  Lost (ctrl-only):  6103 peaks
+  Shared:            14227 peaks
+
+Creating Figure 14a: Condition-specific K119ub overlap at DMRs...
+Warning message:
+In .merge_two_Seqinfo_objects(x, y) :
+  Each of the 2 combined objects has sequence levels not in the other:
+  - in 'x': chrY
+  - in 'y': chrM, chrUn_JH584304
+  Make sure to always combine/compare objects based on the same reference
+  genome (use suppressWarnings() to suppress this warning).
+  Hypermethylated DMRs: 60.3% ctrl K119ub, 65.3% mut K119ub
+  Hypomethylated DMRs: 43.9% ctrl K119ub, 44.4% mut K119ub
+  DMRs overlapping a peak in one condition only:
+                Control-only K119ub Mutant-only K119ub
+Hypermethylated                  24                 51
+Hypomethylated                  285                309
+  Fisher's exact test: OR = 0.51, p = 9.71e-03
+  Saved: 14a_k119ub_condition_overlap/{pdf,svg,jpg}
+Warning message:
+In data.frame(DMR_Direction = c("Hypermethylated", "Hypermethylated",  :
+  row names were found from a short variable and have been discarded
+  Saved: k119ub_condition_dmr_overlap_summary.tsv
+
+Creating Figure 14b: Gained/lost K119ub overlap at DMRs...
+Warning message:
+In .merge_two_Seqinfo_objects(x, y) :
+  Each of the 2 combined objects has sequence levels not in the other:
+  - in 'x': chrY
+  - in 'y': chrM, chrUn_JH584304
+  Make sure to always combine/compare objects based on the same reference
+  genome (use suppressWarnings() to suppress this warning).
+  Hypermethylated DMRs: 194/531 (36.5%) K119ub Gained, 127/531 (23.9%) K119ub Lost
+  Hypomethylated DMRs: 779/4549 (17.1%) K119ub Gained, 980/4549 (21.5%) K119ub Lost
+  DMRs overlapping gained peaks only or lost peaks only:
+                K119ub Gained only K119ub Lost only
+Hypermethylated                130               63
+Hypomethylated                 518              719
+  Fisher's exact test: OR = 2.86, p = 3.85e-11
+  Saved: 14b_k119ub_differential_overlap/{pdf,svg,jpg}
+Warning message:
+In data.frame(DMR_Direction = c("Hypermethylated", "Hypermethylated",  :
+  row names were found from a short variable and have been discarded
+  Saved: k119ub_differential_dmr_overlap_summary.tsv
+
+Creating Figure 14c: K119ub at coordinated genes...
+  Annotating K119ub Control peaks to genes...
+>> preparing features information...		 2026-10-22 03:12:08 
+>> identifying nearest features...		 2026-10-22 03:12:11 
+>> calculating distance from peak to TSS...	 2026-10-22 03:12:11 
+>> assigning genomic annotation...		 2026-10-22 03:12:11 
+>> adding gene annotation...			 2026-10-22 03:12:33 
+>> assigning chromosome lengths			 2026-10-22 03:12:33 
+>> done...					 2026-10-22 03:12:33 
+  Annotating K119ub Mutant peaks to genes...
+>> preparing features information...		 2026-10-22 03:12:33 
+>> identifying nearest features...		 2026-10-22 03:12:33 
+>> calculating distance from peak to TSS...	 2026-10-22 03:12:34 
+>> assigning genomic annotation...		 2026-10-22 03:12:34 
+>> adding gene annotation...			 2026-10-22 03:12:37 
+>> assigning chromosome lengths			 2026-10-22 03:12:37 
+>> done...					 2026-10-22 03:12:37 
+  K119ub Control peaks mapped to 7778 unique genes
+  K119ub Mutant peaks mapped to 8073 unique genes
+  Wilcoxon K119ub Mut peaks at coordinated vs other: p = 1.32e-17
+  Saved: 14c_k119ub_coordinated_genes/{pdf,svg,jpg}
+  Saved: k119ub_coordinated_genes.tsv
+
+Creating Figure 14d: mC change vs net K119ub change scatter...
+  1724 significant DMR genes with non-zero net K119ub change
+Warning message:
+In cor.test.default(scatter_data$mc_pct, scatter_data$net_k119ub,  :
+  Cannot compute exact p-value with ties
+  Spearman rho = 0.268, p = 8.32e-30
+`geom_smooth()` using formula = 'y ~ x'
+`geom_smooth()` using formula = 'y ~ x'
+`geom_smooth()` using formula = 'y ~ x'
+  Saved: 14d_mc_vs_k119ub_scatter/{pdf,svg,jpg}
+  Saved: k119ub_gene_level_annotation.tsv
+
+Creating Figure 14e: Integration heatmap...
+  Contingency table:
+         
+          K119ub Gained K119ub Lost
+  mC Down           640         816
+  mC Up             179          89
+  Fisher's exact test: OR = 0.39, p = 6.87e-12
+  Saved: 14e_k119ub_integration_heatmap/{pdf,svg,jpg}
+
+================================================================================
+SECTION 14 SUMMARY
+================================================================================
+Total K119ub Control peaks: 20592
+Total K119ub Mutant peaks: 20399
+Derived differential peaks:
+  Gained (mut-only): 6172
+  Lost (ctrl-only):  6103
+  Shared:            14227
+
+Genes with K119ub Control peaks: 7778
+Genes with K119ub Mutant peaks: 8073
+Significant DMR genes with non-zero net K119ub: 1724
+Coordinated genes (mC↓/hmC↑) with K119ub data: 943
+
+Condition overlap (14a): Fisher OR = 0.51, p = 9.71e-03
+Differential overlap (14b): Fisher OR = 2.86, p = 3.85e-11
+mC vs K119ub correlation (14d): Spearman rho = 0.268, p = 8.32e-30
+K119ub Mut at coordinated vs other (14c): Wilcoxon p = 1.32e-17
+Integration (14e): Fisher OR = 0.39, p = 6.87e-12
+
+Condition-specific K119ub overlap at DMRs:
+  Hypermethylated: 60.3% ctrl, 65.3% mut
+  Hypomethylated:  43.9% ctrl, 44.4% mut
+
+Differential K119ub overlap at DMRs:
+  Hypermethylated: 36.5% gained, 23.9% lost
+  Hypomethylated:  17.1% gained, 21.5% lost
+
+Section 14 complete.
+
+section_14_h2ak119ub_correlation OK
+
+========================================
+Running section_20_coordinated_rnaseq...
+========================================
+
+================================================================================
+BIOMODAL DUET evoC DIFFERENTIAL METHYLATION VISUALIZATION
+================================================================================
+Date: 2026-10-22 03:12:43 
+Base directory: /Users/zakiralibhai/early-modality 
+Output directory: /Users/zakiralibhai/early-modality/plots/visualizations 
+
+Loading required packages...
+Loaded multi_format_output.R - Functions available:
+  - save_multiformat_ggplot(plot, base_path, width, height, dpi)
+  - save_multiformat_base(plot_expr, base_path, width, height, dpi)
+  - save_multiformat_pheatmap(pheatmap_call, base_path, width, height, dpi)
+Packages loaded successfully.
+
+================================================================================
+LOADING DATA
+================================================================================
+
+Loading gene body mC DMRs...
+  Loaded 20994 rows, deduplicated to 20972 unique genes
+Loading gene body hmC DMRs...
+  Loaded 20994 rows, deduplicated to 20972 unique genes
+Loading Biological QC data...
+  Loaded QC data successfully
+Loading upstream sequencing metrics...
+  Loaded 8 samples
+
+Loading regional DMR data for comparison...
+  CpG islands: 7626 rows, 7626 after removing 0 duplicate-coordinate rows
+  CpG shores: 32416 rows, 31474 after removing 942 duplicate-coordinate rows
+  CpG shelves: 29064 rows, 28608 after removing 456 duplicate-coordinate rows
+  Promoters: 20286 rows, 20273 after removing 13 duplicate-coordinate rows
+  TSS regions: 12999 rows, 12987 after removing 12 duplicate-coordinate rows
+  Gene bodies: 5080 significant / 20972 total (24.2%)
+  CpG islands: 155 significant / 7626 total (2.0%)
+  CpG shores: 1993 significant / 31474 total (6.3%)
+  CpG shelves: 715 significant / 28608 total (2.5%)
+  Promoters: 240 significant / 20273 total (1.2%)
+  TSS regions: 36 significant / 12987 total (0.3%)
+
+Data loading complete.
+
+Dominant pattern: mC decreases (4549 vs 531), hmC increases (252 vs 2516)
+Coordinated pattern: mC decreases + hmC increases
+
+Direction gene sets:
+  mc_hypo         4549 genes
+  mc_hyper        531 genes
+  hmc_hyper       2516 genes
+  hmc_hypo        252 genes
+  coord_dominant  1404 genes
+  coord_opposite  96 genes
+KEY_GENES_P12 (top 10 mC↓/hmC↑ by -log10(mC q) + -log10(hmC q)): Tenm4, Sgcz, Galnt2l, Ntn1, Fgfr2, Zfhx3, Agap1, Pard3, Wwox, Shb
+
+================================================================================
+SECTION 20: COORDINATED GENE RNA-seq EXPRESSION INTEGRATION
+================================================================================
+
+  RNA-seq file: /Users/zakiralibhai/early-modality/data/BAP1_WT_KO_P12_Results_5ctrl5mut (1).xlsx
+
+Recomputing coordinated mC/hmC changes...
+  1586 genes significant in both mC and hmC
+  1404 genes show coordinated mC dn/hmC up pattern (88.5%)
+
+Loading RNA-seq data...
+  Loaded 15704 genes from RNA-seq
+  Significant (padj < 0.05): 1632
+  DEG (padj < 0.05 & |log2FC| > 0.3): 1479
+
+Joining coordinated genes with RNA-seq...
+  Coordinated genes with RNA-seq data: 1223 / 1404 (87.1%)
+  Other mC DMR genes with RNA-seq data: 3005
+
+Creating Figure 20a: Expression direction breakdown...
+  Fisher's (Tier 1, coord vs other): OR = 4.41, p = 4.65e-16
+  Fisher's (Tier 2, coord vs other): OR = 5.15, p = 6.22e-17
+  Saved: 20a_coordinated_expression_breakdown/{pdf,svg,jpg}
+
+Creating Figure 20b: Combined methylation effect vs log2FC...
+  Spearman rho = 0.242, p = 1.01e-17
+`geom_smooth()` using formula = 'y ~ x'
+`geom_smooth()` using formula = 'y ~ x'
+`geom_smooth()` using formula = 'y ~ x'
+  Saved: 20b_methylation_vs_expression_scatter/{pdf,svg,jpg}
+
+Creating Figure 20c: log2FC distribution comparison...
+  Wilcoxon log2FC: p = 3.05e-16
+  Median log2FC coordinated: 0.0887
+  Median log2FC other: 0.0213
+  Saved: 20c_log2fc_violin_comparison/{pdf,svg,jpg}
+
+Creating Figure 20d: mC direction x expression direction heatmap...
+  Genes significant in both mC and expression: 589
+  Contingency table:
+         
+          Expr Down Expr Up
+  mC Down       178     245
+  mC Up         161       5
+  Fisher's exact test: OR = 0.02, p = 6.03e-41
+  Saved: 20d_mc_expression_heatmap/{pdf,svg,jpg}
+
+Saving output tables...
+  Saved: coordinated_rnaseq_expression.tsv (1586 rows)
+
+================================================================================
+SECTION 20 SUMMARY
+================================================================================
+
+Coordinated mC dn/hmC up genes: 1404 total, 1223 with RNA-seq
+
+--- Tier 1 (padj < 0.05) ---
+  Up:    128 (10.5%)
+  Down:  65 (5.3%)
+  NS:    1030 (84.2%)
+  Up/Down ratio: 1.97
+
+--- Tier 2 (padj < 0.05 & |log2FC| > 0.3) ---
+  Up:    108 (8.8%)
+  Down:  61 (5.0%)
+  NS:    1054 (86.2%)
+  Up/Down ratio: 1.77
+
+--- Statistical Tests ---
+  Fisher's Tier 1 (coord vs other, Up/Down): OR = 4.41, p = 4.65e-16
+  Fisher's Tier 2 (coord vs other, Up/Down): OR = 5.15, p = 6.22e-17
+  Wilcoxon log2FC (coord vs other): p = 3.05e-16
+  Spearman combined effect vs log2FC: rho = 0.242, p = 1.01e-17
+  Fisher's mC x expression heatmap: OR = 0.02, p = 6.03e-41
+
+--- Expression direction (Tier 1) ---
+  mC dn/hmC up genes: more Up than Down (128 vs 65)
+
+Section 20 complete.
+
+section_20_coordinated_rnaseq OK
+
+========================================
+All sections completed successfully.
+Logs in: logs/
+Plots in: plots/visualizations/

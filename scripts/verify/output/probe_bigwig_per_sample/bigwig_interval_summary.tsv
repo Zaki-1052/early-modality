@@ -1,0 +1,2 @@
+bigwig	n_intervals	bp_covered	n_width_1	n_width_2	n_width_gt_2	max_width	min_score	max_score	n_zero_score	bp_zero_score	sparse_value	mean_score_per_interval	mean_score_nonzero	region
+evoC-Bap1-P12-ctrl-F-1.genome.mc_bedgraph.bw	7480	7480	7480	0	0	1	0	1	557	557	0.675327940985441	0.675327940985441	0.729662429376152	chr7:96130000-96950000

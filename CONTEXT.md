@@ -21,7 +21,7 @@ P12 gene-body counts (q < 0.05, from `logs/section_05_coordinated_changes.txt`):
 
 ## Ported sections
 
-All sections below run from `run_sections_01_10_pca.sh` (the last full run completed with no failures).
+All sections below run from `run_viz_sections.sh` (the last full run completed with no failures).
 
 ### QC, DMR statistics, and coordinated changes
 
@@ -61,6 +61,17 @@ Two-window chromatin state (`annotate_gene_body_chromatin()` in `_shared_config.
 | 11 | MeCP2 correlation, incl. 11f/11g `delta_ratio` regressions (need section 22) | Adult MeCP2 DiffBind |
 | 14 | H2AK119ub correlation | P51 K119ub peaks |
 
+### H2AK119ub on P12 bigwigs
+
+| Section | Description | Data source |
+|---------|-------------|-------------|
+| 14p12 | H2AK119ub signal at DMR genes (14p12a–e). 14p12b: Gained / Lost at adj.P.Val < 0.05; 14p12e: sign of logFC, no FDR cut. | `data/k119ub_p12_limma_gb.tsv` |
+
+`data/k119ub_p12_limma_gb.tsv` comes from two scripts, run in this order before section 14p12:
+
+1. `scripts/preprocess_k119ub_p12_gene_signal.R`: mean bigwig score per bp per sample over each `mc_dmr` gene (`gb_`), TSS ± 2 kb (`pr_`) and body window (`body_`), with no normalization. Writes `data/k119ub_p12_gene_signal_per_sample.tsv`.
+2. `scripts/k119ub_p12_limma.R`: one median-ratio size factor per sample from `gb_`, applied to all three windows; limma on log2(value + 0.69) with `~ batch + condition` and `eBayes(trend = TRUE)` for genes ≥ 0.69 in at least 4 samples. Writes `data/k119ub_p12_limma_{gb,pr,body}.tsv`.
+
 ### RNA-seq
 
 | Section | Description | Data source |
@@ -77,6 +88,7 @@ Two-window chromatin state (`annotate_gene_body_chromatin()` in `_shared_config.
 | 89 | Subcompartment–PC1 cross-validation | Early CALDER2 + early Homer PC1 |
 | 90 | 5hmC subcompartment gradient, PC1 regression, mediation comparison | Early CALDER2 + early Homer PC1 |
 | 91 | Compartment shift stoichiometry | Early CALDER2 + section 29 output |
+| 47 | Regional mC/hmC DMRs at CTCF-anchored early loop anchors (lost vs gained vs background) | `LOOP_FILES$early` (CTCF overlap columns) + regional mC/hmC BEDs (`dedup_by_coordinates`). Dominant-direction tests; every test runs at its own n (no small-n skips); empty groups get an NA row with a reason. |
 | 27 | Methylation at early differential loop anchors (27a, 27b, 27d) | `LOOP_FILES$early_characterized` (165 early loops) + section 22 table. GREAT-style and nearest-gene anchor genes. Outcome for 27b/27d: significant mC decrease (dominant direction). `anchor_type` "Other" is its own model level. 27c (H2AK119ub) and 27e (shared anchors) not run. |
 
 ### PCA
@@ -96,6 +108,7 @@ Two-window chromatin state (`annotate_gene_body_chromatin()` in `_shared_config.
 - **Extract regional fractions**: `Results/gencode.vM25.mouse.genes.annotation/Extract_20261008_100042/` (per-sample mC + hmC gene-body fractions)
 - **Upstream QC**: `upstream/reports/evoC_Bap1_run_duet-evoC_Summary.csv` and `evoC_Bap1_run_duet-evoC_Metrics_Definitions.csv`
 - **RNA-seq**: `data/BAP1_WT_KO_P12_Results_5ctrl5mut (1).xlsx` (DESeq2, 5 ctrl + 5 mut)
+- **H2AK119ub bigwigs** (outside the repo, for size): 8 per-sample P12 bigwigs in `/Users/zakiralibhai/bigwigs/k119ub/`, listed in `data/k119ub_p12_samples.tsv` (batches 230815 and 241206, 2 ctrl + 2 mut each). Scores are stored with 2 decimals (`logs/probe_bigwig_score_step_fit.txt`).
 - **BigWigs** (outside the repo): merged group CG mC/hmC (`CG_{mc,hmc}_{ctrl,mut}.bw`) in `/Users/zakiralibhai/Documents/young-bws/`. Used by `viz_sections/browser_configs/79f_tenm4_methylation.yaml`. The repo has no `bw/` directory.
 
 ### Early Hi-C and annotation (from `mariner_hi-c/`)
@@ -118,7 +131,7 @@ Two-window chromatin state (`annotate_gene_body_chromatin()` in `_shared_config.
 ### Late-timepoint data (timepoint mismatch, noted in subtitles)
 
 - **MeCP2 DiffBind**: `mariner_hi-c/peaks/mecp2/MeCP2_annotated.txt` (adult)
-- **H2AK119ub peaks**: `mariner_hi-c/peaks/intersect/P51_K119ub_{ctrl,mut}_intersect.bed` (P51)
+- **H2AK119ub peaks**: `mariner_hi-c/peaks/intersect/P51_K119ub_{ctrl,mut}_intersect.bed` (P51; used by sections 14 and 10f)
 - **ATAC-seq**: `mariner_hi-c/peaks/atac_seq/` (late)
 - **H3K36me2/me3**: `mariner_hi-c/biomodal/downstream/peaks/03_2026_H3K36me{2,3} files/` (late)
 
@@ -159,13 +172,13 @@ Figure titles, subtitles and log lines in the ported sections describe measureme
 
 ```bash
 cd /Users/zakiralibhai/early-modality
-bash run_sections_01_10_pca.sh 2>&1 | tee logs/run_all.txt
+bash run_viz_sections.sh 2>&1 | tee logs/run_all.txt
 ```
 
 To rerun only some sections, pass their IDs (the text after `section_` up to the next `_`):
 
 ```bash
-bash run_sections_01_10_pca.sh 11 89 90 2>&1 | tee logs/run_partial.txt
+bash run_viz_sections.sh 11 89 90 2>&1 | tee logs/run_partial.txt
 ```
 
 Run order matters in two places: section 22 runs before 08, 11 and 30, and section 29 runs before 91. The run script keeps that order, also for a partial run. A partial run reads the current outputs of sections it depends on.

@@ -134,21 +134,30 @@ k119ub_mut_gr <- load_chip_peaks(K119UB_FILES$mut, "K119ub Mutant")
   # -----------------------------------------------------------------------
   cat("\nCreating Figure 14a: Condition-specific K119ub overlap at DMRs...\n")
 
-  # Compute overlaps: % of hyper/hypo DMRs overlapping K119ub in ctrl vs mut
-  hyper_ctrl <- sum(countOverlaps(hyper_gr, k119ub_ctrl_gr) > 0)
-  hyper_mut <- sum(countOverlaps(hyper_gr, k119ub_mut_gr) > 0)
-  hypo_ctrl <- sum(countOverlaps(hypo_gr, k119ub_ctrl_gr) > 0)
-  hypo_mut <- sum(countOverlaps(hypo_gr, k119ub_mut_gr) > 0)
+  # Per-DMR overlap flags with K119ub peaks in ctrl and in mut, and their counts
+  hyper_ctrl_hit <- countOverlaps(hyper_gr, k119ub_ctrl_gr) > 0
+  hyper_mut_hit <- countOverlaps(hyper_gr, k119ub_mut_gr) > 0
+  hypo_ctrl_hit <- countOverlaps(hypo_gr, k119ub_ctrl_gr) > 0
+  hypo_mut_hit <- countOverlaps(hypo_gr, k119ub_mut_gr) > 0
+  hyper_ctrl <- sum(hyper_ctrl_hit)
+  hyper_mut <- sum(hyper_mut_hit)
+  hypo_ctrl <- sum(hypo_ctrl_hit)
+  hypo_mut <- sum(hypo_mut_hit)
 
   cat(sprintf("  Hypermethylated DMRs: %.1f%% ctrl K119ub, %.1f%% mut K119ub\n",
               100 * hyper_ctrl / n_hyper, 100 * hyper_mut / n_hyper))
   cat(sprintf("  Hypomethylated DMRs: %.1f%% ctrl K119ub, %.1f%% mut K119ub\n",
               100 * hypo_ctrl / n_hypo, 100 * hypo_mut / n_hypo))
 
-  # Fisher's exact test: DMR direction x condition overlap
-  fisher_14a_mat <- matrix(c(hyper_ctrl, hyper_mut, hypo_ctrl, hypo_mut), nrow = 2, byrow = TRUE,
+  # Fisher's exact test on DMRs that overlap a peak in one condition only:
+  # DMR direction x (control-only vs mutant-only). Each DMR is counted once.
+  fisher_14a_mat <- matrix(c(sum(hyper_ctrl_hit & !hyper_mut_hit), sum(hyper_mut_hit & !hyper_ctrl_hit),
+                             sum(hypo_ctrl_hit & !hypo_mut_hit), sum(hypo_mut_hit & !hypo_ctrl_hit)),
+                           nrow = 2, byrow = TRUE,
                            dimnames = list(c("Hypermethylated", "Hypomethylated"),
-                                           c("Control K119ub", "Mutant K119ub")))
+                                           c("Control-only K119ub", "Mutant-only K119ub")))
+  cat("  DMRs overlapping a peak in one condition only:\n")
+  print(fisher_14a_mat)
   fisher_14a <- fisher.test(fisher_14a_mat)
 
   cat(sprintf("  Fisher's exact test: OR = %.2f, p = %.2e\n",
@@ -177,7 +186,7 @@ k119ub_mut_gr <- load_chip_peaks(K119UB_FILES$mut, "K119ub Mutant")
     scale_y_continuous(limits = c(0, max(overlap_14a_df$Percentage) * 1.3), expand = c(0, 0)) +
     labs(
       title = "H2AK119ub Peak Overlap at Differentially Methylated Regions",
-      subtitle = sprintf("Fisher's exact test: OR = %.2f, p = %.2e | K119ub: late timepoint",
+      subtitle = sprintf("Fisher's exact test, DMRs with a peak in one condition only: OR = %.2f, p = %.2e | K119ub: late timepoint",
                          fisher_14a$estimate, fisher_14a$p.value),
       x = "DMR Direction (5mC)", y = "% of DMRs Overlapping K119ub Peaks"
     ) +
@@ -211,11 +220,15 @@ k119ub_mut_gr <- load_chip_peaks(K119UB_FILES$mut, "K119ub Mutant")
     cat("  WARNING: Very few gained or lost peaks (<10). Results may be unreliable.\n")
   }
 
-  # Compute overlaps with gained/lost K119ub peaks
-  hyper_gained <- sum(countOverlaps(hyper_gr, diff_peaks$gained) > 0)
-  hyper_lost <- sum(countOverlaps(hyper_gr, diff_peaks$lost) > 0)
-  hypo_gained <- sum(countOverlaps(hypo_gr, diff_peaks$gained) > 0)
-  hypo_lost <- sum(countOverlaps(hypo_gr, diff_peaks$lost) > 0)
+  # Per-DMR overlap flags with gained and with lost K119ub peaks, and their counts
+  hyper_gained_hit <- countOverlaps(hyper_gr, diff_peaks$gained) > 0
+  hyper_lost_hit <- countOverlaps(hyper_gr, diff_peaks$lost) > 0
+  hypo_gained_hit <- countOverlaps(hypo_gr, diff_peaks$gained) > 0
+  hypo_lost_hit <- countOverlaps(hypo_gr, diff_peaks$lost) > 0
+  hyper_gained <- sum(hyper_gained_hit)
+  hyper_lost <- sum(hyper_lost_hit)
+  hypo_gained <- sum(hypo_gained_hit)
+  hypo_lost <- sum(hypo_lost_hit)
 
   cat(sprintf("  Hypermethylated DMRs: %d/%d (%.1f%%) K119ub Gained, %d/%d (%.1f%%) K119ub Lost\n",
               hyper_gained, n_hyper, 100 * hyper_gained / n_hyper,
@@ -224,10 +237,15 @@ k119ub_mut_gr <- load_chip_peaks(K119UB_FILES$mut, "K119ub Mutant")
               hypo_gained, n_hypo, 100 * hypo_gained / n_hypo,
               hypo_lost, n_hypo, 100 * hypo_lost / n_hypo))
 
-  # Fisher's exact test: DMR direction x K119ub differential
-  fisher_14b_mat <- matrix(c(hyper_gained, hyper_lost, hypo_gained, hypo_lost), nrow = 2, byrow = TRUE,
+  # Fisher's exact test on DMRs that overlap gained peaks only or lost peaks only:
+  # DMR direction x (gained-only vs lost-only). Each DMR is counted once.
+  fisher_14b_mat <- matrix(c(sum(hyper_gained_hit & !hyper_lost_hit), sum(hyper_lost_hit & !hyper_gained_hit),
+                             sum(hypo_gained_hit & !hypo_lost_hit), sum(hypo_lost_hit & !hypo_gained_hit)),
+                           nrow = 2, byrow = TRUE,
                            dimnames = list(c("Hypermethylated", "Hypomethylated"),
-                                           c("K119ub Gained", "K119ub Lost")))
+                                           c("K119ub Gained only", "K119ub Lost only")))
+  cat("  DMRs overlapping gained peaks only or lost peaks only:\n")
+  print(fisher_14b_mat)
   fisher_14b <- fisher.test(fisher_14b_mat)
 
   cat(sprintf("  Fisher's exact test: OR = %.2f, p = %.2e\n",
@@ -257,7 +275,7 @@ k119ub_mut_gr <- load_chip_peaks(K119UB_FILES$mut, "K119ub Mutant")
     scale_y_continuous(limits = c(0, max(overlap_14b_df$Percentage) * 1.3), expand = c(0, 0)) +
     labs(
       title = "Differential H2AK119ub Peak Overlap at DMRs",
-      subtitle = sprintf("Fisher's exact test: OR = %.2f, p = %.2e | K119ub: late timepoint",
+      subtitle = sprintf("Fisher's exact test, DMRs with gained-only or lost-only peaks: OR = %.2f, p = %.2e | K119ub: late timepoint",
                          fisher_14b$estimate, fisher_14b$p.value),
       x = "DMR Direction (5mC)", y = "% of DMRs Overlapping Differential K119ub Peaks"
     ) +
@@ -537,7 +555,7 @@ k119ub_mut_gr <- load_chip_peaks(K119UB_FILES$mut, "K119ub Mutant")
     left_join(expected_df, by = c("mc_direction", "k119ub_direction")) %>%
     left_join(enrichment_df, by = c("mc_direction", "k119ub_direction")) %>%
     mutate(
-      label = sprintf("Obs: %d\nExp: %.0f\nOR: %.2f", Observed, Expected, Enrichment),
+      label = sprintf("Obs: %d\nExp: %.0f\nObs/Exp: %.2f", Observed, Expected, Enrichment),
       mc_direction = factor(mc_direction, levels = c("mC Up", "mC Down")),
       k119ub_direction = factor(k119ub_direction, levels = c("K119ub Gained", "K119ub Lost")),
       is_predicted = (mc_direction == "mC Up" & k119ub_direction == "K119ub Gained") |

@@ -81,7 +81,7 @@
 <rect x='348.83' y='48.42' width='16.43' height='16.43' style='stroke-width: 0.64; stroke-linecap: butt; stroke-linejoin: miter; fill: #B2182B;' />
 <text x='311.54' y='60.07' style='font-size: 9.60px; font-family: "Arial";' textLength='30.89px' lengthAdjust='spacingAndGlyphs'>Control</text>
 <text x='371.67' y='60.07' style='font-size: 9.60px; font-family: "Arial";' textLength='29.31px' lengthAdjust='spacingAndGlyphs'>Mutant</text>
-<text x='303.07' y='33.52' text-anchor='middle' style='font-size: 12.00px; font-family: "Arial";' textLength='360.59px' lengthAdjust='spacingAndGlyphs'>Fisher's exact test: OR = 0.93, p = 4.27e-01 | K119ub: late timepoint</text>
+<text x='303.07' y='33.52' text-anchor='middle' style='font-size: 12.00px; font-family: "Arial";' textLength='577.33px' lengthAdjust='spacingAndGlyphs'>Fisher's exact test, DMRs with a peak in one condition only: OR = 0.51, p = 9.71e-03 | K119ub: late timepoint</text>
 <text x='303.07' y='16.00' text-anchor='middle' style='font-size: 14.00px; font-weight: bold; font-family: "Arial";' textLength='411.42px' lengthAdjust='spacingAndGlyphs'>H2AK119ub Peak Overlap at Differentially Methylated Regions</text>
 </g>
 </g>

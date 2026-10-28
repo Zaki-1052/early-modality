@@ -16,7 +16,7 @@
 #   27a: Coordinated sign pattern at loop anchors vs other genes
 #   27b: Stratification by loop direction (lost vs gained)
 #   27d: Logistic and linear models of anchor-gene pairs
-# 27c (H2AK119ub) and 27e (shared anchors) need P12 data that do not exist.
+# 27c (H2AK119ub) is not run. 27e (shared anchors) needs P12 data that do not exist.
 #
 # Run from the repo root:
 #   Rscript viz_sections/section_27_methylation_hic_loop_anchor_integration.R

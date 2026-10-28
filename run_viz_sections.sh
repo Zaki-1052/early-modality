@@ -1,17 +1,18 @@
 #!/usr/bin/env bash
-# run_sections_01_10_pca.sh
+# run_viz_sections.sh
 # Run the ported visualization sections on early-modality Results.
 #
 # Usage:
-#   bash run_sections_01_10_pca.sh              # every section below, in order
-#   bash run_sections_01_10_pca.sh 11 89 90     # only these section IDs
+#   bash run_viz_sections.sh              # every section below, in order
+#   bash run_viz_sections.sh 11 89 90     # only these section IDs
 #
 # A section ID is the text between "section_" and the next "_" in the script
 # name (e.g. 01b, 10f, 22, 66e, 85b). Selected sections run in the order of the
 # SECTIONS list, not the order given. An unknown ID stops the script before any
 # section runs. A selected section reads the current outputs of sections it
 # depends on (08, 11, 27 and 30 read section 22's table; 91 reads section 29's table;
-# 79 reads the tables of sections 64 and 05).
+# 79 reads the tables of sections 64 and 05). 14p12 reads data/k119ub_p12_limma_gb.tsv,
+# which scripts/k119ub_p12_limma.R writes; run that script first.
 
 set -euo pipefail
 
@@ -40,6 +41,7 @@ ALL_SECTIONS=(
   section_10f_expanded_chip_heatmap
   section_11_mecp2_correlation
   section_14_h2ak119ub_correlation
+  section_14p12_h2ak119ub_signal
   section_20_coordinated_rnaseq
   section_2128_quadrant_characterization
   section_29_ab_compartment_methylation_mapping

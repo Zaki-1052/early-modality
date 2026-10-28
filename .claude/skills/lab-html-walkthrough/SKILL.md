@@ -137,7 +137,7 @@ Never patch just the errored line and hand it back. The resync cost (commit, pus
 | `Results/` | Raw pipeline output (DMR BEDs, BioQC JSON, Extract TSVs) |
 | `data/` | RNA-seq DESeq2 results |
 | `logs/` | Per-section run logs |
-| `run_sections_01_10_pca.sh` | Batch run script |
+| `run_viz_sections.sh` | Batch run script |
 
 ## Sidebar JavaScript
 

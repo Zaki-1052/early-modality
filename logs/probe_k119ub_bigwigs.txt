@@ -1,0 +1,236 @@
+Region: chr6:52150000-52160000 (10001 bp)
+Output: scripts/verify/output/probe_k119ub_bigwigs_20261022_014344
+
+================================================================
+/Users/zakiralibhai/bigwigs/k119ub/sorted_230815index7P12ctrl1H2AK119ub_S11_L004_aligned_reads.bam_norm_rnorm_rnorm.bw
+================================================================
+  Intervals in region: 185
+  bp covered by intervals: 10001 of 10001 (100.0%)
+  Interval width counts:
+
+       1        2     3-10   11-100 101-1000    >1000 
+       1        0        0      182        2        0 
+  Score summary:
+   Min. 1st Qu.  Median    Mean 3rd Qu.    Max. 
+  0.000   4.140   6.220   7.119  10.370  17.960 
+  Zero-score intervals: 4 (2.2%), covering 250 bp
+  sparse_value (pub_browser.R sparse, whole region): 7.047572
+  mean_score_per_interval: 7.118973
+  mean_score_nonzero: 7.276298
+  First 10 intervals:
+    chr    start      end width score
+1  chr6 52150000 52150000     1  2.77
+2  chr6 52150001 52150050    50  2.07
+3  chr6 52150051 52150100    50  0.69
+4  chr6 52150101 52150200   100  0.00
+5  chr6 52150201 52150250    50  3.46
+6  chr6 52150251 52150300    50  4.84
+7  chr6 52150301 52150350    50  9.67
+8  chr6 52150351 52150400    50  8.98
+9  chr6 52150401 52150450    50  9.67
+10 chr6 52150451 52150500    50 12.44
+
+================================================================
+/Users/zakiralibhai/bigwigs/k119ub/sorted_230815index9P12ctrl2H2AK119ub_S13_L004_aligned_reads.bam_norm_rnorm_rnorm.bw
+================================================================
+  Intervals in region: 185
+  bp covered by intervals: 10001 of 10001 (100.0%)
+  Interval width counts:
+
+       1        2     3-10   11-100 101-1000    >1000 
+       1        0        0      182        2        0 
+  Score summary:
+   Min. 1st Qu.  Median    Mean 3rd Qu.    Max. 
+  0.000   7.120  10.370   9.952  12.960  26.560 
+  Zero-score intervals: 3 (1.6%), covering 150 bp
+  sparse_value (pub_browser.R sparse, whole region): 9.992540
+  mean_score_per_interval: 9.952432
+  mean_score_nonzero: 10.116484
+  First 10 intervals:
+    chr    start      end width score
+1  chr6 52150000 52150000     1  3.89
+2  chr6 52150001 52150050    50  3.24
+3  chr6 52150051 52150100    50  1.95
+4  chr6 52150101 52150150    50  0.00
+5  chr6 52150151 52150200    50  0.65
+6  chr6 52150201 52150250    50  3.89
+7  chr6 52150251 52150300    50  5.83
+8  chr6 52150301 52150350    50 11.02
+9  chr6 52150351 52150400    50 12.31
+10 chr6 52150401 52150450    50 16.84
+
+================================================================
+/Users/zakiralibhai/bigwigs/k119ub/sorted_230815index8P12mut1H2AK119ub_S12_L004_aligned_reads.bam_norm_rnorm_rnorm.bw
+================================================================
+  Intervals in region: 174
+  bp covered by intervals: 10001 of 10001 (100.0%)
+  Interval width counts:
+
+       1        2     3-10   11-100 101-1000    >1000 
+       1        0        0      169        4        0 
+  Score summary:
+   Min. 1st Qu.  Median    Mean 3rd Qu.    Max. 
+  0.000   3.460   4.750   5.138   7.233  12.520 
+  Zero-score intervals: 3 (1.7%), covering 250 bp
+  sparse_value (pub_browser.R sparse, whole region): 5.037761
+  mean_score_per_interval: 5.138161
+  mean_score_nonzero: 5.228304
+  First 10 intervals:
+    chr    start      end width score
+1  chr6 52150000 52150000     1  2.15
+2  chr6 52150001 52150050    50  0.86
+3  chr6 52150051 52150200   150  0.00
+4  chr6 52150201 52150250    50  3.88
+5  chr6 52150251 52150300    50  4.32
+6  chr6 52150301 52150350    50  5.18
+7  chr6 52150351 52150400    50  3.46
+8  chr6 52150401 52150500   100  5.18
+9  chr6 52150501 52150550    50  6.47
+10 chr6 52150551 52150600    50  6.05
+
+================================================================
+/Users/zakiralibhai/bigwigs/k119ub/sorted_230815index10P12mut2H2AK119ub_S14_L004_aligned_reads.bam_norm_rnorm_rnorm.bw
+================================================================
+  Intervals in region: 172
+  bp covered by intervals: 10001 of 10001 (100.0%)
+  Interval width counts:
+
+       1        2     3-10   11-100 101-1000    >1000 
+       1        0        0      168        3        0 
+  Score summary:
+   Min. 1st Qu.  Median    Mean 3rd Qu.    Max. 
+  0.000   2.070   4.140   4.672   6.910  13.820 
+  Zero-score intervals: 7 (4.1%), covering 550 bp
+  sparse_value (pub_browser.R sparse, whole region): 4.522305
+  mean_score_per_interval: 4.672267
+  mean_score_nonzero: 4.870485
+  First 10 intervals:
+    chr    start      end width score
+1  chr6 52150000 52150000     1  2.07
+2  chr6 52150001 52150050    50  1.38
+3  chr6 52150051 52150100    50  0.69
+4  chr6 52150101 52150200   100  0.00
+5  chr6 52150201 52150250    50  4.84
+6  chr6 52150251 52150300    50  5.53
+7  chr6 52150301 52150350    50  6.91
+8  chr6 52150351 52150450   100  9.67
+9  chr6 52150451 52150500    50  6.91
+10 chr6 52150501 52150550    50  3.46
+
+================================================================
+/Users/zakiralibhai/bigwigs/k119ub/sorted_241206_index_25_Bap1_P12_ctrl_1_H2AK119ub_S25_L004_aligned_reads.bam_norm_rnorm.bw
+================================================================
+  Intervals in region: 162
+  bp covered by intervals: 10001 of 10001 (100.0%)
+  Interval width counts:
+
+       1        2     3-10   11-100 101-1000    >1000 
+       0        0        0      155        7        0 
+  Score summary:
+   Min. 1st Qu.  Median    Mean 3rd Qu.    Max. 
+   0.00    3.46    6.91    6.87    9.50   20.74 
+  Zero-score intervals: 7 (4.3%), covering 750 bp
+  sparse_value (pub_browser.R sparse, whole region): 6.298666
+  mean_score_per_interval: 6.869815
+  mean_score_nonzero: 7.180065
+  First 10 intervals:
+    chr    start      end width score
+1  chr6 52150000 52150050    51  3.46
+2  chr6 52150051 52150100    50  2.59
+3  chr6 52150101 52150300   200  0.00
+4  chr6 52150301 52150350    50  3.46
+5  chr6 52150351 52150400    50  6.91
+6  chr6 52150401 52150450    50  7.78
+7  chr6 52150451 52150550   100  5.18
+8  chr6 52150551 52150600    50  7.78
+9  chr6 52150601 52150650    50 12.10
+10 chr6 52150651 52150700    50  8.64
+
+================================================================
+/Users/zakiralibhai/bigwigs/k119ub/sorted_241206_index_27_Bap1_P12_ctrl_2_H2AK119ub_S27_L004_aligned_reads.bam_norm_rnorm.bw
+================================================================
+  Intervals in region: 174
+  bp covered by intervals: 10001 of 10001 (100.0%)
+  Interval width counts:
+
+       1        2     3-10   11-100 101-1000    >1000 
+       1        0        0      168        5        0 
+  Score summary:
+   Min. 1st Qu.  Median    Mean 3rd Qu.    Max. 
+  0.000   3.820   6.000   6.828   9.280  20.190 
+  Zero-score intervals: 3 (1.7%), covering 300 bp
+  sparse_value (pub_browser.R sparse, whole region): 6.722946
+  mean_score_per_interval: 6.828046
+  mean_score_nonzero: 6.947836
+  First 10 intervals:
+    chr    start      end width score
+1  chr6 52150000 52150000     1  2.18
+2  chr6 52150001 52150050    50  1.64
+3  chr6 52150051 52150100    50  1.09
+4  chr6 52150101 52150200   100  0.00
+5  chr6 52150201 52150300   100  2.18
+6  chr6 52150301 52150350    50  5.46
+7  chr6 52150351 52150400    50  8.73
+8  chr6 52150401 52150450    50  7.64
+9  chr6 52150451 52150500    50  6.00
+10 chr6 52150501 52150550    50  5.46
+
+================================================================
+/Users/zakiralibhai/bigwigs/k119ub/sorted_241206_index_26_Bap1_P12_mut1_H2AK119ub_S26_L004_aligned_reads.bam_norm_rnorm.bw
+================================================================
+  Intervals in region: 162
+  bp covered by intervals: 10001 of 10001 (100.0%)
+  Interval width counts:
+
+       1        2     3-10   11-100 101-1000    >1000 
+       0        0        0      157        5        0 
+  Score summary:
+   Min. 1st Qu.  Median    Mean 3rd Qu.    Max. 
+  0.000   1.480   3.700   4.402   5.930  20.000 
+  Zero-score intervals: 10 (6.2%), covering 750 bp
+  sparse_value (pub_browser.R sparse, whole region): 4.035618
+  mean_score_per_interval: 4.402099
+  mean_score_nonzero: 4.691711
+  First 10 intervals:
+    chr    start      end width score
+1  chr6 52150000 52150050    51  2.22
+2  chr6 52150051 52150100    50  1.48
+3  chr6 52150101 52150150    50  0.00
+4  chr6 52150151 52150200    50  0.74
+5  chr6 52150201 52150250    50  1.48
+6  chr6 52150251 52150300    50  2.22
+7  chr6 52150301 52150350    50  1.48
+8  chr6 52150351 52150400    50  2.96
+9  chr6 52150401 52150450    50  4.44
+10 chr6 52150451 52150500    50  8.89
+
+================================================================
+/Users/zakiralibhai/bigwigs/k119ub/sorted_241206_index_28_Bap1_P12_mut_2_H2AK119ub_S28_L004_aligned_reads.bam_norm_rnorm.bw
+================================================================
+  Intervals in region: 135
+  bp covered by intervals: 10001 of 10001 (100.0%)
+  Interval width counts:
+
+       1        2     3-10   11-100 101-1000    >1000 
+       0        0        0      124       11        0 
+  Score summary:
+   Min. 1st Qu.  Median    Mean 3rd Qu.    Max. 
+  0.000   1.890   2.830   3.799   5.660  14.140 
+  Zero-score intervals: 13 (9.6%), covering 1500 bp
+  sparse_value (pub_browser.R sparse, whole region): 3.568237
+  mean_score_per_interval: 3.799259
+  mean_score_nonzero: 4.204098
+  First 10 intervals:
+    chr    start      end width score
+1  chr6 52150000 52150050    51  0.94
+2  chr6 52150051 52150300   250  0.00
+3  chr6 52150301 52150350    50  2.83
+4  chr6 52150351 52150450   100  4.71
+5  chr6 52150451 52150550   100  2.83
+6  chr6 52150551 52150600    50  5.66
+7  chr6 52150601 52150650    50  6.60
+8  chr6 52150651 52150750   100  4.71
+9  chr6 52150751 52150800    50  2.83
+10 chr6 52150801 52150850    50  7.54
+
+Saved: scripts/verify/output/probe_k119ub_bigwigs_20261022_014344/bigwig_interval_summary.tsv

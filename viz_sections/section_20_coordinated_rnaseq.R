@@ -388,7 +388,7 @@ heatmap_data <- heatmap_data %>%
   left_join(expected_flat, by = c("mc_direction", "expr_direction")) %>%
   left_join(enrichment_flat, by = c("mc_direction", "expr_direction")) %>%
   mutate(
-    label = sprintf("Obs: %d\nExp: %.0f\nOR: %.2f", Observed, Expected, Enrichment),
+    label = sprintf("Obs: %d\nExp: %.0f\nObs/Exp: %.2f", Observed, Expected, Enrichment),
     mc_direction = factor(mc_direction, levels = c("mC Up", "mC Down")),
     expr_direction = factor(expr_direction, levels = c("Expr Up", "Expr Down"))
   )

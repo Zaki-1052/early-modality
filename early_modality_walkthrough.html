@@ -341,8 +341,8 @@ a:focus-visible, summary:focus-visible {
 
   <div class="nav-group">
     <div class="nav-group-label">QC &amp; Sample Quality</div>
-    <a href="#upstream-qc">Upstream QC</a>
-    <a href="#global-methylation">Global methylation</a>
+    <a href="#upstream-qc">Upstream QC [New]</a>
+    <a href="#global-methylation">Global methylation [New]</a>
     <a href="#pca">PCA</a>
     <a href="#correlation">Correlation</a>
   </div>
@@ -352,16 +352,16 @@ a:focus-visible, summary:focus-visible {
     <a href="#dmr-stats">DMR statistics</a>
     <a href="#volcanos">Volcano plots</a>
     <a href="#top-genes">Top genes</a>
-    <a href="#chromosomes">By chromosome</a>
+    <a href="#chromosomes">By chromosome [New]</a>
   </div>
 
   <div class="nav-group">
     <div class="nav-group-label">Coordinated Changes</div>
     <a href="#coordinated">mC/hmC pattern</a>
     <a href="#effect-size">Effect size</a>
-    <a href="#phenotype-composite">Phenotype composite</a>
-    <a href="#ratio">5hmC/(5mC+5hmC) ratio</a>
-    <a href="#baseline-hmc">Baseline 5hmC</a>
+    <a href="#phenotype-composite">Phenotype composite [New]</a>
+    <a href="#ratio">5hmC/(5mC+5hmC) ratio [New]</a>
+    <a href="#baseline-hmc">Baseline 5hmC [New]</a>
   </div>
 
   <div class="nav-group">
@@ -373,13 +373,14 @@ a:focus-visible, summary:focus-visible {
     <div class="nav-group-label">Chromatin Context</div>
     <a href="#chromatin">Chromatin state</a>
     <a href="#bivalent">Bivalent genes</a>
-    <a href="#polycomb">Polycomb targets</a>
+    <a href="#polycomb">Polycomb targets [New]</a>
+    <a href="#k119ub">H2AK119ub</a>
   </div>
 
   <div class="nav-group">
     <div class="nav-group-label">RNA-seq</div>
     <a href="#rnaseq">Expression</a>
-    <a href="#quadrants">Quadrant characterization</a>
+    <a href="#quadrants">Quadrant characterization [New]</a>
   </div>
 
   <div class="nav-group">
@@ -389,13 +390,13 @@ a:focus-visible, summary:focus-visible {
     <a href="#crossvalidation">Cross-validation</a>
     <a href="#hmc-gradient">hmC gradient</a>
     <a href="#stoichiometry">Stoichiometry</a>
-    <a href="#loop-anchors">Loop anchors</a>
+    <a href="#loop-anchors">Loop anchors [New]</a>
+    <a href="#ctcf-anchors">CTCF anchors [New]</a>
   </div>
 
   <div class="nav-group">
     <div class="nav-group-label">Late-Timepoint</div>
     <a href="#mecp2">MeCP2</a>
-    <a href="#k119ub">H2AK119ub</a>
   </div>
 </nav>
 
@@ -907,7 +908,7 @@ a:focus-visible, summary:focus-visible {
 
 <h2 id="baseline-hmc">Baseline 5hmC and hmC DMR status</h2>
 
-<div class="method"><span class="tag">Method</span> Section 23, model A. <code>wt_hmc</code> = mean gene-body 5hmC regional fraction of the 4 control samples (columns matched by name from the hmC extract). Logistic regression <code>significant ~ wt_hmc</code>, where significant = hmC DMR at q &lt; 0.05 in either direction. 20,946 genes, 2,768 hmC DMRs (2,516 increased, 252 decreased). Spearman correlation of <code>wt_hmc</code> with hmC <code>mod_difference</code>, for all genes and per two-window chromatin state. Models with H2AK119ub signal (adult B and C) are not run: no P12 H2AK119ub data exist.</div>
+<div class="method"><span class="tag">Method</span> Section 23, model A. <code>wt_hmc</code> = mean gene-body 5hmC regional fraction of the 4 control samples (columns matched by name from the hmC extract). Logistic regression <code>significant ~ wt_hmc</code>, where significant = hmC DMR at q &lt; 0.05 in either direction. 20,946 genes, 2,768 hmC DMRs (2,516 increased, 252 decreased). Spearman correlation of <code>wt_hmc</code> with hmC <code>mod_difference</code>, for all genes and per two-window chromatin state. Models with H2AK119ub signal (adult B and C) are not run.</div>
 
 <div class="stats">
   <div class="stat highlight">
@@ -1284,6 +1285,106 @@ a:focus-visible, summary:focus-visible {
       <img src="plots/visualizations/30_polycomb_enrichment/30e_hmc_magnitude_violin/30e_hmc_magnitude_violin.jpg" alt="hmC magnitude violin">
       <div class="plot-caption">|hmC mod_difference|, Polycomb vs Non-Polycomb. Wilcoxon: hmC hyper p = 4.22e-01, hmC hypo p = 6.96e-01.</div>
     </div>
+  </div>
+</details>
+
+
+<h2 id="k119ub">H2AK119ub correlation</h2>
+
+<div class="method"><span class="tag">Method</span> Section 14p12, P12 H2AK119ub bigwigs: 8 samples in two batches (230815, 241206), each with 2 ctrl and 2 mut (<code>data/k119ub_p12_samples.tsv</code>). Mean bigwig score per bp over each <code>mc_dmr</code> gene interval, per sample (<code>scripts/preprocess_k119ub_p12_gene_signal.R</code>). One median-ratio size factor per sample from these gene values (0.86&#8211;1.28). limma on log2(normalized signal + 0.69) with design <code>~ batch + condition</code> and <code>eBayes(trend = TRUE)</code>, for genes with signal &#8805; 0.69 in at least 4 samples: 15,716 of 20,972 genes (<code>scripts/k119ub_p12_limma.R</code>). Gained / Lost = adj.P.Val &lt; 0.05 with logFC &gt; 0 / &lt; 0: 1,172 Gained, 124 Lost. 4,157 of the 5,080 significant 5mC DMR genes are tested (493 hypermethylated, 3,664 hypomethylated). Hyper vs hypo logFC: Wilcoxon rank-sum, p = 2.85e-57. DMR direction x Gained / Lost: Fisher's exact test, OR = 7.91, p = 2.36e-02. Coordinated mC&darr;/hmC&uarr; genes vs other tested genes: Wilcoxon rank-sum of logFC, p = 2.43e-06. mC change vs logFC: Spearman rho = 0.058, p = 1.99e-04.</div>
+
+<h3>H2AK119ub Gained / Lost at 5mC DMR genes</h3>
+
+<div class="table-wrap">
+<table>
+<thead>
+  <tr><th>DMR direction</th><th>K119ub</th><th>Genes</th><th>Tested DMR genes</th><th>%</th></tr>
+</thead>
+<tbody>
+  <tr><td>Hypermethylated</td><td>Gained</td><td class="num">123</td><td class="num">493</td><td class="num">24.9</td></tr>
+  <tr><td>Hypermethylated</td><td>Lost</td><td class="num">1</td><td class="num">493</td><td class="num">0.2</td></tr>
+  <tr><td>Hypomethylated</td><td>Gained</td><td class="num">217</td><td class="num">3,664</td><td class="num">5.9</td></tr>
+  <tr><td>Hypomethylated</td><td>Lost</td><td class="num">14</td><td class="num">3,664</td><td class="num">0.4</td></tr>
+</tbody>
+</table>
+</div>
+
+<div class="plot-wrap">
+  <img src="plots/visualizations/14p12e_k119ub_p12_integration_heatmap/14p12e_k119ub_p12_integration_heatmap.jpg" alt="K119ub P12 integration heatmap">
+  <div class="plot-caption">Significant 5mC DMR direction &#215; sign of K119ub logFC (no FDR cut, n = 4,157), observed/expected. Fisher OR = 4.16, p = 2.24e-33. P12 bigwigs.</div>
+</div>
+
+<details>
+  <summary>H2AK119ub detail panels</summary>
+  <div class="inner">
+    <div class="plot-wrap">
+      <img src="plots/visualizations/14p12a_k119ub_p12_signal_by_condition/14p12a_k119ub_p12_signal_by_condition.jpg" alt="K119ub P12 signal by condition">
+      <div class="plot-caption">Normalized H2AK119ub signal by condition at hypermethylated (n = 493) and hypomethylated (n = 3,664) genes. Median logFC 0.188 and 0.039; Wilcoxon rank-sum p = 2.85e-57.</div>
+    </div>
+    <div class="plot-wrap">
+      <img src="plots/visualizations/14p12b_k119ub_p12_differential_by_direction/14p12b_k119ub_p12_differential_by_direction.jpg" alt="K119ub P12 Gained / Lost by DMR direction">
+      <div class="plot-caption">Percentage of DMR genes with H2AK119ub Gained / Lost (adj.P.Val &lt; 0.05). Fisher OR = 7.91, p = 2.36e-02.</div>
+    </div>
+    <div class="plot-wrap">
+      <img src="plots/visualizations/14p12c_k119ub_p12_coordinated_genes/14p12c_k119ub_p12_coordinated_genes.jpg" alt="K119ub P12 coordinated genes">
+      <div class="plot-caption">H2AK119ub logFC at coordinated mC&#8595;/hmC&#8593; genes (n = 1,310) vs all other tested genes (n = 14,406); Wilcoxon p = 2.43e-06. Right: top 20 coordinated genes by &#8722;log10(mC q) &#8722; log10(hmC q).</div>
+    </div>
+    <div class="plot-wrap">
+      <img src="plots/visualizations/14p12d_mc_vs_k119ub_p12_logfc_scatter/14p12d_mc_vs_k119ub_p12_logfc_scatter.jpg" alt="mC vs K119ub P12 logFC scatter">
+      <div class="plot-caption">5mC change vs H2AK119ub logFC, n = 4,157. Spearman rho = 0.058, p = 1.99e-04.</div>
+    </div>
+  </div>
+</details>
+
+<details>
+  <summary>P51 peaks</summary>
+  <div class="inner">
+
+<div class="method"><span class="tag">Method</span> H2AK119ub condition peaks from P51 (<code>P51_K119ub_ctrl_intersect.bed</code> and <code>P51_K119ub_mut_intersect.bed</code>). Differential peaks derived: gained = mut-only (<code>countOverlaps</code> with ctrl == 0), lost = ctrl-only. Fisher's exact tests count each DMR once: DMR direction x control-only / mutant-only peak overlap (OR = 0.51, p = 9.71e-03) and x gained-only / lost-only peak overlap (OR = 2.86, p = 3.85e-11). Wilcoxon rank-sum (K119ub mutant peak count at coordinated vs other genes with at least one peak). Spearman correlation (mC change vs net K119ub = mutant &#8722; control peak count, significant genes with net &#8800; 0, n = 1,724; rho = 0.268). Peaks annotated to nearest gene via <code>ChIPseeker::annotatePeak()</code>.</div>
+
+<h3>H2AK119ub condition overlap with 5mC DMR genes</h3>
+
+<div class="table-wrap">
+<table>
+<thead>
+  <tr><th>DMR direction</th><th>Condition</th><th>Overlap</th><th>Total DMRs</th><th>%</th></tr>
+</thead>
+<tbody>
+  <tr><td>Hypermethylated</td><td>Control K119ub</td><td class="num">320</td><td class="num">531</td><td class="num">60.3</td></tr>
+  <tr><td>Hypermethylated</td><td>Mutant K119ub</td><td class="num">347</td><td class="num">531</td><td class="num">65.3</td></tr>
+  <tr><td>Hypomethylated</td><td>Control K119ub</td><td class="num">1,997</td><td class="num">4,549</td><td class="num">43.9</td></tr>
+  <tr><td>Hypomethylated</td><td>Mutant K119ub</td><td class="num">2,021</td><td class="num">4,549</td><td class="num">44.4</td></tr>
+</tbody>
+</table>
+</div>
+
+<div class="plot-wrap">
+  <img src="plots/visualizations/14e_k119ub_integration_heatmap/14e_k119ub_integration_heatmap.jpg" alt="K119ub integration heatmap">
+  <div class="plot-caption">Significant 5mC DMR direction &#215; sign of net K119ub (n = 1,724), observed/expected. Fisher OR = 0.39, p = 6.87e-12. P51 peaks.</div>
+</div>
+
+<details>
+  <summary>H2AK119ub detail panels</summary>
+  <div class="inner">
+    <div class="plot-wrap">
+      <img src="plots/visualizations/14a_k119ub_condition_overlap/14a_k119ub_condition_overlap.jpg" alt="K119ub condition overlap">
+      <div class="plot-caption">H2AK119ub peak overlap by condition (ctrl vs mut) and DMR direction.</div>
+    </div>
+    <div class="plot-wrap">
+      <img src="plots/visualizations/14b_k119ub_differential_overlap/14b_k119ub_differential_overlap.jpg" alt="K119ub differential overlap">
+      <div class="plot-caption">H2AK119ub differential (gained/lost) peak overlap with DMR genes.</div>
+    </div>
+    <div class="plot-wrap">
+      <img src="plots/visualizations/14c_k119ub_coordinated_genes/14c_k119ub_coordinated_genes.jpg" alt="K119ub coordinated genes">
+      <div class="plot-caption">H2AK119ub signal at coordinated mC&#8595;/hmC&#8593; genes.</div>
+    </div>
+    <div class="plot-wrap">
+      <img src="plots/visualizations/14d_mc_vs_k119ub_scatter/14d_mc_vs_k119ub_scatter.jpg" alt="mC vs K119ub scatter">
+      <div class="plot-caption">5mC change vs net H2AK119ub (mut - ctrl peak count). Spearman correlation.</div>
+    </div>
+  </div>
+</details>
+
   </div>
 </details>
 
@@ -1683,7 +1784,7 @@ a:focus-visible, summary:focus-visible {
 
 <h2 id="loop-anchors">Methylation at early differential loop anchors</h2>
 
-<div class="method"><span class="tag">Method</span> Section 27 (27a, 27b, 27d). 165 early differential loops (92 lost = <code>down_in_mutant</code>, 73 gained = <code>up_in_mutant</code>) from <code>loops/outputs/250831-early_outputs/merged_loops/characterized_loops.tsv</code>. Anchors are linked to genes two ways: GREAT-style regulatory domains (TxDb mm10: 5 kb upstream, 1 kb downstream, up to 100 kb) and the loop file's anchor nearest gene. Universe: 20,972 genes tested for both mC and hmC. "Coordinated" = mC&darr;/hmC&uarr; signs, any significance (11,400 genes, 54.4%). The 27b/27d outcome is a significant mC decrease (4,549 genes). Fisher's exact and Wilcoxon tests; 27d fits a logistic model of significant mC decrease and a linear model of <code>delta_ratio</code> on 378 anchor-gene pairs (loop direction, log10 loop distance, anchor chromatin type, log10 distance to TSS). The H2AK119ub (27c) and shared-anchor (27e) analyses are not run: no P12 data.</div>
+<div class="method"><span class="tag">Method</span> Section 27 (27a, 27b, 27d). 165 early differential loops (92 lost = <code>down_in_mutant</code>, 73 gained = <code>up_in_mutant</code>) from <code>loops/outputs/250831-early_outputs/merged_loops/characterized_loops.tsv</code>. Anchors are linked to genes two ways: GREAT-style regulatory domains (TxDb mm10: 5 kb upstream, 1 kb downstream, up to 100 kb) and the loop file's anchor nearest gene. Universe: 20,972 genes tested for both mC and hmC. "Coordinated" = mC&darr;/hmC&uarr; signs, any significance (11,400 genes, 54.4%). The 27b/27d outcome is a significant mC decrease (4,549 genes). Fisher's exact and Wilcoxon tests; 27d fits a logistic model of significant mC decrease and a linear model of <code>delta_ratio</code> on 378 anchor-gene pairs (loop direction, log10 loop distance, anchor chromatin type, log10 distance to TSS). The H2AK119ub (27c) and shared-anchor (27e) analyses are not run.</div>
 
 <div class="stats">
   <div class="stat highlight">
@@ -1747,15 +1848,54 @@ a:focus-visible, summary:focus-visible {
 </details>
 
 
+<h2 id="ctcf-anchors">Regional DMRs at CTCF loop anchors</h2>
+
+<div class="method"><span class="tag">Method</span> Section 47. Early differential loops (<code>peaks/loop_annotation_extended/early/extended_characterized_loops.tsv</code>) whose anchor overlaps a CTCF peak: 55 unique lost-loop anchors and 47 gained-loop anchors (CTCF motif overlap: 78 and 103). Regional mC and hmC DMRs (CpG islands, shores, shelves, promoters; one row per coordinate set) are grouped as at a lost anchor, at a gained anchor, or background; regions at both kinds of anchor are left out of the lost and gained groups. "Dynamic" regions = shores + shelves. Tests count significant changes in the dominant direction (mC decrease, hmC increase). Every test runs at its own n; no test is skipped for small n. 47d splits regions by loop distance and pools the bins with a Cochran-Mantel-Haenszel test. 47e uses the 39 loops with CTCF at both anchors (26 lost, 13 gained).</div>
+
+<div class="table-wrap">
+<table>
+<thead>
+  <tr><th>Dynamic regions (shores + shelves)</th><th>At lost anchors</th><th>At gained anchors</th><th>Background</th></tr>
+</thead>
+<tbody>
+  <tr><td>Regions</td><td class="num">226</td><td class="num">32</td><td class="num">59,811</td></tr>
+  <tr><td>Coordinated mC&darr;/hmC&uarr; signs</td><td class="num">66 (29.2%)</td><td class="num">12 (37.5%)</td><td class="num">24,765 (41.4%)</td></tr>
+  <tr><td>Median mC change</td><td class="num">+0.0019</td><td class="num">&minus;0.0066</td><td class="num">&mdash;</td></tr>
+</tbody>
+</table>
+</div>
+
+<p>Significant mC decrease, lost vs gained anchors: OR = 0.40, p = 0.18 (ChIP anchors); OR = 0.25, p = 0.004 (motif anchors). mC change, lost vs gained: Wilcoxon p = 0.009. Coordinated signs, lost vs background: OR = 0.58, p = 1.85e-04; lost vs gained: OR = 0.69, p = 0.41. No shore, shelf or promoter at a CTCF anchor has a significant hmC increase, so the hmC tests have OR = 0 and p = 1. Loop-distance bins (lost / gained regions): &lt;200 kb 6 / 1, 200&ndash;500 kb 15 / 15, 500 kb&ndash;1 Mb 4 / 23, &gt;1 Mb 214 / 6 (these counts include the 13 regions at both kinds of anchor); CMH common OR = 0.16 [0.02&ndash;1.36], p = 0.30. 47e (22 loops with dynamic regions at both anchors): Spearman rho of mean mC change vs loop logFC = &minus;0.246, p = 0.27; gained loops alone n = 4.</p>
+
+<div class="plot-wrap">
+  <img src="plots/visualizations/47_ctcf_anchor_methylation_overlay/47a_dynamic_mc_violin/47a_dynamic_mc_violin.jpg" alt="mC change at CTCF anchors">
+  <div class="plot-caption">mC change at dynamic CpG regions by CTCF anchor group.</div>
+</div>
+
+<details>
+  <summary>Other CTCF anchor plots</summary>
+  <div class="inner">
+    <div class="plot-wrap"><img src="plots/visualizations/47_ctcf_anchor_methylation_overlay/47a_dynamic_mc_direction_barchart/47a_dynamic_mc_direction_barchart.jpg" alt="mC decrease rate"><div class="plot-caption">% dynamic regions with a significant mC decrease, by anchor group.</div></div>
+    <div class="plot-wrap"><img src="plots/visualizations/47_ctcf_anchor_methylation_overlay/47a_dynamic_hmc_violin/47a_dynamic_hmc_violin.jpg" alt="hmC change at CTCF anchors"><div class="plot-caption">hmC change at dynamic regions by anchor group (Wilcoxon lost vs gained p = 0.96).</div></div>
+    <div class="plot-wrap"><img src="plots/visualizations/47_ctcf_anchor_methylation_overlay/47b_multiregion_OR_forest/47b_multiregion_OR_forest.jpg" alt="Multi-region forest"><div class="plot-caption">Lost vs gained odds ratios by region type and mark. Several have 0 events, so their ORs are 0 or infinite.</div></div>
+    <div class="plot-wrap"><img src="plots/visualizations/47_ctcf_anchor_methylation_overlay/47b_multiregion_pct_heatmap/47b_multiregion_pct_heatmap.jpg" alt="Multi-region heatmap"><div class="plot-caption">% significant in the dominant direction, by region type and anchor group.</div></div>
+    <div class="plot-wrap"><img src="plots/visualizations/47_ctcf_anchor_methylation_overlay/47c_coordinated_barchart/47c_coordinated_barchart.jpg" alt="Coordinated rate"><div class="plot-caption">% dynamic regions with coordinated mC&darr;/hmC&uarr; signs.</div></div>
+    <div class="plot-wrap"><img src="plots/visualizations/47_ctcf_anchor_methylation_overlay/47c_scatter_mc_vs_hmc/47c_scatter_mc_vs_hmc.jpg" alt="mC vs hmC at anchors"><div class="plot-caption">mC vs hmC change at dynamic regions, coloured by anchor group.</div></div>
+    <div class="plot-wrap"><img src="plots/visualizations/47_ctcf_anchor_methylation_overlay/47d_distance_stratified_OR/47d_distance_stratified_OR.jpg" alt="Distance-stratified OR"><div class="plot-caption">Per-bin odds ratios and the CMH common OR.</div></div>
+    <div class="plot-wrap"><img src="plots/visualizations/47_ctcf_anchor_methylation_overlay/47e_logfc_vs_mc_scatter/47e_logfc_vs_mc_scatter.jpg" alt="Loop logFC vs mC"><div class="plot-caption">Loop logFC vs mean mC change at anchor dynamic regions (22 loops).</div></div>
+  </div>
+</details>
+
+
 <!-- ============================================================ -->
 <!-- Late-Timepoint Integrations                                  -->
 <!-- ============================================================ -->
 
-<div class="warn">The MeCP2 and H2AK119ub data below are not from P12. H2AK119ub peaks are P51. MeCP2 DiffBind is from the late timepoint (the exact age is not recorded in the pipeline). Methylation is P12, so these comparisons are not timepoint-matched.</div>
+<div class="warn">The MeCP2 data below are not from P12. MeCP2 DiffBind is from the late timepoint (the exact age is not recorded in the pipeline). Methylation is P12, so the MeCP2 comparisons are not timepoint-matched.</div>
 
 <h2 id="mecp2">MeCP2 correlation</h2>
 
-<div class="method"><span class="tag">Method</span> MeCP2 DiffBind from the late timepoint (<code>MeCP2_annotated.txt</code>; its SYMBOL and distanceToTSS annotation columns come with the file). Peak overlap in 11a uses <code>countOverlaps()</code> of significant 5mC DMRs with <code>MeCP2_up.bed</code> / <code>MeCP2_down.bed</code>. Fisher's exact test (DMR direction x MeCP2 direction; OR = 3.91, p = 1.13e-11). Wilcoxon rank-sum (MeCP2 fold-change by DMR direction). Spearman correlation (mC change vs MeCP2 fold). Multiple peaks per gene collapsed to nearest_fold (closest to TSS), mean_fold and n_peaks. 11f/11g regress MeCP2 on <code>delta_ratio</code> from section 22 (<code>broom</code> for model tables).</div>
+<div class="method"><span class="tag">Method</span> MeCP2 DiffBind from the late timepoint (<code>MeCP2_annotated.txt</code>; its SYMBOL and distanceToTSS annotation columns come with the file). Peak overlap in 11a uses <code>countOverlaps()</code> of significant 5mC DMRs with <code>MeCP2_up.bed</code> / <code>MeCP2_down.bed</code>. Fisher's exact test on DMRs that overlap up-only or down-only MeCP2 peaks, each DMR counted once (DMR direction x MeCP2 direction; OR = 7.62, p = 6.81e-16). Wilcoxon rank-sum (MeCP2 fold-change by DMR direction). Spearman correlation (mC change vs MeCP2 fold). Multiple peaks per gene collapsed to nearest_fold (closest to TSS), mean_fold and n_peaks. 11f/11g regress MeCP2 on <code>delta_ratio</code> from section 22 (<code>broom</code> for model tables).</div>
 
 <h3>MeCP2 overlap with 5mC DMR genes</h3>
 
@@ -1812,54 +1952,6 @@ a:focus-visible, summary:focus-visible {
     <div class="plot-wrap">
       <img src="plots/visualizations/11g_mecp2_delta_ratio_glm/11g_mecp2_delta_ratio_glm.jpg" alt="MeCP2 delta ratio logistic model">
       <div class="plot-caption">Logistic model, significant MeCP2 increase ~ <code>delta_ratio</code> + mean_coverage. 36 MeCP2-increase genes of 4,696.</div>
-    </div>
-  </div>
-</details>
-
-
-<h2 id="k119ub">H2AK119ub correlation</h2>
-
-<div class="method"><span class="tag">Method</span> H2AK119ub condition peaks from P51 (<code>P51_K119ub_ctrl_intersect.bed</code> and <code>P51_K119ub_mut_intersect.bed</code>). Differential peaks derived: gained = mut-only (<code>countOverlaps</code> with ctrl == 0), lost = ctrl-only. Fisher's exact test, DMR direction x condition overlap (OR = 0.93, p = 0.427) and x gained/lost (OR = 1.92, p = 1.07e-07). Wilcoxon rank-sum (K119ub mutant peak count at coordinated vs other genes with at least one peak). Spearman correlation (mC change vs net K119ub = mutant &#8722; control peak count, significant genes with net &#8800; 0, n = 1,724; rho = 0.268). Peaks annotated to nearest gene via <code>ChIPseeker::annotatePeak()</code>.</div>
-
-<h3>H2AK119ub condition overlap with 5mC DMR genes</h3>
-
-<div class="table-wrap">
-<table>
-<thead>
-  <tr><th>DMR direction</th><th>Condition</th><th>Overlap</th><th>Total DMRs</th><th>%</th></tr>
-</thead>
-<tbody>
-  <tr><td>Hypermethylated</td><td>Control K119ub</td><td class="num">320</td><td class="num">531</td><td class="num">60.3</td></tr>
-  <tr><td>Hypermethylated</td><td>Mutant K119ub</td><td class="num">347</td><td class="num">531</td><td class="num">65.3</td></tr>
-  <tr><td>Hypomethylated</td><td>Control K119ub</td><td class="num">1,997</td><td class="num">4,549</td><td class="num">43.9</td></tr>
-  <tr><td>Hypomethylated</td><td>Mutant K119ub</td><td class="num">2,021</td><td class="num">4,549</td><td class="num">44.4</td></tr>
-</tbody>
-</table>
-</div>
-
-<div class="plot-wrap">
-  <img src="plots/visualizations/14e_k119ub_integration_heatmap/14e_k119ub_integration_heatmap.jpg" alt="K119ub integration heatmap">
-  <div class="plot-caption">Significant 5mC DMR direction &#215; sign of net K119ub (n = 1,724), observed/expected. Fisher OR = 0.39, p = 6.87e-12. P51 peaks.</div>
-</div>
-
-<details>
-  <summary>H2AK119ub detail panels</summary>
-  <div class="inner">
-    <div class="plot-wrap">
-      <img src="plots/visualizations/14a_k119ub_condition_overlap/14a_k119ub_condition_overlap.jpg" alt="K119ub condition overlap">
-      <div class="plot-caption">H2AK119ub peak overlap by condition (ctrl vs mut) and DMR direction.</div>
-    </div>
-    <div class="plot-wrap">
-      <img src="plots/visualizations/14b_k119ub_differential_overlap/14b_k119ub_differential_overlap.jpg" alt="K119ub differential overlap">
-      <div class="plot-caption">H2AK119ub differential (gained/lost) peak overlap with DMR genes.</div>
-    </div>
-    <div class="plot-wrap">
-      <img src="plots/visualizations/14c_k119ub_coordinated_genes/14c_k119ub_coordinated_genes.jpg" alt="K119ub coordinated genes">
-      <div class="plot-caption">H2AK119ub signal at coordinated mC&#8595;/hmC&#8593; genes.</div>
-    </div>
-    <div class="plot-wrap">
-      <img src="plots/visualizations/14d_mc_vs_k119ub_scatter/14d_mc_vs_k119ub_scatter.jpg" alt="mC vs K119ub scatter">
-      <div class="plot-caption">5mC change vs net H2AK119ub (mut - ctrl peak count). Spearman correlation.</div>
     </div>
   </div>
 </details>

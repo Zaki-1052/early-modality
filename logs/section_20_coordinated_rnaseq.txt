@@ -2,7 +2,7 @@
 ================================================================================
 BIOMODAL DUET evoC DIFFERENTIAL METHYLATION VISUALIZATION
 ================================================================================
-Date: 2026-10-13 15:55:31 
+Date: 2026-10-22 03:12:43 
 Base directory: /Users/zakiralibhai/early-modality 
 Output directory: /Users/zakiralibhai/early-modality/plots/visualizations 
 
@@ -27,12 +27,17 @@ Loading upstream sequencing metrics...
   Loaded 8 samples
 
 Loading regional DMR data for comparison...
+  CpG islands: 7626 rows, 7626 after removing 0 duplicate-coordinate rows
+  CpG shores: 32416 rows, 31474 after removing 942 duplicate-coordinate rows
+  CpG shelves: 29064 rows, 28608 after removing 456 duplicate-coordinate rows
+  Promoters: 20286 rows, 20273 after removing 13 duplicate-coordinate rows
+  TSS regions: 12999 rows, 12987 after removing 12 duplicate-coordinate rows
   Gene bodies: 5080 significant / 20972 total (24.2%)
   CpG islands: 155 significant / 7626 total (2.0%)
-  CpG shores: 2038 significant / 32416 total (6.3%)
-  CpG shelves: 722 significant / 29064 total (2.5%)
-  Promoters: 240 significant / 20286 total (1.2%)
-  TSS regions: 36 significant / 12999 total (0.3%)
+  CpG shores: 1993 significant / 31474 total (6.3%)
+  CpG shelves: 715 significant / 28608 total (2.5%)
+  Promoters: 240 significant / 20273 total (1.2%)
+  TSS regions: 36 significant / 12987 total (0.3%)
 
 Data loading complete.
 

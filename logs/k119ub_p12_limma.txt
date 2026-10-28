@@ -1,0 +1,54 @@
+================================================================================
+K119UB P12 PER-GENE LIMMA
+================================================================================
+
+Signal: data/k119ub_p12_gene_signal_per_sample.tsv
+Samples: data/k119ub_p12_samples.tsv
+Offset: 0.69 | min samples >= offset: 4 | FDR: 0.05
+
+Design matrix:
+              (Intercept) batch241206 conditionMutant
+230815_ctrl_1           1           0               0
+230815_ctrl_2           1           0               0
+230815_mut_1            1           0               1
+230815_mut_2            1           0               1
+241206_ctrl_1           1           1               0
+241206_ctrl_2           1           1               0
+241206_mut_1            1           1               1
+241206_mut_2            1           1               1
+attr(,"assign")
+[1] 0 1 2
+attr(,"contrasts")
+attr(,"contrasts")$batch
+[1] "contr.treatment"
+
+attr(,"contrasts")$condition
+[1] "contr.treatment"
+
+
+Size factors (gb, 20778 genes > 0 in all samples):
+230815_ctrl_1 230815_ctrl_2  230815_mut_1  230815_mut_2 241206_ctrl_1 
+       0.9378        1.0372        0.9719        0.9025        1.2627 
+241206_ctrl_2  241206_mut_1  241206_mut_2 
+       1.2778        0.9220        0.8584 
+
+--- gb ---
+  Genes with window: 20972 | tested: 15716 | not tested: 5256 | residual df: 5
+  Gained: 1172 | Lost: 124 | Not significant: 14420 (adj.P.Val < 0.05)
+  logFC of tested genes: median +0.0546, q25 -0.0611, q75 +0.1867
+  Saved: data/k119ub_p12_limma_gb.tsv
+
+--- pr ---
+  Genes with window: 20972 | tested: 17792 | not tested: 3180 | residual df: 5
+  Gained: 3027 | Lost: 72 | Not significant: 14693 (adj.P.Val < 0.05)
+  logFC of tested genes: median +0.1861, q25 +0.0175, q75 +0.3569
+  Saved: data/k119ub_p12_limma_pr.tsv
+
+--- body ---
+  Genes with window: 19805 | tested: 13669 | not tested: 6136 | residual df: 5
+  Gained: 833 | Lost: 120 | Not significant: 12716 (adj.P.Val < 0.05)
+  logFC of tested genes: median +0.0343, q25 -0.0890, q75 +0.1661
+  Saved: data/k119ub_p12_limma_body.tsv
+
+K119ub P12 limma complete.
+

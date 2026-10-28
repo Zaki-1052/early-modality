@@ -19,7 +19,7 @@
 #   Rscript scripts/verify/probe_bigwig_intervals.R \
 #     --region chr7:96500000-96505000 \
 #     --bigwig /path/a.bw --bigwig /path/b.bw \
-#     --out-dir scripts/verify/output/probe_bigwig_intervals_<timestamp>
+#     --out-dir scripts/verify/output/probe_bigwig_intervals
 
 suppressPackageStartupMessages({
   library(optparse)

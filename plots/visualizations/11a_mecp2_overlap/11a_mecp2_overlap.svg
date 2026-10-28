@@ -78,7 +78,7 @@
 <rect x='345.04' y='48.42' width='16.43' height='16.43' style='stroke-width: 0.64; stroke-linecap: butt; stroke-linejoin: miter; fill: #7570B3;' />
 <text x='291.74' y='60.07' style='font-size: 9.60px; font-family: "Arial";' textLength='46.89px' lengthAdjust='spacingAndGlyphs'>MeCP2 Up</text>
 <text x='367.87' y='60.07' style='font-size: 9.60px; font-family: "Arial";' textLength='59.14px' lengthAdjust='spacingAndGlyphs'>MeCP2 Down</text>
-<text x='303.07' y='33.52' text-anchor='middle' style='font-size: 12.00px; font-family: "Arial";' textLength='231.44px' lengthAdjust='spacingAndGlyphs'>Fisher's exact test: OR = 3.91, p = 1.13e-11</text>
+<text x='303.07' y='33.52' text-anchor='middle' style='font-size: 12.00px; font-family: "Arial";' textLength='447.06px' lengthAdjust='spacingAndGlyphs'>Fisher's exact test, DMRs with up-only or down-only peaks: OR = 7.62, p = 6.81e-16</text>
 <text x='303.07' y='16.00' text-anchor='middle' style='font-size: 14.00px; font-weight: bold; font-family: "Arial";' textLength='380.31px' lengthAdjust='spacingAndGlyphs'>MeCP2 Peak Overlap at Differentially Methylated Regions</text>
 </g>
 </g>

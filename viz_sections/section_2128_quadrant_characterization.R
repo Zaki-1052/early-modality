@@ -19,7 +19,8 @@
 #   - Early differential loop involvement: the gene's own Gencode TSS within an
 #     anchor (LOOP_FILES$early_characterized) extended by LOOP_ANCHOR_FLANK on each side
 #   - GO BP (comparisons 1 and 2): first group vs universe = both groups
-# Adult ATAC, H2AK119ub, H3K27ac and MeCP2 dimensions are not run (no P12 data).
+# Adult ATAC, H3K27ac and MeCP2 dimensions are not run (no P12 data).
+# The H2AK119ub dimension is not run.
 #
 # Figures (plots/visualizations/2128_quadrant_characterization/):
 #   2128a: dominant vs other quadrants, composite + panels

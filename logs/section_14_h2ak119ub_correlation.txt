@@ -2,7 +2,7 @@
 ================================================================================
 BIOMODAL DUET evoC DIFFERENTIAL METHYLATION VISUALIZATION
 ================================================================================
-Date: 2026-10-13 15:55:12 
+Date: 2026-10-22 03:11:39 
 Base directory: /Users/zakiralibhai/early-modality 
 Output directory: /Users/zakiralibhai/early-modality/plots/visualizations 
 
@@ -27,12 +27,17 @@ Loading upstream sequencing metrics...
   Loaded 8 samples
 
 Loading regional DMR data for comparison...
+  CpG islands: 7626 rows, 7626 after removing 0 duplicate-coordinate rows
+  CpG shores: 32416 rows, 31474 after removing 942 duplicate-coordinate rows
+  CpG shelves: 29064 rows, 28608 after removing 456 duplicate-coordinate rows
+  Promoters: 20286 rows, 20273 after removing 13 duplicate-coordinate rows
+  TSS regions: 12999 rows, 12987 after removing 12 duplicate-coordinate rows
   Gene bodies: 5080 significant / 20972 total (24.2%)
   CpG islands: 155 significant / 7626 total (2.0%)
-  CpG shores: 2038 significant / 32416 total (6.3%)
-  CpG shelves: 722 significant / 29064 total (2.5%)
-  Promoters: 240 significant / 20286 total (1.2%)
-  TSS regions: 36 significant / 12999 total (0.3%)
+  CpG shores: 1993 significant / 31474 total (6.3%)
+  CpG shelves: 715 significant / 28608 total (2.5%)
+  Promoters: 240 significant / 20273 total (1.2%)
+  TSS regions: 36 significant / 12987 total (0.3%)
 
 Data loading complete.
 
@@ -71,7 +76,11 @@ In .merge_two_Seqinfo_objects(x, y) :
   genome (use suppressWarnings() to suppress this warning).
   Hypermethylated DMRs: 60.3% ctrl K119ub, 65.3% mut K119ub
   Hypomethylated DMRs: 43.9% ctrl K119ub, 44.4% mut K119ub
-  Fisher's exact test: OR = 0.93, p = 4.27e-01
+  DMRs overlapping a peak in one condition only:
+                Control-only K119ub Mutant-only K119ub
+Hypermethylated                  24                 51
+Hypomethylated                  285                309
+  Fisher's exact test: OR = 0.51, p = 9.71e-03
   Saved: 14a_k119ub_condition_overlap/{pdf,svg,jpg}
 Warning message:
 In data.frame(DMR_Direction = c("Hypermethylated", "Hypermethylated",  :
@@ -88,7 +97,11 @@ In .merge_two_Seqinfo_objects(x, y) :
   genome (use suppressWarnings() to suppress this warning).
   Hypermethylated DMRs: 194/531 (36.5%) K119ub Gained, 127/531 (23.9%) K119ub Lost
   Hypomethylated DMRs: 779/4549 (17.1%) K119ub Gained, 980/4549 (21.5%) K119ub Lost
-  Fisher's exact test: OR = 1.92, p = 1.07e-07
+  DMRs overlapping gained peaks only or lost peaks only:
+                K119ub Gained only K119ub Lost only
+Hypermethylated                130               63
+Hypomethylated                 518              719
+  Fisher's exact test: OR = 2.86, p = 3.85e-11
   Saved: 14b_k119ub_differential_overlap/{pdf,svg,jpg}
 Warning message:
 In data.frame(DMR_Direction = c("Hypermethylated", "Hypermethylated",  :
@@ -97,21 +110,21 @@ In data.frame(DMR_Direction = c("Hypermethylated", "Hypermethylated",  :
 
 Creating Figure 14c: K119ub at coordinated genes...
   Annotating K119ub Control peaks to genes...
->> preparing features information...		 2026-10-13 15:55:20 
->> identifying nearest features...		 2026-10-13 15:55:21 
->> calculating distance from peak to TSS...	 2026-10-13 15:55:21 
->> assigning genomic annotation...		 2026-10-13 15:55:21 
->> adding gene annotation...			 2026-10-13 15:55:28 
->> assigning chromosome lengths			 2026-10-13 15:55:28 
->> done...					 2026-10-13 15:55:28 
+>> preparing features information...		 2026-10-22 03:12:08 
+>> identifying nearest features...		 2026-10-22 03:12:11 
+>> calculating distance from peak to TSS...	 2026-10-22 03:12:11 
+>> assigning genomic annotation...		 2026-10-22 03:12:11 
+>> adding gene annotation...			 2026-10-22 03:12:33 
+>> assigning chromosome lengths			 2026-10-22 03:12:33 
+>> done...					 2026-10-22 03:12:33 
   Annotating K119ub Mutant peaks to genes...
->> preparing features information...		 2026-10-13 15:55:28 
->> identifying nearest features...		 2026-10-13 15:55:28 
->> calculating distance from peak to TSS...	 2026-10-13 15:55:28 
->> assigning genomic annotation...		 2026-10-13 15:55:28 
->> adding gene annotation...			 2026-10-13 15:55:29 
->> assigning chromosome lengths			 2026-10-13 15:55:29 
->> done...					 2026-10-13 15:55:29 
+>> preparing features information...		 2026-10-22 03:12:33 
+>> identifying nearest features...		 2026-10-22 03:12:33 
+>> calculating distance from peak to TSS...	 2026-10-22 03:12:34 
+>> assigning genomic annotation...		 2026-10-22 03:12:34 
+>> adding gene annotation...			 2026-10-22 03:12:37 
+>> assigning chromosome lengths			 2026-10-22 03:12:37 
+>> done...					 2026-10-22 03:12:37 
   K119ub Control peaks mapped to 7778 unique genes
   K119ub Mutant peaks mapped to 8073 unique genes
   Wilcoxon K119ub Mut peaks at coordinated vs other: p = 1.32e-17
@@ -154,8 +167,8 @@ Genes with K119ub Mutant peaks: 8073
 Significant DMR genes with non-zero net K119ub: 1724
 Coordinated genes (mC↓/hmC↑) with K119ub data: 943
 
-Condition overlap (14a): Fisher OR = 0.93, p = 4.27e-01
-Differential overlap (14b): Fisher OR = 1.92, p = 1.07e-07
+Condition overlap (14a): Fisher OR = 0.51, p = 9.71e-03
+Differential overlap (14b): Fisher OR = 2.86, p = 3.85e-11
 mC vs K119ub correlation (14d): Spearman rho = 0.268, p = 8.32e-30
 K119ub Mut at coordinated vs other (14c): Wilcoxon p = 1.32e-17
 Integration (14e): Fisher OR = 0.39, p = 6.87e-12

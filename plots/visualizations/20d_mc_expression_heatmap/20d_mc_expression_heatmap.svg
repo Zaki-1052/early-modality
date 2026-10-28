@@ -40,16 +40,16 @@
 <rect x='103.25' y='259.81' width='212.67' height='187.65' style='stroke-width: 3.20; stroke: #FFFFFF; stroke-linecap: butt; stroke-linejoin: miter; fill: #2467AD;' />
 <text x='422.26' y='152.13' text-anchor='middle' style='font-size: 12.80px; font-family: "Arial";' textLength='51.92px' lengthAdjust='spacingAndGlyphs'>Obs: 178</text>
 <text x='422.26' y='170.57' text-anchor='middle' style='font-size: 12.80px; font-family: "Arial";' textLength='50.50px' lengthAdjust='spacingAndGlyphs'>Exp: 244</text>
-<text x='422.26' y='189.00' text-anchor='middle' style='font-size: 12.80px; font-family: "Arial";' textLength='51.20px' lengthAdjust='spacingAndGlyphs'>OR: 0.73</text>
+<text x='422.26' y='189.00' text-anchor='middle' style='font-size: 12.80px; font-family: "Arial";' textLength='81.09px' lengthAdjust='spacingAndGlyphs'>Obs/Exp: 0.73</text>
 <text x='422.26' y='339.78' text-anchor='middle' style='font-size: 12.80px; font-family: "Arial";' textLength='51.92px' lengthAdjust='spacingAndGlyphs'>Obs: 161</text>
 <text x='422.26' y='358.21' text-anchor='middle' style='font-size: 12.80px; font-family: "Arial";' textLength='43.39px' lengthAdjust='spacingAndGlyphs'>Exp: 96</text>
-<text x='422.26' y='376.65' text-anchor='middle' style='font-size: 12.80px; font-family: "Arial";' textLength='51.20px' lengthAdjust='spacingAndGlyphs'>OR: 1.69</text>
+<text x='422.26' y='376.65' text-anchor='middle' style='font-size: 12.80px; font-family: "Arial";' textLength='81.09px' lengthAdjust='spacingAndGlyphs'>Obs/Exp: 1.69</text>
 <text x='209.59' y='152.13' text-anchor='middle' style='font-size: 12.80px; font-family: "Arial";' textLength='51.92px' lengthAdjust='spacingAndGlyphs'>Obs: 245</text>
 <text x='209.59' y='170.57' text-anchor='middle' style='font-size: 12.80px; font-family: "Arial";' textLength='50.50px' lengthAdjust='spacingAndGlyphs'>Exp: 180</text>
-<text x='209.59' y='189.00' text-anchor='middle' style='font-size: 12.80px; font-family: "Arial";' textLength='51.20px' lengthAdjust='spacingAndGlyphs'>OR: 1.36</text>
+<text x='209.59' y='189.00' text-anchor='middle' style='font-size: 12.80px; font-family: "Arial";' textLength='81.09px' lengthAdjust='spacingAndGlyphs'>Obs/Exp: 1.36</text>
 <text x='209.59' y='339.78' text-anchor='middle' style='font-size: 12.80px; font-family: "Arial";' textLength='37.70px' lengthAdjust='spacingAndGlyphs'>Obs: 5</text>
 <text x='209.59' y='358.21' text-anchor='middle' style='font-size: 12.80px; font-family: "Arial";' textLength='43.39px' lengthAdjust='spacingAndGlyphs'>Exp: 70</text>
-<text x='209.59' y='376.65' text-anchor='middle' style='font-size: 12.80px; font-family: "Arial";' textLength='51.20px' lengthAdjust='spacingAndGlyphs'>OR: 0.07</text>
+<text x='209.59' y='376.65' text-anchor='middle' style='font-size: 12.80px; font-family: "Arial";' textLength='81.09px' lengthAdjust='spacingAndGlyphs'>Obs/Exp: 0.07</text>
 </g>
 <g clip-path='url(#cpMC4wMHw2NDguMDB8MC4wMHw1MDQuMDA=)'>
 <text x='76.16' y='357.93' text-anchor='end' style='font-size: 12.00px; font-weight: bold;fill: #4D4D4D; font-family: "Arial";' textLength='38.67px' lengthAdjust='spacingAndGlyphs'>mC Up</text>

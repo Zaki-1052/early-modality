@@ -1,0 +1,131 @@
+Sections to run: section_14p12_h2ak119ub_signal
+
+========================================
+Running section_14p12_h2ak119ub_signal...
+========================================
+
+================================================================================
+BIOMODAL DUET evoC DIFFERENTIAL METHYLATION VISUALIZATION
+================================================================================
+Date: 2026-10-22 02:55:46 
+Base directory: /Users/zakiralibhai/early-modality 
+Output directory: /Users/zakiralibhai/early-modality/plots/visualizations 
+
+Loading required packages...
+Loaded multi_format_output.R - Functions available:
+  - save_multiformat_ggplot(plot, base_path, width, height, dpi)
+  - save_multiformat_base(plot_expr, base_path, width, height, dpi)
+  - save_multiformat_pheatmap(pheatmap_call, base_path, width, height, dpi)
+Packages loaded successfully.
+
+================================================================================
+LOADING DATA
+================================================================================
+
+Loading gene body mC DMRs...
+  Loaded 20994 rows, deduplicated to 20972 unique genes
+Loading gene body hmC DMRs...
+  Loaded 20994 rows, deduplicated to 20972 unique genes
+Loading Biological QC data...
+  Loaded QC data successfully
+Loading upstream sequencing metrics...
+  Loaded 8 samples
+
+Loading regional DMR data for comparison...
+  CpG islands: 7626 rows, 7626 after removing 0 duplicate-coordinate rows
+  CpG shores: 32416 rows, 31474 after removing 942 duplicate-coordinate rows
+  CpG shelves: 29064 rows, 28608 after removing 456 duplicate-coordinate rows
+  Promoters: 20286 rows, 20273 after removing 13 duplicate-coordinate rows
+  TSS regions: 12999 rows, 12987 after removing 12 duplicate-coordinate rows
+  Gene bodies: 5080 significant / 20972 total (24.2%)
+  CpG islands: 155 significant / 7626 total (2.0%)
+  CpG shores: 1993 significant / 31474 total (6.3%)
+  CpG shelves: 715 significant / 28608 total (2.5%)
+  Promoters: 240 significant / 20273 total (1.2%)
+  TSS regions: 36 significant / 12987 total (0.3%)
+
+Data loading complete.
+
+Dominant pattern: mC decreases (4549 vs 531), hmC increases (252 vs 2516)
+Coordinated pattern: mC decreases + hmC increases
+
+Direction gene sets:
+  mc_hypo         4549 genes
+  mc_hyper        531 genes
+  hmc_hyper       2516 genes
+  hmc_hypo        252 genes
+  coord_dominant  1404 genes
+  coord_opposite  96 genes
+KEY_GENES_P12 (top 10 mC↓/hmC↑ by -log10(mC q) + -log10(hmC q)): Tenm4, Sgcz, Galnt2l, Ntn1, Fgfr2, Zfhx3, Agap1, Pard3, Wwox, Shb
+
+================================================================================
+SECTION 14 (P12): H2AK119ub SIGNAL AT DMR GENES
+================================================================================
+
+Loaded /Users/zakiralibhai/early-modality/data/k119ub_p12_limma_gb.tsv: 20972 genes
+
+         Gained            Lost Not significant      Not tested 
+           1172             124           14420            5256 
+
+Significant mC genes: 5080 (hyper 531, hypo 4549)
+  with a tested K119ub value: 4157 (hyper 493, hypo 3664)
+
+Creating Figure 14p12a: K119ub signal by condition...
+  Wilcoxon rank-sum of logFC, hyper (n=493) vs hypo (n=3664): p = 2.85e-57
+  Condition means equal to 0 (not drawn on the log axis): 0
+  Saved: 14p12a_k119ub_p12_signal_by_condition/{pdf,svg,jpg}
+        direction    n median_ctrl_norm median_mut_norm median_logFC
+1 Hypermethylated  493         1.490607        1.828593   0.18838365
+2  Hypomethylated 3664         1.483822        1.569933   0.03884971
+  wilcox_logFC_hyper_vs_hypo_p
+1                 2.854089e-57
+2                 2.854089e-57
+  Saved: k119ub_p12_condition_signal_summary.tsv
+
+Creating Figure 14p12b: K119ub Gained / Lost by DMR direction...
+  Hypermethylated: 123/493 (24.9%) Gained, 1/493 (0.2%) Lost
+  Hypomethylated:  217/3664 (5.9%) Gained, 14/3664 (0.4%) Lost
+  Fisher's exact test: OR = 7.91, p = 2.36e-02
+  Saved: 14p12b_k119ub_p12_differential_by_direction/{pdf,svg,jpg}
+  Saved: k119ub_p12_differential_dmr_summary.tsv
+
+Creating Figure 14p12c: K119ub at coordinated genes...
+  Wilcoxon rank-sum of logFC, coordinated (n=1310) vs other tested genes (n=14406): p = 2.43e-06
+  Saved: 14p12c_k119ub_p12_coordinated_genes/{pdf,svg,jpg}
+  Saved: k119ub_p12_coordinated_genes.tsv
+
+Creating Figure 14p12d: mC change vs K119ub logFC scatter...
+  Spearman rho = 0.058, p = 1.99e-04, n = 4157
+  Saved: 14p12d_mc_vs_k119ub_p12_logfc_scatter/{pdf,svg,jpg}
+  Saved: k119ub_p12_gene_level_annotation.tsv
+
+Creating Figure 14p12e: integration heatmap...
+  Genes with logFC exactly 0 (left out): 0
+  Contingency table:
+         
+          K119ub logFC > 0 K119ub logFC < 0
+  mC Up                425               68
+  mC Down             2200             1464
+  Fisher's exact test: OR = 4.16, p = 2.24e-33, n = 4157
+  Saved: 14p12e_k119ub_p12_integration_heatmap/{pdf,svg,jpg}
+  Saved: k119ub_p12_integration_table.tsv
+
+================================================================================
+SECTION 14 (P12) SUMMARY
+================================================================================
+K119ub genes (gene window): 20972 | tested: 15716 | Gained: 1172 | Lost: 124
+Significant mC genes with a tested K119ub value: 4157 (hyper 493, hypo 3664)
+14p12a: Wilcoxon logFC hyper vs hypo: p = 2.85e-57
+14p12b: Fisher OR = 7.91, p = 2.36e-02
+14p12c: Wilcoxon logFC coordinated vs other: p = 2.43e-06 (n = 1310 vs 14406)
+14p12d: Spearman rho = 0.058, p = 1.99e-04, n = 4157
+14p12e: Fisher OR = 4.16, p = 2.24e-33, n = 4157
+
+Section 14 (P12) complete.
+
+section_14p12_h2ak119ub_signal OK
+
+========================================
+All sections completed successfully.
+Logs in: logs/
+Plots in: plots/visualizations/

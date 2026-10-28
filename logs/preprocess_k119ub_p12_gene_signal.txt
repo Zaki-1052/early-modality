@@ -1,0 +1,176 @@
+
+================================================================================
+BIOMODAL DUET evoC DIFFERENTIAL METHYLATION VISUALIZATION
+================================================================================
+Date: 2026-10-22 02:21:55 
+Base directory: /Users/zakiralibhai/early-modality 
+Output directory: /Users/zakiralibhai/early-modality/plots/visualizations 
+
+Loading required packages...
+Loaded multi_format_output.R - Functions available:
+  - save_multiformat_ggplot(plot, base_path, width, height, dpi)
+  - save_multiformat_base(plot_expr, base_path, width, height, dpi)
+  - save_multiformat_pheatmap(pheatmap_call, base_path, width, height, dpi)
+Packages loaded successfully.
+
+================================================================================
+LOADING DATA
+================================================================================
+
+Loading gene body mC DMRs...
+  Loaded 20994 rows, deduplicated to 20972 unique genes
+Loading gene body hmC DMRs...
+  Loaded 20994 rows, deduplicated to 20972 unique genes
+Loading Biological QC data...
+  Loaded QC data successfully
+Loading upstream sequencing metrics...
+  Loaded 8 samples
+
+Loading regional DMR data for comparison...
+  CpG islands: 7626 rows, 7626 after removing 0 duplicate-coordinate rows
+  CpG shores: 32416 rows, 31474 after removing 942 duplicate-coordinate rows
+  CpG shelves: 29064 rows, 28608 after removing 456 duplicate-coordinate rows
+  Promoters: 20286 rows, 20273 after removing 13 duplicate-coordinate rows
+  TSS regions: 12999 rows, 12987 after removing 12 duplicate-coordinate rows
+  Gene bodies: 5080 significant / 20972 total (24.2%)
+  CpG islands: 155 significant / 7626 total (2.0%)
+  CpG shores: 1993 significant / 31474 total (6.3%)
+  CpG shelves: 715 significant / 28608 total (2.5%)
+  Promoters: 240 significant / 20273 total (1.2%)
+  TSS regions: 36 significant / 12987 total (0.3%)
+
+Data loading complete.
+
+Dominant pattern: mC decreases (4549 vs 531), hmC increases (252 vs 2516)
+Coordinated pattern: mC decreases + hmC increases
+
+Direction gene sets:
+  mc_hypo         4549 genes
+  mc_hyper        531 genes
+  hmc_hyper       2516 genes
+  hmc_hypo        252 genes
+  coord_dominant  1404 genes
+  coord_opposite  96 genes
+KEY_GENES_P12 (top 10 mC↓/hmC↑ by -log10(mC q) + -log10(hmC q)): Tenm4, Sgcz, Galnt2l, Ntn1, Fgfr2, Zfhx3, Agap1, Pard3, Wwox, Shb
+
+================================================================================
+K119UB P12 PER-SAMPLE GENE SIGNAL
+================================================================================
+
+Sample sheet: data/k119ub_p12_samples.tsv (8 samples)
+     sample_id condition  batch replicate
+ 230815_ctrl_1   Control 230815         1
+ 230815_ctrl_2   Control 230815         2
+  230815_mut_1    Mutant 230815         1
+  230815_mut_2    Mutant 230815         2
+ 241206_ctrl_1   Control 241206         1
+ 241206_ctrl_2   Control 241206         2
+  241206_mut_1    Mutant 241206         1
+  241206_mut_2    Mutant 241206         2
+                                                                                                                       bigwig
+       /Users/zakiralibhai/bigwigs/k119ub/sorted_230815index7P12ctrl1H2AK119ub_S11_L004_aligned_reads.bam_norm_rnorm_rnorm.bw
+       /Users/zakiralibhai/bigwigs/k119ub/sorted_230815index9P12ctrl2H2AK119ub_S13_L004_aligned_reads.bam_norm_rnorm_rnorm.bw
+        /Users/zakiralibhai/bigwigs/k119ub/sorted_230815index8P12mut1H2AK119ub_S12_L004_aligned_reads.bam_norm_rnorm_rnorm.bw
+       /Users/zakiralibhai/bigwigs/k119ub/sorted_230815index10P12mut2H2AK119ub_S14_L004_aligned_reads.bam_norm_rnorm_rnorm.bw
+ /Users/zakiralibhai/bigwigs/k119ub/sorted_241206_index_25_Bap1_P12_ctrl_1_H2AK119ub_S25_L004_aligned_reads.bam_norm_rnorm.bw
+ /Users/zakiralibhai/bigwigs/k119ub/sorted_241206_index_27_Bap1_P12_ctrl_2_H2AK119ub_S27_L004_aligned_reads.bam_norm_rnorm.bw
+   /Users/zakiralibhai/bigwigs/k119ub/sorted_241206_index_26_Bap1_P12_mut1_H2AK119ub_S26_L004_aligned_reads.bam_norm_rnorm.bw
+  /Users/zakiralibhai/bigwigs/k119ub/sorted_241206_index_28_Bap1_P12_mut_2_H2AK119ub_S28_L004_aligned_reads.bam_norm_rnorm.bw
+
+mc_dmr genes: 20972
+  gb   windows: 20972
+  pr   windows: 20972
+  body windows: 19805
+Chromosomes: chr11, chr16, chr5, chr3, chr7, chr2, chrX, chr4, chr9, chr15, chr19, chr8, chr10, chr17, chr14, chr12, chr13, chr6, chr1, chr18, chrY
+
+Checking bigwig chromosomes and window bounds...
+  All bigwigs pass.
+
+[1/8] 230815_ctrl_1 (Control, batch 230815)
+  /Users/zakiralibhai/bigwigs/k119ub/sorted_230815index7P12ctrl1H2AK119ub_S11_L004_aligned_reads.bam_norm_rnorm_rnorm.bw
+  Done in 21.2 s
+  gb   regions with uncovered bp: 0 of 20972
+  pr   regions with uncovered bp: 0 of 20972
+  body regions with uncovered bp: 0 of 19805
+
+[2/8] 230815_ctrl_2 (Control, batch 230815)
+  /Users/zakiralibhai/bigwigs/k119ub/sorted_230815index9P12ctrl2H2AK119ub_S13_L004_aligned_reads.bam_norm_rnorm_rnorm.bw
+  Done in 18.2 s
+  gb   regions with uncovered bp: 0 of 20972
+  pr   regions with uncovered bp: 0 of 20972
+  body regions with uncovered bp: 0 of 19805
+
+[3/8] 230815_mut_1 (Mutant, batch 230815)
+  /Users/zakiralibhai/bigwigs/k119ub/sorted_230815index8P12mut1H2AK119ub_S12_L004_aligned_reads.bam_norm_rnorm_rnorm.bw
+  Done in 22.0 s
+  gb   regions with uncovered bp: 0 of 20972
+  pr   regions with uncovered bp: 0 of 20972
+  body regions with uncovered bp: 0 of 19805
+
+[4/8] 230815_mut_2 (Mutant, batch 230815)
+  /Users/zakiralibhai/bigwigs/k119ub/sorted_230815index10P12mut2H2AK119ub_S14_L004_aligned_reads.bam_norm_rnorm_rnorm.bw
+  Done in 22.4 s
+  gb   regions with uncovered bp: 0 of 20972
+  pr   regions with uncovered bp: 0 of 20972
+  body regions with uncovered bp: 0 of 19805
+
+[5/8] 241206_ctrl_1 (Control, batch 241206)
+  /Users/zakiralibhai/bigwigs/k119ub/sorted_241206_index_25_Bap1_P12_ctrl_1_H2AK119ub_S25_L004_aligned_reads.bam_norm_rnorm.bw
+  Done in 16.6 s
+  gb   regions with uncovered bp: 0 of 20972
+  pr   regions with uncovered bp: 0 of 20972
+  body regions with uncovered bp: 0 of 19805
+
+[6/8] 241206_ctrl_2 (Control, batch 241206)
+  /Users/zakiralibhai/bigwigs/k119ub/sorted_241206_index_27_Bap1_P12_ctrl_2_H2AK119ub_S27_L004_aligned_reads.bam_norm_rnorm.bw
+  Done in 20.6 s
+  gb   regions with uncovered bp: 0 of 20972
+  pr   regions with uncovered bp: 0 of 20972
+  body regions with uncovered bp: 0 of 19805
+
+[7/8] 241206_mut_1 (Mutant, batch 241206)
+  /Users/zakiralibhai/bigwigs/k119ub/sorted_241206_index_26_Bap1_P12_mut1_H2AK119ub_S26_L004_aligned_reads.bam_norm_rnorm.bw
+  Done in 13.9 s
+  gb   regions with uncovered bp: 0 of 20972
+  pr   regions with uncovered bp: 0 of 20972
+  body regions with uncovered bp: 0 of 19805
+
+[8/8] 241206_mut_2 (Mutant, batch 241206)
+  /Users/zakiralibhai/bigwigs/k119ub/sorted_241206_index_28_Bap1_P12_mut_2_H2AK119ub_S28_L004_aligned_reads.bam_norm_rnorm.bw
+  Done in 8.4 s
+  gb   regions with uncovered bp: 0 of 20972
+  pr   regions with uncovered bp: 0 of 20972
+  body regions with uncovered bp: 0 of 19805
+
+Per-sample summary of window means (score per bp):
+     sample_id condition  batch window n_regions n_with_uncovered_bp min       q25    median      q75      max     mean
+ 230815_ctrl_1   Control 230815     gb     20972                   0   0 0.6356797 1.0237348 1.675889 55.95066 1.410154
+ 230815_ctrl_2   Control 230815     gb     20972                   0   0 0.7333621 1.1331955 1.789416 91.06458 1.501937
+  230815_mut_1    Mutant 230815     gb     20972                   0   0 0.6114536 1.0913112 1.909469 59.20713 1.507470
+  230815_mut_2    Mutant 230815     gb     20972                   0   0 0.5572136 1.0208239 1.800994 48.53216 1.413937
+ 241206_ctrl_1   Control 241206     gb     20972                   0   0 0.8565582 1.3785119 2.328369 75.58148 1.822321
+ 241206_ctrl_2   Control 241206     gb     20972                   0   0 0.8921594 1.4185337 2.355903 77.98303 1.876136
+  241206_mut_1    Mutant 241206     gb     20972                   0   0 0.5575339 1.0399058 1.856299 51.35666 1.446433
+  241206_mut_2    Mutant 241206     gb     20972                   0   0 0.5390171 0.9869502 1.737726 51.29350 1.346395
+ 230815_ctrl_1   Control 230815     pr     20972                   0   0 0.8512816 1.4892114 2.548624 17.59830 1.994463
+ 230815_ctrl_2   Control 230815     pr     20972                   0   0 0.8662647 1.4223644 2.409064 17.71201 1.961464
+  230815_mut_1    Mutant 230815     pr     20972                   0   0 0.9388065 1.7699375 3.042286 21.72530 2.232684
+  230815_mut_2    Mutant 230815     pr     20972                   0   0 0.8631592 1.6321782 2.820531 20.47419 2.068010
+ 241206_ctrl_1   Control 241206     pr     20972                   0   0 1.1439640 1.9703512 3.094833 28.88364 2.317703
+ 241206_ctrl_2   Control 241206     pr     20972                   0   0 1.2143214 2.0612534 3.266433 23.51298 2.487865
+  241206_mut_1    Mutant 241206     pr     20972                   0   0 0.8766209 1.7497076 2.979661 17.97983 2.152745
+  241206_mut_2    Mutant 241206     pr     20972                   0   0 0.8488815 1.6599113 2.780783 17.33054 2.009270
+ 230815_ctrl_1   Control 230815   body     19805                   0   0 0.5644164 0.9198454 1.519290 60.63954 1.273226
+ 230815_ctrl_2   Control 230815   body     19805                   0   0 0.6703687 1.0565442 1.683797 98.71326 1.420144
+  230815_mut_1    Mutant 230815   body     19805                   0   0 0.5275098 0.9457643 1.708956 64.17456 1.343209
+  230815_mut_2    Mutant 230815   body     19805                   0   0 0.4709627 0.8797972 1.604181 52.61064 1.250214
+ 241206_ctrl_1   Control 241206   body     19805                   0   0 0.7583812 1.2316205 2.068500 81.91042 1.625750
+ 241206_ctrl_2   Control 241206   body     19805                   0   0 0.7844873 1.2599887 2.081405 84.49516 1.655499
+  241206_mut_1    Mutant 241206   body     19805                   0   0 0.4622432 0.8897786 1.617376 55.65697 1.244187
+  241206_mut_2    Mutant 241206   body     19805                   0   0 0.4459393 0.8417851 1.495953 55.59464 1.146526
+
+Saved: data/k119ub_p12_gene_signal_per_sample.tsv (20972 genes, 35 columns)
+Saved: data/k119ub_p12_gene_signal_sample_summary.tsv (24 rows)
+
+K119ub P12 per-sample gene signal complete.
+

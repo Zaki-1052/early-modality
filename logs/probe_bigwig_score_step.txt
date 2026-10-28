@@ -1,0 +1,173 @@
+Chromosome: chr19
+Tolerance: 0.01 step
+Output: scripts/verify/output/probe_bigwig_score_step/run_1
+
+================================================================
+/Users/zakiralibhai/bigwigs/k119ub/sorted_230815index7P12ctrl1H2AK119ub_S11_L004_aligned_reads.bam_norm_rnorm_rnorm.bw
+================================================================
+  Intervals on chr19: 415333
+  Positive-score intervals: 344845
+  step (smallest positive score): 0.690000
+  frac_whole_multiple: 0.592388
+  max_multiple: 1932.5797
+  Smallest distinct positive scores (score, score / step):
+    score   ratio
+ 0.690000  1.0000
+ 1.380000  2.0000
+ 2.070000  3.0000
+ 2.770000  4.0145
+ 3.460000  5.0145
+ 4.140000  6.0000
+ 4.840000  7.0145
+ 5.530000  8.0145
+ 6.220000  9.0145
+ 6.910000 10.0145
+
+================================================================
+/Users/zakiralibhai/bigwigs/k119ub/sorted_230815index9P12ctrl2H2AK119ub_S13_L004_aligned_reads.bam_norm_rnorm_rnorm.bw
+================================================================
+  Intervals on chr19: 479685
+  Positive-score intervals: 417607
+  step (smallest positive score): 0.650000
+  frac_whole_multiple: 0.481307
+  max_multiple: 2949.0925
+  Smallest distinct positive scores (score, score / step):
+    score  ratio
+ 0.650000 1.0000
+ 1.300000 2.0000
+ 1.950000 3.0000
+ 2.590000 3.9846
+ 3.240000 4.9846
+ 3.890000 5.9846
+ 4.530000 6.9692
+ 5.180000 7.9692
+ 5.830000 8.9692
+ 6.480000 9.9692
+
+================================================================
+/Users/zakiralibhai/bigwigs/k119ub/sorted_230815index8P12mut1H2AK119ub_S12_L004_aligned_reads.bam_norm_rnorm_rnorm.bw
+================================================================
+  Intervals on chr19: 517359
+  Positive-score intervals: 458030
+  step (smallest positive score): 0.440000
+  frac_whole_multiple: 0.116169
+  max_multiple: 3424.1819
+  Smallest distinct positive scores (score, score / step):
+    score  ratio
+ 0.440000 1.0000
+ 0.860000 1.9545
+ 1.290000 2.9318
+ 1.730000 3.9318
+ 2.150000 4.8864
+ 2.590000 5.8864
+ 3.020000 6.8636
+ 3.460000 7.8636
+ 3.880000 8.8182
+ 4.320000 9.8182
+
+================================================================
+/Users/zakiralibhai/bigwigs/k119ub/sorted_230815index10P12mut2H2AK119ub_S14_L004_aligned_reads.bam_norm_rnorm_rnorm.bw
+================================================================
+  Intervals on chr19: 410474
+  Positive-score intervals: 347201
+  step (smallest positive score): 0.690000
+  frac_whole_multiple: 0.581004
+  max_multiple: 1810.4202
+  Smallest distinct positive scores (score, score / step):
+    score   ratio
+ 0.690000  1.0000
+ 1.380000  2.0000
+ 2.070000  3.0000
+ 2.770000  4.0145
+ 3.460000  5.0145
+ 4.140000  6.0000
+ 4.840000  7.0145
+ 5.530000  8.0145
+ 6.220000  9.0145
+ 6.910000 10.0145
+
+================================================================
+/Users/zakiralibhai/bigwigs/k119ub/sorted_241206_index_25_Bap1_P12_ctrl_1_H2AK119ub_S25_L004_aligned_reads.bam_norm_rnorm.bw
+================================================================
+  Intervals on chr19: 367505
+  Positive-score intervals: 302679
+  step (smallest positive score): 0.860000
+  frac_whole_multiple: 0.187515
+  max_multiple: 1740.1976
+  Smallest distinct positive scores (score, score / step):
+    score   ratio
+ 0.860000  1.0000
+ 1.730000  2.0116
+ 2.590000  3.0116
+ 3.460000  4.0233
+ 4.320000  5.0233
+ 5.180000  6.0233
+ 6.050000  7.0349
+ 6.910000  8.0349
+ 7.780000  9.0465
+ 8.640000 10.0465
+
+================================================================
+/Users/zakiralibhai/bigwigs/k119ub/sorted_241206_index_27_Bap1_P12_ctrl_2_H2AK119ub_S27_L004_aligned_reads.bam_norm_rnorm.bw
+================================================================
+  Intervals on chr19: 462670
+  Positive-score intervals: 400350
+  step (smallest positive score): 0.550000
+  frac_whole_multiple: 0.128225
+  max_multiple: 2717.7272
+  Smallest distinct positive scores (score, score / step):
+    score  ratio
+ 0.550000 1.0000
+ 1.090000 1.9818
+ 1.640000 2.9818
+ 2.180000 3.9636
+ 2.730000 4.9636
+ 3.270000 5.9455
+ 3.820000 6.9455
+ 4.370000 7.9455
+ 4.910000 8.9273
+ 5.460000 9.9273
+
+================================================================
+/Users/zakiralibhai/bigwigs/k119ub/sorted_241206_index_26_Bap1_P12_mut1_H2AK119ub_S26_L004_aligned_reads.bam_norm_rnorm.bw
+================================================================
+  Intervals on chr19: 366340
+  Positive-score intervals: 305651
+  step (smallest positive score): 0.740000
+  frac_whole_multiple: 0.846227
+  max_multiple: 1427.2162
+  Smallest distinct positive scores (score, score / step):
+    score   ratio
+ 0.740000  1.0000
+ 1.480000  2.0000
+ 2.220000  3.0000
+ 2.960000  4.0000
+ 3.700000  5.0000
+ 4.440000  6.0000
+ 5.180000  7.0000
+ 5.930000  8.0135
+ 6.670000  9.0135
+ 7.410000 10.0135
+
+================================================================
+/Users/zakiralibhai/bigwigs/k119ub/sorted_241206_index_28_Bap1_P12_mut_2_H2AK119ub_S28_L004_aligned_reads.bam_norm_rnorm.bw
+================================================================
+  Intervals on chr19: 303448
+  Positive-score intervals: 243699
+  step (smallest positive score): 0.940000
+  frac_whole_multiple: 0.220612
+  max_multiple: 1126.1277
+  Smallest distinct positive scores (score, score / step):
+    score   ratio
+ 0.940000  1.0000
+ 1.890000  2.0106
+ 2.830000  3.0106
+ 3.770000  4.0106
+ 4.710000  5.0106
+ 5.660000  6.0213
+ 6.600000  7.0213
+ 7.540000  8.0213
+ 8.480000  9.0213
+ 9.430000 10.0319
+
+Saved: scripts/verify/output/probe_bigwig_score_step/run_1/bigwig_score_step_summary.tsv

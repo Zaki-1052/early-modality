@@ -19,7 +19,7 @@ Adapt the adult-timepoint BAP1-KO methylation visualization pipeline (`viz_secti
   - `cairo_pdf` for PDFs (XQuartz installed).
   - `CONTEXT.md` and `early_modality_walkthrough.html` corrected against the 2026-10-13 logs.
   - Audit bugs fixed: 89/90 TSV labels, section 11 `tidy(conf.int=TRUE)`, colour-scale names.
-  - `run_sections_01_10_pca.sh` takes optional section IDs.
+  - `run_viz_sections.sh` takes optional section IDs.
 - **Last full run:** 2026-10-13, all 24 sections passed. A partial run (11 14 20 66 89 90 91) after it also passed.
 - **Last two fixes rerun and verified.** The 90e fill levels and the 01b empty linetype layer were rerun with `bash run_sections_01_10_pca.sh 01b 90` on 2026-10-13. Both passed, with 0 "No shared levels" warnings.
 - **Not started:** `PLAN.md` Phase 6 (D1 ports beyond section 22). The user has not yet said which D1 sections or what order.
@@ -64,7 +64,7 @@ User's words are in `PLAN.md` "Decisions" and "Progress"; summary:
 - `viz_sections/section_66_subcompartment_methylation.R`, `section_89_subcompartment_pc1_crossvalidation.R`, `section_90_5hmc_subcompartment_gradient_mechanism.R`, `section_91_compartment_shift_stoichiometry.R`: neutral subtitles and mechanism labels, TSV label fixes, colour fixes. 90 output file names (`90k_mechanism_composite`, `90_mediation_tet_first.tsv`, `90_mediation_dnmt3a_first.tsv`) are unchanged.
 - `viz_sections/section_66e_bivalent_methylation.R`: hmC Fisher uses `COORD_HMC_SIGN`.
 - `viz_sections/section_85_qc_pca_sex.R`: batch factor removed, header comment.
-- `run_sections_01_10_pca.sh`: 01b and 22 added; optional section-ID arguments.
+- `run_viz_sections.sh`: 01b and 22 added; optional section-ID arguments.
 - `CONTEXT.md`: rewritten (current-state project doc).
 - `PLAN.md`: plan, progress and decision log.
 - `early_modality_walkthrough.html`: updated and audited; all 132 image paths exist.
@@ -76,7 +76,7 @@ User's words are in `PLAN.md` "Decisions" and "Progress"; summary:
    - Source path `viz_sections/_shared_config.R`.
    - Match samples by name, not by position.
    - COORD signs, neutral wording, `KEY_GENES_P12`.
-   - Add the section to `run_sections_01_10_pca.sh`.
+   - Add the section to `run_viz_sections.sh`.
    - Hand the user a section-ID rerun command.
    - Then update `CONTEXT.md`, the walkthrough and `PLAN.md`.
 

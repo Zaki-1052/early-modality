@@ -795,22 +795,30 @@ n_hypo  <- length(hypo_gr)
 cat(sprintf("  Hypermethylated DMRs: %d\n", n_hyper))
 cat(sprintf("  Hypomethylated DMRs: %d\n", n_hypo))
 
-# Count overlaps: % of hyper/hypo DMRs overlapping H3K27ac peaks in ctrl vs mut
-hyper_ctrl_ov <- sum(countOverlaps(hyper_gr, h3k27ac_ctrl_gr) > 0)
-hyper_mut_ov  <- sum(countOverlaps(hyper_gr, h3k27ac_mut_gr) > 0)
-hypo_ctrl_ov  <- sum(countOverlaps(hypo_gr, h3k27ac_ctrl_gr) > 0)
-hypo_mut_ov   <- sum(countOverlaps(hypo_gr, h3k27ac_mut_gr) > 0)
+# Per-DMR overlap flags with H3K27ac peaks in ctrl and in mut, and their counts
+hyper_ctrl_hit <- countOverlaps(hyper_gr, h3k27ac_ctrl_gr) > 0
+hyper_mut_hit  <- countOverlaps(hyper_gr, h3k27ac_mut_gr) > 0
+hypo_ctrl_hit  <- countOverlaps(hypo_gr, h3k27ac_ctrl_gr) > 0
+hypo_mut_hit   <- countOverlaps(hypo_gr, h3k27ac_mut_gr) > 0
+hyper_ctrl_ov <- sum(hyper_ctrl_hit)
+hyper_mut_ov  <- sum(hyper_mut_hit)
+hypo_ctrl_ov  <- sum(hypo_ctrl_hit)
+hypo_mut_ov   <- sum(hypo_mut_hit)
 
 cat(sprintf("  Hypermethylated DMRs: %.1f%% ctrl H3K27ac, %.1f%% mut H3K27ac\n",
             100 * hyper_ctrl_ov / n_hyper, 100 * hyper_mut_ov / n_hyper))
 cat(sprintf("  Hypomethylated DMRs: %.1f%% ctrl H3K27ac, %.1f%% mut H3K27ac\n",
             100 * hypo_ctrl_ov / n_hypo, 100 * hypo_mut_ov / n_hypo))
 
-# Fisher's exact test on 2x2 contingency
-fisher_19f_mat <- matrix(c(hyper_ctrl_ov, hyper_mut_ov, hypo_ctrl_ov, hypo_mut_ov),
+# Fisher's exact test on DMRs that overlap a peak in one condition only:
+# DMR direction x (control-only vs mutant-only). Each DMR is counted once.
+fisher_19f_mat <- matrix(c(sum(hyper_ctrl_hit & !hyper_mut_hit), sum(hyper_mut_hit & !hyper_ctrl_hit),
+                           sum(hypo_ctrl_hit & !hypo_mut_hit), sum(hypo_mut_hit & !hypo_ctrl_hit)),
                          nrow = 2, byrow = TRUE,
                          dimnames = list(c("Hypermethylated", "Hypomethylated"),
-                                         c("Control H3K27ac", "Mutant H3K27ac")))
+                                         c("Control-only H3K27ac", "Mutant-only H3K27ac")))
+cat("  DMRs overlapping a peak in one condition only:\n")
+print(fisher_19f_mat)
 fisher_19f <- fisher.test(fisher_19f_mat)
 
 cat(sprintf("  Fisher's exact test: OR = %.2f, p = %.2e\n",
@@ -837,7 +845,7 @@ p_19f <- ggplot(overlap_19f_df, aes(x = DMR_Direction, y = Percentage, fill = Ge
   scale_y_continuous(limits = c(0, max(overlap_19f_df$Percentage) * 1.3), expand = c(0, 0)) +
   labs(
     title = "H3K27ac Peak Overlap at Differentially Methylated Regions",
-    subtitle = sprintf("Fisher's exact test: OR = %.2f, p = %.2e",
+    subtitle = sprintf("Fisher's exact test, DMRs with a peak in one condition only: OR = %.2f, p = %.2e",
                        fisher_19f$estimate, fisher_19f$p.value),
     x = "DMR Direction (5mC)", y = "% of DMRs Overlapping H3K27ac Peaks"
   ) +
