@@ -34,10 +34,11 @@ fi
 CONTEXT_DIR=$(basename "$(dirname "$BDG")")
 SAMPLE=$(basename "$BDG" .bdg.gz)
 
-mkdir -p "${OUTDIR}/${CONTEXT_DIR}"
-
 BW="${OUTDIR}/${CONTEXT_DIR}/${SAMPLE}.bw"
-TMP_BDG="${OUTDIR}/${CONTEXT_DIR}/tmp_${SAMPLE}_${SLURM_JOB_ID}.bdg"
+SCRATCH_DIR="${BASEDIR}/scratch/bedgraph_to_bigwig_${CONTEXT_DIR}_${SAMPLE}_${SLURM_JOB_ID}"
+TMP_BDG="${SCRATCH_DIR}/${SAMPLE}.bdg"
+
+mkdir -p "${OUTDIR}/${CONTEXT_DIR}" "$SCRATCH_DIR"
 
 echo "========================================="
 echo "bedGraph -> BigWig"
@@ -47,6 +48,7 @@ echo "Node: $HOSTNAME"
 echo "Start: $(date)"
 echo "Input: $BDG"
 echo "Output: $BW"
+echo "Scratch: $SCRATCH_DIR"
 echo "========================================="
 
 zcat "$BDG" \
@@ -55,7 +57,6 @@ zcat "$BDG" \
 
 if [[ ! -s "$TMP_BDG" ]]; then
     echo "ERROR: empty after decompression"
-    rm -f "$TMP_BDG"
     exit 1
 fi
 
@@ -65,11 +66,9 @@ if [[ -f "$BW" ]]; then
     echo "Done: $(du -h "$BW" | cut -f1)"
 else
     echo "ERROR: conversion failed"
-    rm -f "$TMP_BDG"
     exit 1
 fi
 
-rm -f "$TMP_BDG"
-
+echo "Scratch (kept): $SCRATCH_DIR"
 echo "End: $(date)"
 echo "========================================="

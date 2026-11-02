@@ -1,0 +1,244 @@
+# timecourse/scripts/section_05_coordinated_changes.R
+# Section 5: Coordinated mC/hmC changes in P12 vs P60 timecourse
+#
+# Run from the repo root:
+#   Rscript timecourse/scripts/section_05_coordinated_changes.R <genotype>
+
+GENOTYPE <- commandArgs(trailingOnly = TRUE)[1]
+source("timecourse/scripts/_timecourse_config.R")
+
+# =============================================================================
+# SECTION 5: COORDINATED CHANGES ANALYSIS
+# =============================================================================
+
+cat("================================================================================\n")
+cat(sprintf("SECTION 5: COORDINATED CHANGES (%s, P12 vs P60)\n", GENOTYPE_LABEL))
+cat("================================================================================\n\n")
+
+cat("Identifying genes with coordinated mC/hmC changes...\n")
+
+mc_sig <- mc_dmr %>%
+  dplyr::filter(significant) %>%
+  dplyr::select(gene, mc_diff = mod_difference, mc_q = dmr_qvalue,
+                mc_p12 = mean_mod_group1, mc_p60 = mean_mod_group2)
+
+hmc_sig <- hmc_dmr %>%
+  dplyr::filter(significant) %>%
+  dplyr::select(gene, hmc_diff = mod_difference, hmc_q = dmr_qvalue,
+                hmc_p12 = mean_mod_group1, hmc_p60 = mean_mod_group2)
+
+coordinated <- inner_join(mc_sig, hmc_sig, by = "gene")
+
+coordinated <- coordinated %>%
+  mutate(
+    coordinated_pattern = (sign(mc_diff) == COORD_MC_SIGN & sign(hmc_diff) == COORD_HMC_SIGN),
+    combined_effect = abs(mc_diff) + abs(hmc_diff)
+  ) %>%
+  arrange(desc(combined_effect))
+
+n_total_coord <- nrow(coordinated)
+q_tl <- sum(coordinated$mc_diff < 0 & coordinated$hmc_diff > 0)
+q_tr <- sum(coordinated$mc_diff > 0 & coordinated$hmc_diff > 0)
+q_bl <- sum(coordinated$mc_diff < 0 & coordinated$hmc_diff < 0)
+q_br <- sum(coordinated$mc_diff > 0 & coordinated$hmc_diff < 0)
+x_rng <- range(coordinated$mc_diff * 100)
+y_rng <- range(coordinated$hmc_diff * 100)
+x_pad <- diff(x_rng) * 0.05
+y_pad <- diff(y_rng) * 0.05
+coord_clr <- function(mc_s, hmc_s) {
+  if (mc_s == COORD_MC_SIGN && hmc_s == COORD_HMC_SIGN) "#8E44AD" else "grey40"
+}
+
+cat(sprintf("  %d genes significant in both mC and hmC\n", nrow(coordinated)))
+cat(sprintf("  %d genes show coordinated %s pattern (%.1f%%)\n",
+            sum(coordinated$coordinated_pattern), COORD_ARROW_LABEL,
+            100 * sum(coordinated$coordinated_pattern) / nrow(coordinated)))
+
+write.table(coordinated, file.path(TABLES_DIR, "coordinated_changes.tsv"),
+            sep = "\t", quote = FALSE, row.names = FALSE)
+cat("  Saved coordinated_changes.tsv\n")
+
+# =============================================================================
+# 05a: SCATTER PLOT
+# =============================================================================
+
+cat("Creating mC vs hmC scatter plot...\n")
+
+coordinated$label <- ""
+coordinated$label[coordinated$gene %in% KEY_GENES_TIMECOURSE] <-
+  coordinated$gene[coordinated$gene %in% KEY_GENES_TIMECOURSE]
+
+p_scatter <- ggplot(coordinated, aes(x = mc_diff * 100, y = hmc_diff * 100)) +
+  geom_hline(yintercept = 0, linetype = "dashed", color = "grey40") +
+  geom_vline(xintercept = 0, linetype = "dashed", color = "grey40") +
+  geom_point(aes(color = coordinated_pattern), alpha = 0.6, size = 2) +
+  geom_text_repel(
+    aes(label = label),
+    size = 4, max.overlaps = 15, box.padding = 0.5, fontface = "bold"
+  ) +
+  scale_color_manual(
+    values = c("TRUE" = "#8E44AD", "FALSE" = "grey60"),
+    labels = c("TRUE" = COORD_ARROW_LABEL, "FALSE" = "Other"),
+    name = "Pattern"
+  ) +
+  labs(
+    title = sprintf("Coordinated 5mC and 5hmC Changes (%s)", GENOTYPE_LABEL),
+    subtitle = sprintf("P12 vs P60 | %d genes significant in both | %.0f%% show %s pattern",
+                       nrow(coordinated), 100 * mean(coordinated$coordinated_pattern),
+                       COORD_ARROW_LABEL),
+    x = "5mC Change (P60 − P12, %)",
+    y = "5hmC Change (P60 − P12, %)"
+  ) +
+  theme_biomodal() +
+  annotate("rect",
+           xmin = if (COORD_MC_SIGN == 1) 0 else -Inf,
+           xmax = if (COORD_MC_SIGN == 1) Inf else 0,
+           ymin = if (COORD_HMC_SIGN == 1) 0 else -Inf,
+           ymax = if (COORD_HMC_SIGN == 1) Inf else 0,
+           alpha = 0.08, fill = "#8E44AD") +
+  annotate("text", x = x_rng[1] + x_pad, y = y_rng[2] - y_pad,
+           label = sprintf("mC↓/hmC↑ at P60\nn=%d (%.1f%%)",
+                           q_tl, 100 * q_tl / n_total_coord),
+           hjust = 0, vjust = 1, size = 3.2, fontface = "bold",
+           color = coord_clr(-1, 1)) +
+  annotate("text", x = x_rng[2] - x_pad, y = y_rng[2] - y_pad,
+           label = sprintf("mC↑/hmC↑ at P60\nn=%d (%.1f%%)",
+                           q_tr, 100 * q_tr / n_total_coord),
+           hjust = 1, vjust = 1, size = 3.2, fontface = "bold",
+           color = coord_clr(1, 1)) +
+  annotate("text", x = x_rng[1] + x_pad, y = y_rng[1] + y_pad,
+           label = sprintf("mC↓/hmC↓ at P60\nn=%d (%.1f%%)",
+                           q_bl, 100 * q_bl / n_total_coord),
+           hjust = 0, vjust = 0, size = 3.2, fontface = "bold",
+           color = coord_clr(-1, -1)) +
+  annotate("text", x = x_rng[2] - x_pad, y = y_rng[1] + y_pad,
+           label = sprintf("mC↑/hmC↓ at P60\nn=%d (%.1f%%)",
+                           q_br, 100 * q_br / n_total_coord),
+           hjust = 1, vjust = 0, size = 3.2, fontface = "bold",
+           color = coord_clr(1, -1))
+
+save_multiformat_ggplot(p_scatter, file.path(OUTPUT_DIR, "05a_mc_hmc_scatter"),
+                        width = 10, height = 9)
+
+# =============================================================================
+# 05b: TOP COORDINATED GENES BAR CHART
+# =============================================================================
+
+cat("Creating top coordinated genes bar chart...\n")
+
+top_coordinated <- coordinated %>%
+  filter(coordinated_pattern) %>%
+  head(20) %>%
+  mutate(gene = factor(gene, levels = rev(gene)))
+
+top_coord_long <- top_coordinated %>%
+  dplyr::select(gene, mc_diff, hmc_diff) %>%
+  tidyr::pivot_longer(cols = c(mc_diff, hmc_diff), names_to = "type", values_to = "change") %>%
+  dplyr::mutate(
+    type = ifelse(type == "mc_diff", "5mC", "5hmC"),
+    change_pct = change * 100
+  )
+
+p_top_coord <- ggplot(top_coord_long, aes(x = gene, y = change_pct, fill = type)) +
+  geom_bar(stat = "identity", position = position_dodge(width = 0.8), width = 0.7) +
+  geom_hline(yintercept = 0, color = "black") +
+  scale_fill_manual(values = COLORS$methylation, name = "Modification") +
+  coord_flip() +
+  labs(
+    title = sprintf("Top 20 Genes with Coordinated %s Pattern", COORD_ARROW_LABEL),
+    subtitle = sprintf("P12 vs P60 (%s) | ranked by |mC change| + |hmC change|",
+                       GENOTYPE_LABEL),
+    x = "", y = "Change (P60 − P12, %)"
+  ) +
+  theme_biomodal()
+
+save_multiformat_ggplot(p_top_coord, file.path(OUTPUT_DIR, "05b_top_coordinated_genes"),
+                        width = 10, height = 10)
+
+# =============================================================================
+# 05e: LOCUS PLOTS FOR KEY TIMECOURSE GENES
+# =============================================================================
+
+cat("Creating detailed locus plots...\n")
+
+describe_gene_pattern <- function(mc_gene, hmc_gene) {
+  quadrant <- sprintf("mC%s/hmC%s",
+                      if (mc_gene$mod_difference > 0) "↑" else "↓",
+                      if (hmc_gene$mod_difference > 0) "↑" else "↓")
+  not_sig <- c(if (!mc_gene$significant) "mC", if (!hmc_gene$significant) "hmC")
+  if (length(not_sig) > 0) {
+    return(sprintf("%s at P60 (%s not significant)", quadrant, paste(not_sig, collapse = ", ")))
+  }
+  is_dominant <- sign(mc_gene$mod_difference) == COORD_MC_SIGN &&
+    sign(hmc_gene$mod_difference) == COORD_HMC_SIGN
+  if (is_dominant) {
+    sprintf("%s at P60 (dominant pattern)", quadrant)
+  } else {
+    sprintf("%s at P60 (dominant pattern is %s)", quadrant, COORD_ARROW_LABEL)
+  }
+}
+
+create_locus_plot <- function(gene_name, mc_data, hmc_data) {
+  mc_gene <- mc_data %>% filter(gene == gene_name)
+  hmc_gene <- hmc_data %>% filter(gene == gene_name)
+
+  if (nrow(mc_gene) != 1 || nrow(hmc_gene) != 1) {
+    stop(sprintf("Locus plot: expected 1 mC and 1 hmC row for %s, got %d and %d",
+                 gene_name, nrow(mc_gene), nrow(hmc_gene)))
+  }
+
+  plot_data <- data.frame(
+    Timepoint = rep(c("P12", "P60"), 2),
+    Type = c("5mC", "5mC", "5hmC", "5hmC"),
+    Methylation = c(mc_gene$mean_mod_group1 * 100, mc_gene$mean_mod_group2 * 100,
+                    hmc_gene$mean_mod_group1 * 100, hmc_gene$mean_mod_group2 * 100)
+  )
+  plot_data$Timepoint <- factor(plot_data$Timepoint, levels = c("P12", "P60"))
+
+  mc_change <- (mc_gene$mean_mod_group2 - mc_gene$mean_mod_group1) * 100
+  hmc_change <- (hmc_gene$mean_mod_group2 - hmc_gene$mean_mod_group1) * 100
+
+  p <- ggplot(plot_data, aes(x = Type, y = Methylation, fill = Timepoint)) +
+    geom_bar(stat = "identity", position = position_dodge(width = 0.8), width = 0.7) +
+    scale_fill_manual(values = COLORS$timepoint) +
+    labs(
+      title = sprintf("%s Gene Body Methylation", gene_name),
+      subtitle = sprintf("mC: %+.1f%% | hmC: %+.1f%% | %s", mc_change, hmc_change,
+                         describe_gene_pattern(mc_gene, hmc_gene)),
+      x = "", y = "Methylation Level (%)"
+    ) +
+    theme_biomodal() +
+    annotate("text", x = 1, y = max(plot_data$Methylation) * 1.1,
+             label = sprintf("q = %.1e", mc_gene$dmr_qvalue), size = 3) +
+    annotate("text", x = 2, y = max(plot_data$Methylation) * 1.1,
+             label = sprintf("q = %.1e", hmc_gene$dmr_qvalue), size = 3)
+
+  return(p)
+}
+
+if (length(KEY_GENES_TIMECOURSE) > 0) {
+  loci_dir <- file.path(OUTPUT_DIR, "05e_timecourse_key_gene_loci")
+  key_plots <- list()
+  for (gene_name in KEY_GENES_TIMECOURSE) {
+    key_plots[[gene_name]] <- create_locus_plot(gene_name, mc_dmr, hmc_dmr)
+    save_multiformat_ggplot(key_plots[[gene_name]],
+                            file.path(loci_dir, sprintf("05e_%s_detail", gene_name)),
+                            width = 8, height = 6)
+  }
+
+  n_composite <- min(4, length(key_plots))
+  p_key_genes <- wrap_plots(key_plots[1:n_composite], ncol = 2) +
+    plot_annotation(
+      title = sprintf("Top %d %s Genes by mC + hmC -log10(q)", n_composite, COORD_ARROW_LABEL),
+      subtitle = sprintf("P12 vs P60 (%s) | %s pattern", GENOTYPE_LABEL, COORD_TEXT_LABEL),
+      theme = theme(plot.title = element_text(hjust = 0.5, face = "bold", size = 16),
+                    plot.subtitle = element_text(hjust = 0.5))
+    )
+
+  save_multiformat_ggplot(p_key_genes, file.path(OUTPUT_DIR, "05_coordinated_changes"),
+                          width = 14, height = 12)
+} else {
+  cat("  No coordinated-dominant genes found; skipping locus plots.\n")
+}
+
+cat("Section 5 complete.\n\n")

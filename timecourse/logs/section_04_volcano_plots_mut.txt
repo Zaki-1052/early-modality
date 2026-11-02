@@ -1,0 +1,82 @@
+
+================================================================================
+P12 vs P60 TIMECOURSE VISUALIZATION (MUT genotype)
+================================================================================
+Date: 2026-11-02 14:57:02 
+Base directory: /Users/zakiralibhai/early-modality 
+Timecourse output: /Users/zakiralibhai/early-modality/timecourse/outputs_CG_mut_timecourse 
+Output directory: /Users/zakiralibhai/early-modality/timecourse/plots/mut/visualizations 
+
+Loading required packages...
+Loaded multi_format_output.R - Functions available:
+  - save_multiformat_ggplot(plot, base_path, width, height, dpi)
+  - save_multiformat_base(plot_expr, base_path, width, height, dpi)
+  - save_multiformat_pheatmap(pheatmap_call, base_path, width, height, dpi)
+Packages loaded successfully.
+
+================================================================================
+LOADING DATA
+================================================================================
+
+Loading gene body mC DMRs...
+  Loaded 20989 rows, deduplicated to 20967 unique genes
+Loading gene body hmC DMRs...
+  Loaded 20989 rows, deduplicated to 20967 unique genes
+Loading Biological QC data...
+  Loaded QC data successfully
+
+Loading regional DMR data for comparison...
+  CpG islands: 8254 rows, 8254 after removing 0 duplicate-coordinate rows
+  CpG shores: 32522 rows, 31544 after removing 978 duplicate-coordinate rows
+  CpG shelves: 29081 rows, 28621 after removing 460 duplicate-coordinate rows
+  Promoters: 20362 rows, 20349 after removing 13 duplicate-coordinate rows
+  TSS regions: 13612 rows, 13600 after removing 12 duplicate-coordinate rows
+  Gene bodies: 15439 significant / 20967 total (73.6%)
+  CpG islands: 812 significant / 8254 total (9.8%)
+  CpG shores: 19846 significant / 31544 total (62.9%)
+  CpG shelves: 16285 significant / 28621 total (56.9%)
+  Promoters: 7790 significant / 20349 total (38.3%)
+  TSS regions: 995 significant / 13600 total (7.3%)
+
+Building sample metadata from BioQC JSON...
+  8 samples, common prefix: 'evoC-Bap1-'
+    evoC-Bap1-mut-M -> mut-M (P60, Male)
+    evoC-Bap1-mut-F -> mut-F (P60, Female)
+    evoC-Bap1-mut-M-B2 -> mut-M-B2 (P60, Male)
+    evoC-Bap1-mut-F-B2 -> mut-F-B2 (P60, Female)
+    evoC-Bap1-P12-mut-M-1 -> P12-mut-M-1 (P12, Male)
+    evoC-Bap1-P12-mut-M-2 -> P12-mut-M-2 (P12, Male)
+    evoC-Bap1-P12-mut-F-1 -> P12-mut-F-1 (P12, Female)
+    evoC-Bap1-P12-mut-F-2 -> P12-mut-F-2 (P12, Female)
+
+Data loading complete.
+
+Dominant pattern (P60 vs P12, mut): mC decreases (10227 vs 5212), hmC increases (184 vs 17600)
+Coordinated pattern: mC decreases + hmC increases
+(Positive mod_difference = higher at P60)
+
+Direction gene sets:
+  mc_hypo         10227 genes
+  mc_hyper        5212 genes
+  hmc_hyper       17600 genes
+  hmc_hypo        184 genes
+  coord_dominant  10149 genes
+  coord_opposite  160 genes
+KEY_GENES_TIMECOURSE (top 10 mC↓/hmC↑): Pde7a, Ppp2r2d, Ubp1, Zfp654, Abca3, Cdan1, 1700025G04Rik, 1810013L24Rik, 6430548M08Rik, AC166256.1
+
+================================================================================
+SECTION 4: VOLCANO PLOTS
+================================================================================
+
+Creating 5mC volcano plot...
+  5mC key genes labeled (10): 1700025G04Rik, 1810013L24Rik, 6430548M08Rik, AC166256.1, Abca3, Cdan1, Pde7a, Ppp2r2d, Ubp1, Zfp654
+  5mC top genes labeled (20): Zic4, Ebf3, E130114P18Rik, Ntn1, Clybl, Zfp423, Gse1, Tenm4, Cntn4, Cntn5, Ppp2r2d, Ubp1, Zfp654, Pde7a, Abca3, Cdan1, Snrk, Eef1a2, Snap25, Gabra6
+  Saved: 04a_volcano_mc/{pdf,svg,jpg}
+Creating 5hmC volcano plot...
+  5hmC key genes labeled (10): 1700025G04Rik, 1810013L24Rik, 6430548M08Rik, AC166256.1, Abca3, Cdan1, Pde7a, Ppp2r2d, Ubp1, Zfp654
+  5hmC top genes labeled (20): Chic1, Pcnp, Adcyap1r1, N4bp2l1, Tmem168, Gm5134, Ptpn13, Tafa2, Tent2, Vdac2, Cbln1, Cdk5r1, Neurod1, Btg1, Skint5, Zfp936, Tspyl4, Nlrp4e, Tob1, Lrrtm2
+  Saved: 04b_volcano_hmc/{pdf,svg,jpg}
+Creating combined volcano panel...
+  Saved: 04_volcano_plots/{pdf,svg,jpg}
+Section 4 complete.
+

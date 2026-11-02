@@ -1,0 +1,17 @@
+{
+  "command": "/home/zalibhai/miniforge3/envs/modality/bin/modality -v biological-qc --zarr-path /expanse/lustre/projects/csd940/zalibhai/biomodal/evoC-run/output/late-output/sample_outputs/zarr_store/CG/evoC_Bap1_run.genome.GRCm38_primary_assembly.dedup.CG.zarrz /expanse/lustre/projects/csd940/zalibhai/biomodal/evoC-run/output/early-output/sample_outputs/zarr_store/CG/evoC_Bap1_run.genome.GRCm38_primary_assembly.dedup.CG.zarrz --sample-sheet /expanse/lustre/projects/csd940/zalibhai/biomodal/modality/metadata_mut_timecourse.tsv --order-by-group timepoint --output-dir /expanse/lustre/projects/csd940/zalibhai/biomodal/modality/outputs_CG_mut_timecourse/Results",
+  "modality_version": "1.0.0",
+  "output_files": [
+    "/expanse/lustre/projects/csd940/zalibhai/biomodal/modality/outputs_CG_mut_timecourse/Results/BioQC_20261031_230920/biological_qc_report_8_samples_20261031_230920.html",
+    "/expanse/lustre/projects/csd940/zalibhai/biomodal/modality/outputs_CG_mut_timecourse/Results/BioQC_20261031_230920/biological_qc_report_8_samples_20261031_230920.json"
+  ],
+  "system_info": {
+    "architecture": "x86_64",
+    "os": "Linux",
+    "platform": "Linux-4.18.0-513.24.1.el8_9.x86_64-x86_64-with-glibc2.28",
+    "python_version": "3.11.14 | packaged by conda-forge | (main, Oct 22 2025, 22:46:25) [GCC 14.3.0]"
+  },
+  "timestamp": "2026-10-31T23:07:33.292342",
+  "user": "zalibhai",
+  "working_directory": "/expanse/lustre/projects/csd940/zalibhai/biomodal/modality"
+}

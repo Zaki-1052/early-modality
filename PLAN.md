@@ -372,16 +372,20 @@ Why: `/Users/zakiralibhai/Documents/young-bws/CG_{mc,hmc}_{ctrl,mut}.bw` come fr
 
 Steps:
 
-- [ ] You run `modality export bedgraph --help 2>&1 | tee logs/modality_export_bedgraph_help.txt` (modality env). Find out what `--skip-rows-zero-counts` drops:
-  - rows with `total_c` = 0: harmless
-  - rows with a modification count of 0: per-sample bedGraphs then hold only CpGs with some signal, and any per-CpG mean is biased upward
-- [ ] Decide how a CpG missing from some samples of a condition is merged: mean of the samples present, or missing counted as 0. Depends on the step above.
-- [ ] New sbatch script (new file; `merge_bigwigs_CG.sb` stays as the record of the current files):
-  - for each mark (mc, hmc) and condition (ctrl, mut): `bedtools unionbedg` on the 4 per-sample bedGraphs in `exports/bedgraph/{mc,hmc}/`, per-CpG mean, `bedGraphToBigWig`
-  - output names `CG_{mc,hmc}_{ctrl,mut}.bw` in a new directory, so the 10 bp files are kept
-  - stop on a missing input instead of the current "WARNING: missing" / "SKIP ... fewer than 2 input files"
-  - no `rm`: temporary files go in a timestamped scratch directory, and the script prints its path
-- [ ] Rule fix in `bw/scripts/bedgraph_to_bigwig_single.sb`: three `rm -f "$TMP_BDG"` lines. Replace with a timestamped scratch directory for `TMP_BDG`, printed in the log.
+- [x] What `--skip-rows-zero-counts` drops. `modality export bedgraph --help` says only "Skip rows with zero counts". `scripts/verify/probe_bigwig_intervals.R` on one per-sample bigwig (`evoC-Bap1-P12-ctrl-F-1.genome.mc_bedgraph.bw`, chr7:96,130,000-96,950,000, `logs/probe_bigwig_per_sample.txt`):
+  - 7,480 intervals, all 1 bp; 557 (7.4%) score 0; mean 0.675
+  - so the flag does not drop CpGs with `mc` = 0
+  - not verified: that it drops rows with `total_c` = 0
+- [x] Merge rule: unweighted mean of the samples that have a row for the CpG. Your words: "sure im fine with A". The other option (B) was a pooled sum(`mc`) / sum(`total_c`). B needs a new export with `--additional-columns total_c`.
+- [ ] New scripts, written, not run (`merge_bigwigs_CG.sb` stays as the record of the current files):
+  - `bw/scripts/merge_bedgraphs_percpg_CG.sb <mc|hmc> <ctrl|mut>`: one job per mark and condition. Per sample: "chr" prefix, the chr[0-9XYM]+ filter from `bedgraph_to_bigwig_single.sb`, stop on a row without 4 columns, `sort -k1,1 -k2,2n`. The script uses `set -eo pipefail`. Your words: "#1 is fine". Then `bedtools unionbedg -filler NA`, the mean of the non-NA values, and `bedGraphToBigWig`. The log prints the row count by the number of samples with a value.
+  - output: `exports/bigwig/merged_percpg/CG_{mc,hmc}_{ctrl,mut}.bw`; the 10 bp files in `exports/bigwig/merged/` are kept
+  - stops on any missing input bedGraph or a missing `mm10.chrom.sizes`
+  - no `rm`: sorted and mean bedGraphs go in `exports/scratch/merge_percpg_CG_<mod>_<condition>_<job id>/`, and the log prints the path
+  - `bw/scripts/submit_merge_percpg_CG.sh`: submits the 4 jobs
+  - not verified: the input name `<sample>.genome.<mod>_bedgraph.bdg.gz`. It is inferred from the fan-out glob `*.bdg.gz` and the per-sample bigwig name `<sample>.genome.mc_bedgraph.bw`
+  - not verified: that `mariner_env` has `bedtools`
+- [x] Rule fix in `bw/scripts/bedgraph_to_bigwig_single.sb` (repo copy): the three `rm -f "$TMP_BDG"` lines are removed. `TMP_BDG` is now in `exports/scratch/bedgraph_to_bigwig_<mod>_<sample>_<job id>/`, and the log prints the path.
 - [ ] Copy the 4 new files to `young-bws/` (or a new folder) and point `viz_sections/browser_configs/79f_tenm4_methylation.yaml` at them. Rerun the browser, then rerun `scripts/verify/probe_bigwig_intervals.R` on the new files. Expect 1–2 bp intervals and 5mC values near 0.75.
 - [ ] Section 46 uses the same new merged files.
 
