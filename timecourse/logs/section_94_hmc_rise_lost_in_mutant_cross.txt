@@ -1,0 +1,124 @@
+
+================================================================================
+P12 vs P60 TIMECOURSE VISUALIZATION (CROSS genotype)
+================================================================================
+Date: 2026-11-03 15:10:10 
+Base directory: /Users/zakiralibhai/early-modality 
+Output directory: /Users/zakiralibhai/early-modality/timecourse/plots/cross/visualizations 
+
+Loading required packages...
+Loaded multi_format_output.R - Functions available:
+  - save_multiformat_ggplot(plot, base_path, width, height, dpi)
+  - save_multiformat_base(plot_expr, base_path, width, height, dpi)
+  - save_multiformat_pheatmap(pheatmap_call, base_path, width, height, dpi)
+Packages loaded successfully.
+
+================================================================================
+SECTION 94: 5hmC RISE IN CONTROL AND NOT IN MUTANT
+================================================================================
+
+hmC rise classes:
+ hmc_rise_class     n percent_of_universe median_ctrl_hmc_diff
+           Both 17321           82.927180          0.071005323
+   Control only   698            3.341792          0.011288910
+    Mutant only   276            1.321396          0.005644923
+        Neither  2592           12.409633          0.000865406
+ median_mut_hmc_diff median_ctrl_mc_diff median_mut_mc_diff median_gene_length
+        0.0579424453         -0.03980685       -0.024710608            23469.0
+        0.0033022903          0.01466751        0.017280649             6813.5
+        0.0154757898          0.01361959        0.009084201             4703.5
+       -0.0003449404          0.02737647        0.027500318             5497.0
+
+Mutant 5hmC status of the focal genes:
+                        mut_hmc_status   n median_ctrl_hmc_diff
+       Not significant, change above 0 588          0.011924524
+ Not significant, change at or below 0 107          0.008375809
+                  Significant decrease   3          0.004099413
+ median_mut_hmc_diff median_mut_hmc_q
+         0.004279348       0.21973596
+        -0.001619091       0.64386319
+        -0.003344419       0.03038164
+
+Focal genes: 698 | concordant (5mC increased in Mutant): 347
+
+Creating Figure 94a: 5mC status per genotype...
+Focal genes, Control 5mC status (rows) by Mutant 5mC status (columns):
+                     mutant
+control               5mC decreased 5mC increased 5mC not significant
+  5mC decreased                  11             2                  16
+  5mC increased                   0           208                  74
+  5mC not significant             3           137                 247
+
+Paired binomial tests, genes with the 5mC status in one genotype only:
+ hmc_rise_class     mc_status n_genes n_control n_mutant n_mutant_only
+   Control only 5mC increased     698       282      347           139
+   Control only 5mC decreased     698        29       14             3
+    Mutant only 5mC increased     276        99       76            25
+    Mutant only 5mC decreased     276        27       32            14
+           Both 5mC increased   17321      3602     3499           748
+           Both 5mC decreased   17321     10785    10117           457
+ n_control_only      p_value        p_adj
+             74 9.982435e-06 2.994731e-05
+             18 1.489639e-03 2.979279e-03
+             48 9.542211e-03 1.287012e-02
+              9 4.048729e-01 4.048729e-01
+            851 1.072510e-02 1.287012e-02
+           1125 4.553245e-65 2.731947e-64
+  Saved: 94a_mc_status_by_genotype/{pdf,svg,jpg}
+Creating Figure 94b: Mutant vs Control change...
+  Saved: 94b_mutant_vs_control_change/{pdf,svg,jpg}
+
+Fisher exact tests:
+  Control-only rise x K119ub Gained
+    a=9 b=425 c=1152 d=14060 | observed 9 vs expected 32.2 | OR=0.258 [0.117, 0.497] p=1.006e-06
+  Control-only rise + Mutant 5mC up x K119ub Gained
+    a=3 b=148 c=1158 d=14337 | observed 3 vs expected 11.2 | OR=0.251 [0.051, 0.750] p=7.065e-03
+  Mutant-only rise x K119ub Gained
+    a=4 b=211 c=1157 d=14274 | observed 4 vs expected 16.0 | OR=0.234 [0.063, 0.610] p=5.446e-04
+  Control-only rise x MeCP2 Mutant-unique aging
+    a=14 b=461 c=1268 d=16626 | observed 14 vs expected 33.2 | OR=0.398 [0.215, 0.678] p=1.632e-04
+  Control-only rise + Mutant 5mC up x MeCP2 Mutant-unique aging
+    a=5 b=223 c=1277 d=16864 | observed 5 vs expected 15.9 | OR=0.296 [0.095, 0.703] p=2.305e-03
+  Mutant-only rise x MeCP2 Mutant-unique aging
+    a=9 b=191 c=1273 d=16896 | observed 9 vs expected 14.0 | OR=0.625 [0.281, 1.216] p=2.075e-01
+  Control-only rise x Late mC↑/hmC↓
+    a=3 b=695 c=6066 d=14123 | observed 3 vs expected 202.8 | OR=0.010 [0.002, 0.030] p=4.166e-100
+  Control-only rise + Mutant 5mC up x Late mC↑/hmC↓
+    a=2 b=345 c=6067 d=14473 | observed 2 vs expected 100.8 | OR=0.014 [0.002, 0.050] p=7.626e-49
+  Mutant-only rise x Late mC↑/hmC↓
+    a=0 b=276 c=6069 d=14542 | observed 0 vs expected 80.2 | OR=0.000 [0.000, 0.032] p=6.385e-42
+  Saved: 94c_observed_vs_expected/{pdf,svg,jpg}
+  Not drawn on the log axis (OR is 0 or infinite): Mutant-only rise x Late mC↑/hmC↓
+  Saved: 94d_forest/{pdf,svg,jpg}
+
+Creating Figure 94e: K119ub logFC by class...
+ hmc_rise_class     n median_logFC median_logFC_other       p_value
+           Both 14010   0.06486665        -0.08299786 7.945216e-135
+    Mutant only   215  -0.03616281         0.05516631  5.524350e-07
+        Neither   987  -0.09435121         0.06032091  3.947403e-86
+   Control only   434  -0.09067085         0.05724466  8.218092e-41
+         p_adj
+ 3.178086e-134
+  5.524350e-07
+  7.894807e-86
+  1.095746e-40
+  Saved: 94e_k119ub_logfc_by_class/{pdf,svg,jpg}
+Creating Figure 94f: top focal genes...
+  Saved: 94f_top_focal_genes/{pdf,svg,jpg}
+
+Running GO BP and KEGG on the focal genes...
+'select()' returned 1:1 mapping between keys and columns
+  universe: 18764 / 20887 symbols converted to Entrez IDs
+'select()' returned 1:1 mapping between keys and columns
+  focal genes: 500 / 698 symbols converted to Entrez IDs
+  go_bp: 3172 terms tested, 66 pass cutoff
+    top terms: response to pheromone; defense response to bacterium; cell killing; leukocyte mediated cytotoxicity; regulation of leukocyte mediated cytotoxicity; natural killer cell mediated cytotoxicity; natural killer cell mediated immunity; regulation of cell killing; antimicrobial humoral response; positive regulation of leukocyte mediated cytotoxicity
+  Saved: 94g_go_bp/{pdf,svg,jpg}
+Reading KEGG annotation online: "https://rest.kegg.jp/link/mmu/pathway"...
+Reading KEGG annotation online: "https://rest.kegg.jp/list/pathway/mmu"...
+  kegg: 210 terms tested, 15 pass cutoff
+    top terms: Graft-versus-host disease; Allograft rejection; Type I diabetes mellitus; Autoimmune thyroid disease; Antigen processing and presentation; Staphylococcus aureus infection; Steroid hormone biosynthesis; Virion - Human immunodeficiency virus; Human cytomegalovirus infection; Retinol metabolism
+  Saved: 94g_kegg/{pdf,svg,jpg}
+
+Section 94 complete.
+

@@ -1,6 +1,6 @@
 # timecourse/scripts/_timecourse_config.R
 # Shared configuration for P12-vs-P60 timecourse visualization
-# Parameterized by genotype (ctrl or mut), or "cross" for sections 90-93
+# Parameterized by genotype (ctrl or mut), or "cross" for sections 90-94
 #
 # Source from each per-genotype section script:
 #   GENOTYPE <- commandArgs(trailingOnly = TRUE)[1]
@@ -473,7 +473,7 @@ annotate_gene_body_chromatin <- function(dmr_df, chip_peaks) {
 }
 
 # =============================================================================
-# CROSS-GENOTYPE INPUTS AND HELPERS (sections 90-93)
+# CROSS-GENOTYPE INPUTS AND HELPERS (sections 90-94)
 # =============================================================================
 
 # P12 gene-level K119ub limma table. logFC is log2(Mutant - Control).

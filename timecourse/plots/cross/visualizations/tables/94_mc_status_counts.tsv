@@ -1,0 +1,19 @@
+hmc_rise_class	genotype	mc_status	n	percent
+Both	Control	5mC decreased	10785	62.2654581144276
+Both	Control	5mC increased	3602	20.7955660758617
+Both	Control	5mC not significant	2934	16.9389758097108
+Both	Mutant	5mC decreased	10117	58.4088678482767
+Both	Mutant	5mC increased	3499	20.200912187518
+Both	Mutant	5mC not significant	3705	21.3902199642053
+Control only	Control	5mC decreased	29	4.15472779369628
+Control only	Control	5mC increased	282	40.4011461318052
+Control only	Control	5mC not significant	387	55.4441260744986
+Control only	Mutant	5mC decreased	14	2.00573065902579
+Control only	Mutant	5mC increased	347	49.7134670487106
+Control only	Mutant	5mC not significant	337	48.2808022922636
+Mutant only	Control	5mC decreased	27	9.78260869565217
+Mutant only	Control	5mC increased	99	35.8695652173913
+Mutant only	Control	5mC not significant	150	54.3478260869565
+Mutant only	Mutant	5mC decreased	32	11.5942028985507
+Mutant only	Mutant	5mC increased	76	27.536231884058
+Mutant only	Mutant	5mC not significant	168	60.8695652173913

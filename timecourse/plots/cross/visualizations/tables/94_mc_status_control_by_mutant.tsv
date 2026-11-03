@@ -1,0 +1,26 @@
+hmc_rise_class	ctrl_mc_status	mut_mc_status	n
+Both	5mC decreased	5mC decreased	9660
+Both	5mC decreased	5mC increased	179
+Both	5mC decreased	5mC not significant	946
+Both	5mC increased	5mC decreased	43
+Both	5mC increased	5mC increased	2751
+Both	5mC increased	5mC not significant	808
+Both	5mC not significant	5mC decreased	414
+Both	5mC not significant	5mC increased	569
+Both	5mC not significant	5mC not significant	1951
+Control only	5mC decreased	5mC decreased	11
+Control only	5mC decreased	5mC increased	2
+Control only	5mC decreased	5mC not significant	16
+Control only	5mC increased	5mC increased	208
+Control only	5mC increased	5mC not significant	74
+Control only	5mC not significant	5mC decreased	3
+Control only	5mC not significant	5mC increased	137
+Control only	5mC not significant	5mC not significant	247
+Mutant only	5mC decreased	5mC decreased	18
+Mutant only	5mC decreased	5mC increased	1
+Mutant only	5mC decreased	5mC not significant	8
+Mutant only	5mC increased	5mC increased	51
+Mutant only	5mC increased	5mC not significant	48
+Mutant only	5mC not significant	5mC decreased	14
+Mutant only	5mC not significant	5mC increased	24
+Mutant only	5mC not significant	5mC not significant	112

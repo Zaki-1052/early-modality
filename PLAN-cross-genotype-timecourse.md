@@ -2,7 +2,13 @@
 
 ## Status
 
-Code written. Nothing has been run. No verification item has passed.
+Sections 90-93 ran. Section 93 reproduced the stored section 84 result (a=543, b=739, c=5526, d=14107, OR=1.876). Section 94 is written and has not run.
+
+## Focus
+
+Zara's words: "that 0.5% that's increasing in the control but not increasing in the mutant, those are the subset of genes that have inhibited TET activity" and "we want the loci that are NOT increasing in hmc in the mutant". Also: "the any sig are not helpful to me".
+
+Section 94 implements this. `Control only` means q < 0.05 with a positive 5hmC change in Control, and no such call in Mutant. That reading of "not increasing" is an AI proposal.
 
 ## Differences between the accepted text and the code
 

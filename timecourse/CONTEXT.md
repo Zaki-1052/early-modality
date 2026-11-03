@@ -91,6 +91,7 @@ These sections are new to the timecourse. They compare the ctrl and mut timecour
 | 91 | GO and KEGG enrichment per class | 91a GO, 91b KEGG, 91c compareCluster across the three mC↓/hmC↑ classes. Universe: all section 90 genes. |
 | 92 | Classes x P12 H2AK119ub | Fisher tests against K119ub Gained and Lost (92a, 92b). K119ub logFC by class (92c). Universe: section 90 genes with `tested == TRUE` in the K119ub table. |
 | 93 | Classes x MeCP2 aging genes | Re-derives the stored section 84 result and stops on a mismatch. Then runs Fisher tests against the timecourse classes (93a, 93b). |
+| 94 | Genes that gain 5hmC in Control and not in Mutant | The focused analysis. 5mC status per genotype (94a), Mutant vs Control change (94b), Fisher tests against K119ub Gained, MeCP2 Mutant-unique aging genes and the late DMR set (94c, 94d), K119ub logFC (94e), top genes (94f), GO BP and KEGG (94g). Reads the section 92 and 93 gene tables. |
 
 ### Class definitions
 
@@ -103,6 +104,12 @@ Section 90 gives each gene one class per definition, in `90_cross_genotype_gene_
 | `opposite_class` | The gene has q < 0.05 in both marks, with mC↑ and hmC↓. |
 
 A class compares q < 0.05 calls from two separate tests. It does not test the difference between genotypes. A `coord_class` Mutant-unique gene can still have a significant change in Control in one mark. `90_mutant_unique_coordinated_control_status.tsv` gives the Control status of those genes.
+
+### Section 94 gene sets
+
+Section 94 gives each gene an `hmc_rise_class`, from q < 0.05 and a positive 5hmC change in each genotype. The focal set is `Control only`: a significant 5hmC increase in Control and none in Mutant. `Mutant only` is the comparison set. The concordant subset is `Control only` genes with a significant 5mC increase in Mutant.
+
+`Control only` means the Mutant 5hmC increase did not reach q < 0.05. The Mutant estimate can still be above 0. `94_focal_mutant_hmc_status.tsv` gives this split.
 
 ### Section 84 reference
 
@@ -153,7 +160,7 @@ bash timecourse/run_timecourse_sections.sh cross 2>&1 | tee timecourse/logs/run_
 
 Per-genotype section order: 64, 02, 03, 04, 05, 06, 07, 22, 08, 09. Section 22 must run before 08. All others are independent.
 
-Cross-genotype section order: 90, 91, 92, 93. Section 90 must run before the other three.
+Cross-genotype section order: 90, 91, 92, 93, 94. Section 90 must run before 91, 92 and 93. Sections 92 and 93 must run before 94.
 
 ## Output locations
 
@@ -183,6 +190,7 @@ timecourse/scripts/section_90_cross_genotype_overlap.R
 timecourse/scripts/section_91_mutant_unique_enrichment.R
 timecourse/scripts/section_92_k119ub_timecourse_enrichment.R
 timecourse/scripts/section_93_mecp2_aging_timecourse.R
+timecourse/scripts/section_94_hmc_rise_lost_in_mutant.R
 timecourse/run_timecourse_sections.sh              — runner script
 ```
 
@@ -201,7 +209,7 @@ Key variables available to section scripts:
 - `COLORS$timepoint` = c("P12" = "#2166AC", "P60" = "#B2182B")
 - All chromatin state helpers for section 22
 
-With `GENOTYPE <- "cross"`, the config loads packages and defines helpers and paths. It skips directory discovery, DMR loading and `SAMPLES`. Output goes to `timecourse/plots/cross/visualizations/`. Sections 90-93 use these additions:
+With `GENOTYPE <- "cross"`, the config loads packages and defines helpers and paths. It skips directory discovery, DMR loading and `SAMPLES`. Output goes to `timecourse/plots/cross/visualizations/`. Sections 90-94 use these additions:
 - `load_genotype_summary(genotype)` — reads one genotype's section 22 and section 05 tables and returns its gene sets. It stops if the dominant pattern is not mC↓/hmC↑, or if the two tables disagree.
 - `load_cross_genotype_table()` — reads section 90's gene table.
 - `fisher_overlap()`, `plot_observed_vs_expected()`, `plot_fisher_forest()` — the Fisher test and its plots.

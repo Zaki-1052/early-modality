@@ -16,6 +16,7 @@
 # Section 22 must run before 08 (08 reads 22's output table).
 # Sections 05 and 22 for ctrl and mut must run before 90 (90 reads their tables).
 # Section 90 must run before 91, 92 and 93 (they read 90's gene table).
+# Sections 92 and 93 must run before 94 (94 reads their gene tables).
 # The default order enforces the order within each mode.
 
 set -euo pipefail
@@ -35,6 +36,7 @@ if [[ "$GENOTYPE" == "cross" ]]; then
     section_91_mutant_unique_enrichment
     section_92_k119ub_timecourse_enrichment
     section_93_mecp2_aging_timecourse
+    section_94_hmc_rise_lost_in_mutant
   )
 else
   OUTPUT_BASE="timecourse/outputs_CG_${GENOTYPE}_timecourse"
