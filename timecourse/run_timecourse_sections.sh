@@ -1,48 +1,62 @@
 #!/usr/bin/env bash
 # timecourse/run_timecourse_sections.sh
-# Run P12-vs-P60 timecourse visualization sections for a given genotype
+# Run P12-vs-P60 timecourse visualization sections for a genotype, or the
+# cross-genotype sections
 #
 # Usage:
-#   bash timecourse/run_timecourse_sections.sh <genotype> [section_ids...]
+#   bash timecourse/run_timecourse_sections.sh <ctrl|mut|cross> [section_ids...]
 #
 # Examples:
 #   bash timecourse/run_timecourse_sections.sh mut
 #   bash timecourse/run_timecourse_sections.sh mut 02 04 05
 #   bash timecourse/run_timecourse_sections.sh ctrl 02 03
+#   bash timecourse/run_timecourse_sections.sh cross
+#   bash timecourse/run_timecourse_sections.sh cross 92 93
 #
 # Section 22 must run before 08 (08 reads 22's output table).
-# The default order enforces this.
+# Sections 05 and 22 for ctrl and mut must run before 90 (90 reads their tables).
+# Section 90 must run before 91, 92 and 93 (they read 90's gene table).
+# The default order enforces the order within each mode.
 
 set -euo pipefail
 cd "$(dirname "$0")/.."
 
-GENOTYPE="${1:?Usage: $0 <genotype> [section_ids...]}"
+GENOTYPE="${1:?Usage: $0 <ctrl|mut|cross> [section_ids...]}"
 shift
 
-if [[ "$GENOTYPE" != "ctrl" && "$GENOTYPE" != "mut" ]]; then
-  echo "Error: genotype must be 'ctrl' or 'mut', got '$GENOTYPE'" >&2
+if [[ "$GENOTYPE" != "ctrl" && "$GENOTYPE" != "mut" && "$GENOTYPE" != "cross" ]]; then
+  echo "Error: genotype must be 'ctrl', 'mut' or 'cross', got '$GENOTYPE'" >&2
   exit 1
 fi
 
-OUTPUT_BASE="timecourse/outputs_CG_${GENOTYPE}_timecourse"
-if [[ ! -d "$OUTPUT_BASE" ]]; then
-  echo "Error: output directory not found: $OUTPUT_BASE" >&2
-  echo "Is the $GENOTYPE timecourse run complete?" >&2
-  exit 1
-fi
+if [[ "$GENOTYPE" == "cross" ]]; then
+  ALL_SECTIONS=(
+    section_90_cross_genotype_overlap
+    section_91_mutant_unique_enrichment
+    section_92_k119ub_timecourse_enrichment
+    section_93_mecp2_aging_timecourse
+  )
+else
+  OUTPUT_BASE="timecourse/outputs_CG_${GENOTYPE}_timecourse"
+  if [[ ! -d "$OUTPUT_BASE" ]]; then
+    echo "Error: output directory not found: $OUTPUT_BASE" >&2
+    echo "Is the $GENOTYPE timecourse run complete?" >&2
+    exit 1
+  fi
 
-ALL_SECTIONS=(
-  section_64_global_methylation_levels
-  section_02_correlation
-  section_03_dmr_statistics
-  section_04_volcano_plots
-  section_05_coordinated_changes
-  section_06_top_genes
-  section_07_effect_size
-  section_22_demethylation_ratio
-  section_08_enrichment
-  section_09_summary
-)
+  ALL_SECTIONS=(
+    section_64_global_methylation_levels
+    section_02_correlation
+    section_03_dmr_statistics
+    section_04_volcano_plots
+    section_05_coordinated_changes
+    section_06_top_genes
+    section_07_effect_size
+    section_22_demethylation_ratio
+    section_08_enrichment
+    section_09_summary
+  )
+fi
 
 # If section IDs given, filter to those; otherwise run all
 if [[ $# -gt 0 ]]; then

@@ -1,10 +1,18 @@
 # timecourse/scripts/_timecourse_config.R
 # Shared configuration for P12-vs-P60 timecourse visualization
-# Parameterized by genotype (ctrl or mut)
+# Parameterized by genotype (ctrl or mut), or "cross" for sections 90-93
 #
-# Source from each section script:
+# Source from each per-genotype section script:
 #   GENOTYPE <- commandArgs(trailingOnly = TRUE)[1]
 #   source("timecourse/scripts/_timecourse_config.R")
+#
+# Source from each cross-genotype section script:
+#   GENOTYPE <- "cross"
+#   source("timecourse/scripts/_timecourse_config.R")
+#
+# With GENOTYPE == "cross", this file loads packages and defines helpers and
+# paths. It skips directory discovery, DMR loading and SAMPLES. Those sections
+# read the ctrl and mut output tables with load_genotype_summary().
 
 # =============================================================================
 # GENOTYPE PARAMETER
@@ -15,12 +23,12 @@ if (!exists("GENOTYPE")) {
   if (length(args) >= 1) {
     GENOTYPE <- args[1]
   } else {
-    stop("GENOTYPE must be set before sourcing, or passed as first command-line arg (ctrl or mut)")
+    stop("GENOTYPE must be set before sourcing, or passed as first command-line arg (ctrl, mut or cross)")
   }
 }
-stopifnot(GENOTYPE %in% c("ctrl", "mut"))
+stopifnot(GENOTYPE %in% c("ctrl", "mut", "cross"))
 
-GENOTYPE_LABEL <- if (GENOTYPE == "ctrl") "Control" else "Mutant"
+GENOTYPE_LABEL <- switch(GENOTYPE, ctrl = "Control", mut = "Mutant", cross = "Control and Mutant")
 
 # Group labels for the timecourse comparison
 GROUP_LABELS <- list(group1 = "P12", group2 = "P60")
@@ -32,14 +40,17 @@ GROUP_LABELS <- list(group1 = "P12", group2 = "P60")
 BASE_DIR <- getwd()
 REPO_ROOT <- "/Users/zakiralibhai/Documents/GitHub/mariner_hi-c"
 TIMECOURSE_DIR <- file.path(BASE_DIR, "timecourse")
-OUTPUT_BASE <- file.path(TIMECOURSE_DIR, sprintf("outputs_CG_%s_timecourse", GENOTYPE))
 
-if (!dir.exists(OUTPUT_BASE)) {
-  stop(sprintf("Output directory not found: %s\nIs the %s timecourse run complete?",
-               OUTPUT_BASE, GENOTYPE))
+if (GENOTYPE != "cross") {
+  OUTPUT_BASE <- file.path(TIMECOURSE_DIR, sprintf("outputs_CG_%s_timecourse", GENOTYPE))
+
+  if (!dir.exists(OUTPUT_BASE)) {
+    stop(sprintf("Output directory not found: %s\nIs the %s timecourse run complete?",
+                 OUTPUT_BASE, GENOTYPE))
+  }
+
+  RESULTS_DIR <- file.path(OUTPUT_BASE, "Results")
 }
-
-RESULTS_DIR <- file.path(OUTPUT_BASE, "Results")
 
 OUTPUT_DIR <- file.path(TIMECOURSE_DIR, "plots", GENOTYPE, "visualizations")
 TABLES_DIR <- file.path(OUTPUT_DIR, "tables")
@@ -79,6 +90,9 @@ find_dmr_bed <- function(dmr_dir, mark) {
   if (length(files) == 0) stop(sprintf("No %s BED in %s", mark, dmr_dir))
   files[1]
 }
+
+# Start of per-genotype directory discovery. Skipped when GENOTYPE == "cross".
+if (GENOTYPE != "cross") {
 
 # Annotation directories
 ANNOT_DIRS <- list(
@@ -133,6 +147,9 @@ EXTRACT_PATHS <- list(
 )
 stopifnot(!is.na(EXTRACT_PATHS$mc_regional_frac), !is.na(EXTRACT_PATHS$hmc_regional_frac))
 
+}
+# End of per-genotype directory discovery.
+
 # ChIP peak files (early timepoint, shared across genotypes)
 CHIP_PEAK_FILES <- list(
   ctcf     = file.path(REPO_ROOT, "peaks/CTCF.bed"),
@@ -157,7 +174,7 @@ cat(sprintf("P12 vs P60 TIMECOURSE VISUALIZATION (%s genotype)\n", toupper(GENOT
 cat("================================================================================\n")
 cat("Date:", format(Sys.time(), "%Y-%m-%d %H:%M:%S"), "\n")
 cat("Base directory:", BASE_DIR, "\n")
-cat("Timecourse output:", OUTPUT_BASE, "\n")
+if (GENOTYPE != "cross") cat("Timecourse output:", OUTPUT_BASE, "\n")
 cat("Output directory:", OUTPUT_DIR, "\n\n")
 
 cat("Loading required packages...\n")
@@ -196,7 +213,10 @@ COLORS <- list(
   sex = c("Female" = "#E377C2", "Male" = "#17BECF"),
   direction = c("Hypermethylated" = "#D7191C", "Hypomethylated" = "#2C7BB6"),
   methylation = c("5mC" = "#E41A1C", "5hmC" = "#377EB8"),
-  significant = c("Significant" = "#E41A1C", "Not Significant" = "grey70")
+  significant = c("Significant" = "#E41A1C", "Not Significant" = "grey70"),
+  genotype = c("Control" = "#2166AC", "Mutant" = "#B2182B"),
+  cross_class = c("Mutant-unique" = "#B2182B", "Control-unique" = "#2166AC",
+                  "Shared" = "#7F7F7F", "Neither" = "grey88")
 )
 
 CHROMATIN_STATE_ORDER <- c("Active_Promoter", "Repressed_Promoter", "Bivalent_Promoter",
@@ -453,6 +473,158 @@ annotate_gene_body_chromatin <- function(dmr_df, chip_peaks) {
 }
 
 # =============================================================================
+# CROSS-GENOTYPE INPUTS AND HELPERS (sections 90-93)
+# =============================================================================
+
+# P12 gene-level K119ub limma table. logFC is log2(Mutant - Control).
+K119UB_P12_LIMMA <- file.path(BASE_DIR, "data/k119ub_p12_limma_gb.tsv")
+
+MECP2_AGING_FILES <- list(
+  ctrl_aging = file.path(REPO_ROOT, "biomodal/downstream/peaks/MeCP2_ctrl_adultvsyoung_diffbind_results.txt"),
+  mut_aging  = file.path(REPO_ROOT, "biomodal/downstream/peaks/MeCP2_mut_adultvsyoung_diffbind_results.txt")
+)
+
+# Inputs and result of mariner_hi-c section 84 (late-timepoint Control vs Mutant pipeline)
+SECTION_84_TABLES_DIR <- file.path(REPO_ROOT, "biomodal/downstream/plots/visualizations/tables")
+SECTION_84_TABLES <- list(
+  overlap     = file.path(SECTION_84_TABLES_DIR, "84_aging_methylation_overlap.tsv"),
+  coordinated = file.path(SECTION_84_TABLES_DIR, "mecp2_coordinated_genes.tsv"),
+  universe    = file.path(SECTION_84_TABLES_DIR, "demethylation_ratio_all_genes.tsv")
+)
+
+read_gene_table <- function(path, required_cols) {
+  if (!file.exists(path)) stop("Table not found: ", path)
+  df <- read.table(path, header = TRUE, sep = "\t", stringsAsFactors = FALSE,
+                   quote = "", check.names = FALSE, comment.char = "")
+  missing_cols <- setdiff(required_cols, colnames(df))
+  if (length(missing_cols) > 0) {
+    stop(sprintf("%s is missing columns: %s", path, paste(missing_cols, collapse = ", ")))
+  }
+  df
+}
+
+#' Read one genotype's section 22 and section 05 tables and build its gene sets
+load_genotype_summary <- function(genotype) {
+  stopifnot(genotype %in% c("ctrl", "mut"))
+  tables_dir <- file.path(TIMECOURSE_DIR, "plots", genotype, "visualizations", "tables")
+  all_genes <- read_gene_table(
+    file.path(tables_dir, "demethylation_ratio_all_genes.tsv"),
+    c("gene", "chr", "start", "end", "mc_diff", "mc_q", "mc_sig",
+      "hmc_diff", "hmc_q", "hmc_sig", "dmr_status", "chromatin_state"))
+  coordinated <- read_gene_table(
+    file.path(tables_dir, "coordinated_changes.tsv"),
+    c("gene", "mc_diff", "hmc_diff", "coordinated_pattern"))
+
+  stopifnot(anyDuplicated(all_genes$gene) == 0, anyDuplicated(coordinated$gene) == 0)
+  stopifnot(is.logical(all_genes$mc_sig), is.logical(all_genes$hmc_sig),
+            is.logical(coordinated$coordinated_pattern))
+  stopifnot(!anyNA(all_genes$mc_sig), !anyNA(all_genes$hmc_sig))
+
+  dominant <- coordinated[coordinated$coordinated_pattern, ]
+  if (!all(dominant$mc_diff < 0 & dominant$hmc_diff > 0)) {
+    stop(sprintf("%s: coordinated_pattern is not mC down / hmC up. Sections 90-93 label it that way.",
+                 genotype))
+  }
+
+  dominant_from_all_genes <- all_genes$gene[all_genes$mc_sig & all_genes$hmc_sig &
+                                              all_genes$mc_diff < 0 & all_genes$hmc_diff > 0]
+  if (!setequal(dominant_from_all_genes, intersect(dominant$gene, all_genes$gene))) {
+    stop(sprintf("%s: coordinated_changes.tsv and demethylation_ratio_all_genes.tsv disagree on mC down / hmC up genes",
+                 genotype))
+  }
+
+  cat(sprintf("  %s: %d genes in demethylation_ratio_all_genes.tsv, %d in coordinated_changes.tsv, %d of those absent from the first table\n",
+              genotype, nrow(all_genes), nrow(coordinated),
+              length(setdiff(coordinated$gene, all_genes$gene))))
+
+  list(
+    all_genes = all_genes,
+    coordinated = coordinated,
+    coord_dominant_genes = dominant$gene,
+    coord_opposite_genes = coordinated$gene[coordinated$mc_diff > 0 & coordinated$hmc_diff < 0]
+  )
+}
+
+load_cross_genotype_table <- function() {
+  path <- file.path(TABLES_DIR, "90_cross_genotype_gene_table.tsv")
+  if (!file.exists(path)) stop("Run section 90 first. Table not found: ", path)
+  read_gene_table(path, c("gene", "coord_class", "any_sig_class", "opposite_class"))
+}
+
+#' One Fisher exact test of set_a x set_b inside universe. Returns one row.
+fisher_overlap <- function(test, group, set_a, set_b, universe) {
+  stopifnot(anyDuplicated(universe) == 0)
+  is_a <- universe %in% set_a
+  is_b <- universe %in% set_b
+  a <- sum(is_a & is_b)
+  b <- sum(is_a & !is_b)
+  c <- sum(!is_a & is_b)
+  d <- sum(!is_a & !is_b)
+  ft <- fisher.test(matrix(c(a, b, c, d), nrow = 2, byrow = TRUE))
+  row <- data.frame(
+    test = test, group = group,
+    universe_n = length(universe), set_a_n = sum(is_a), set_b_n = sum(is_b),
+    overlap_observed = a,
+    overlap_expected = sum(is_a) * sum(is_b) / length(universe),
+    a = a, b = b, c = c, d = d,
+    odds_ratio = unname(ft$estimate),
+    ci_lower = ft$conf.int[1], ci_upper = ft$conf.int[2],
+    p_value = ft$p.value,
+    stringsAsFactors = FALSE
+  )
+  cat(sprintf("  %s\n    a=%d b=%d c=%d d=%d | observed %d vs expected %.1f | OR=%.3f [%.3f, %.3f] p=%.3e\n",
+              test, a, b, c, d, a, row$overlap_expected,
+              row$odds_ratio, row$ci_lower, row$ci_upper, row$p_value))
+  row
+}
+
+plot_observed_vs_expected <- function(results, title, subtitle, ncol) {
+  plot_data <- results %>%
+    dplyr::mutate(panel = sprintf("%s\nOR = %.2f, p = %.1e", test, odds_ratio, p_value),
+                  panel = factor(panel, levels = panel)) %>%
+    dplyr::select(panel, Observed = overlap_observed, Expected = overlap_expected) %>%
+    tidyr::pivot_longer(c(Observed, Expected), names_to = "kind", values_to = "count") %>%
+    dplyr::mutate(kind = factor(kind, levels = c("Expected", "Observed")))
+
+  ggplot(plot_data, aes(x = kind, y = count, fill = kind)) +
+    geom_col(width = 0.6) +
+    geom_text(aes(label = ifelse(kind == "Observed", sprintf("%.0f", count), sprintf("%.1f", count))),
+              vjust = -0.3, size = 3) +
+    facet_wrap(~panel, scales = "free_y", ncol = ncol) +
+    scale_fill_manual(values = c("Expected" = "grey70", "Observed" = COLORS$genotype[["Mutant"]]),
+                      guide = "none") +
+    scale_y_continuous(expand = expansion(mult = c(0, 0.2))) +
+    labs(title = title, subtitle = subtitle, x = NULL, y = "Genes in overlap") +
+    theme_biomodal(base_size = 10)
+}
+
+plot_fisher_forest <- function(results, title, subtitle) {
+  drawable <- results %>% dplyr::filter(odds_ratio > 0, is.finite(odds_ratio))
+  not_drawn <- setdiff(results$test, drawable$test)
+  if (length(not_drawn) > 0) {
+    cat(sprintf("  Not drawn on the log axis (OR is 0 or infinite): %s\n",
+                paste(not_drawn, collapse = "; ")))
+  }
+  drawable <- drawable %>%
+    dplyr::mutate(test = factor(test, levels = rev(test)),
+                  label = sprintf("OR %.2f, overlap %d / %.1f expected",
+                                  odds_ratio, overlap_observed, overlap_expected))
+
+  ggplot(drawable, aes(x = odds_ratio, y = test, xmin = ci_lower, xmax = ci_upper, color = group)) +
+    geom_vline(xintercept = 1, linetype = "dashed", color = "grey40") +
+    geom_pointrange(size = 0.4) +
+    geom_text(aes(label = label), vjust = -0.9, size = 2.8, show.legend = FALSE) +
+    scale_x_log10() +
+    labs(title = title, subtitle = subtitle, x = "Odds ratio with 95% CI (log10 axis)", y = NULL,
+         color = NULL) +
+    theme_biomodal(base_size = 10) +
+    theme(legend.position = "top")
+}
+
+# Start of per-genotype data loading. Skipped when GENOTYPE == "cross".
+if (GENOTYPE != "cross") {
+
+# =============================================================================
 # LOAD DATA
 # =============================================================================
 
@@ -606,3 +778,6 @@ if (nrow(key_gene_ranking) == 0) {
 cat(sprintf("KEY_GENES_TIMECOURSE (top %d %s): %s\n\n",
             length(KEY_GENES_TIMECOURSE), COORD_ARROW_LABEL,
             paste(KEY_GENES_TIMECOURSE, collapse = ", ")))
+
+}
+# End of per-genotype data loading.
