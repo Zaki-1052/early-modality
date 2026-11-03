@@ -1,0 +1,138 @@
+
+================================================================================
+P12 vs P60 TIMECOURSE VISUALIZATION (CTRL genotype)
+================================================================================
+Date: 2026-11-03 00:06:56 
+Base directory: /Users/zakiralibhai/early-modality 
+Timecourse output: /Users/zakiralibhai/early-modality/timecourse/outputs_CG_ctrl_timecourse 
+Output directory: /Users/zakiralibhai/early-modality/timecourse/plots/ctrl/visualizations 
+
+Loading required packages...
+Loaded multi_format_output.R - Functions available:
+  - save_multiformat_ggplot(plot, base_path, width, height, dpi)
+  - save_multiformat_base(plot_expr, base_path, width, height, dpi)
+  - save_multiformat_pheatmap(pheatmap_call, base_path, width, height, dpi)
+Packages loaded successfully.
+
+================================================================================
+LOADING DATA
+================================================================================
+
+Loading gene body mC DMRs...
+  Loaded 20988 rows, deduplicated to 20966 unique genes
+Loading gene body hmC DMRs...
+  Loaded 20988 rows, deduplicated to 20966 unique genes
+Loading Biological QC data...
+  Loaded QC data successfully
+
+Loading regional DMR data for comparison...
+  CpG islands: 8054 rows, 8054 after removing 0 duplicate-coordinate rows
+  CpG shores: 32493 rows, 31526 after removing 967 duplicate-coordinate rows
+  CpG shelves: 29079 rows, 28620 after removing 459 duplicate-coordinate rows
+  Promoters: 20339 rows, 20326 after removing 13 duplicate-coordinate rows
+  TSS regions: 13378 rows, 13366 after removing 12 duplicate-coordinate rows
+  Gene bodies: 16179 significant / 20966 total (77.2%)
+  CpG islands: 962 significant / 8054 total (11.9%)
+  CpG shores: 21963 significant / 31526 total (69.7%)
+  CpG shelves: 17552 significant / 28620 total (61.3%)
+  Promoters: 8899 significant / 20326 total (43.8%)
+  TSS regions: 1294 significant / 13366 total (9.7%)
+
+Building sample metadata from BioQC JSON...
+  8 samples, common prefix: 'evoC-Bap1-'
+    evoC-Bap1-ctrl-M -> ctrl-M (P60, Male)
+    evoC-Bap1-ctrl-F -> ctrl-F (P60, Female)
+    evoC-Bap1-ctrl-M-B2 -> ctrl-M-B2 (P60, Male)
+    evoC-Bap1-ctrl-F-B2 -> ctrl-F-B2 (P60, Female)
+    evoC-Bap1-P12-ctrl-M-1 -> P12-ctrl-M-1 (P12, Male)
+    evoC-Bap1-P12-ctrl-M-2 -> P12-ctrl-M-2 (P12, Male)
+    evoC-Bap1-P12-ctrl-F-1 -> P12-ctrl-F-1 (P12, Female)
+    evoC-Bap1-P12-ctrl-F-2 -> P12-ctrl-F-2 (P12, Female)
+
+Data loading complete.
+
+Dominant pattern (P60 vs P12, ctrl): mC decreases (10907 vs 5272), hmC increases (87 vs 18022)
+Coordinated pattern: mC decreases + hmC increases
+(Positive mod_difference = higher at P60)
+
+Direction gene sets:
+  mc_hypo         10907 genes
+  mc_hyper        5272 genes
+  hmc_hyper       18022 genes
+  hmc_hypo        87 genes
+  coord_dominant  10814 genes
+  coord_opposite  60 genes
+KEY_GENES_TIMECOURSE (top 10 mC↓/hmC↑): Ap2a1, Bicd2, Casc4, Cerkl, Tsc22d2, Zfp746, Agps, G3bp1, Tbc1d2b, 1700025G04Rik
+
+================================================================================
+SECTION 8: GO/KEGG ENRICHMENT ANALYSIS (ctrl timecourse)
+================================================================================
+
+Universes (tested genes):
+'select()' returned 1:1 mapping between keys and columns
+  universe mc: 18834 / 20966 symbols converted to Entrez IDs (89.8%)
+'select()' returned 1:1 mapping between keys and columns
+  universe hmc: 18834 / 20966 symbols converted to Entrez IDs (89.8%)
+'select()' returned 1:1 mapping between keys and columns
+  universe both: 18834 / 20966 symbols converted to Entrez IDs (89.8%)
+Running GO/KEGG enrichment per direction gene set...
+
+--- mc_hypo (5mC decreased genes (P60 < P12)) ---
+'select()' returned 1:1 mapping between keys and columns
+  mc_hypo: 10469 / 10907 symbols converted to Entrez IDs (96.0%)
+    mc_hypo go_bp: 6405 terms tested, 1033 pass cutoff
+  Saved: 08_mc_hypo_go_bp/{pdf,svg,jpg}
+    mc_hypo go_cc: 766 terms tested, 370 pass cutoff
+  Saved: 08_mc_hypo_go_cc/{pdf,svg,jpg}
+    mc_hypo go_mf: 1371 terms tested, 397 pass cutoff
+  Saved: 08_mc_hypo_go_mf/{pdf,svg,jpg}
+Reading KEGG annotation online: "https://rest.kegg.jp/link/mmu/pathway"...
+Reading KEGG annotation online: "https://rest.kegg.jp/list/pathway/mmu"...
+    mc_hypo kegg: 350 terms tested, 92 pass cutoff
+  Saved: 08_mc_hypo_kegg/{pdf,svg,jpg}
+
+--- mc_hyper (5mC increased genes (P60 > P12)) ---
+'select()' returned 1:1 mapping between keys and columns
+  mc_hyper: 4456 / 5272 symbols converted to Entrez IDs (84.5%)
+    mc_hyper go_bp: 6109 terms tested, 751 pass cutoff
+  Saved: 08_mc_hyper_go_bp/{pdf,svg,jpg}
+    mc_hyper go_cc: 644 terms tested, 22 pass cutoff
+  Saved: 08_mc_hyper_go_cc/{pdf,svg,jpg}
+    mc_hyper go_mf: 1262 terms tested, 141 pass cutoff
+  Saved: 08_mc_hyper_go_mf/{pdf,svg,jpg}
+    mc_hyper kegg: 344 terms tested, 41 pass cutoff
+  Saved: 08_mc_hyper_kegg/{pdf,svg,jpg}
+
+--- hmc_hyper (5hmC increased genes (P60 > P12)) ---
+'select()' returned 1:1 mapping between keys and columns
+  hmc_hyper: 16986 / 18022 symbols converted to Entrez IDs (94.3%)
+    hmc_hyper go_bp: 6417 terms tested, 901 pass cutoff
+  Saved: 08_hmc_hyper_go_bp/{pdf,svg,jpg}
+    hmc_hyper go_cc: 769 terms tested, 211 pass cutoff
+  Saved: 08_hmc_hyper_go_cc/{pdf,svg,jpg}
+    hmc_hyper go_mf: 1386 terms tested, 254 pass cutoff
+  Saved: 08_hmc_hyper_go_mf/{pdf,svg,jpg}
+    hmc_hyper kegg: 351 terms tested, 36 pass cutoff
+  Saved: 08_hmc_hyper_kegg/{pdf,svg,jpg}
+
+--- hmc_hypo (5hmC decreased genes (P60 < P12)) ---
+'select()' returned 1:1 mapping between keys and columns
+  hmc_hypo: 70 / 87 symbols converted to Entrez IDs (80.5%)
+    hmc_hypo go_bp: 539 terms tested, 19 pass cutoff
+  Saved: 08_hmc_hypo_go_bp/{pdf,svg,jpg}
+    hmc_hypo go_cc: 46 terms tested, 0 pass cutoff
+    hmc_hypo go_cc: no terms pass cutoff; table saved, no plot
+    hmc_hypo go_mf: 94 terms tested, 14 pass cutoff
+  Saved: 08_hmc_hypo_go_mf/{pdf,svg,jpg}
+    hmc_hypo kegg: 26 terms tested, 11 pass cutoff
+  Saved: 08_hmc_hypo_kegg/{pdf,svg,jpg}
+
+--- coord_dominant (Coordinated mC↓/hmC↑ genes) ---
+'select()' returned 1:1 mapping between keys and columns
+  coord_dominant: 10380 / 10814 symbols converted to Entrez IDs (96.0%)
+    coord_dominant go_bp: 6405 terms tested, 1017 pass cutoff
+  Saved: 08_coord_dominant_go_bp/{pdf,svg,jpg}
+    coord_dominant go_cc: 764 terms tested, 360 pass cutoff
+  Saved: 08_coord_dominant_go_cc/{pdf,svg,jpg}
+Error: database or disk is full
+Execution halted

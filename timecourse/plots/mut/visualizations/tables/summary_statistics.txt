@@ -3,7 +3,7 @@
 P12 vs P60 TIMECOURSE DIFFERENTIAL METHYLATION SUMMARY
 ================================================================================
 
-Analysis Date: 2026-11-02 15:03:57
+Analysis Date: 2026-11-03 00:05:10
 Genome: GRCm38 (mm10)
 Comparison: P12 vs P60 Timecourse (Mutant genotype)
 Samples: 8 (4 P12, 4 P60)

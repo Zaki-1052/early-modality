@@ -1,0 +1,113 @@
+
+================================================================================
+P12 vs P60 TIMECOURSE VISUALIZATION (MUT genotype)
+================================================================================
+Date: 2026-11-02 23:56:01 
+Base directory: /Users/zakiralibhai/early-modality 
+Timecourse output: /Users/zakiralibhai/early-modality/timecourse/outputs_CG_mut_timecourse 
+Output directory: /Users/zakiralibhai/early-modality/timecourse/plots/mut/visualizations 
+
+Loading required packages...
+Loaded multi_format_output.R - Functions available:
+  - save_multiformat_ggplot(plot, base_path, width, height, dpi)
+  - save_multiformat_base(plot_expr, base_path, width, height, dpi)
+  - save_multiformat_pheatmap(pheatmap_call, base_path, width, height, dpi)
+Packages loaded successfully.
+
+================================================================================
+LOADING DATA
+================================================================================
+
+Loading gene body mC DMRs...
+  Loaded 20989 rows, deduplicated to 20967 unique genes
+Loading gene body hmC DMRs...
+  Loaded 20989 rows, deduplicated to 20967 unique genes
+Loading Biological QC data...
+  Loaded QC data successfully
+
+Loading regional DMR data for comparison...
+  CpG islands: 8254 rows, 8254 after removing 0 duplicate-coordinate rows
+  CpG shores: 32522 rows, 31544 after removing 978 duplicate-coordinate rows
+  CpG shelves: 29081 rows, 28621 after removing 460 duplicate-coordinate rows
+  Promoters: 20362 rows, 20349 after removing 13 duplicate-coordinate rows
+  TSS regions: 13612 rows, 13600 after removing 12 duplicate-coordinate rows
+  Gene bodies: 15439 significant / 20967 total (73.6%)
+  CpG islands: 812 significant / 8254 total (9.8%)
+  CpG shores: 19846 significant / 31544 total (62.9%)
+  CpG shelves: 16285 significant / 28621 total (56.9%)
+  Promoters: 7790 significant / 20349 total (38.3%)
+  TSS regions: 995 significant / 13600 total (7.3%)
+
+Building sample metadata from BioQC JSON...
+  8 samples, common prefix: 'evoC-Bap1-'
+    evoC-Bap1-mut-M -> mut-M (P60, Male)
+    evoC-Bap1-mut-F -> mut-F (P60, Female)
+    evoC-Bap1-mut-M-B2 -> mut-M-B2 (P60, Male)
+    evoC-Bap1-mut-F-B2 -> mut-F-B2 (P60, Female)
+    evoC-Bap1-P12-mut-M-1 -> P12-mut-M-1 (P12, Male)
+    evoC-Bap1-P12-mut-M-2 -> P12-mut-M-2 (P12, Male)
+    evoC-Bap1-P12-mut-F-1 -> P12-mut-F-1 (P12, Female)
+    evoC-Bap1-P12-mut-F-2 -> P12-mut-F-2 (P12, Female)
+
+Data loading complete.
+
+Dominant pattern (P60 vs P12, mut): mC decreases (10227 vs 5212), hmC increases (184 vs 17600)
+Coordinated pattern: mC decreases + hmC increases
+(Positive mod_difference = higher at P60)
+
+Direction gene sets:
+  mc_hypo         10227 genes
+  mc_hyper        5212 genes
+  hmc_hyper       17600 genes
+  hmc_hypo        184 genes
+  coord_dominant  10149 genes
+  coord_opposite  160 genes
+KEY_GENES_TIMECOURSE (top 10 mC↓/hmC↑): Pde7a, Ppp2r2d, Ubp1, Zfp654, Abca3, Cdan1, 1700025G04Rik, 1810013L24Rik, 6430548M08Rik, AC166256.1
+
+================================================================================
+SECTION 64: GLOBAL GENE-BODY CpG METHYLATION (MUT timecourse)
+================================================================================
+
+Loading per-sample regional fractions from Extract files...
+  mC extract: 21673 genes x 13 columns
+  hmC extract: 21673 genes x 13 columns
+  8 samples: 4 P12, 4 P60
+
+Per-timepoint means (gene-body CpG fractions):
+  5mC: P12 = 0.7121  P60 = 0.6803  Delta = -0.0317
+  5hmC: P12 = 0.0472  P60 = 0.1048  Delta = +0.0575
+  modC: P12 = 0.7593  P60 = 0.7851  Delta = +0.0258
+
+Running statistical tests (P12 vs P60, and sex-adjusted lm)...
+  5mC: delta = -0.0317, Welch p = 3.65e-05, rank-sum p = 0.029, lm (+ sex) est = -0.0317 p = 1.15e-05, d = -13.47
+  5hmC: delta = +0.0575, Welch p = 4.32e-09, rank-sum p = 0.029, lm (+ sex) est = +0.0575 p = 2.25e-09, d = 35.45
+  modC: delta = +0.0258, Welch p = 8.47e-06, rank-sum p = 0.029, lm (+ sex) est = +0.0258 p = 5.68e-06, d = 11.62
+
+Creating Figure 64a: per-sample dot+bar plot...
+  Saved: 64a_global_methylation_dotbar/{pdf,svg,jpg}
+Creating Figure 64b: each P60 minus same-sex P12 mean...
+  P60 minus same-sex P12 mean:
+    mut-M 5mC: -0.0309 (P12 mean of 2 male = 0.7123)
+    mut-M 5hmC: +0.0577 (P12 mean of 2 male = 0.0483)
+    mut-M modC: +0.0268 (P12 mean of 2 male = 0.7606)
+    mut-F 5mC: -0.0303 (P12 mean of 2 female = 0.7118)
+    mut-F 5hmC: +0.0569 (P12 mean of 2 female = 0.0462)
+    mut-F modC: +0.0266 (P12 mean of 2 female = 0.7580)
+    mut-M-B2 5mC: -0.0334 (P12 mean of 2 male = 0.7123)
+    mut-M-B2 5hmC: +0.0580 (P12 mean of 2 male = 0.0483)
+    mut-M-B2 modC: +0.0247 (P12 mean of 2 male = 0.7606)
+    mut-F-B2 5mC: -0.0324 (P12 mean of 2 female = 0.7118)
+    mut-F-B2 5hmC: +0.0575 (P12 mean of 2 female = 0.0462)
+    mut-F-B2 modC: +0.0251 (P12 mean of 2 female = 0.7580)
+  Saved: 64b_p60_vs_sex_p12_mean/{pdf,svg,jpg}
+Creating Figure 64c: composition stacked bar...
+  Saved: 64c_composition_stacked/{pdf,svg,jpg}
+Creating combined Figure 64...
+  Saved: 64_global_methylation_levels/{pdf,svg,jpg}
+
+Saving summary tables...
+  Saved: 64_global_methylation_summary.tsv
+  Saved: 64_statistics.tsv
+  Saved: 64_p60_vs_sex_p12_mean.tsv
+
+=== Section 64 complete ===

@@ -1,0 +1,1240 @@
+========================================
+Timecourse visualization: mut
+Sections: section_64_global_methylation_levels section_02_correlation section_03_dmr_statistics section_04_volcano_plots section_05_coordinated_changes section_06_top_genes section_07_effect_size section_22_demethylation_ratio section_08_enrichment section_09_summary
+========================================
+
+--- Running section_64_global_methylation_levels (mut) ---
+
+================================================================================
+P12 vs P60 TIMECOURSE VISUALIZATION (MUT genotype)
+================================================================================
+Date: 2026-11-02 23:56:01 
+Base directory: /Users/zakiralibhai/early-modality 
+Timecourse output: /Users/zakiralibhai/early-modality/timecourse/outputs_CG_mut_timecourse 
+Output directory: /Users/zakiralibhai/early-modality/timecourse/plots/mut/visualizations 
+
+Loading required packages...
+Loaded multi_format_output.R - Functions available:
+  - save_multiformat_ggplot(plot, base_path, width, height, dpi)
+  - save_multiformat_base(plot_expr, base_path, width, height, dpi)
+  - save_multiformat_pheatmap(pheatmap_call, base_path, width, height, dpi)
+Packages loaded successfully.
+
+================================================================================
+LOADING DATA
+================================================================================
+
+Loading gene body mC DMRs...
+  Loaded 20989 rows, deduplicated to 20967 unique genes
+Loading gene body hmC DMRs...
+  Loaded 20989 rows, deduplicated to 20967 unique genes
+Loading Biological QC data...
+  Loaded QC data successfully
+
+Loading regional DMR data for comparison...
+  CpG islands: 8254 rows, 8254 after removing 0 duplicate-coordinate rows
+  CpG shores: 32522 rows, 31544 after removing 978 duplicate-coordinate rows
+  CpG shelves: 29081 rows, 28621 after removing 460 duplicate-coordinate rows
+  Promoters: 20362 rows, 20349 after removing 13 duplicate-coordinate rows
+  TSS regions: 13612 rows, 13600 after removing 12 duplicate-coordinate rows
+  Gene bodies: 15439 significant / 20967 total (73.6%)
+  CpG islands: 812 significant / 8254 total (9.8%)
+  CpG shores: 19846 significant / 31544 total (62.9%)
+  CpG shelves: 16285 significant / 28621 total (56.9%)
+  Promoters: 7790 significant / 20349 total (38.3%)
+  TSS regions: 995 significant / 13600 total (7.3%)
+
+Building sample metadata from BioQC JSON...
+  8 samples, common prefix: 'evoC-Bap1-'
+    evoC-Bap1-mut-M -> mut-M (P60, Male)
+    evoC-Bap1-mut-F -> mut-F (P60, Female)
+    evoC-Bap1-mut-M-B2 -> mut-M-B2 (P60, Male)
+    evoC-Bap1-mut-F-B2 -> mut-F-B2 (P60, Female)
+    evoC-Bap1-P12-mut-M-1 -> P12-mut-M-1 (P12, Male)
+    evoC-Bap1-P12-mut-M-2 -> P12-mut-M-2 (P12, Male)
+    evoC-Bap1-P12-mut-F-1 -> P12-mut-F-1 (P12, Female)
+    evoC-Bap1-P12-mut-F-2 -> P12-mut-F-2 (P12, Female)
+
+Data loading complete.
+
+Dominant pattern (P60 vs P12, mut): mC decreases (10227 vs 5212), hmC increases (184 vs 17600)
+Coordinated pattern: mC decreases + hmC increases
+(Positive mod_difference = higher at P60)
+
+Direction gene sets:
+  mc_hypo         10227 genes
+  mc_hyper        5212 genes
+  hmc_hyper       17600 genes
+  hmc_hypo        184 genes
+  coord_dominant  10149 genes
+  coord_opposite  160 genes
+KEY_GENES_TIMECOURSE (top 10 mC↓/hmC↑): Pde7a, Ppp2r2d, Ubp1, Zfp654, Abca3, Cdan1, 1700025G04Rik, 1810013L24Rik, 6430548M08Rik, AC166256.1
+
+================================================================================
+SECTION 64: GLOBAL GENE-BODY CpG METHYLATION (MUT timecourse)
+================================================================================
+
+Loading per-sample regional fractions from Extract files...
+  mC extract: 21673 genes x 13 columns
+  hmC extract: 21673 genes x 13 columns
+  8 samples: 4 P12, 4 P60
+
+Per-timepoint means (gene-body CpG fractions):
+  5mC: P12 = 0.7121  P60 = 0.6803  Delta = -0.0317
+  5hmC: P12 = 0.0472  P60 = 0.1048  Delta = +0.0575
+  modC: P12 = 0.7593  P60 = 0.7851  Delta = +0.0258
+
+Running statistical tests (P12 vs P60, and sex-adjusted lm)...
+  5mC: delta = -0.0317, Welch p = 3.65e-05, rank-sum p = 0.029, lm (+ sex) est = -0.0317 p = 1.15e-05, d = -13.47
+  5hmC: delta = +0.0575, Welch p = 4.32e-09, rank-sum p = 0.029, lm (+ sex) est = +0.0575 p = 2.25e-09, d = 35.45
+  modC: delta = +0.0258, Welch p = 8.47e-06, rank-sum p = 0.029, lm (+ sex) est = +0.0258 p = 5.68e-06, d = 11.62
+
+Creating Figure 64a: per-sample dot+bar plot...
+  Saved: 64a_global_methylation_dotbar/{pdf,svg,jpg}
+Creating Figure 64b: each P60 minus same-sex P12 mean...
+  P60 minus same-sex P12 mean:
+    mut-M 5mC: -0.0309 (P12 mean of 2 male = 0.7123)
+    mut-M 5hmC: +0.0577 (P12 mean of 2 male = 0.0483)
+    mut-M modC: +0.0268 (P12 mean of 2 male = 0.7606)
+    mut-F 5mC: -0.0303 (P12 mean of 2 female = 0.7118)
+    mut-F 5hmC: +0.0569 (P12 mean of 2 female = 0.0462)
+    mut-F modC: +0.0266 (P12 mean of 2 female = 0.7580)
+    mut-M-B2 5mC: -0.0334 (P12 mean of 2 male = 0.7123)
+    mut-M-B2 5hmC: +0.0580 (P12 mean of 2 male = 0.0483)
+    mut-M-B2 modC: +0.0247 (P12 mean of 2 male = 0.7606)
+    mut-F-B2 5mC: -0.0324 (P12 mean of 2 female = 0.7118)
+    mut-F-B2 5hmC: +0.0575 (P12 mean of 2 female = 0.0462)
+    mut-F-B2 modC: +0.0251 (P12 mean of 2 female = 0.7580)
+  Saved: 64b_p60_vs_sex_p12_mean/{pdf,svg,jpg}
+Creating Figure 64c: composition stacked bar...
+  Saved: 64c_composition_stacked/{pdf,svg,jpg}
+Creating combined Figure 64...
+  Saved: 64_global_methylation_levels/{pdf,svg,jpg}
+
+Saving summary tables...
+  Saved: 64_global_methylation_summary.tsv
+  Saved: 64_statistics.tsv
+  Saved: 64_p60_vs_sex_p12_mean.tsv
+
+=== Section 64 complete ===
+--- section_64_global_methylation_levels complete ---
+
+--- Running section_02_correlation (mut) ---
+
+================================================================================
+P12 vs P60 TIMECOURSE VISUALIZATION (MUT genotype)
+================================================================================
+Date: 2026-11-02 23:56:12 
+Base directory: /Users/zakiralibhai/early-modality 
+Timecourse output: /Users/zakiralibhai/early-modality/timecourse/outputs_CG_mut_timecourse 
+Output directory: /Users/zakiralibhai/early-modality/timecourse/plots/mut/visualizations 
+
+Loading required packages...
+Loaded multi_format_output.R - Functions available:
+  - save_multiformat_ggplot(plot, base_path, width, height, dpi)
+  - save_multiformat_base(plot_expr, base_path, width, height, dpi)
+  - save_multiformat_pheatmap(pheatmap_call, base_path, width, height, dpi)
+Packages loaded successfully.
+
+================================================================================
+LOADING DATA
+================================================================================
+
+Loading gene body mC DMRs...
+  Loaded 20989 rows, deduplicated to 20967 unique genes
+Loading gene body hmC DMRs...
+  Loaded 20989 rows, deduplicated to 20967 unique genes
+Loading Biological QC data...
+  Loaded QC data successfully
+
+Loading regional DMR data for comparison...
+  CpG islands: 8254 rows, 8254 after removing 0 duplicate-coordinate rows
+  CpG shores: 32522 rows, 31544 after removing 978 duplicate-coordinate rows
+  CpG shelves: 29081 rows, 28621 after removing 460 duplicate-coordinate rows
+  Promoters: 20362 rows, 20349 after removing 13 duplicate-coordinate rows
+  TSS regions: 13612 rows, 13600 after removing 12 duplicate-coordinate rows
+  Gene bodies: 15439 significant / 20967 total (73.6%)
+  CpG islands: 812 significant / 8254 total (9.8%)
+  CpG shores: 19846 significant / 31544 total (62.9%)
+  CpG shelves: 16285 significant / 28621 total (56.9%)
+  Promoters: 7790 significant / 20349 total (38.3%)
+  TSS regions: 995 significant / 13600 total (7.3%)
+
+Building sample metadata from BioQC JSON...
+  8 samples, common prefix: 'evoC-Bap1-'
+    evoC-Bap1-mut-M -> mut-M (P60, Male)
+    evoC-Bap1-mut-F -> mut-F (P60, Female)
+    evoC-Bap1-mut-M-B2 -> mut-M-B2 (P60, Male)
+    evoC-Bap1-mut-F-B2 -> mut-F-B2 (P60, Female)
+    evoC-Bap1-P12-mut-M-1 -> P12-mut-M-1 (P12, Male)
+    evoC-Bap1-P12-mut-M-2 -> P12-mut-M-2 (P12, Male)
+    evoC-Bap1-P12-mut-F-1 -> P12-mut-F-1 (P12, Female)
+    evoC-Bap1-P12-mut-F-2 -> P12-mut-F-2 (P12, Female)
+
+Data loading complete.
+
+Dominant pattern (P60 vs P12, mut): mC decreases (10227 vs 5212), hmC increases (184 vs 17600)
+Coordinated pattern: mC decreases + hmC increases
+(Positive mod_difference = higher at P60)
+
+Direction gene sets:
+  mc_hypo         10227 genes
+  mc_hyper        5212 genes
+  hmc_hyper       17600 genes
+  hmc_hypo        184 genes
+  coord_dominant  10149 genes
+  coord_opposite  160 genes
+KEY_GENES_TIMECOURSE (top 10 mC↓/hmC↑): Pde7a, Ppp2r2d, Ubp1, Zfp654, Abca3, Cdan1, 1700025G04Rik, 1810013L24Rik, 6430548M08Rik, AC166256.1
+
+================================================================================
+SECTION 2: SAMPLE CORRELATION ANALYSIS
+================================================================================
+
+Extracting correlation matrices...
+  BioQC context: CG, 21908008 contexts
+Creating 5mC correlation heatmap...
+  Saved: 02a_mc_correlation_heatmap/{pdf,svg,jpg}
+Creating 5hmC correlation heatmap...
+  Saved: 02b_hmc_correlation_heatmap/{pdf,svg,jpg}
+Creating combined correlation comparison...
+  Saved: 02c_correlation_comparison/{pdf,svg,jpg}
+Section 2 complete.
+
+--- section_02_correlation complete ---
+
+--- Running section_03_dmr_statistics (mut) ---
+
+================================================================================
+P12 vs P60 TIMECOURSE VISUALIZATION (MUT genotype)
+================================================================================
+Date: 2026-11-02 23:56:20 
+Base directory: /Users/zakiralibhai/early-modality 
+Timecourse output: /Users/zakiralibhai/early-modality/timecourse/outputs_CG_mut_timecourse 
+Output directory: /Users/zakiralibhai/early-modality/timecourse/plots/mut/visualizations 
+
+Loading required packages...
+Loaded multi_format_output.R - Functions available:
+  - save_multiformat_ggplot(plot, base_path, width, height, dpi)
+  - save_multiformat_base(plot_expr, base_path, width, height, dpi)
+  - save_multiformat_pheatmap(pheatmap_call, base_path, width, height, dpi)
+Packages loaded successfully.
+
+================================================================================
+LOADING DATA
+================================================================================
+
+Loading gene body mC DMRs...
+  Loaded 20989 rows, deduplicated to 20967 unique genes
+Loading gene body hmC DMRs...
+  Loaded 20989 rows, deduplicated to 20967 unique genes
+Loading Biological QC data...
+  Loaded QC data successfully
+
+Loading regional DMR data for comparison...
+  CpG islands: 8254 rows, 8254 after removing 0 duplicate-coordinate rows
+  CpG shores: 32522 rows, 31544 after removing 978 duplicate-coordinate rows
+  CpG shelves: 29081 rows, 28621 after removing 460 duplicate-coordinate rows
+  Promoters: 20362 rows, 20349 after removing 13 duplicate-coordinate rows
+  TSS regions: 13612 rows, 13600 after removing 12 duplicate-coordinate rows
+  Gene bodies: 15439 significant / 20967 total (73.6%)
+  CpG islands: 812 significant / 8254 total (9.8%)
+  CpG shores: 19846 significant / 31544 total (62.9%)
+  CpG shelves: 16285 significant / 28621 total (56.9%)
+  Promoters: 7790 significant / 20349 total (38.3%)
+  TSS regions: 995 significant / 13600 total (7.3%)
+
+Building sample metadata from BioQC JSON...
+  8 samples, common prefix: 'evoC-Bap1-'
+    evoC-Bap1-mut-M -> mut-M (P60, Male)
+    evoC-Bap1-mut-F -> mut-F (P60, Female)
+    evoC-Bap1-mut-M-B2 -> mut-M-B2 (P60, Male)
+    evoC-Bap1-mut-F-B2 -> mut-F-B2 (P60, Female)
+    evoC-Bap1-P12-mut-M-1 -> P12-mut-M-1 (P12, Male)
+    evoC-Bap1-P12-mut-M-2 -> P12-mut-M-2 (P12, Male)
+    evoC-Bap1-P12-mut-F-1 -> P12-mut-F-1 (P12, Female)
+    evoC-Bap1-P12-mut-F-2 -> P12-mut-F-2 (P12, Female)
+
+Data loading complete.
+
+Dominant pattern (P60 vs P12, mut): mC decreases (10227 vs 5212), hmC increases (184 vs 17600)
+Coordinated pattern: mC decreases + hmC increases
+(Positive mod_difference = higher at P60)
+
+Direction gene sets:
+  mc_hypo         10227 genes
+  mc_hyper        5212 genes
+  hmc_hyper       17600 genes
+  hmc_hypo        184 genes
+  coord_dominant  10149 genes
+  coord_opposite  160 genes
+KEY_GENES_TIMECOURSE (top 10 mC↓/hmC↑): Pde7a, Ppp2r2d, Ubp1, Zfp654, Abca3, Cdan1, 1700025G04Rik, 1810013L24Rik, 6430548M08Rik, AC166256.1
+
+================================================================================
+SECTION 3: DMR STATISTICS BY GENOMIC REGION
+================================================================================
+
+Creating region comparison bar chart...
+  Saved: 03a_dmr_by_region/{pdf,svg,jpg}
+Creating mC vs hmC comparison...
+  Saved: 03_dmr_region_statistics/{pdf,svg,jpg}
+Creating Figure 3b: Direction comparison...
+  Saved: 03b_direction_comparison/{pdf,svg,jpg}
+Section 3 complete.
+
+--- section_03_dmr_statistics complete ---
+
+--- Running section_04_volcano_plots (mut) ---
+
+================================================================================
+P12 vs P60 TIMECOURSE VISUALIZATION (MUT genotype)
+================================================================================
+Date: 2026-11-02 23:56:30 
+Base directory: /Users/zakiralibhai/early-modality 
+Timecourse output: /Users/zakiralibhai/early-modality/timecourse/outputs_CG_mut_timecourse 
+Output directory: /Users/zakiralibhai/early-modality/timecourse/plots/mut/visualizations 
+
+Loading required packages...
+Loaded multi_format_output.R - Functions available:
+  - save_multiformat_ggplot(plot, base_path, width, height, dpi)
+  - save_multiformat_base(plot_expr, base_path, width, height, dpi)
+  - save_multiformat_pheatmap(pheatmap_call, base_path, width, height, dpi)
+Packages loaded successfully.
+
+================================================================================
+LOADING DATA
+================================================================================
+
+Loading gene body mC DMRs...
+  Loaded 20989 rows, deduplicated to 20967 unique genes
+Loading gene body hmC DMRs...
+  Loaded 20989 rows, deduplicated to 20967 unique genes
+Loading Biological QC data...
+  Loaded QC data successfully
+
+Loading regional DMR data for comparison...
+  CpG islands: 8254 rows, 8254 after removing 0 duplicate-coordinate rows
+  CpG shores: 32522 rows, 31544 after removing 978 duplicate-coordinate rows
+  CpG shelves: 29081 rows, 28621 after removing 460 duplicate-coordinate rows
+  Promoters: 20362 rows, 20349 after removing 13 duplicate-coordinate rows
+  TSS regions: 13612 rows, 13600 after removing 12 duplicate-coordinate rows
+  Gene bodies: 15439 significant / 20967 total (73.6%)
+  CpG islands: 812 significant / 8254 total (9.8%)
+  CpG shores: 19846 significant / 31544 total (62.9%)
+  CpG shelves: 16285 significant / 28621 total (56.9%)
+  Promoters: 7790 significant / 20349 total (38.3%)
+  TSS regions: 995 significant / 13600 total (7.3%)
+
+Building sample metadata from BioQC JSON...
+  8 samples, common prefix: 'evoC-Bap1-'
+    evoC-Bap1-mut-M -> mut-M (P60, Male)
+    evoC-Bap1-mut-F -> mut-F (P60, Female)
+    evoC-Bap1-mut-M-B2 -> mut-M-B2 (P60, Male)
+    evoC-Bap1-mut-F-B2 -> mut-F-B2 (P60, Female)
+    evoC-Bap1-P12-mut-M-1 -> P12-mut-M-1 (P12, Male)
+    evoC-Bap1-P12-mut-M-2 -> P12-mut-M-2 (P12, Male)
+    evoC-Bap1-P12-mut-F-1 -> P12-mut-F-1 (P12, Female)
+    evoC-Bap1-P12-mut-F-2 -> P12-mut-F-2 (P12, Female)
+
+Data loading complete.
+
+Dominant pattern (P60 vs P12, mut): mC decreases (10227 vs 5212), hmC increases (184 vs 17600)
+Coordinated pattern: mC decreases + hmC increases
+(Positive mod_difference = higher at P60)
+
+Direction gene sets:
+  mc_hypo         10227 genes
+  mc_hyper        5212 genes
+  hmc_hyper       17600 genes
+  hmc_hypo        184 genes
+  coord_dominant  10149 genes
+  coord_opposite  160 genes
+KEY_GENES_TIMECOURSE (top 10 mC↓/hmC↑): Pde7a, Ppp2r2d, Ubp1, Zfp654, Abca3, Cdan1, 1700025G04Rik, 1810013L24Rik, 6430548M08Rik, AC166256.1
+
+================================================================================
+SECTION 4: VOLCANO PLOTS
+================================================================================
+
+Creating 5mC volcano plot...
+  5mC key genes labeled (10): 1700025G04Rik, 1810013L24Rik, 6430548M08Rik, AC166256.1, Abca3, Cdan1, Pde7a, Ppp2r2d, Ubp1, Zfp654
+  5mC top genes labeled (20): Zic4, Ebf3, E130114P18Rik, Ntn1, Clybl, Zfp423, Gse1, Tenm4, Cntn4, Cntn5, Ppp2r2d, Ubp1, Zfp654, Pde7a, Abca3, Cdan1, Snrk, Eef1a2, Snap25, Gabra6
+  Saved: 04a_volcano_mc/{pdf,svg,jpg}
+Creating 5hmC volcano plot...
+  5hmC key genes labeled (10): 1700025G04Rik, 1810013L24Rik, 6430548M08Rik, AC166256.1, Abca3, Cdan1, Pde7a, Ppp2r2d, Ubp1, Zfp654
+  5hmC top genes labeled (20): Chic1, Pcnp, Adcyap1r1, N4bp2l1, Tmem168, Gm5134, Ptpn13, Tafa2, Tent2, Vdac2, Cbln1, Cdk5r1, Neurod1, Btg1, Skint5, Zfp936, Tspyl4, Nlrp4e, Tob1, Lrrtm2
+  Saved: 04b_volcano_hmc/{pdf,svg,jpg}
+Creating combined volcano panel...
+  Saved: 04_volcano_plots/{pdf,svg,jpg}
+Section 4 complete.
+
+--- section_04_volcano_plots complete ---
+
+--- Running section_05_coordinated_changes (mut) ---
+
+================================================================================
+P12 vs P60 TIMECOURSE VISUALIZATION (MUT genotype)
+================================================================================
+Date: 2026-11-02 23:56:51 
+Base directory: /Users/zakiralibhai/early-modality 
+Timecourse output: /Users/zakiralibhai/early-modality/timecourse/outputs_CG_mut_timecourse 
+Output directory: /Users/zakiralibhai/early-modality/timecourse/plots/mut/visualizations 
+
+Loading required packages...
+Loaded multi_format_output.R - Functions available:
+  - save_multiformat_ggplot(plot, base_path, width, height, dpi)
+  - save_multiformat_base(plot_expr, base_path, width, height, dpi)
+  - save_multiformat_pheatmap(pheatmap_call, base_path, width, height, dpi)
+Packages loaded successfully.
+
+================================================================================
+LOADING DATA
+================================================================================
+
+Loading gene body mC DMRs...
+  Loaded 20989 rows, deduplicated to 20967 unique genes
+Loading gene body hmC DMRs...
+  Loaded 20989 rows, deduplicated to 20967 unique genes
+Loading Biological QC data...
+  Loaded QC data successfully
+
+Loading regional DMR data for comparison...
+  CpG islands: 8254 rows, 8254 after removing 0 duplicate-coordinate rows
+  CpG shores: 32522 rows, 31544 after removing 978 duplicate-coordinate rows
+  CpG shelves: 29081 rows, 28621 after removing 460 duplicate-coordinate rows
+  Promoters: 20362 rows, 20349 after removing 13 duplicate-coordinate rows
+  TSS regions: 13612 rows, 13600 after removing 12 duplicate-coordinate rows
+  Gene bodies: 15439 significant / 20967 total (73.6%)
+  CpG islands: 812 significant / 8254 total (9.8%)
+  CpG shores: 19846 significant / 31544 total (62.9%)
+  CpG shelves: 16285 significant / 28621 total (56.9%)
+  Promoters: 7790 significant / 20349 total (38.3%)
+  TSS regions: 995 significant / 13600 total (7.3%)
+
+Building sample metadata from BioQC JSON...
+  8 samples, common prefix: 'evoC-Bap1-'
+    evoC-Bap1-mut-M -> mut-M (P60, Male)
+    evoC-Bap1-mut-F -> mut-F (P60, Female)
+    evoC-Bap1-mut-M-B2 -> mut-M-B2 (P60, Male)
+    evoC-Bap1-mut-F-B2 -> mut-F-B2 (P60, Female)
+    evoC-Bap1-P12-mut-M-1 -> P12-mut-M-1 (P12, Male)
+    evoC-Bap1-P12-mut-M-2 -> P12-mut-M-2 (P12, Male)
+    evoC-Bap1-P12-mut-F-1 -> P12-mut-F-1 (P12, Female)
+    evoC-Bap1-P12-mut-F-2 -> P12-mut-F-2 (P12, Female)
+
+Data loading complete.
+
+Dominant pattern (P60 vs P12, mut): mC decreases (10227 vs 5212), hmC increases (184 vs 17600)
+Coordinated pattern: mC decreases + hmC increases
+(Positive mod_difference = higher at P60)
+
+Direction gene sets:
+  mc_hypo         10227 genes
+  mc_hyper        5212 genes
+  hmc_hyper       17600 genes
+  hmc_hypo        184 genes
+  coord_dominant  10149 genes
+  coord_opposite  160 genes
+KEY_GENES_TIMECOURSE (top 10 mC↓/hmC↑): Pde7a, Ppp2r2d, Ubp1, Zfp654, Abca3, Cdan1, 1700025G04Rik, 1810013L24Rik, 6430548M08Rik, AC166256.1
+
+================================================================================
+SECTION 5: COORDINATED CHANGES (Mutant, P12 vs P60)
+================================================================================
+
+Identifying genes with coordinated mC/hmC changes...
+  13901 genes significant in both mC and hmC
+  10149 genes show coordinated mC↓/hmC↑ pattern (73.0%)
+  Saved coordinated_changes.tsv
+Creating mC vs hmC scatter plot...
+  Saved: 05a_mc_hmc_scatter/{pdf,svg,jpg}
+Creating top coordinated genes bar chart...
+  Saved: 05b_top_coordinated_genes/{pdf,svg,jpg}
+Creating detailed locus plots...
+  Saved: 05e_Pde7a_detail/{pdf,svg,jpg}
+  Saved: 05e_Ppp2r2d_detail/{pdf,svg,jpg}
+  Saved: 05e_Ubp1_detail/{pdf,svg,jpg}
+  Saved: 05e_Zfp654_detail/{pdf,svg,jpg}
+  Saved: 05e_Abca3_detail/{pdf,svg,jpg}
+  Saved: 05e_Cdan1_detail/{pdf,svg,jpg}
+  Saved: 05e_1700025G04Rik_detail/{pdf,svg,jpg}
+  Saved: 05e_1810013L24Rik_detail/{pdf,svg,jpg}
+  Saved: 05e_6430548M08Rik_detail/{pdf,svg,jpg}
+  Saved: 05e_AC166256.1_detail/{pdf,svg,jpg}
+  Saved: 05_coordinated_changes/{pdf,svg,jpg}
+Section 5 complete.
+
+--- section_05_coordinated_changes complete ---
+
+--- Running section_06_top_genes (mut) ---
+
+================================================================================
+P12 vs P60 TIMECOURSE VISUALIZATION (MUT genotype)
+================================================================================
+Date: 2026-11-02 23:57:05 
+Base directory: /Users/zakiralibhai/early-modality 
+Timecourse output: /Users/zakiralibhai/early-modality/timecourse/outputs_CG_mut_timecourse 
+Output directory: /Users/zakiralibhai/early-modality/timecourse/plots/mut/visualizations 
+
+Loading required packages...
+Loaded multi_format_output.R - Functions available:
+  - save_multiformat_ggplot(plot, base_path, width, height, dpi)
+  - save_multiformat_base(plot_expr, base_path, width, height, dpi)
+  - save_multiformat_pheatmap(pheatmap_call, base_path, width, height, dpi)
+Packages loaded successfully.
+
+================================================================================
+LOADING DATA
+================================================================================
+
+Loading gene body mC DMRs...
+  Loaded 20989 rows, deduplicated to 20967 unique genes
+Loading gene body hmC DMRs...
+  Loaded 20989 rows, deduplicated to 20967 unique genes
+Loading Biological QC data...
+  Loaded QC data successfully
+
+Loading regional DMR data for comparison...
+  CpG islands: 8254 rows, 8254 after removing 0 duplicate-coordinate rows
+  CpG shores: 32522 rows, 31544 after removing 978 duplicate-coordinate rows
+  CpG shelves: 29081 rows, 28621 after removing 460 duplicate-coordinate rows
+  Promoters: 20362 rows, 20349 after removing 13 duplicate-coordinate rows
+  TSS regions: 13612 rows, 13600 after removing 12 duplicate-coordinate rows
+  Gene bodies: 15439 significant / 20967 total (73.6%)
+  CpG islands: 812 significant / 8254 total (9.8%)
+  CpG shores: 19846 significant / 31544 total (62.9%)
+  CpG shelves: 16285 significant / 28621 total (56.9%)
+  Promoters: 7790 significant / 20349 total (38.3%)
+  TSS regions: 995 significant / 13600 total (7.3%)
+
+Building sample metadata from BioQC JSON...
+  8 samples, common prefix: 'evoC-Bap1-'
+    evoC-Bap1-mut-M -> mut-M (P60, Male)
+    evoC-Bap1-mut-F -> mut-F (P60, Female)
+    evoC-Bap1-mut-M-B2 -> mut-M-B2 (P60, Male)
+    evoC-Bap1-mut-F-B2 -> mut-F-B2 (P60, Female)
+    evoC-Bap1-P12-mut-M-1 -> P12-mut-M-1 (P12, Male)
+    evoC-Bap1-P12-mut-M-2 -> P12-mut-M-2 (P12, Male)
+    evoC-Bap1-P12-mut-F-1 -> P12-mut-F-1 (P12, Female)
+    evoC-Bap1-P12-mut-F-2 -> P12-mut-F-2 (P12, Female)
+
+Data loading complete.
+
+Dominant pattern (P60 vs P12, mut): mC decreases (10227 vs 5212), hmC increases (184 vs 17600)
+Coordinated pattern: mC decreases + hmC increases
+(Positive mod_difference = higher at P60)
+
+Direction gene sets:
+  mc_hypo         10227 genes
+  mc_hyper        5212 genes
+  hmc_hyper       17600 genes
+  hmc_hypo        184 genes
+  coord_dominant  10149 genes
+  coord_opposite  160 genes
+KEY_GENES_TIMECOURSE (top 10 mC↓/hmC↑): Pde7a, Ppp2r2d, Ubp1, Zfp654, Abca3, Cdan1, 1700025G04Rik, 1810013L24Rik, 6430548M08Rik, AC166256.1
+
+================================================================================
+SECTION 6: TOP DMR GENES (Mutant, P12 vs P60)
+================================================================================
+
+Creating top mC DMRs bar chart...
+Creating top hmC DMRs bar chart...
+  Saved: 06a_top_dmrs/{pdf,svg,jpg}
+  Saved top_mc_dmrs.tsv and top_hmc_dmrs.tsv
+Creating overlap Venn diagram...
+  Saved: 06b_venn_overlap/{pdf,svg,jpg}
+  Saved: 06_top_genes/{pdf,svg,jpg}
+Section 6 complete.
+
+--- section_06_top_genes complete ---
+
+--- Running section_07_effect_size (mut) ---
+
+================================================================================
+P12 vs P60 TIMECOURSE VISUALIZATION (MUT genotype)
+================================================================================
+Date: 2026-11-02 23:57:15 
+Base directory: /Users/zakiralibhai/early-modality 
+Timecourse output: /Users/zakiralibhai/early-modality/timecourse/outputs_CG_mut_timecourse 
+Output directory: /Users/zakiralibhai/early-modality/timecourse/plots/mut/visualizations 
+
+Loading required packages...
+Loaded multi_format_output.R - Functions available:
+  - save_multiformat_ggplot(plot, base_path, width, height, dpi)
+  - save_multiformat_base(plot_expr, base_path, width, height, dpi)
+  - save_multiformat_pheatmap(pheatmap_call, base_path, width, height, dpi)
+Packages loaded successfully.
+
+================================================================================
+LOADING DATA
+================================================================================
+
+Loading gene body mC DMRs...
+  Loaded 20989 rows, deduplicated to 20967 unique genes
+Loading gene body hmC DMRs...
+  Loaded 20989 rows, deduplicated to 20967 unique genes
+Loading Biological QC data...
+  Loaded QC data successfully
+
+Loading regional DMR data for comparison...
+  CpG islands: 8254 rows, 8254 after removing 0 duplicate-coordinate rows
+  CpG shores: 32522 rows, 31544 after removing 978 duplicate-coordinate rows
+  CpG shelves: 29081 rows, 28621 after removing 460 duplicate-coordinate rows
+  Promoters: 20362 rows, 20349 after removing 13 duplicate-coordinate rows
+  TSS regions: 13612 rows, 13600 after removing 12 duplicate-coordinate rows
+  Gene bodies: 15439 significant / 20967 total (73.6%)
+  CpG islands: 812 significant / 8254 total (9.8%)
+  CpG shores: 19846 significant / 31544 total (62.9%)
+  CpG shelves: 16285 significant / 28621 total (56.9%)
+  Promoters: 7790 significant / 20349 total (38.3%)
+  TSS regions: 995 significant / 13600 total (7.3%)
+
+Building sample metadata from BioQC JSON...
+  8 samples, common prefix: 'evoC-Bap1-'
+    evoC-Bap1-mut-M -> mut-M (P60, Male)
+    evoC-Bap1-mut-F -> mut-F (P60, Female)
+    evoC-Bap1-mut-M-B2 -> mut-M-B2 (P60, Male)
+    evoC-Bap1-mut-F-B2 -> mut-F-B2 (P60, Female)
+    evoC-Bap1-P12-mut-M-1 -> P12-mut-M-1 (P12, Male)
+    evoC-Bap1-P12-mut-M-2 -> P12-mut-M-2 (P12, Male)
+    evoC-Bap1-P12-mut-F-1 -> P12-mut-F-1 (P12, Female)
+    evoC-Bap1-P12-mut-F-2 -> P12-mut-F-2 (P12, Female)
+
+Data loading complete.
+
+Dominant pattern (P60 vs P12, mut): mC decreases (10227 vs 5212), hmC increases (184 vs 17600)
+Coordinated pattern: mC decreases + hmC increases
+(Positive mod_difference = higher at P60)
+
+Direction gene sets:
+  mc_hypo         10227 genes
+  mc_hyper        5212 genes
+  hmc_hyper       17600 genes
+  hmc_hypo        184 genes
+  coord_dominant  10149 genes
+  coord_opposite  160 genes
+KEY_GENES_TIMECOURSE (top 10 mC↓/hmC↑): Pde7a, Ppp2r2d, Ubp1, Zfp654, Abca3, Cdan1, 1700025G04Rik, 1810013L24Rik, 6430548M08Rik, AC166256.1
+
+================================================================================
+SECTION 7: EFFECT SIZE DISTRIBUTIONS (Mutant, P12 vs P60)
+================================================================================
+
+Creating effect size distribution plots...
+Warning message:
+The `draw_quantiles` argument of `geom_violin()` is deprecated as of ggplot2
+4.0.0.
+ℹ Please use the `quantiles.linetype` argument instead. 
+  Saved: 07_effect_size_distributions/{pdf,svg,jpg}
+Section 7 complete.
+
+--- section_07_effect_size complete ---
+
+--- Running section_22_demethylation_ratio (mut) ---
+
+================================================================================
+P12 vs P60 TIMECOURSE VISUALIZATION (MUT genotype)
+================================================================================
+Date: 2026-11-02 23:57:25 
+Base directory: /Users/zakiralibhai/early-modality 
+Timecourse output: /Users/zakiralibhai/early-modality/timecourse/outputs_CG_mut_timecourse 
+Output directory: /Users/zakiralibhai/early-modality/timecourse/plots/mut/visualizations 
+
+Loading required packages...
+Loaded multi_format_output.R - Functions available:
+  - save_multiformat_ggplot(plot, base_path, width, height, dpi)
+  - save_multiformat_base(plot_expr, base_path, width, height, dpi)
+  - save_multiformat_pheatmap(pheatmap_call, base_path, width, height, dpi)
+Packages loaded successfully.
+
+================================================================================
+LOADING DATA
+================================================================================
+
+Loading gene body mC DMRs...
+  Loaded 20989 rows, deduplicated to 20967 unique genes
+Loading gene body hmC DMRs...
+  Loaded 20989 rows, deduplicated to 20967 unique genes
+Loading Biological QC data...
+  Loaded QC data successfully
+
+Loading regional DMR data for comparison...
+  CpG islands: 8254 rows, 8254 after removing 0 duplicate-coordinate rows
+  CpG shores: 32522 rows, 31544 after removing 978 duplicate-coordinate rows
+  CpG shelves: 29081 rows, 28621 after removing 460 duplicate-coordinate rows
+  Promoters: 20362 rows, 20349 after removing 13 duplicate-coordinate rows
+  TSS regions: 13612 rows, 13600 after removing 12 duplicate-coordinate rows
+  Gene bodies: 15439 significant / 20967 total (73.6%)
+  CpG islands: 812 significant / 8254 total (9.8%)
+  CpG shores: 19846 significant / 31544 total (62.9%)
+  CpG shelves: 16285 significant / 28621 total (56.9%)
+  Promoters: 7790 significant / 20349 total (38.3%)
+  TSS regions: 995 significant / 13600 total (7.3%)
+
+Building sample metadata from BioQC JSON...
+  8 samples, common prefix: 'evoC-Bap1-'
+    evoC-Bap1-mut-M -> mut-M (P60, Male)
+    evoC-Bap1-mut-F -> mut-F (P60, Female)
+    evoC-Bap1-mut-M-B2 -> mut-M-B2 (P60, Male)
+    evoC-Bap1-mut-F-B2 -> mut-F-B2 (P60, Female)
+    evoC-Bap1-P12-mut-M-1 -> P12-mut-M-1 (P12, Male)
+    evoC-Bap1-P12-mut-M-2 -> P12-mut-M-2 (P12, Male)
+    evoC-Bap1-P12-mut-F-1 -> P12-mut-F-1 (P12, Female)
+    evoC-Bap1-P12-mut-F-2 -> P12-mut-F-2 (P12, Female)
+
+Data loading complete.
+
+Dominant pattern (P60 vs P12, mut): mC decreases (10227 vs 5212), hmC increases (184 vs 17600)
+Coordinated pattern: mC decreases + hmC increases
+(Positive mod_difference = higher at P60)
+
+Direction gene sets:
+  mc_hypo         10227 genes
+  mc_hyper        5212 genes
+  hmc_hyper       17600 genes
+  hmc_hypo        184 genes
+  coord_dominant  10149 genes
+  coord_opposite  160 genes
+KEY_GENES_TIMECOURSE (top 10 mC↓/hmC↑): Pde7a, Ppp2r2d, Ubp1, Zfp654, Abca3, Cdan1, 1700025G04Rik, 1810013L24Rik, 6430548M08Rik, AC166256.1
+
+Delta-ratio dominant direction (from mC↓/hmC↑): increased
+
+========================================================================
+SECTION 22: 5hmC/(5mC+5hmC) DEMETHYLATION RATIO (mut timecourse)
+========================================================================
+
+Validating inputs...
+  All inputs validated.
+
+--- Loading per-sample feature extraction data ---
+  mC extract: 21673 genes x 13 columns
+  hmC extract: 21673 genes x 13 columns
+  Joined: 21650 genes x 8 samples with both mC and hmC data
+  Excluded 699 genes with NA values (20951 retained)
+
+--- Computing group-level demethylation ratios ---
+  Inner-joined mc_dmr (20967) + hmc_dmr (20967) = 20967 genes
+  Filtered 64 genes (near-zero denominators or non-finite ratios)
+  Valid ratio data: 20903 genes
+  DMR status breakdown:
+    Both mC+hmC DMR: 13899 genes
+    mC DMR only: 1538 genes
+    hmC DMR only: 3883 genes
+    Not DMR: 1583 genes
+
+--- Computing per-sample demethylation ratios ---
+  Valid per-sample ratios: 20836 genes
+  Per-sample median ratios:
+    mut-M (P60): 0.1196
+    mut-F (P60): 0.1163
+    mut-M-B2 (P60): 0.1205
+    mut-F-B2 (P60): 0.1172
+    P12-mut-M-1 (P12): 0.0594
+    P12-mut-M-2 (P12): 0.0583
+    P12-mut-F-1 (P12): 0.0547
+    P12-mut-F-2 (P12): 0.0578
+
+--- Annotating chromatin states ---
+  CTCF: 32487 peaks
+  H3K27ac: 18178 peaks
+  H3K27me3: 12473 peaks
+  H3K4me1: 93859 peaks
+  H3K4me3: 10370 peaks
+  Bivalent: 931 peaks
+Warning messages:
+1: In .merge_two_Seqinfo_objects(x, y) :
+  Each of the 2 combined objects has sequence levels not in the other:
+  - in 'x': chrY
+  - in 'y': chrUn_GL456392, chrUn_GL456393, chrUn_JH584304, chrUn_GL456239, chrUn_GL456366, chrUn_GL456359
+  Make sure to always combine/compare objects based on the same reference
+  genome (use suppressWarnings() to suppress this warning).
+2: In .merge_two_Seqinfo_objects(x, y) :
+  Each of the 2 combined objects has sequence levels not in the other:
+  - in 'x': chrY
+  - in 'y': chrUn_JH584304
+  Make sure to always combine/compare objects based on the same reference
+  genome (use suppressWarnings() to suppress this warning).
+3: In .merge_two_Seqinfo_objects(x, y) :
+  Each of the 2 combined objects has sequence levels not in the other:
+  - in 'x': chrY
+  - in 'y': chrUn_GL456392, chrUn_GL456393, chrUn_JH584304, chrUn_GL456239, chrUn_GL456366, chrUn_GL456359
+  Make sure to always combine/compare objects based on the same reference
+  genome (use suppressWarnings() to suppress this warning).
+4: In .merge_two_Seqinfo_objects(x, y) :
+  Each of the 2 combined objects has sequence levels not in the other:
+  - in 'x': chrY
+  - in 'y': chrUn_JH584304
+  Make sure to always combine/compare objects based on the same reference
+  genome (use suppressWarnings() to suppress this warning).
+  Genes with a body window beyond TSS + 2000 bp: 19794 (94.7%)
+  Chromatin state breakdown:
+    Active_Promoter: 8879 genes
+    Repressed_Promoter: 2498 genes
+    Bivalent_Promoter: 487 genes
+    Polycomb: 587 genes
+    Active_Enhancer: 945 genes
+    Poised_Enhancer: 1691 genes
+    Unmarked: 5816 genes
+
+--- Core statistical tests ---
+  Wilcoxon signed-rank (paired): p < 2.2e-16
+  Wilcoxon (delta vs 0): p < 2.2e-16
+  Cliff's delta: -0.8434 (large)
+  Genes with decreased ratio (P60 < P12): 7.7%
+  Genes with increased ratio (P60 > P12): 92.1%
+Warning message:
+In cor.test.default(ratio_data$delta_ratio, ratio_data$mc_diff,  :
+  Cannot compute exact p-value with ties
+Warning message:
+In cor.test.default(ratio_data$delta_ratio, ratio_data$hmc_diff,  :
+  Cannot compute exact p-value with ties
+  Spearman rho (delta-ratio vs mc_diff): -0.786 (p < 2.2e-16)
+  Spearman rho (delta-ratio vs hmc_diff): 0.953 (p < 2.2e-16)
+
+--- Figure 22a: P12 demethylation ratio density ---
+  Saved: 22a_p12_ratio_density/{pdf,svg,jpg}
+--- Figure 22b: P12 vs P60 ratio comparison ---
+  Saved: 22b_p12_vs_p60_ratio/{pdf,svg,jpg}
+--- Figure 22c: Delta-ratio distribution ---
+  Saved: 22c_delta_ratio_histogram/{pdf,svg,jpg}
+--- Figure 22d: Delta-ratio vs methylation changes ---
+`geom_smooth()` using formula = 'y ~ x'
+`geom_smooth()` using formula = 'y ~ x'
+`geom_smooth()` using formula = 'y ~ x'
+`geom_smooth()` using formula = 'y ~ x'
+`geom_smooth()` using formula = 'y ~ x'
+`geom_smooth()` using formula = 'y ~ x'
+  Saved: 22d_delta_ratio_vs_diff/{pdf,svg,jpg}
+--- Figure 22e: Delta-ratio by DMR status ---
+  Kruskal-Wallis: p < 2.2e-16
+  Saved: 22e_delta_ratio_by_dmr_status/{pdf,svg,jpg}
+--- Figure 22f: Delta-ratio by chromatin state ---
+  Per-state Wilcoxon vs 0 (BH-corrected):
+    Active_Promoter: median=0.0976, n=8879, padj=p < 2.2e-16
+    Repressed_Promoter: median=0.0414, n=2498, padj=p < 2.2e-16
+    Bivalent_Promoter: median=0.0897, n=487, padj=p < 2.2e-16
+    Polycomb: median=0.0433, n=587, padj=p < 2.2e-16
+    Active_Enhancer: median=0.0896, n=945, padj=p < 2.2e-16
+    Poised_Enhancer: median=0.0421, n=1691, padj=p < 2.2e-16
+    Unmarked: median=0.0086, n=5816, padj=p < 2.2e-16
+  Saved: 22f_delta_ratio_by_chromatin_state/{pdf,svg,jpg}
+--- Figure 22g: Top 30 genes by most increased delta-ratio ---
+Warning message:
+Vectorized input to `element_text()` is not officially supported.
+ℹ Results may be unexpected or may change in future versions of ggplot2. 
+  Saved: 22g_top30_increased_ratio/{pdf,svg,jpg}
+--- Figure 22h: Per-sample ratio distributions ---
+  Saved: 22h_per_sample_ratio/{pdf,svg,jpg}
+
+--- Exporting tables ---
+  Saved demethylation_ratio_all_genes.tsv (20903 rows)
+  Saved demethylation_ratio_per_sample.tsv (20836 rows)
+  Saved demethylation_ratio_top_genes.tsv (50 rows)
+  Saved demethylation_ratio_by_chromatin_state.tsv (7 rows)
+
+========================================================================
+SECTION 22 SUMMARY: DEMETHYLATION RATIO
+========================================================================
+
+Total genes in mc_dmr: 20967
+Total genes in hmc_dmr: 20967
+Valid ratio data: 20903 genes
+
+Group-level ratio statistics:
+  P12 median ratio: 0.0577
+  P60 median ratio: 0.1187
+  Delta median:     0.0551
+  Paired Wilcoxon:  p < 2.2e-16
+  Cliff's delta:    -0.8434 (large)
+  % decreased:      7.7%
+  % increased:      92.1%
+  % in dominant direction (increased): 92.1%
+
+Correlations:
+  delta-ratio vs mc_diff:  rho=-0.786 (p < 2.2e-16)
+  delta-ratio vs hmc_diff: rho=0.953 (p < 2.2e-16)
+
+Top 5 genes (most increased ratio):
+  1. Sfn: delta=0.7842 (P12=0.2158, P60=1.0000) [Repressed_Promoter]
+  2. Pop7: delta=0.5761 (P12=0.1614, P60=0.7374) [Active_Promoter]
+  3. Higd2a: delta=0.5126 (P12=0.3156, P60=0.8281) [Active_Promoter]
+  4. Cox8a: delta=0.5077 (P12=0.1423, P60=0.6500) [Active_Promoter]
+  5. Ddx5: delta=0.5014 (P12=0.1674, P60=0.6688) [Active_Promoter]
+
+Per-chromatin-state median delta-ratios:
+  Active_Promoter: 0.0976 (n=8879, ***)
+  Repressed_Promoter: 0.0414 (n=2498, ***)
+  Bivalent_Promoter: 0.0897 (n=487, ***)
+  Polycomb: 0.0433 (n=587, ***)
+  Active_Enhancer: 0.0896 (n=945, ***)
+  Poised_Enhancer: 0.0421 (n=1691, ***)
+  Unmarked: 0.0086 (n=5816, ***)
+
+Per-sample analysis (20836 genes):
+  mut-M (P60): median ratio = 0.1196
+  mut-F (P60): median ratio = 0.1163
+  mut-M-B2 (P60): median ratio = 0.1205
+  mut-F-B2 (P60): median ratio = 0.1172
+  P12-mut-M-1 (P12): median ratio = 0.0594
+  P12-mut-M-2 (P12): median ratio = 0.0583
+  P12-mut-F-1 (P12): median ratio = 0.0547
+  P12-mut-F-2 (P12): median ratio = 0.0578
+
+Delta-ratio column exported in demethylation_ratio_all_genes.tsv
+(read by section 08).
+
+--- Output files ---
+  Figures: /Users/zakiralibhai/early-modality/timecourse/plots/mut/visualizations/22{a-h}_*/
+  Tables:  /Users/zakiralibhai/early-modality/timecourse/plots/mut/visualizations/tables/demethylation_ratio_*.tsv (4 files)
+
+=== Section 22 complete ===
+--- section_22_demethylation_ratio complete ---
+
+--- Running section_08_enrichment (mut) ---
+
+================================================================================
+P12 vs P60 TIMECOURSE VISUALIZATION (MUT genotype)
+================================================================================
+Date: 2026-11-02 23:57:40 
+Base directory: /Users/zakiralibhai/early-modality 
+Timecourse output: /Users/zakiralibhai/early-modality/timecourse/outputs_CG_mut_timecourse 
+Output directory: /Users/zakiralibhai/early-modality/timecourse/plots/mut/visualizations 
+
+Loading required packages...
+Loaded multi_format_output.R - Functions available:
+  - save_multiformat_ggplot(plot, base_path, width, height, dpi)
+  - save_multiformat_base(plot_expr, base_path, width, height, dpi)
+  - save_multiformat_pheatmap(pheatmap_call, base_path, width, height, dpi)
+Packages loaded successfully.
+
+================================================================================
+LOADING DATA
+================================================================================
+
+Loading gene body mC DMRs...
+  Loaded 20989 rows, deduplicated to 20967 unique genes
+Loading gene body hmC DMRs...
+  Loaded 20989 rows, deduplicated to 20967 unique genes
+Loading Biological QC data...
+  Loaded QC data successfully
+
+Loading regional DMR data for comparison...
+  CpG islands: 8254 rows, 8254 after removing 0 duplicate-coordinate rows
+  CpG shores: 32522 rows, 31544 after removing 978 duplicate-coordinate rows
+  CpG shelves: 29081 rows, 28621 after removing 460 duplicate-coordinate rows
+  Promoters: 20362 rows, 20349 after removing 13 duplicate-coordinate rows
+  TSS regions: 13612 rows, 13600 after removing 12 duplicate-coordinate rows
+  Gene bodies: 15439 significant / 20967 total (73.6%)
+  CpG islands: 812 significant / 8254 total (9.8%)
+  CpG shores: 19846 significant / 31544 total (62.9%)
+  CpG shelves: 16285 significant / 28621 total (56.9%)
+  Promoters: 7790 significant / 20349 total (38.3%)
+  TSS regions: 995 significant / 13600 total (7.3%)
+
+Building sample metadata from BioQC JSON...
+  8 samples, common prefix: 'evoC-Bap1-'
+    evoC-Bap1-mut-M -> mut-M (P60, Male)
+    evoC-Bap1-mut-F -> mut-F (P60, Female)
+    evoC-Bap1-mut-M-B2 -> mut-M-B2 (P60, Male)
+    evoC-Bap1-mut-F-B2 -> mut-F-B2 (P60, Female)
+    evoC-Bap1-P12-mut-M-1 -> P12-mut-M-1 (P12, Male)
+    evoC-Bap1-P12-mut-M-2 -> P12-mut-M-2 (P12, Male)
+    evoC-Bap1-P12-mut-F-1 -> P12-mut-F-1 (P12, Female)
+    evoC-Bap1-P12-mut-F-2 -> P12-mut-F-2 (P12, Female)
+
+Data loading complete.
+
+Dominant pattern (P60 vs P12, mut): mC decreases (10227 vs 5212), hmC increases (184 vs 17600)
+Coordinated pattern: mC decreases + hmC increases
+(Positive mod_difference = higher at P60)
+
+Direction gene sets:
+  mc_hypo         10227 genes
+  mc_hyper        5212 genes
+  hmc_hyper       17600 genes
+  hmc_hypo        184 genes
+  coord_dominant  10149 genes
+  coord_opposite  160 genes
+KEY_GENES_TIMECOURSE (top 10 mC↓/hmC↑): Pde7a, Ppp2r2d, Ubp1, Zfp654, Abca3, Cdan1, 1700025G04Rik, 1810013L24Rik, 6430548M08Rik, AC166256.1
+
+================================================================================
+SECTION 8: GO/KEGG ENRICHMENT ANALYSIS (mut timecourse)
+================================================================================
+
+Universes (tested genes):
+'select()' returned 1:1 mapping between keys and columns
+  universe mc: 18835 / 20967 symbols converted to Entrez IDs (89.8%)
+'select()' returned 1:1 mapping between keys and columns
+  universe hmc: 18835 / 20967 symbols converted to Entrez IDs (89.8%)
+'select()' returned 1:1 mapping between keys and columns
+  universe both: 18835 / 20967 symbols converted to Entrez IDs (89.8%)
+Running GO/KEGG enrichment per direction gene set...
+
+--- mc_hypo (5mC decreased genes (P60 < P12)) ---
+'select()' returned 1:1 mapping between keys and columns
+  mc_hypo: 9819 / 10227 symbols converted to Entrez IDs (96.0%)
+    mc_hypo go_bp: 6403 terms tested, 999 pass cutoff
+  Saved: 08_mc_hypo_go_bp/{pdf,svg,jpg}
+    mc_hypo go_cc: 769 terms tested, 374 pass cutoff
+  Saved: 08_mc_hypo_go_cc/{pdf,svg,jpg}
+    mc_hypo go_mf: 1366 terms tested, 395 pass cutoff
+  Saved: 08_mc_hypo_go_mf/{pdf,svg,jpg}
+Reading KEGG annotation online: "https://rest.kegg.jp/link/mmu/pathway"...
+Reading KEGG annotation online: "https://rest.kegg.jp/list/pathway/mmu"...
+    mc_hypo kegg: 350 terms tested, 79 pass cutoff
+  Saved: 08_mc_hypo_kegg/{pdf,svg,jpg}
+
+--- mc_hyper (5mC increased genes (P60 > P12)) ---
+'select()' returned 1:1 mapping between keys and columns
+  mc_hyper: 4327 / 5212 symbols converted to Entrez IDs (83.0%)
+    mc_hyper go_bp: 6131 terms tested, 669 pass cutoff
+  Saved: 08_mc_hyper_go_bp/{pdf,svg,jpg}
+    mc_hyper go_cc: 652 terms tested, 23 pass cutoff
+  Saved: 08_mc_hyper_go_cc/{pdf,svg,jpg}
+    mc_hyper go_mf: 1271 terms tested, 104 pass cutoff
+  Saved: 08_mc_hyper_go_mf/{pdf,svg,jpg}
+    mc_hyper kegg: 346 terms tested, 45 pass cutoff
+  Saved: 08_mc_hyper_kegg/{pdf,svg,jpg}
+
+--- hmc_hyper (5hmC increased genes (P60 > P12)) ---
+'select()' returned 1:1 mapping between keys and columns
+  hmc_hyper: 16701 / 17600 symbols converted to Entrez IDs (94.9%)
+    hmc_hyper go_bp: 6414 terms tested, 1049 pass cutoff
+  Saved: 08_hmc_hyper_go_bp/{pdf,svg,jpg}
+    hmc_hyper go_cc: 769 terms tested, 230 pass cutoff
+  Saved: 08_hmc_hyper_go_cc/{pdf,svg,jpg}
+    hmc_hyper go_mf: 1387 terms tested, 295 pass cutoff
+  Saved: 08_hmc_hyper_go_mf/{pdf,svg,jpg}
+    hmc_hyper kegg: 351 terms tested, 63 pass cutoff
+  Saved: 08_hmc_hyper_kegg/{pdf,svg,jpg}
+
+--- hmc_hypo (5hmC decreased genes (P60 < P12)) ---
+'select()' returned 1:1 mapping between keys and columns
+  hmc_hypo: 153 / 184 symbols converted to Entrez IDs (83.2%)
+    hmc_hypo go_bp: 895 terms tested, 35 pass cutoff
+  Saved: 08_hmc_hypo_go_bp/{pdf,svg,jpg}
+    hmc_hypo go_cc: 95 terms tested, 1 pass cutoff
+  Saved: 08_hmc_hypo_go_cc/{pdf,svg,jpg}
+    hmc_hypo go_mf: 182 terms tested, 24 pass cutoff
+  Saved: 08_hmc_hypo_go_mf/{pdf,svg,jpg}
+    hmc_hypo kegg: 60 terms tested, 10 pass cutoff
+  Saved: 08_hmc_hypo_kegg/{pdf,svg,jpg}
+
+--- coord_dominant (Coordinated mC↓/hmC↑ genes) ---
+'select()' returned 1:1 mapping between keys and columns
+  coord_dominant: 9747 / 10149 symbols converted to Entrez IDs (96.0%)
+    coord_dominant go_bp: 6402 terms tested, 1001 pass cutoff
+  Saved: 08_coord_dominant_go_bp/{pdf,svg,jpg}
+    coord_dominant go_cc: 766 terms tested, 371 pass cutoff
+  Saved: 08_coord_dominant_go_cc/{pdf,svg,jpg}
+    coord_dominant go_mf: 1366 terms tested, 395 pass cutoff
+  Saved: 08_coord_dominant_go_mf/{pdf,svg,jpg}
+    coord_dominant kegg: 350 terms tested, 82 pass cutoff
+  Saved: 08_coord_dominant_kegg/{pdf,svg,jpg}
+
+--- coord_opposite (Opposite-quadrant mC↑/hmC↓ genes) ---
+'select()' returned 1:1 mapping between keys and columns
+  coord_opposite: 132 / 160 symbols converted to Entrez IDs (82.5%)
+    coord_opposite go_bp: 546 terms tested, 46 pass cutoff
+  Saved: 08_coord_opposite_go_bp/{pdf,svg,jpg}
+    coord_opposite go_cc: 46 terms tested, 4 pass cutoff
+  Saved: 08_coord_opposite_go_cc/{pdf,svg,jpg}
+    coord_opposite go_mf: 139 terms tested, 24 pass cutoff
+  Saved: 08_coord_opposite_go_mf/{pdf,svg,jpg}
+    coord_opposite kegg: 38 terms tested, 10 pass cutoff
+  Saved: 08_coord_opposite_kegg/{pdf,svg,jpg}
+
+Running compareCluster across all direction gene sets...
+  compareCluster go_bp: 3799 significant rows across sets
+  Saved: 08_compare_sets_go_bp/{pdf,svg,jpg}
+  compareCluster kegg: 289 significant rows across sets
+  Saved: 08_compare_sets_kegg/{pdf,svg,jpg}
+Warning message:
+`aes_string()` was deprecated in ggplot2 3.0.0.
+ℹ Please use tidy evaluation idioms with `aes()`.
+ℹ See also `vignette("ggplot2-in-packages")` for more information.
+ℹ The deprecated feature was likely used in the enrichplot package.
+  Please report the issue at
+  <https://github.com/GuangchuangYu/enrichplot/issues>. 
+
+================================================================================
+DELTA-RATIO DECILE ENRICHMENT (Figures 08e-08h)
+================================================================================
+
+Loaded 20903 genes with delta_ratio values
+Top decile (D10, highest delta_ratio): 2091 genes
+  delta_ratio range: [0.172, 0.784]
+Bottom decile (D1, lowest delta_ratio): 2091 genes
+  delta_ratio range: [-0.742, 0.002]
+'select()' returned 1:1 mapping between keys and columns
+'select()' returned 1:1 mapping between keys and columns
+  D10 converted: 2025 / 2091 genes
+  D1 converted: 1252 / 2091 genes
+'select()' returned 1:1 mapping between keys and columns
+  delta-ratio universe: 18779 / 20903 symbols converted to Entrez IDs (89.8%)
+
+Creating Figure 08e: compareCluster GO BP...
+  Saved: 08e_enrichment_delta_ratio_compare_go_bp/{pdf,svg,jpg}
+  Saved GO BP compareCluster results
+Creating Figure 08f: compareCluster KEGG...
+  Saved: 08f_enrichment_delta_ratio_compare_kegg/{pdf,svg,jpg}
+  Saved KEGG compareCluster results
+Creating Figure 08g: GO BP for top decile (D10)...
+  Saved: 08g_enrichment_delta_ratio_top_decile_go_bp/{pdf,svg,jpg}
+  Saved D10 GO BP results
+Creating Figure 08h: GO BP for bottom decile (D1)...
+  Saved: 08h_enrichment_delta_ratio_bottom_decile_go_bp/{pdf,svg,jpg}
+  Saved D1 GO BP results
+Warning messages:
+1: In bitr(top_decile_genes, fromType = "SYMBOL", toType = "ENTREZID",  :
+  3.16% of input gene IDs are fail to map...
+2: In bitr(bottom_decile_genes, fromType = "SYMBOL", toType = "ENTREZID",  :
+  40.12% of input gene IDs are fail to map...
+Section 8 complete (mut timecourse).
+
+--- section_08_enrichment complete ---
+
+--- Running section_09_summary (mut) ---
+
+================================================================================
+P12 vs P60 TIMECOURSE VISUALIZATION (MUT genotype)
+================================================================================
+Date: 2026-11-03 00:05:02 
+Base directory: /Users/zakiralibhai/early-modality 
+Timecourse output: /Users/zakiralibhai/early-modality/timecourse/outputs_CG_mut_timecourse 
+Output directory: /Users/zakiralibhai/early-modality/timecourse/plots/mut/visualizations 
+
+Loading required packages...
+Loaded multi_format_output.R - Functions available:
+  - save_multiformat_ggplot(plot, base_path, width, height, dpi)
+  - save_multiformat_base(plot_expr, base_path, width, height, dpi)
+  - save_multiformat_pheatmap(pheatmap_call, base_path, width, height, dpi)
+Packages loaded successfully.
+
+================================================================================
+LOADING DATA
+================================================================================
+
+Loading gene body mC DMRs...
+  Loaded 20989 rows, deduplicated to 20967 unique genes
+Loading gene body hmC DMRs...
+  Loaded 20989 rows, deduplicated to 20967 unique genes
+Loading Biological QC data...
+  Loaded QC data successfully
+
+Loading regional DMR data for comparison...
+  CpG islands: 8254 rows, 8254 after removing 0 duplicate-coordinate rows
+  CpG shores: 32522 rows, 31544 after removing 978 duplicate-coordinate rows
+  CpG shelves: 29081 rows, 28621 after removing 460 duplicate-coordinate rows
+  Promoters: 20362 rows, 20349 after removing 13 duplicate-coordinate rows
+  TSS regions: 13612 rows, 13600 after removing 12 duplicate-coordinate rows
+  Gene bodies: 15439 significant / 20967 total (73.6%)
+  CpG islands: 812 significant / 8254 total (9.8%)
+  CpG shores: 19846 significant / 31544 total (62.9%)
+  CpG shelves: 16285 significant / 28621 total (56.9%)
+  Promoters: 7790 significant / 20349 total (38.3%)
+  TSS regions: 995 significant / 13600 total (7.3%)
+
+Building sample metadata from BioQC JSON...
+  8 samples, common prefix: 'evoC-Bap1-'
+    evoC-Bap1-mut-M -> mut-M (P60, Male)
+    evoC-Bap1-mut-F -> mut-F (P60, Female)
+    evoC-Bap1-mut-M-B2 -> mut-M-B2 (P60, Male)
+    evoC-Bap1-mut-F-B2 -> mut-F-B2 (P60, Female)
+    evoC-Bap1-P12-mut-M-1 -> P12-mut-M-1 (P12, Male)
+    evoC-Bap1-P12-mut-M-2 -> P12-mut-M-2 (P12, Male)
+    evoC-Bap1-P12-mut-F-1 -> P12-mut-F-1 (P12, Female)
+    evoC-Bap1-P12-mut-F-2 -> P12-mut-F-2 (P12, Female)
+
+Data loading complete.
+
+Dominant pattern (P60 vs P12, mut): mC decreases (10227 vs 5212), hmC increases (184 vs 17600)
+Coordinated pattern: mC decreases + hmC increases
+(Positive mod_difference = higher at P60)
+
+Direction gene sets:
+  mc_hypo         10227 genes
+  mc_hyper        5212 genes
+  hmc_hyper       17600 genes
+  hmc_hypo        184 genes
+  coord_dominant  10149 genes
+  coord_opposite  160 genes
+KEY_GENES_TIMECOURSE (top 10 mC↓/hmC↑): Pde7a, Ppp2r2d, Ubp1, Zfp654, Abca3, Cdan1, 1700025G04Rik, 1810013L24Rik, 6430548M08Rik, AC166256.1
+
+================================================================================
+SECTION 9: SUMMARY STATISTICS (mut timecourse)
+================================================================================
+
+Saved summary_statistics.txt
+
+================================================================================
+P12 vs P60 TIMECOURSE DIFFERENTIAL METHYLATION SUMMARY
+================================================================================
+
+Analysis Date: 2026-11-03 00:05:10
+Genome: GRCm38 (mm10)
+Comparison: P12 vs P60 Timecourse (Mutant genotype)
+Samples: 8 (4 P12, 4 P60)
+Positive mod_difference = higher methylation at P60
+
+--------------------------------------------------------------------------------
+DIFFERENTIAL METHYLATION STATISTICS (CG Context, Gene Bodies)
+--------------------------------------------------------------------------------
+
+5mC (5-methylcytosine):
+  Total genes tested: 20967
+  Significant (q < 0.05): 15439 (73.6%)
+  Hypermethylated (P60 > P12): 5212
+  Hypomethylated (P60 < P12): 10227
+  Mean change (significant): -4.44%
+
+5hmC (5-hydroxymethylcytosine):
+  Total genes tested: 20967
+  Significant (q < 0.05): 17784 (84.8%)
+  Increased (P60 > P12): 17600
+  Decreased (P60 < P12): 184
+  Mean change (significant): +6.74%
+
+--------------------------------------------------------------------------------
+COORDINATED CHANGES
+--------------------------------------------------------------------------------
+
+Genes significant in both mC and hmC: 13901
+Genes with mC↓/hmC↑ pattern: 10149 (73.0%)
+
+--------------------------------------------------------------------------------
+TOP AFFECTED GENES (Coordinated Pattern)
+--------------------------------------------------------------------------------
+
+Gene      mC Change    hmC Change   mC q-value     hmC q-value
+----      ---------    ----------   ----------     -----------
+Pop7          -39.1%        +35.5%   1.7e-08    6.4e-08
+Snrk          -52.9%        +19.7%   3.2e-307    1.3e-307
+Eef1a2        -46.7%        +20.6%   3.2e-307    2.8e-152
+Gprc5c        -37.5%        +26.5%   3.2e-307    1.3e-307
+Khnyn         -36.7%        +27.0%   3.2e-307    1.3e-307
+Ywhah         -40.6%        +22.8%   3.2e-307    5.3e-215
+St8sia5       -39.8%        +23.1%   3.2e-307    1.3e-307
+
+--------------------------------------------------------------------------------
+KEY FINDINGS
+--------------------------------------------------------------------------------
+
+1. SIGNIFICANT mC DMRs BY REGION: CpG shores 19846, CpG shelves 16285, Gene bodies 15439, Promoters 7790, TSS regions 995, CpG islands 812
+2. COORDINATED PATTERN: mC decreases + hmC increases at same loci
+3. DOMINANT DIRECTION: mC decreases (10227 hypo vs 5212 hyper)
+4. NON-CpG: CHG/CHH DMRs not tested for this dataset
+
+--------------------------------------------------------------------------------
+OUTPUT FILES
+--------------------------------------------------------------------------------
+
+Plots: /Users/zakiralibhai/early-modality/timecourse/plots/mut/visualizations
+Tables: /Users/zakiralibhai/early-modality/timecourse/plots/mut/visualizations/tables
+
+Generated by: timecourse/scripts/section_09_summary.R
+================================================================================
+Section 9 complete (mut timecourse).
+
+--- section_09_summary complete ---
+
+========================================
+All 10 sections completed successfully.
+Plots: timecourse/plots/mut/visualizations/
+Tables: timecourse/plots/mut/visualizations/tables/

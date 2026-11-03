@@ -1,0 +1,78 @@
+
+================================================================================
+P12 vs P60 TIMECOURSE VISUALIZATION (CTRL genotype)
+================================================================================
+Date: 2026-11-03 00:06:26 
+Base directory: /Users/zakiralibhai/early-modality 
+Timecourse output: /Users/zakiralibhai/early-modality/timecourse/outputs_CG_ctrl_timecourse 
+Output directory: /Users/zakiralibhai/early-modality/timecourse/plots/ctrl/visualizations 
+
+Loading required packages...
+Loaded multi_format_output.R - Functions available:
+  - save_multiformat_ggplot(plot, base_path, width, height, dpi)
+  - save_multiformat_base(plot_expr, base_path, width, height, dpi)
+  - save_multiformat_pheatmap(pheatmap_call, base_path, width, height, dpi)
+Packages loaded successfully.
+
+================================================================================
+LOADING DATA
+================================================================================
+
+Loading gene body mC DMRs...
+  Loaded 20988 rows, deduplicated to 20966 unique genes
+Loading gene body hmC DMRs...
+  Loaded 20988 rows, deduplicated to 20966 unique genes
+Loading Biological QC data...
+  Loaded QC data successfully
+
+Loading regional DMR data for comparison...
+  CpG islands: 8054 rows, 8054 after removing 0 duplicate-coordinate rows
+  CpG shores: 32493 rows, 31526 after removing 967 duplicate-coordinate rows
+  CpG shelves: 29079 rows, 28620 after removing 459 duplicate-coordinate rows
+  Promoters: 20339 rows, 20326 after removing 13 duplicate-coordinate rows
+  TSS regions: 13378 rows, 13366 after removing 12 duplicate-coordinate rows
+  Gene bodies: 16179 significant / 20966 total (77.2%)
+  CpG islands: 962 significant / 8054 total (11.9%)
+  CpG shores: 21963 significant / 31526 total (69.7%)
+  CpG shelves: 17552 significant / 28620 total (61.3%)
+  Promoters: 8899 significant / 20326 total (43.8%)
+  TSS regions: 1294 significant / 13366 total (9.7%)
+
+Building sample metadata from BioQC JSON...
+  8 samples, common prefix: 'evoC-Bap1-'
+    evoC-Bap1-ctrl-M -> ctrl-M (P60, Male)
+    evoC-Bap1-ctrl-F -> ctrl-F (P60, Female)
+    evoC-Bap1-ctrl-M-B2 -> ctrl-M-B2 (P60, Male)
+    evoC-Bap1-ctrl-F-B2 -> ctrl-F-B2 (P60, Female)
+    evoC-Bap1-P12-ctrl-M-1 -> P12-ctrl-M-1 (P12, Male)
+    evoC-Bap1-P12-ctrl-M-2 -> P12-ctrl-M-2 (P12, Male)
+    evoC-Bap1-P12-ctrl-F-1 -> P12-ctrl-F-1 (P12, Female)
+    evoC-Bap1-P12-ctrl-F-2 -> P12-ctrl-F-2 (P12, Female)
+
+Data loading complete.
+
+Dominant pattern (P60 vs P12, ctrl): mC decreases (10907 vs 5272), hmC increases (87 vs 18022)
+Coordinated pattern: mC decreases + hmC increases
+(Positive mod_difference = higher at P60)
+
+Direction gene sets:
+  mc_hypo         10907 genes
+  mc_hyper        5272 genes
+  hmc_hyper       18022 genes
+  hmc_hypo        87 genes
+  coord_dominant  10814 genes
+  coord_opposite  60 genes
+KEY_GENES_TIMECOURSE (top 10 mC↓/hmC↑): Ap2a1, Bicd2, Casc4, Cerkl, Tsc22d2, Zfp746, Agps, G3bp1, Tbc1d2b, 1700025G04Rik
+
+================================================================================
+SECTION 7: EFFECT SIZE DISTRIBUTIONS (Control, P12 vs P60)
+================================================================================
+
+Creating effect size distribution plots...
+Warning message:
+The `draw_quantiles` argument of `geom_violin()` is deprecated as of ggplot2
+4.0.0.
+ℹ Please use the `quantiles.linetype` argument instead. 
+  Saved: 07_effect_size_distributions/{pdf,svg,jpg}
+Section 7 complete.
+

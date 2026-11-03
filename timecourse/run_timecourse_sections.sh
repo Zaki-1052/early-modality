@@ -32,6 +32,7 @@ if [[ ! -d "$OUTPUT_BASE" ]]; then
 fi
 
 ALL_SECTIONS=(
+  section_64_global_methylation_levels
   section_02_correlation
   section_03_dmr_statistics
   section_04_volcano_plots

@@ -1,0 +1,19 @@
+{
+  "command": "/home/zalibhai/miniforge3/envs/modality/bin/modality -v get regional-frac --zarr-path /expanse/lustre/projects/csd940/zalibhai/biomodal/evoC-run/output/late-output/sample_outputs/zarr_store/CG/evoC_Bap1_run.genome.GRCm38_primary_assembly.dedup.CG.zarrz /expanse/lustre/projects/csd940/zalibhai/biomodal/evoC-run/output/early-output/sample_outputs/zarr_store/CG/evoC_Bap1_run.genome.GRCm38_primary_assembly.dedup.CG.zarrz --sample-sheet /expanse/lustre/projects/csd940/zalibhai/biomodal/modality/metadata_ctrl_timecourse.tsv --bedfile /expanse/lustre/projects/csd940/zalibhai/biomodal/modality/mm10/gencode.vM25.mouse.cpg_shores.annotation.bed.gz --fields mc hmc --min-coverage 10 --order-by-group timepoint --output-dir /expanse/lustre/projects/csd940/zalibhai/biomodal/modality/outputs_CG_ctrl_timecourse/Results/gencode.vM25.mouse.cpg_shores.annotation",
+  "modality_version": "1.0.0",
+  "output_files": [
+    "/expanse/lustre/projects/csd940/zalibhai/biomodal/modality/outputs_CG_ctrl_timecourse/Results/gencode.vM25.mouse.cpg_shores.annotation/Extract_20261102_155546/Extract_mc_regional-frac_20261102_155546.tsv.gz",
+    "/expanse/lustre/projects/csd940/zalibhai/biomodal/modality/outputs_CG_ctrl_timecourse/Results/gencode.vM25.mouse.cpg_shores.annotation/Extract_20261102_155546/Extract_hmc_regional-frac_20261102_155546.tsv.gz",
+    "/expanse/lustre/projects/csd940/zalibhai/biomodal/modality/outputs_CG_ctrl_timecourse/Results/gencode.vM25.mouse.cpg_shores.annotation/Extract_20261102_155546/hmc-mc_regional-frac_extract_report_20261102_155546.json",
+    "/expanse/lustre/projects/csd940/zalibhai/biomodal/modality/outputs_CG_ctrl_timecourse/Results/gencode.vM25.mouse.cpg_shores.annotation/Extract_20261102_155546/hmc-mc_regional-frac_extract_report_20261102_155546.html"
+  ],
+  "system_info": {
+    "architecture": "x86_64",
+    "os": "Linux",
+    "platform": "Linux-4.18.0-513.24.1.el8_9.x86_64-x86_64-with-glibc2.28",
+    "python_version": "3.11.14 | packaged by conda-forge | (main, Oct 22 2025, 22:46:25) [GCC 14.3.0]"
+  },
+  "timestamp": "2026-11-02T15:54:38.867936",
+  "user": "zalibhai",
+  "working_directory": "/expanse/lustre/projects/csd940/zalibhai/biomodal/modality"
+}

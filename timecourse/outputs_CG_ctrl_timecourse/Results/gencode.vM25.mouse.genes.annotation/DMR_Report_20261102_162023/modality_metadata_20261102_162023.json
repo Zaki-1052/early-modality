@@ -1,0 +1,18 @@
+{
+  "command": "/home/zalibhai/miniforge3/envs/modality/bin/modality dmr plot --dmr-results /expanse/lustre/projects/csd940/zalibhai/biomodal/modality/outputs_CG_ctrl_timecourse/Results/gencode.vM25.mouse.genes.annotation/DMR_20261102_161358/DMR_hmc_P12__P60_20261102_161358.bed --filter-qvalue 0.05 --output-dir /expanse/lustre/projects/csd940/zalibhai/biomodal/modality/outputs_CG_ctrl_timecourse/Results/gencode.vM25.mouse.genes.annotation",
+  "modality_version": "1.0.0",
+  "output_files": [
+    "/expanse/lustre/projects/csd940/zalibhai/biomodal/modality/outputs_CG_ctrl_timecourse/Results/gencode.vM25.mouse.genes.annotation/DMR_Report_20261102_162023/DMR_hmc_P12__P60_qval_0_05_filtered_20261102_162023.bed.gz",
+    "/expanse/lustre/projects/csd940/zalibhai/biomodal/modality/outputs_CG_ctrl_timecourse/Results/gencode.vM25.mouse.genes.annotation/DMR_Report_20261102_162023/DMR_Report_hmc_P12__P60.max_q_0_05.dmr.volcano_20261102_162023.html",
+    "/expanse/lustre/projects/csd940/zalibhai/biomodal/modality/outputs_CG_ctrl_timecourse/Results/gencode.vM25.mouse.genes.annotation/DMR_Report_20261102_162023/DMR_Report_hmc_P12__P60.max_q_0_05.dmr.volcano_20261102_162023.html"
+  ],
+  "system_info": {
+    "architecture": "x86_64",
+    "os": "Linux",
+    "platform": "Linux-4.18.0-513.24.1.el8_9.x86_64-x86_64-with-glibc2.28",
+    "python_version": "3.11.14 | packaged by conda-forge | (main, Oct 22 2025, 22:46:25) [GCC 14.3.0]"
+  },
+  "timestamp": "2026-11-02T16:20:22.946032",
+  "user": "zalibhai",
+  "working_directory": "/expanse/lustre/projects/csd940/zalibhai/biomodal/modality"
+}
