@@ -1,0 +1,72 @@
+
+================================================================================
+P12 vs P60 TIMECOURSE VISUALIZATION (CROSS genotype)
+================================================================================
+Date: 2026-11-03 14:38:52 
+Base directory: /Users/zakiralibhai/early-modality 
+Output directory: /Users/zakiralibhai/early-modality/timecourse/plots/cross/visualizations 
+
+Loading required packages...
+Loaded multi_format_output.R - Functions available:
+  - save_multiformat_ggplot(plot, base_path, width, height, dpi)
+  - save_multiformat_base(plot_expr, base_path, width, height, dpi)
+  - save_multiformat_pheatmap(pheatmap_call, base_path, width, height, dpi)
+Packages loaded successfully.
+
+================================================================================
+SECTION 93: MeCP2 AGING x CROSS-GENOTYPE CLASSES
+================================================================================
+
+Deriving MeCP2 aging genes...
+  Control aging: 10930 age-increased peaks (FDR < 0.05, adult > young)
+'select()' returned 1:many mapping between keys and columns
+  Control aging: 2908 unique age-increased genes
+  Mutant aging: 23117 age-increased peaks (FDR < 0.05, adult > young)
+'select()' returned 1:many mapping between keys and columns
+  Mutant aging: 4274 unique age-increased genes
+  Mutant-unique: 1654 | Control-unique: 288 | Shared: 2620
+
+Reproducing the stored section 84 result:
+  Section 84 reproduction: MeCP2 Mutant-unique x late mC↑/hmC↓
+    a=543 b=739 c=5526 d=14107 | observed 543 vs expected 372.0 | OR=1.876 [1.669, 2.107] p=8.988e-26
+  Matches the stored table: a=543 b=739 c=5526 d=14107, OR=1.876
+'select()' returned 1:1 mapping between keys and columns
+
+Universe: 18369 of 20887 section 90 genes have a TxDb gene
+
+Fisher exact tests:
+  MeCP2 Mutant-unique x timecourse Mutant-unique mC↓/hmC↑
+    a=27 b=1255 c=419 d=16668 | observed 27 vs expected 31.1 | OR=0.856 [0.555, 1.270] p=5.098e-01
+  MeCP2 Mutant-unique x timecourse Shared mC↓/hmC↑
+    a=666 b=616 c=8576 d=8511 | observed 666 vs expected 645.0 | OR=1.073 [0.956, 1.204] p=2.351e-01
+  MeCP2 Mutant-unique x timecourse Control-unique mC↓/hmC↑
+    a=102 b=1180 c=980 d=16107 | observed 102 vs expected 75.5 | OR=1.421 [1.137, 1.760] p=1.677e-03
+  MeCP2 Control-unique x timecourse Mutant-unique mC↓/hmC↑
+    a=12 b=205 c=434 d=17718 | observed 12 vs expected 5.3 | OR=2.390 [1.205, 4.309] p=6.937e-03
+  MeCP2 Control-unique x timecourse Shared mC↓/hmC↑
+    a=76 b=141 c=9166 d=8986 | observed 76 vs expected 109.2 | OR=0.528 [0.394, 0.704] p=5.736e-06
+  MeCP2 Control-unique x timecourse Control-unique mC↓/hmC↑
+    a=4 b=213 c=1078 d=17074 | observed 4 vs expected 12.8 | OR=0.297 [0.080, 0.775] p=8.110e-03
+  MeCP2 Mutant-unique x timecourse Mutant-unique mC↑/hmC↓
+    a=1 b=1281 c=93 d=16994 | observed 1 vs expected 6.6 | OR=0.143 [0.004, 0.816] p=1.436e-02
+  Late mC↑/hmC↓ x timecourse Mutant-unique mC↓/hmC↑
+    a=1 b=6065 c=445 d=11858 | observed 1 vs expected 147.3 | OR=0.004 [0.000, 0.025] p=5.575e-77
+  Late mC↑/hmC↓ x timecourse Shared mC↓/hmC↑
+    a=5497 b=569 c=3745 d=8558 | observed 5497 vs expected 3052.0 | OR=22.071 [20.085, 24.316] p=0.000e+00
+  Late mC↑/hmC↓ x timecourse Control-unique mC↓/hmC↑
+    a=388 b=5678 c=694 d=11609 | observed 388 vs expected 357.3 | OR=1.143 [1.003, 1.302] p=4.212e-02
+
+MeCP2 aging class x coord_class, section 90 genes:
+                timecourse
+mecp2            Control-unique Mutant-unique Neither Shared
+  Control-unique              4            12     125     76
+  Mutant-unique             102            27     487    666
+  Neither                   905           407    7978   8197
+  Shared                    143            43     994    721
+
+Creating figures...
+  Saved: 93a_observed_vs_expected/{pdf,svg,jpg}
+  Saved: 93b_forest/{pdf,svg,jpg}
+
+Section 93 complete.
+

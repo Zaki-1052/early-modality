@@ -1,0 +1,78 @@
+<?xml version='1.0' encoding='UTF-8' ?>
+<svg xmlns='http://www.w3.org/2000/svg' xmlns:xlink='http://www.w3.org/1999/xlink' width='720.00pt' height='720.00pt' viewBox='0 0 720.00 720.00'>
+<g class='svglite'>
+<defs>
+  <style type='text/css'><![CDATA[
+    .svglite line, .svglite polyline, .svglite polygon, .svglite path, .svglite rect, .svglite circle {
+      fill: none;
+      stroke: #000000;
+      stroke-linecap: round;
+      stroke-linejoin: round;
+      stroke-miterlimit: 10.00;
+    }
+    .svglite text {
+      white-space: pre;
+    }
+    .svglite g.glyphgroup path {
+      fill: inherit;
+      stroke: none;
+    }
+  ]]></style>
+</defs>
+<rect width='100%' height='100%' style='stroke: none; fill: #FFFFFF;'/>
+<defs>
+  <clipPath id='cpMC4wMHw3MjAuMDB8MC4wMHw3MjAuMDA='>
+    <rect x='0.00' y='0.00' width='720.00' height='720.00' />
+  </clipPath>
+</defs>
+<g clip-path='url(#cpMC4wMHw3MjAuMDB8MC4wMHw3MjAuMDA=)'>
+<rect x='0.000000000000064' y='0.00' width='720.00' height='720.00' style='stroke-width: 1.07; stroke: #FFFFFF; fill: #FFFFFF;' />
+</g>
+<defs>
+  <clipPath id='cpMTU3LjgyfDYxOC41MHwzOC44NXw2ODQuNjI='>
+    <rect x='157.82' y='38.85' width='460.68' height='645.76' />
+  </clipPath>
+</defs>
+<g clip-path='url(#cpMTU3LjgyfDYxOC41MHwzOC44NXw2ODQuNjI=)'>
+<rect x='157.82' y='38.85' width='460.68' height='645.76' style='stroke-width: 1.07; stroke: none; fill: #FFFFFF;' />
+<polyline points='228.92,684.62 228.92,38.85 ' style='stroke-width: 0.53; stroke: #EBEBEB; stroke-linecap: butt;' />
+<polyline points='344.09,684.62 344.09,38.85 ' style='stroke-width: 0.53; stroke: #EBEBEB; stroke-linecap: butt;' />
+<polyline points='459.26,684.62 459.26,38.85 ' style='stroke-width: 0.53; stroke: #EBEBEB; stroke-linecap: butt;' />
+<polyline points='574.43,684.62 574.43,38.85 ' style='stroke-width: 0.53; stroke: #EBEBEB; stroke-linecap: butt;' />
+<polyline points='157.82,361.73 618.50,361.73 ' style='stroke-width: 1.07; stroke: #EBEBEB; stroke-linecap: butt;' />
+<polyline points='171.33,684.62 171.33,38.85 ' style='stroke-width: 1.07; stroke: #EBEBEB; stroke-linecap: butt;' />
+<polyline points='286.51,684.62 286.51,38.85 ' style='stroke-width: 1.07; stroke: #EBEBEB; stroke-linecap: butt;' />
+<polyline points='401.68,684.62 401.68,38.85 ' style='stroke-width: 1.07; stroke: #EBEBEB; stroke-linecap: butt;' />
+<polyline points='516.85,684.62 516.85,38.85 ' style='stroke-width: 1.07; stroke: #EBEBEB; stroke-linecap: butt;' />
+<circle cx='388.16' cy='361.73' r='7.33' style='stroke-width: 0.71; fill: #A3758E;' />
+<rect x='157.82' y='38.85' width='460.68' height='645.76' style='stroke-width: 1.07; stroke: #333333;' />
+</g>
+<g clip-path='url(#cpMC4wMHw3MjAuMDB8MC4wMHw3MjAuMDA=)'>
+<text x='152.89' y='359.55' text-anchor='end' style='font-size: 12.00px; font-family: "Arial";' textLength='147.41px' lengthAdjust='spacingAndGlyphs'>Neuroactive ligand-receptor</text>
+<text x='152.89' y='372.51' text-anchor='end' style='font-size: 12.00px; font-family: "Arial";' textLength='55.36px' lengthAdjust='spacingAndGlyphs'>interaction</text>
+<polyline points='155.08,361.73 157.82,361.73 ' style='stroke-width: 1.07; stroke: #333333; stroke-linecap: butt;' />
+<polyline points='171.33,687.36 171.33,684.62 ' style='stroke-width: 1.07; stroke: #333333; stroke-linecap: butt;' />
+<polyline points='286.51,687.36 286.51,684.62 ' style='stroke-width: 1.07; stroke: #333333; stroke-linecap: butt;' />
+<polyline points='401.68,687.36 401.68,684.62 ' style='stroke-width: 1.07; stroke: #333333; stroke-linecap: butt;' />
+<polyline points='516.85,687.36 516.85,684.62 ' style='stroke-width: 1.07; stroke: #333333; stroke-linecap: butt;' />
+<text x='171.33' y='698.14' text-anchor='middle' style='font-size: 12.00px; font-family: "Arial";' textLength='30.02px' lengthAdjust='spacingAndGlyphs'>0.075</text>
+<text x='286.51' y='698.14' text-anchor='middle' style='font-size: 12.00px; font-family: "Arial";' textLength='30.02px' lengthAdjust='spacingAndGlyphs'>0.100</text>
+<text x='401.68' y='698.14' text-anchor='middle' style='font-size: 12.00px; font-family: "Arial";' textLength='30.02px' lengthAdjust='spacingAndGlyphs'>0.125</text>
+<text x='516.85' y='698.14' text-anchor='middle' style='font-size: 12.00px; font-family: "Arial";' textLength='30.02px' lengthAdjust='spacingAndGlyphs'>0.150</text>
+<text x='388.16' y='712.00' text-anchor='middle' style='font-size: 12.00px; font-family: "Arial";' textLength='57.36px' lengthAdjust='spacingAndGlyphs'>GeneRatio</text>
+<rect x='629.46' y='277.16' width='85.06' height='113.03' style='stroke-width: 1.07; stroke: none; fill: #FFFFFF;' />
+<text x='634.94' y='291.67' style='font-size: 11.00px; font-family: "Arial";' textLength='38.56px' lengthAdjust='spacingAndGlyphs'>p.adjust</text>
+<image width='17.28' height='86.40' x='634.94' y='298.31' preserveAspectRatio='none' xlink:href='data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAEAAAEsCAYAAAACUNnVAAAAHUlEQVQ4jWNYXNr3n4mBgYFhlBglRolRYpQYLgQAVrME/CStlkQAAAAASUVORK5CYII='/>
+<polyline points='648.76,341.51 652.22,341.51 ' style='stroke-width: 0.38; stroke: #FFFFFF; stroke-linecap: butt;' />
+<polyline points='638.39,341.51 634.94,341.51 ' style='stroke-width: 0.38; stroke: #FFFFFF; stroke-linecap: butt;' />
+<text x='657.70' y='344.66' style='font-size: 8.80px; font-family: "Arial";' textLength='51.34px' lengthAdjust='spacingAndGlyphs'>0.003536842</text>
+<rect x='629.46' y='401.15' width='44.75' height='45.16' style='stroke-width: 1.07; stroke: none; fill: #FFFFFF;' />
+<text x='634.94' y='415.67' style='font-size: 11.00px; font-family: "Arial";' textLength='29.38px' lengthAdjust='spacingAndGlyphs'>Count</text>
+<rect x='634.94' y='422.30' width='18.53' height='18.53' style='stroke-width: 1.07; stroke: none; fill: #FFFFFF;' />
+<circle cx='644.20' cy='431.57' r='7.33' style='stroke-width: 0.71;' />
+<text x='658.94' y='434.72' style='font-size: 8.80px; font-family: "Arial";' textLength='9.78px' lengthAdjust='spacingAndGlyphs'>26</text>
+<text x='388.16' y='31.05' text-anchor='middle' style='font-size: 11.00px; font-family: "Arial";' textLength='289.00px' lengthAdjust='spacingAndGlyphs'>n = 489 genes | universe: 20887 genes in both timecourses</text>
+<text x='388.16' y='14.93' text-anchor='middle' style='font-size: 13.20px; font-weight: bold; font-family: "Arial";' textLength='250.55px' lengthAdjust='spacingAndGlyphs'>KEGG: Mutant-unique mC↓/hmC↑ genes</text>
+</g>
+</g>
+</svg>

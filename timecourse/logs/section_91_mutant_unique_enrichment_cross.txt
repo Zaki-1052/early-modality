@@ -1,0 +1,108 @@
+
+================================================================================
+P12 vs P60 TIMECOURSE VISUALIZATION (CROSS genotype)
+================================================================================
+Date: 2026-11-03 14:41:50 
+Base directory: /Users/zakiralibhai/early-modality 
+Output directory: /Users/zakiralibhai/early-modality/timecourse/plots/cross/visualizations 
+
+Loading required packages...
+Loaded multi_format_output.R - Functions available:
+  - save_multiformat_ggplot(plot, base_path, width, height, dpi)
+  - save_multiformat_base(plot_expr, base_path, width, height, dpi)
+  - save_multiformat_pheatmap(pheatmap_call, base_path, width, height, dpi)
+Packages loaded successfully.
+
+================================================================================
+SECTION 91: GO/KEGG ENRICHMENT OF CROSS-GENOTYPE CLASSES
+================================================================================
+
+Universe and gene sets:
+'select()' returned 1:1 mapping between keys and columns
+  universe: 18764 / 20887 symbols converted to Entrez IDs (89.8%)
+
+--- mut_unique_coord (Mutant-unique mC↓/hmC↑ genes) ---
+'select()' returned 1:1 mapping between keys and columns
+  mut_unique_coord: 462 / 489 symbols converted to Entrez IDs (94.5%)
+    go_bp: 3892 terms tested, 11 pass cutoff
+      top terms: regulation of acute inflammatory response; acute inflammatory response; extracellular matrix organization; binding of sperm to zona pellucida; external encapsulating structure organization; extracellular structure organization; positive regulation of acute inflammatory response; regulation of coagulation; positive regulation of coagulation; sperm-egg recognition
+  Saved: 91a_go_bp_mut_unique_coord/{pdf,svg,jpg}
+    go_cc: 428 terms tested, 0 pass cutoff
+    go_mf: 756 terms tested, 0 pass cutoff
+Reading KEGG annotation online: "https://rest.kegg.jp/link/mmu/pathway"...
+Reading KEGG annotation online: "https://rest.kegg.jp/list/pathway/mmu"...
+    kegg: 274 terms tested, 1 pass cutoff
+      top terms: Neuroactive ligand-receptor interaction
+  Saved: 91b_kegg_mut_unique_coord/{pdf,svg,jpg}
+
+--- shared_coord (Shared mC↓/hmC↑ genes) ---
+'select()' returned 1:1 mapping between keys and columns
+  shared_coord: 9285 / 9660 symbols converted to Entrez IDs (96.1%)
+    go_bp: 6387 terms tested, 1010 pass cutoff
+      top terms: ribonucleoprotein complex biogenesis; mRNA processing; RNA splicing; ribosome biogenesis; Golgi vesicle transport; RNA splicing, via transesterification reactions; RNA splicing, via transesterification reactions with bulged adenosine as nucleophile; mRNA splicing, via spliceosome; mitochondrial gene expression; rRNA metabolic process
+  Saved: 91a_go_bp_shared_coord/{pdf,svg,jpg}
+    go_cc: 762 terms tested, 365 pass cutoff
+      top terms: mitochondrial inner membrane; mitochondrial protein-containing complex; mitochondrial matrix; spliceosomal complex; nuclear speck; ribosome; ribosomal subunit; ubiquitin ligase complex; spindle; postsynaptic density
+  Saved: 91a_go_cc_shared_coord/{pdf,svg,jpg}
+    go_mf: 1363 terms tested, 389 pass cutoff
+      top terms: ribonucleoprotein complex binding; GTPase binding; mRNA binding; catalytic activity, acting on RNA; ubiquitin-like protein transferase activity; small GTPase binding; ubiquitin-protein transferase activity; structural constituent of ribosome; aminoacyltransferase activity; histone binding
+  Saved: 91a_go_mf_shared_coord/{pdf,svg,jpg}
+    kegg: 350 terms tested, 89 pass cutoff
+      top terms: Spliceosome; Amyotrophic lateral sclerosis; Ribosome; Autophagy - animal; Protein processing in endoplasmic reticulum; Parkinson disease; Huntington disease; Pathways of neurodegeneration - multiple diseases; Spinocerebellar ataxia; Ubiquitin mediated proteolysis
+  Saved: 91b_kegg_shared_coord/{pdf,svg,jpg}
+
+--- ctrl_unique_coord (Control-unique mC↓/hmC↑ genes) ---
+'select()' returned 1:1 mapping between keys and columns
+  ctrl_unique_coord: 1095 / 1154 symbols converted to Entrez IDs (94.9%)
+    go_bp: 5259 terms tested, 0 pass cutoff
+    go_cc: 555 terms tested, 0 pass cutoff
+    go_mf: 1055 terms tested, 0 pass cutoff
+    kegg: 326 terms tested, 1 pass cutoff
+      top terms: Base excision repair
+  Saved: 91b_kegg_ctrl_unique_coord/{pdf,svg,jpg}
+
+--- mut_unique_any_sig (Mutant-unique genes, any significant DMR) ---
+'select()' returned 1:1 mapping between keys and columns
+  mut_unique_any_sig: 285 / 511 symbols converted to Entrez IDs (55.8%)
+    go_bp: 1811 terms tested, 13 pass cutoff
+      top terms: response to pheromone; humoral immune response; detection of chemical stimulus involved in sensory perception of bitter taste; sensory perception of bitter taste; detection of chemical stimulus involved in sensory perception of taste; antimicrobial humoral immune response mediated by antimicrobial peptide; antimicrobial humoral response; detection of chemical stimulus involved in sensory perception; positive regulation of lactation; regulation of lactation
+  Saved: 91a_go_bp_mut_unique_any_sig/{pdf,svg,jpg}
+    go_cc: 148 terms tested, 0 pass cutoff
+    go_mf: 298 terms tested, 20 pass cutoff
+      top terms: pheromone binding; odorant binding; pheromone receptor activity; pheromone activity; CCR chemokine receptor binding; cytokine receptor binding; hormone activity; bitter taste receptor activity; chemokine receptor binding; taste receptor activity
+  Saved: 91a_go_mf_mut_unique_any_sig/{pdf,svg,jpg}
+    kegg: 160 terms tested, 7 pass cutoff
+      top terms: Renin-angiotensin system; Viral protein interaction with cytokine and cytokine receptor; Cornified envelope formation; Staphylococcus aureus infection; Endocrine and other factor-regulated calcium reabsorption; Taste transduction; IL-17 signaling pathway
+  Saved: 91b_kegg_mut_unique_any_sig/{pdf,svg,jpg}
+
+--- ctrl_unique_any_sig (Control-unique genes, any significant DMR) ---
+'select()' returned 1:1 mapping between keys and columns
+  ctrl_unique_any_sig: 443 / 694 symbols converted to Entrez IDs (63.8%)
+    go_bp: 2995 terms tested, 19 pass cutoff
+      top terms: response to pheromone; defense response to bacterium; sensory perception of chemical stimulus; positive regulation of lactation; regulation of peptidase activity; regulation of lactation; defense response to Gram-negative bacterium; negative regulation of hydrolase activity; negative regulation of peptidase activity; monocyte chemotaxis
+  Saved: 91a_go_bp_ctrl_unique_any_sig/{pdf,svg,jpg}
+    go_cc: 252 terms tested, 2 pass cutoff
+      top terms: peptidase inhibitor complex; cornified envelope
+  Saved: 91a_go_cc_ctrl_unique_any_sig/{pdf,svg,jpg}
+    go_mf: 464 terms tested, 27 pass cutoff
+      top terms: odorant binding; pheromone receptor activity; pheromone binding; CCR chemokine receptor binding; CCR6 chemokine receptor binding; chemokine receptor binding; cytokine receptor binding; pheromone activity; endopeptidase inhibitor activity; endopeptidase regulator activity
+  Saved: 91a_go_mf_ctrl_unique_any_sig/{pdf,svg,jpg}
+    kegg: 200 terms tested, 13 pass cutoff
+      top terms: Neuroactive ligand-receptor interaction; Staphylococcus aureus infection; Cornified envelope formation; Allograft rejection; Graft-versus-host disease; Type I diabetes mellitus; Autoimmune thyroid disease; Cytokine-cytokine receptor interaction; Human cytomegalovirus infection; Phototransduction
+  Saved: 91b_kegg_ctrl_unique_any_sig/{pdf,svg,jpg}
+
+Running compareCluster across Mutant-unique, Shared and Control-unique genes...
+  compareCluster go_bp: 1021 significant rows; per class: Mutant-unique = 11, Shared = 1010, Control-unique = 0
+  Saved: 91c_compare_classes_go_bp/{pdf,svg,jpg}
+  compareCluster kegg: 91 significant rows; per class: Mutant-unique = 1, Shared = 89, Control-unique = 1
+  Saved: 91c_compare_classes_kegg/{pdf,svg,jpg}
+Warning message:
+`aes_string()` was deprecated in ggplot2 3.0.0.
+ℹ Please use tidy evaluation idioms with `aes()`.
+ℹ See also `vignette("ggplot2-in-packages")` for more information.
+ℹ The deprecated feature was likely used in the enrichplot package.
+  Please report the issue at
+  <https://github.com/GuangchuangYu/enrichplot/issues>. 
+
+Section 91 complete.
+

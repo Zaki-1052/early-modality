@@ -1,0 +1,102 @@
+
+================================================================================
+P12 vs P60 TIMECOURSE VISUALIZATION (CROSS genotype)
+================================================================================
+Date: 2026-11-03 14:35:29 
+Base directory: /Users/zakiralibhai/early-modality 
+Output directory: /Users/zakiralibhai/early-modality/timecourse/plots/cross/visualizations 
+
+Loading required packages...
+Loaded multi_format_output.R - Functions available:
+  - save_multiformat_ggplot(plot, base_path, width, height, dpi)
+  - save_multiformat_base(plot_expr, base_path, width, height, dpi)
+  - save_multiformat_pheatmap(pheatmap_call, base_path, width, height, dpi)
+Packages loaded successfully.
+
+================================================================================
+SECTION 90: CROSS-GENOTYPE TIMECOURSE OVERLAP
+================================================================================
+
+Loading per-genotype tables...
+  ctrl: 20907 genes in demethylation_ratio_all_genes.tsv, 14779 in coordinated_changes.tsv, 1 of those absent from the first table
+  mut: 20903 genes in demethylation_ratio_all_genes.tsv, 13901 in coordinated_changes.tsv, 2 of those absent from the first table
+
+Universe: 20887 genes in both genotypes (20 in ctrl only, 16 in mut only, both excluded)
+Genes with different coordinates in ctrl and mut: 7
+
+Headline counts:
+  Mutant-unique, mC down / hmC up (coord_class): 489
+  Mutant-unique, any significant DMR, none in control (any_sig_class): 511
+            category n_control n_mutant shared mutant_unique control_unique
+     5mC significant     16173    15437  13916          1521           2257
+    5hmC significant     18106    17781  17378           403            728
+       5mC decreased     10907    10227   9735           492           1172
+       5mC increased      5266     5210   3953          1257           1313
+      5hmC increased     18019    17597  17321           276            698
+      5hmC decreased        87      184     51           133             36
+ mC↓/hmC↑ both marks     10814    10149   9660           489           1154
+ mC↑/hmC↓ both marks        60      160     39           121             21
+ Any significant DMR     19502    19319  18808           511            694
+
+Genes significant in both genotypes with opposite signs: 5mC 228, 5hmC 6
+
+Control status of Mutant-unique mC down / hmC up genes:
+ ctrl_dmr_status   n ctrl_same_direction_both_marks median_ctrl_mc_q
+ Both mC+hmC DMR  45                              0     1.555498e-03
+         Not DMR  14                             11     2.777636e-01
+    hmC DMR only 414                            280     3.410996e-01
+     mC DMR only  16                             12     3.140199e-07
+ median_ctrl_hmc_q median_ctrl_mc_diff median_mut_mc_diff median_ctrl_hmc_diff
+      3.531537e-83         0.011924823        -0.01281775          0.045799811
+      1.434640e-01        -0.017877693        -0.05931805          0.011802560
+      5.488939e-29        -0.003271232        -0.01903654          0.038461457
+      3.249965e-01        -0.087894949        -0.07279478          0.006315649
+ median_mut_hmc_diff
+          0.05908707
+          0.02846766
+          0.03828001
+          0.02838916
+
+Class summary:
+     definition          class     n median_gene_length median_ctrl_mc_diff
+    coord_class Control-unique  1154            18503.0         -0.02385737
+    coord_class  Mutant-unique   489            12824.0         -0.00301328
+    coord_class        Neither  9584            12639.0          0.01566026
+    coord_class         Shared  9660            24711.5         -0.09804900
+  any_sig_class Control-unique   694             4806.5          0.02419970
+  any_sig_class  Mutant-unique   511             4818.0          0.01405071
+  any_sig_class        Neither   874             2686.0          0.01527679
+  any_sig_class         Shared 18808            21866.0         -0.02981575
+ opposite_class Control-unique    21            14849.0          0.04027256
+ opposite_class  Mutant-unique   121            26087.0          0.03604087
+ opposite_class        Neither 20706            18319.5         -0.01862961
+ opposite_class         Shared    39            43787.0          0.04209579
+ median_mut_mc_diff median_ctrl_hmc_diff median_mut_hmc_diff
+       -0.002166134          0.059631707         0.046667371
+       -0.020008163          0.037484106         0.039482535
+        0.014363808          0.018058258         0.016264917
+       -0.069055492          0.105128505         0.083065833
+        0.011988633          0.006889995         0.003281414
+        0.032970197          0.002986119         0.001265579
+        0.015261751          0.002760620         0.001345708
+       -0.018130665          0.064211326         0.052926301
+        0.031512805         -0.003916458        -0.001350594
+        0.038948280         -0.000615618        -0.003625258
+       -0.011526986          0.056410111         0.047089944
+        0.037632448         -0.002433528        -0.002624464
+
+Creating Figure 90a: Venn diagrams...
+  Saved: 90a_venn_overlap/{pdf,svg,jpg}
+Creating Figure 90b: summary bar...
+  Saved: 90b_summary_bar/{pdf,svg,jpg}
+Creating Figure 90c: effect sizes by class...
+  Saved: 90c_effect_sizes_coordinated/{pdf,svg,jpg}
+  Saved: 90c_effect_sizes_any_sig/{pdf,svg,jpg}
+Creating Figure 90d: top Mutant-unique genes...
+  Saved: 90d_top_mutant_unique_genes/{pdf,svg,jpg}
+Creating Figure 90e: effect scatter...
+  Saved: 90e_effect_scatter_coordinated/{pdf,svg,jpg}
+  Saved: 90e_effect_scatter_any_sig/{pdf,svg,jpg}
+
+Section 90 complete.
+

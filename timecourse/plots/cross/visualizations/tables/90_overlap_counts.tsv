@@ -1,0 +1,10 @@
+category	n_control	n_mutant	shared	mutant_unique	control_unique
+5mC significant	16173	15437	13916	1521	2257
+5hmC significant	18106	17781	17378	403	728
+5mC decreased	10907	10227	9735	492	1172
+5mC increased	5266	5210	3953	1257	1313
+5hmC increased	18019	17597	17321	276	698
+5hmC decreased	87	184	51	133	36
+mC↓/hmC↑ both marks	10814	10149	9660	489	1154
+mC↑/hmC↓ both marks	60	160	39	121	21
+Any significant DMR	19502	19319	18808	511	694

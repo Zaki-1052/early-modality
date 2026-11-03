@@ -1,0 +1,329 @@
+========================================
+Timecourse visualization: cross
+Sections: section_90_cross_genotype_overlap section_91_mutant_unique_enrichment section_92_k119ub_timecourse_enrichment section_93_mecp2_aging_timecourse
+========================================
+
+--- Running section_90_cross_genotype_overlap (cross) ---
+
+================================================================================
+P12 vs P60 TIMECOURSE VISUALIZATION (CROSS genotype)
+================================================================================
+Date: 2026-11-03 14:35:29 
+Base directory: /Users/zakiralibhai/early-modality 
+Output directory: /Users/zakiralibhai/early-modality/timecourse/plots/cross/visualizations 
+
+Loading required packages...
+Loaded multi_format_output.R - Functions available:
+  - save_multiformat_ggplot(plot, base_path, width, height, dpi)
+  - save_multiformat_base(plot_expr, base_path, width, height, dpi)
+  - save_multiformat_pheatmap(pheatmap_call, base_path, width, height, dpi)
+Packages loaded successfully.
+
+================================================================================
+SECTION 90: CROSS-GENOTYPE TIMECOURSE OVERLAP
+================================================================================
+
+Loading per-genotype tables...
+  ctrl: 20907 genes in demethylation_ratio_all_genes.tsv, 14779 in coordinated_changes.tsv, 1 of those absent from the first table
+  mut: 20903 genes in demethylation_ratio_all_genes.tsv, 13901 in coordinated_changes.tsv, 2 of those absent from the first table
+
+Universe: 20887 genes in both genotypes (20 in ctrl only, 16 in mut only, both excluded)
+Genes with different coordinates in ctrl and mut: 7
+
+Headline counts:
+  Mutant-unique, mC down / hmC up (coord_class): 489
+  Mutant-unique, any significant DMR, none in control (any_sig_class): 511
+            category n_control n_mutant shared mutant_unique control_unique
+     5mC significant     16173    15437  13916          1521           2257
+    5hmC significant     18106    17781  17378           403            728
+       5mC decreased     10907    10227   9735           492           1172
+       5mC increased      5266     5210   3953          1257           1313
+      5hmC increased     18019    17597  17321           276            698
+      5hmC decreased        87      184     51           133             36
+ mC↓/hmC↑ both marks     10814    10149   9660           489           1154
+ mC↑/hmC↓ both marks        60      160     39           121             21
+ Any significant DMR     19502    19319  18808           511            694
+
+Genes significant in both genotypes with opposite signs: 5mC 228, 5hmC 6
+
+Control status of Mutant-unique mC down / hmC up genes:
+ ctrl_dmr_status   n ctrl_same_direction_both_marks median_ctrl_mc_q
+ Both mC+hmC DMR  45                              0     1.555498e-03
+         Not DMR  14                             11     2.777636e-01
+    hmC DMR only 414                            280     3.410996e-01
+     mC DMR only  16                             12     3.140199e-07
+ median_ctrl_hmc_q median_ctrl_mc_diff median_mut_mc_diff median_ctrl_hmc_diff
+      3.531537e-83         0.011924823        -0.01281775          0.045799811
+      1.434640e-01        -0.017877693        -0.05931805          0.011802560
+      5.488939e-29        -0.003271232        -0.01903654          0.038461457
+      3.249965e-01        -0.087894949        -0.07279478          0.006315649
+ median_mut_hmc_diff
+          0.05908707
+          0.02846766
+          0.03828001
+          0.02838916
+
+Class summary:
+     definition          class     n median_gene_length median_ctrl_mc_diff
+    coord_class Control-unique  1154            18503.0         -0.02385737
+    coord_class  Mutant-unique   489            12824.0         -0.00301328
+    coord_class        Neither  9584            12639.0          0.01566026
+    coord_class         Shared  9660            24711.5         -0.09804900
+  any_sig_class Control-unique   694             4806.5          0.02419970
+  any_sig_class  Mutant-unique   511             4818.0          0.01405071
+  any_sig_class        Neither   874             2686.0          0.01527679
+  any_sig_class         Shared 18808            21866.0         -0.02981575
+ opposite_class Control-unique    21            14849.0          0.04027256
+ opposite_class  Mutant-unique   121            26087.0          0.03604087
+ opposite_class        Neither 20706            18319.5         -0.01862961
+ opposite_class         Shared    39            43787.0          0.04209579
+ median_mut_mc_diff median_ctrl_hmc_diff median_mut_hmc_diff
+       -0.002166134          0.059631707         0.046667371
+       -0.020008163          0.037484106         0.039482535
+        0.014363808          0.018058258         0.016264917
+       -0.069055492          0.105128505         0.083065833
+        0.011988633          0.006889995         0.003281414
+        0.032970197          0.002986119         0.001265579
+        0.015261751          0.002760620         0.001345708
+       -0.018130665          0.064211326         0.052926301
+        0.031512805         -0.003916458        -0.001350594
+        0.038948280         -0.000615618        -0.003625258
+       -0.011526986          0.056410111         0.047089944
+        0.037632448         -0.002433528        -0.002624464
+
+Creating Figure 90a: Venn diagrams...
+  Saved: 90a_venn_overlap/{pdf,svg,jpg}
+Creating Figure 90b: summary bar...
+  Saved: 90b_summary_bar/{pdf,svg,jpg}
+Creating Figure 90c: effect sizes by class...
+  Saved: 90c_effect_sizes_coordinated/{pdf,svg,jpg}
+  Saved: 90c_effect_sizes_any_sig/{pdf,svg,jpg}
+Creating Figure 90d: top Mutant-unique genes...
+  Saved: 90d_top_mutant_unique_genes/{pdf,svg,jpg}
+Creating Figure 90e: effect scatter...
+  Saved: 90e_effect_scatter_coordinated/{pdf,svg,jpg}
+  Saved: 90e_effect_scatter_any_sig/{pdf,svg,jpg}
+
+Section 90 complete.
+
+--- section_90_cross_genotype_overlap complete ---
+
+--- Running section_91_mutant_unique_enrichment (cross) ---
+
+================================================================================
+P12 vs P60 TIMECOURSE VISUALIZATION (CROSS genotype)
+================================================================================
+Date: 2026-11-03 14:35:54 
+Base directory: /Users/zakiralibhai/early-modality 
+Output directory: /Users/zakiralibhai/early-modality/timecourse/plots/cross/visualizations 
+
+Loading required packages...
+Loaded multi_format_output.R - Functions available:
+  - save_multiformat_ggplot(plot, base_path, width, height, dpi)
+  - save_multiformat_base(plot_expr, base_path, width, height, dpi)
+  - save_multiformat_pheatmap(pheatmap_call, base_path, width, height, dpi)
+Packages loaded successfully.
+
+================================================================================
+SECTION 91: GO/KEGG ENRICHMENT OF CROSS-GENOTYPE CLASSES
+================================================================================
+
+Universe and gene sets:
+'select()' returned 1:1 mapping between keys and columns
+  universe: 18764 / 20887 symbols converted to Entrez IDs (89.8%)
+
+--- mut_unique_coord (Mutant-unique mC↓/hmC↑ genes) ---
+'select()' returned 1:1 mapping between keys and columns
+  mut_unique_coord: 462 / 489 symbols converted to Entrez IDs (94.5%)
+    go_bp: 3892 terms tested, 11 pass cutoff
+      top terms: regulation of acute inflammatory response; acute inflammatory response; extracellular matrix organization; binding of sperm to zona pellucida; external encapsulating structure organization; extracellular structure organization; positive regulation of acute inflammatory response; regulation of coagulation; positive regulation of coagulation; sperm-egg recognition
+  Saved: 91a_go_bp_mut_unique_coord/{pdf,svg,jpg}
+    go_cc: 428 terms tested, 0 pass cutoff
+    go_mf: 756 terms tested, 0 pass cutoff
+Reading KEGG annotation online: "https://rest.kegg.jp/link/mmu/pathway"...
+Reading KEGG annotation online: "https://rest.kegg.jp/list/pathway/mmu"...
+    kegg: 274 terms tested, 1 pass cutoff
+      top terms: Neuroactive ligand-receptor interaction
+  Saved: 91b_kegg_mut_unique_coord/{pdf,svg,jpg}
+
+--- shared_coord (Shared mC↓/hmC↑ genes) ---
+'select()' returned 1:1 mapping between keys and columns
+  shared_coord: 9285 / 9660 symbols converted to Entrez IDs (96.1%)
+    go_bp: 6387 terms tested, 1010 pass cutoff
+      top terms: ribonucleoprotein complex biogenesis; mRNA processing; RNA splicing; ribosome biogenesis; Golgi vesicle transport; RNA splicing, via transesterification reactions; RNA splicing, via transesterification reactions with bulged adenosine as nucleophile; mRNA splicing, via spliceosome; mitochondrial gene expression; rRNA metabolic process
+  Saved: 91a_go_bp_shared_coord/{pdf,svg,jpg}
+Error: database or disk is full
+Execution halted
+*** section_91_mutant_unique_enrichment FAILED ***
+
+--- Running section_92_k119ub_timecourse_enrichment (cross) ---
+
+================================================================================
+P12 vs P60 TIMECOURSE VISUALIZATION (CROSS genotype)
+================================================================================
+Date: 2026-11-03 14:38:37 
+Base directory: /Users/zakiralibhai/early-modality 
+Output directory: /Users/zakiralibhai/early-modality/timecourse/plots/cross/visualizations 
+
+Loading required packages...
+Loaded multi_format_output.R - Functions available:
+  - save_multiformat_ggplot(plot, base_path, width, height, dpi)
+  - save_multiformat_base(plot_expr, base_path, width, height, dpi)
+  - save_multiformat_pheatmap(pheatmap_call, base_path, width, height, dpi)
+Packages loaded successfully.
+
+================================================================================
+SECTION 92: H2AK119ub x CROSS-GENOTYPE CLASSES
+================================================================================
+
+Section 90 genes: 20887
+  absent from the K119ub table: 2
+
+         Gained            Lost Not significant      Not tested            <NA> 
+           1161             124           14361            5239               2 
+
+Universe: 15646 section 90 genes with a tested K119ub value
+
+coord_class, all section 90 genes vs tested genes:
+all
+Control-unique  Mutant-unique        Neither         Shared 
+          1154            489           9584           9660 
+tested
+Control-unique  Mutant-unique        Neither         Shared 
+          1026            462           6949           7209 
+
+any_sig_class, all section 90 genes vs tested genes:
+all
+Control-unique  Mutant-unique        Neither         Shared 
+           694            511            874          18808 
+tested
+Control-unique  Mutant-unique        Neither         Shared 
+           400            247            547          14452 
+
+Fisher exact tests:
+  Mutant-unique mC↓/hmC↑ x K119ub Gained
+    a=40 b=422 c=1121 d=14063 | observed 40 vs expected 34.3 | OR=1.189 [0.833, 1.657] p=3.207e-01
+  Control-unique mC↓/hmC↑ x K119ub Gained
+    a=163 b=863 c=998 d=13622 | observed 163 vs expected 76.1 | OR=2.578 [2.141, 3.090] p=1.610e-21
+  Shared mC↓/hmC↑ x K119ub Gained
+    a=465 b=6744 c=696 d=7741 | observed 465 vs expected 534.9 | OR=0.767 [0.677, 0.868] p=1.812e-05
+  Mutant-unique any-sig x K119ub Gained
+    a=3 b=244 c=1158 d=14241 | observed 3 vs expected 18.3 | OR=0.151 [0.031, 0.448] p=1.282e-05
+  Control-unique any-sig x K119ub Gained
+    a=6 b=394 c=1155 d=14091 | observed 6 vs expected 29.7 | OR=0.186 [0.068, 0.409] p=1.064e-07
+  Mutant-unique mC↓/hmC↑ x K119ub Lost
+    a=1 b=461 c=123 d=15061 | observed 1 vs expected 3.7 | OR=0.266 [0.007, 1.515] p=2.759e-01
+  Control-unique mC↓/hmC↑ x K119ub Lost
+    a=3 b=1023 c=121 d=14499 | observed 3 vs expected 8.1 | OR=0.351 [0.071, 1.055] p=6.638e-02
+  Shared mC↓/hmC↑ x K119ub Lost
+    a=41 b=7168 c=83 d=8354 | observed 41 vs expected 57.1 | OR=0.576 [0.385, 0.848] p=3.680e-03
+  Mutant-unique any-sig x K119ub Lost
+    a=4 b=243 c=120 d=15279 | observed 4 vs expected 2.0 | OR=2.096 [0.557, 5.576] p=1.331e-01
+  Control-unique any-sig x K119ub Lost
+    a=15 b=385 c=109 d=15137 | observed 15 vs expected 3.2 | OR=5.409 [2.900, 9.428] p=6.322e-07
+  Saved: 92a_observed_vs_expected/{pdf,svg,jpg}
+  Saved: 92b_forest/{pdf,svg,jpg}
+
+Creating Figure 92c: K119ub logFC by class...
+             definition          class     n median_logFC median_logFC_other
+    Any significant DMR  Mutant-unique   247  -0.08509230         0.05569616
+    Any significant DMR Control-unique   400  -0.08603771         0.05633881
+    Any significant DMR         Shared 14452   0.06174919        -0.08159926
+    Any significant DMR        Neither   547  -0.07651023         0.05686758
+ mC↓/hmC↑ in both marks  Mutant-unique   462   0.10680611         0.05286251
+ mC↓/hmC↑ in both marks Control-unique  1026   0.14280314         0.04961355
+ mC↓/hmC↑ in both marks         Shared  7209   0.03751081         0.06846045
+ mC↓/hmC↑ in both marks        Neither  6949   0.05580425         0.05320621
+      p_value        p_adj
+ 9.233097e-23 1.477295e-22
+ 7.267779e-31 1.453556e-30
+ 9.674906e-95 7.739925e-94
+ 4.012010e-40 1.069869e-39
+ 6.104063e-12 6.976072e-12
+ 2.469907e-43 9.879629e-43
+ 1.035510e-15 1.380680e-15
+ 2.415676e-01 2.415676e-01
+  Saved: 92c_k119ub_logfc_by_class/{pdf,svg,jpg}
+
+Section 92 complete.
+
+--- section_92_k119ub_timecourse_enrichment complete ---
+
+--- Running section_93_mecp2_aging_timecourse (cross) ---
+
+================================================================================
+P12 vs P60 TIMECOURSE VISUALIZATION (CROSS genotype)
+================================================================================
+Date: 2026-11-03 14:38:52 
+Base directory: /Users/zakiralibhai/early-modality 
+Output directory: /Users/zakiralibhai/early-modality/timecourse/plots/cross/visualizations 
+
+Loading required packages...
+Loaded multi_format_output.R - Functions available:
+  - save_multiformat_ggplot(plot, base_path, width, height, dpi)
+  - save_multiformat_base(plot_expr, base_path, width, height, dpi)
+  - save_multiformat_pheatmap(pheatmap_call, base_path, width, height, dpi)
+Packages loaded successfully.
+
+================================================================================
+SECTION 93: MeCP2 AGING x CROSS-GENOTYPE CLASSES
+================================================================================
+
+Deriving MeCP2 aging genes...
+  Control aging: 10930 age-increased peaks (FDR < 0.05, adult > young)
+'select()' returned 1:many mapping between keys and columns
+  Control aging: 2908 unique age-increased genes
+  Mutant aging: 23117 age-increased peaks (FDR < 0.05, adult > young)
+'select()' returned 1:many mapping between keys and columns
+  Mutant aging: 4274 unique age-increased genes
+  Mutant-unique: 1654 | Control-unique: 288 | Shared: 2620
+
+Reproducing the stored section 84 result:
+  Section 84 reproduction: MeCP2 Mutant-unique x late mC↑/hmC↓
+    a=543 b=739 c=5526 d=14107 | observed 543 vs expected 372.0 | OR=1.876 [1.669, 2.107] p=8.988e-26
+  Matches the stored table: a=543 b=739 c=5526 d=14107, OR=1.876
+'select()' returned 1:1 mapping between keys and columns
+
+Universe: 18369 of 20887 section 90 genes have a TxDb gene
+
+Fisher exact tests:
+  MeCP2 Mutant-unique x timecourse Mutant-unique mC↓/hmC↑
+    a=27 b=1255 c=419 d=16668 | observed 27 vs expected 31.1 | OR=0.856 [0.555, 1.270] p=5.098e-01
+  MeCP2 Mutant-unique x timecourse Shared mC↓/hmC↑
+    a=666 b=616 c=8576 d=8511 | observed 666 vs expected 645.0 | OR=1.073 [0.956, 1.204] p=2.351e-01
+  MeCP2 Mutant-unique x timecourse Control-unique mC↓/hmC↑
+    a=102 b=1180 c=980 d=16107 | observed 102 vs expected 75.5 | OR=1.421 [1.137, 1.760] p=1.677e-03
+  MeCP2 Control-unique x timecourse Mutant-unique mC↓/hmC↑
+    a=12 b=205 c=434 d=17718 | observed 12 vs expected 5.3 | OR=2.390 [1.205, 4.309] p=6.937e-03
+  MeCP2 Control-unique x timecourse Shared mC↓/hmC↑
+    a=76 b=141 c=9166 d=8986 | observed 76 vs expected 109.2 | OR=0.528 [0.394, 0.704] p=5.736e-06
+  MeCP2 Control-unique x timecourse Control-unique mC↓/hmC↑
+    a=4 b=213 c=1078 d=17074 | observed 4 vs expected 12.8 | OR=0.297 [0.080, 0.775] p=8.110e-03
+  MeCP2 Mutant-unique x timecourse Mutant-unique mC↑/hmC↓
+    a=1 b=1281 c=93 d=16994 | observed 1 vs expected 6.6 | OR=0.143 [0.004, 0.816] p=1.436e-02
+  Late mC↑/hmC↓ x timecourse Mutant-unique mC↓/hmC↑
+    a=1 b=6065 c=445 d=11858 | observed 1 vs expected 147.3 | OR=0.004 [0.000, 0.025] p=5.575e-77
+  Late mC↑/hmC↓ x timecourse Shared mC↓/hmC↑
+    a=5497 b=569 c=3745 d=8558 | observed 5497 vs expected 3052.0 | OR=22.071 [20.085, 24.316] p=0.000e+00
+  Late mC↑/hmC↓ x timecourse Control-unique mC↓/hmC↑
+    a=388 b=5678 c=694 d=11609 | observed 388 vs expected 357.3 | OR=1.143 [1.003, 1.302] p=4.212e-02
+
+MeCP2 aging class x coord_class, section 90 genes:
+                timecourse
+mecp2            Control-unique Mutant-unique Neither Shared
+  Control-unique              4            12     125     76
+  Mutant-unique             102            27     487    666
+  Neither                   905           407    7978   8197
+  Shared                    143            43     994    721
+
+Creating figures...
+  Saved: 93a_observed_vs_expected/{pdf,svg,jpg}
+  Saved: 93b_forest/{pdf,svg,jpg}
+
+Section 93 complete.
+
+--- section_93_mecp2_aging_timecourse complete ---
+
+========================================
+FAILURES (1):
+  section_91_mutant_unique_enrichment
