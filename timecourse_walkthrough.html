@@ -1,0 +1,1080 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>P12 vs P60 Timecourse: Differential Methylation</title>
+<style>
+/* --- Tokens --- */
+:root {
+  --surface: #F7F8FA;
+  --surface-raised: #FFFFFF;
+  --text: #1E2328;
+  --text-secondary: #4A5568;
+  --accent: #2E6B8A;
+  --accent-light: #E8F1F5;
+  --emphasis: #D4713B;
+  --emphasis-light: #FDF0E8;
+  --subtle: #8B95A2;
+  --border: #D8DCE2;
+  --loss: #3A7CA5;
+  --gain: #C24B3F;
+  --warn-bg: #FFF3CD;
+  --warn-border: #E6C85C;
+  --warn-text: #6B5900;
+  --sidebar-bg: #EEF0F3;
+  --sidebar-active: #2E6B8A;
+  --row-alt: #F2F4F7;
+  --code-bg: #ECEEF2;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --surface: #1A1D23;
+    --surface-raised: #22262E;
+    --text: #E1E4E8;
+    --text-secondary: #9CA3AF;
+    --accent: #5BA3C9;
+    --accent-light: #1E3040;
+    --emphasis: #E8935A;
+    --emphasis-light: #3A2A1A;
+    --subtle: #6B7585;
+    --border: #353A44;
+    --loss: #5BA3C9;
+    --gain: #E07060;
+    --warn-bg: #3A3520;
+    --warn-border: #8A7A30;
+    --warn-text: #E6D88A;
+    --sidebar-bg: #16191F;
+    --sidebar-active: #5BA3C9;
+    --row-alt: #1E222A;
+    --code-bg: #282C34;
+  }
+}
+:root[data-theme="dark"] {
+  --surface: #1A1D23;
+  --surface-raised: #22262E;
+  --text: #E1E4E8;
+  --text-secondary: #9CA3AF;
+  --accent: #5BA3C9;
+  --accent-light: #1E3040;
+  --emphasis: #E8935A;
+  --emphasis-light: #3A2A1A;
+  --subtle: #6B7585;
+  --border: #353A44;
+  --loss: #5BA3C9;
+  --gain: #E07060;
+  --warn-bg: #3A3520;
+  --warn-border: #8A7A30;
+  --warn-text: #E6D88A;
+  --sidebar-bg: #16191F;
+  --sidebar-active: #5BA3C9;
+  --row-alt: #1E222A;
+  --code-bg: #282C34;
+}
+
+/* --- Reset --- */
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+body {
+  font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  font-size: 15px;
+  line-height: 1.6;
+  color: var(--text);
+  background: var(--surface);
+}
+
+/* --- Layout --- */
+.page { display: flex; min-height: 100vh; }
+
+nav.sidebar {
+  position: sticky;
+  top: 0;
+  height: 100vh;
+  width: 220px;
+  min-width: 220px;
+  background: var(--sidebar-bg);
+  border-right: 1px solid var(--border);
+  overflow-y: auto;
+  padding: 1.5rem 0;
+  font-size: 13px;
+  z-index: 10;
+}
+nav.sidebar .nav-title {
+  font-weight: 600;
+  font-size: 14px;
+  color: var(--accent);
+  padding: 0 1rem 0.75rem;
+  letter-spacing: -0.01em;
+}
+nav.sidebar a {
+  display: block;
+  padding: 0.35rem 1rem;
+  color: var(--text-secondary);
+  text-decoration: none;
+  border-left: 3px solid transparent;
+  transition: background 0.15s, border-color 0.15s;
+}
+nav.sidebar a:hover { background: var(--accent-light); }
+nav.sidebar a.active {
+  color: var(--sidebar-active);
+  border-left-color: var(--sidebar-active);
+  font-weight: 600;
+  background: var(--accent-light);
+}
+nav.sidebar .nav-group { margin-top: 1rem; }
+nav.sidebar .nav-group-label {
+  font-size: 10px;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: var(--subtle);
+  padding: 0 1rem 0.25rem;
+}
+
+main {
+  flex: 1;
+  max-width: 1100px;
+  margin: 0 auto;
+  padding: 2.5rem 2rem 4rem;
+}
+
+/* --- Typography --- */
+h1 {
+  font-size: 1.75rem;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  color: var(--text);
+  margin-bottom: 0.5rem;
+}
+h1 .subtitle {
+  display: block;
+  font-size: 0.9rem;
+  font-weight: 400;
+  color: var(--text-secondary);
+  margin-top: 0.25rem;
+}
+h2 {
+  font-size: 1.25rem;
+  font-weight: 600;
+  color: var(--accent);
+  margin: 3rem 0 1rem;
+  padding-bottom: 0.5rem;
+  border-bottom: 2px solid var(--accent);
+  letter-spacing: -0.01em;
+}
+h3 {
+  font-size: 1rem;
+  font-weight: 600;
+  color: var(--text);
+  margin: 1.5rem 0 0.75rem;
+}
+p { margin-bottom: 0.75rem; max-width: 65ch; }
+code {
+  font-family: ui-monospace, "SF Mono", "Cascadia Code", Menlo, monospace;
+  font-size: 0.85em;
+  background: var(--code-bg);
+  padding: 0.15em 0.35em;
+  border-radius: 3px;
+}
+
+/* --- Stat tiles --- */
+.stats {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1rem;
+  margin: 1rem 0 1.5rem;
+}
+.stat {
+  flex: 1;
+  min-width: 140px;
+  background: var(--surface-raised);
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  padding: 1rem 1.25rem;
+}
+.stat .value {
+  font-family: ui-monospace, "SF Mono", Menlo, monospace;
+  font-variant-numeric: tabular-nums;
+  font-size: 1.6rem;
+  font-weight: 700;
+  color: var(--emphasis);
+  line-height: 1.2;
+}
+.stat .label {
+  font-size: 0.8rem;
+  color: var(--text-secondary);
+  margin-top: 0.25rem;
+}
+.stat.highlight { border-color: var(--emphasis); background: var(--emphasis-light); }
+.stat.highlight .value { color: var(--emphasis); }
+
+/* --- Tables --- */
+.table-wrap { overflow-x: auto; margin: 1rem 0 1.5rem; }
+table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.875rem;
+  font-variant-numeric: tabular-nums;
+}
+thead th {
+  text-align: left;
+  padding: 0.6rem 0.75rem;
+  background: var(--accent);
+  color: #fff;
+  font-weight: 600;
+  font-size: 0.8rem;
+  position: sticky;
+  top: 0;
+}
+tbody td {
+  padding: 0.5rem 0.75rem;
+  border-bottom: 1px solid var(--border);
+}
+tbody tr:nth-child(even) { background: var(--row-alt); }
+td.num {
+  font-family: ui-monospace, "SF Mono", Menlo, monospace;
+  text-align: right;
+}
+
+/* --- Method/result boxes --- */
+.method {
+  background: var(--accent-light);
+  border-radius: 6px;
+  padding: 0.75rem 1rem;
+  margin: 0.75rem 0;
+  font-size: 0.875rem;
+}
+.method .tag {
+  display: inline-block;
+  background: var(--accent);
+  color: #fff;
+  font-size: 0.7rem;
+  font-weight: 700;
+  padding: 0.15em 0.5em;
+  border-radius: 3px;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  margin-right: 0.5rem;
+}
+
+/* --- Plots --- */
+.plot-wrap {
+  margin: 1.25rem 0;
+  background: var(--surface-raised);
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  overflow: hidden;
+}
+.plot-wrap img {
+  display: block;
+  width: 100%;
+  max-width: 100%;
+  height: auto;
+}
+.plot-caption {
+  padding: 0.5rem 1rem;
+  font-size: 0.8rem;
+  color: var(--text-secondary);
+  border-top: 1px solid var(--border);
+}
+
+/* --- Direction bar --- */
+.dir-bar {
+  display: flex;
+  height: 32px;
+  border-radius: 4px;
+  overflow: hidden;
+  margin: 0.75rem 0;
+  font-size: 0.8rem;
+  font-weight: 600;
+  color: #fff;
+}
+.dir-bar .loss { background: var(--loss); display: flex; align-items: center; justify-content: center; }
+.dir-bar .gain { background: var(--gain); display: flex; align-items: center; justify-content: center; }
+
+/* --- Warning banner --- */
+.warn {
+  background: var(--warn-bg);
+  border: 1px solid var(--warn-border);
+  color: var(--warn-text);
+  border-radius: 6px;
+  padding: 1rem 1.25rem;
+  margin: 1rem 0;
+  font-weight: 600;
+  font-size: 0.95rem;
+}
+
+/* --- Collapsible --- */
+details {
+  background: var(--surface-raised);
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  margin: 0.75rem 0;
+}
+details summary {
+  padding: 0.75rem 1rem;
+  font-weight: 600;
+  cursor: pointer;
+  color: var(--accent);
+  user-select: none;
+}
+details summary:hover { background: var(--accent-light); border-radius: 6px; }
+details[open] summary { border-bottom: 1px solid var(--border); border-radius: 6px 6px 0 0; }
+details .inner { padding: 1rem; }
+
+/* --- Side-by-side --- */
+.side-by-side {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 1rem;
+  margin: 1.25rem 0;
+}
+.side-by-side .plot-wrap { margin: 0; }
+.genotype-label {
+  font-size: 0.85rem;
+  font-weight: 600;
+  color: var(--accent);
+  margin-bottom: 0.25rem;
+}
+
+/* --- Responsive --- */
+@media (max-width: 1000px) {
+  nav.sidebar { display: none; }
+  main { padding: 1.5rem 1rem; }
+  .side-by-side { grid-template-columns: 1fr; }
+}
+
+/* --- Focus --- */
+a:focus-visible, summary:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+</style>
+</head>
+<body>
+<div class="page">
+
+<nav class="sidebar">
+  <div class="nav-title">P12 vs P60 Timecourse</div>
+
+  <div class="nav-group">
+    <div class="nav-group-label">Overview</div>
+    <a href="#intro">Introduction</a>
+    <a href="#global-methylation">Global methylation</a>
+  </div>
+  <div class="nav-group">
+    <div class="nav-group-label">Sample QC</div>
+    <a href="#correlation">Sample correlation</a>
+    <a href="#ratio-pca">Ratio heatmap + PCA</a>
+  </div>
+  <div class="nav-group">
+    <div class="nav-group-label">DMR overview</div>
+    <a href="#dmr-stats">DMR statistics</a>
+    <a href="#volcanos">Volcano plots</a>
+    <a href="#effect-sizes">Effect sizes</a>
+  </div>
+  <div class="nav-group">
+    <div class="nav-group-label">Coordinated changes</div>
+    <a href="#coordinated">Coordinated scatter</a>
+    <a href="#top-genes">Top genes</a>
+    <a href="#demethylation-ratio">Demethylation ratio</a>
+  </div>
+  <div class="nav-group">
+    <div class="nav-group-label">Enrichment</div>
+    <a href="#enrichment">GO/KEGG</a>
+  </div>
+  <div class="nav-group">
+    <div class="nav-group-label">Cross-genotype</div>
+    <a href="#cross-methods">Methods</a>
+    <a href="#cross-overlap">Overlap</a>
+    <a href="#cross-enrichment">GO/KEGG of classes</a>
+  </div>
+  <div class="nav-group">
+    <div class="nav-group-label">Focal: hmC rise</div>
+    <a href="#focal-methods">Definition</a>
+    <a href="#focal-results">Results</a>
+  </div>
+  <div class="nav-group">
+    <div class="nav-group-label">Chromatin marks</div>
+    <a href="#k119ub">H2AK119ub</a>
+    <a href="#mecp2">MeCP2 aging</a>
+  </div>
+</nav>
+
+<main>
+
+<!-- ============================================================ -->
+<!-- INTRODUCTION -->
+<!-- ============================================================ -->
+
+<h1 id="intro">P12 vs P60 timecourse
+  <span class="subtitle">CG differential methylation, biomodal DUET evoC, GRCm38 (mm10)</span>
+</h1>
+
+<p>Each genotype's timecourse was run independently with <code>--condition-order P12 P60</code>, so <code>mod_difference = P60 &minus; P12</code>. Positive values mean higher methylation at P60. Each genotype has 8 samples: 4 P12 and 4 P60 (2 female + 2 male per timepoint). The P12 samples are the same animals as in the main P12 ctrl-vs-mut pipeline.</p>
+
+<p>Both genotypes show the same dominant pattern from P12 to P60: <strong>mC decreases, hmC increases</strong>. The mutant shows less change than control in both marks.</p>
+
+<div class="stats">
+  <div class="stat">
+    <div class="value">20,966</div>
+    <div class="label">Genes tested (Control)</div>
+  </div>
+  <div class="stat">
+    <div class="value">20,967</div>
+    <div class="label">Genes tested (Mutant)</div>
+  </div>
+  <div class="stat highlight">
+    <div class="value">73%</div>
+    <div class="label">Coordinated mC&#x2193;/hmC&#x2191; in both genotypes</div>
+  </div>
+</div>
+
+<h3>Control: 5mC direction (gene body DMRs, q &lt; 0.05)</h3>
+<div class="dir-bar">
+  <div class="loss" style="flex:67.4">10,907 decreased (67.4%)</div>
+  <div class="gain" style="flex:32.6">5,272 increased (32.6%)</div>
+</div>
+
+<h3>Control: 5hmC direction</h3>
+<div class="dir-bar">
+  <div class="gain" style="flex:99.5">18,022 increased (99.5%)</div>
+  <div class="loss" style="flex:0.5">87 decreased (0.5%)</div>
+</div>
+
+<h3>Mutant: 5mC direction (gene body DMRs, q &lt; 0.05)</h3>
+<div class="dir-bar">
+  <div class="loss" style="flex:66.2">10,227 decreased (66.2%)</div>
+  <div class="gain" style="flex:33.8">5,212 increased (33.8%)</div>
+</div>
+
+<h3>Mutant: 5hmC direction</h3>
+<div class="dir-bar">
+  <div class="gain" style="flex:98.9">17,600 increased (98.9%)</div>
+  <div class="loss" style="flex:1.1">184 decreased (1.1%)</div>
+</div>
+
+<div class="table-wrap">
+<table>
+<thead>
+  <tr><th>Genotype</th><th>5mC sig</th><th>5mC mean change</th><th>5hmC sig</th><th>5hmC mean change</th><th>Coord mC&#x2193;/hmC&#x2191;</th></tr>
+</thead>
+<tbody>
+  <tr><td>Control</td><td class="num">16,179 (77.2%)</td><td class="num">&minus;6.10%</td><td class="num">18,109 (86.4%)</td><td class="num">+7.96%</td><td class="num">10,814</td></tr>
+  <tr><td>Mutant</td><td class="num">15,439 (73.6%)</td><td class="num">&minus;4.44%</td><td class="num">17,784 (84.8%)</td><td class="num">+6.74%</td><td class="num">10,149</td></tr>
+</tbody>
+</table>
+</div>
+
+<!-- ============================================================ -->
+<!-- GLOBAL METHYLATION (64) -->
+<!-- ============================================================ -->
+
+<h2 id="global-methylation">Global gene-body CpG methylation</h2>
+
+<div class="method"><span class="tag">Method</span> Section 64. Per-sample mean gene-body CpG regional fractions from Extract files (not genome-wide). Welch t-test, Wilcoxon rank-sum, and <code>lm(value ~ timepoint + sex)</code> per modality. Three panels: 5mC, 5hmC, modC (5mC + 5hmC).</div>
+
+<div class="table-wrap">
+<table>
+<thead>
+  <tr><th>Genotype</th><th>Mark</th><th>P12 mean</th><th>P60 mean</th><th>Delta</th><th>Welch p</th><th>Cohen's d</th></tr>
+</thead>
+<tbody>
+  <tr><td>Control</td><td>5mC</td><td class="num">71.9%</td><td class="num">67.3%</td><td class="num">&minus;4.6%</td><td class="num">2.1e&minus;6</td><td class="num">&minus;32.7</td></tr>
+  <tr><td>Control</td><td>5hmC</td><td class="num">4.6%</td><td class="num">11.5%</td><td class="num">+6.9%</td><td class="num">1.2e&minus;6</td><td class="num">+66.1</td></tr>
+  <tr><td>Control</td><td>modC</td><td class="num">76.4%</td><td class="num">78.7%</td><td class="num">+2.3%</td><td class="num">3.9e&minus;6</td><td class="num">+12.8</td></tr>
+  <tr><td>Mutant</td><td>5mC</td><td class="num">71.2%</td><td class="num">68.0%</td><td class="num">&minus;3.2%</td><td class="num">3.6e&minus;5</td><td class="num">&minus;13.5</td></tr>
+  <tr><td>Mutant</td><td>5hmC</td><td class="num">4.7%</td><td class="num">10.5%</td><td class="num">+5.8%</td><td class="num">4.3e&minus;9</td><td class="num">+35.5</td></tr>
+  <tr><td>Mutant</td><td>modC</td><td class="num">75.9%</td><td class="num">78.5%</td><td class="num">+2.6%</td><td class="num">8.5e&minus;6</td><td class="num">+11.6</td></tr>
+</tbody>
+</table>
+</div>
+
+<div class="side-by-side">
+  <div>
+    <div class="genotype-label">Control</div>
+    <div class="plot-wrap">
+      <img src="timecourse/plots/ctrl/visualizations/64_global_methylation_levels/64_global_methylation_levels.jpg" alt="Global methylation Control">
+      <div class="plot-caption">Per-sample 5mC, 5hmC and modC fractions at P12 and P60.</div>
+    </div>
+  </div>
+  <div>
+    <div class="genotype-label">Mutant</div>
+    <div class="plot-wrap">
+      <img src="timecourse/plots/mut/visualizations/64_global_methylation_levels/64_global_methylation_levels.jpg" alt="Global methylation Mutant">
+      <div class="plot-caption">Per-sample 5mC, 5hmC and modC fractions at P12 and P60.</div>
+    </div>
+  </div>
+</div>
+
+<details>
+  <summary>Individual global methylation panels</summary>
+  <div class="inner">
+    <div class="side-by-side">
+      <div><div class="genotype-label">Control</div><div class="plot-wrap"><img src="timecourse/plots/ctrl/visualizations/64a_global_methylation_dotbar/64a_global_methylation_dotbar.jpg" alt="64a ctrl"></div></div>
+      <div><div class="genotype-label">Mutant</div><div class="plot-wrap"><img src="timecourse/plots/mut/visualizations/64a_global_methylation_dotbar/64a_global_methylation_dotbar.jpg" alt="64a mut"></div></div>
+    </div>
+    <div class="side-by-side">
+      <div><div class="genotype-label">Control</div><div class="plot-wrap"><img src="timecourse/plots/ctrl/visualizations/64b_p60_vs_sex_p12_mean/64b_p60_vs_sex_p12_mean.jpg" alt="64b ctrl"></div></div>
+      <div><div class="genotype-label">Mutant</div><div class="plot-wrap"><img src="timecourse/plots/mut/visualizations/64b_p60_vs_sex_p12_mean/64b_p60_vs_sex_p12_mean.jpg" alt="64b mut"></div></div>
+    </div>
+    <div class="side-by-side">
+      <div><div class="genotype-label">Control</div><div class="plot-wrap"><img src="timecourse/plots/ctrl/visualizations/64c_composition_stacked/64c_composition_stacked.jpg" alt="64c ctrl"></div></div>
+      <div><div class="genotype-label">Mutant</div><div class="plot-wrap"><img src="timecourse/plots/mut/visualizations/64c_composition_stacked/64c_composition_stacked.jpg" alt="64c mut"></div></div>
+    </div>
+  </div>
+</details>
+
+<!-- ============================================================ -->
+<!-- SAMPLE CORRELATION (02) -->
+<!-- ============================================================ -->
+
+<h2 id="correlation">Sample correlation</h2>
+
+<div class="method"><span class="tag">Method</span> Section 02. Pearson correlation matrices from BioQC JSON (pre-computed by the modality pipeline, not recomputed here). Annotations: timepoint and sex. Pairwise correlations grouped into Within-P12, Within-P60 and Between.</div>
+
+<h3>5mC correlation</h3>
+<div class="side-by-side">
+  <div><div class="genotype-label">Control</div><div class="plot-wrap"><img src="timecourse/plots/ctrl/visualizations/02a_mc_correlation_heatmap/02a_mc_correlation_heatmap.jpg" alt="mC corr ctrl"></div></div>
+  <div><div class="genotype-label">Mutant</div><div class="plot-wrap"><img src="timecourse/plots/mut/visualizations/02a_mc_correlation_heatmap/02a_mc_correlation_heatmap.jpg" alt="mC corr mut"></div></div>
+</div>
+
+<h3>5hmC correlation</h3>
+<div class="side-by-side">
+  <div><div class="genotype-label">Control</div><div class="plot-wrap"><img src="timecourse/plots/ctrl/visualizations/02b_hmc_correlation_heatmap/02b_hmc_correlation_heatmap.jpg" alt="hmC corr ctrl"></div></div>
+  <div><div class="genotype-label">Mutant</div><div class="plot-wrap"><img src="timecourse/plots/mut/visualizations/02b_hmc_correlation_heatmap/02b_hmc_correlation_heatmap.jpg" alt="hmC corr mut"></div></div>
+</div>
+
+<details>
+  <summary>Correlation comparison bars</summary>
+  <div class="inner">
+    <div class="side-by-side">
+      <div><div class="genotype-label">Control</div><div class="plot-wrap"><img src="timecourse/plots/ctrl/visualizations/02c_correlation_comparison/02c_correlation_comparison.jpg" alt="02c ctrl"></div></div>
+      <div><div class="genotype-label">Mutant</div><div class="plot-wrap"><img src="timecourse/plots/mut/visualizations/02c_correlation_comparison/02c_correlation_comparison.jpg" alt="02c mut"></div></div>
+    </div>
+  </div>
+</details>
+
+<!-- ============================================================ -->
+<!-- RATIO HEATMAP + PCA (95) -->
+<!-- ============================================================ -->
+
+<h2 id="ratio-pca">Ratio heatmap and PCA (all 16 samples)</h2>
+
+<div class="method"><span class="tag">Method</span> Section 95. Per-gene CpG regional fractions from both genotypes (16 samples). 5hmC/(5mC+5hmC) ratio computed per gene per sample. Pearson correlation on the ratio matrix. PCA via <code>prcomp(center=TRUE, scale.=TRUE)</code>. Genes with zero variance excluded.</div>
+
+<div class="stats">
+  <div class="stat highlight">
+    <div class="value">57.9%</div>
+    <div class="label">5mC PC1 (timepoint)</div>
+  </div>
+  <div class="stat">
+    <div class="value">78.0%</div>
+    <div class="label">5hmC PC1 (timepoint)</div>
+  </div>
+  <div class="stat">
+    <div class="value">77.0%</div>
+    <div class="label">Ratio PC1 (timepoint)</div>
+  </div>
+</div>
+
+<p>PC1 separates P12 from P60 in all three spaces. PC2 separates Control from Mutant. Timepoint explains more variance than genotype.</p>
+
+<div class="plot-wrap">
+  <img src="timecourse/plots/cross/visualizations/95_ratio_heatmap_and_pca/95a_ratio_correlation_heatmap/95a_ratio_correlation_heatmap.jpg" alt="Ratio correlation heatmap">
+  <div class="plot-caption">5hmC/(5mC+5hmC) ratio Pearson correlation across all 16 samples. Hierarchical clustering.</div>
+</div>
+
+<div class="side-by-side">
+  <div>
+    <div class="plot-wrap">
+      <img src="timecourse/plots/cross/visualizations/95_ratio_heatmap_and_pca/95b_pca_pc1_pc2/95b_pca_pc1_pc2.jpg" alt="5mC PCA">
+      <div class="plot-caption">5mC PCA. PC1 (57.9%) = timepoint. PC2 (9.4%) = genotype.</div>
+    </div>
+  </div>
+  <div>
+    <div class="plot-wrap">
+      <img src="timecourse/plots/cross/visualizations/95_ratio_heatmap_and_pca/95c_pca_pc1_pc2/95c_pca_pc1_pc2.jpg" alt="5hmC PCA">
+      <div class="plot-caption">5hmC PCA. PC1 (78.0%) = timepoint. PC2 (3.8%) = genotype.</div>
+    </div>
+  </div>
+</div>
+
+<details>
+  <summary>Additional PCA and heatmap panels</summary>
+  <div class="inner">
+    <div class="plot-wrap"><img src="timecourse/plots/cross/visualizations/95_ratio_heatmap_and_pca/95d_pca_pc1_pc2/95d_pca_pc1_pc2.jpg" alt="Ratio PCA"><div class="plot-caption">5hmC/(5mC+5hmC) ratio PCA. PC1 (77.0%) = timepoint.</div></div>
+    <div class="side-by-side">
+      <div><div class="plot-wrap"><img src="timecourse/plots/cross/visualizations/95_ratio_heatmap_and_pca/95a_mc_correlation_heatmap/95a_mc_correlation_heatmap.jpg" alt="mC heatmap"><div class="plot-caption">5mC correlation, all 16 samples.</div></div></div>
+      <div><div class="plot-wrap"><img src="timecourse/plots/cross/visualizations/95_ratio_heatmap_and_pca/95a_hmc_correlation_heatmap/95a_hmc_correlation_heatmap.jpg" alt="hmC heatmap"><div class="plot-caption">5hmC correlation, all 16 samples.</div></div></div>
+    </div>
+    <div class="side-by-side">
+      <div><div class="plot-wrap"><img src="timecourse/plots/cross/visualizations/95_ratio_heatmap_and_pca/95b_pca_pc1_pc3/95b_pca_pc1_pc3.jpg" alt="5mC PC1 vs PC3"><div class="plot-caption">5mC PC1 vs PC3.</div></div></div>
+      <div><div class="plot-wrap"><img src="timecourse/plots/cross/visualizations/95_ratio_heatmap_and_pca/95c_pca_pc1_pc3/95c_pca_pc1_pc3.jpg" alt="5hmC PC1 vs PC3"><div class="plot-caption">5hmC PC1 vs PC3.</div></div></div>
+    </div>
+  </div>
+</details>
+
+<!-- ============================================================ -->
+<!-- DMR STATISTICS (03) -->
+<!-- ============================================================ -->
+
+<h2 id="dmr-stats">DMR statistics by region</h2>
+
+<div class="method"><span class="tag">Method</span> Section 03. Counts of significant gene-body DMRs (q &lt; 0.05) per genomic region: gene bodies, CpG islands, CpG shores, CpG shelves, promoters, TSS regions. Direction comparison shows percent hypomethylated vs hypermethylated for 5mC and 5hmC.</div>
+
+<div class="side-by-side">
+  <div><div class="genotype-label">Control</div><div class="plot-wrap"><img src="timecourse/plots/ctrl/visualizations/03b_direction_comparison/03b_direction_comparison.jpg" alt="03b ctrl"><div class="plot-caption">Direction split for 5mC and 5hmC significant gene-body DMRs.</div></div></div>
+  <div><div class="genotype-label">Mutant</div><div class="plot-wrap"><img src="timecourse/plots/mut/visualizations/03b_direction_comparison/03b_direction_comparison.jpg" alt="03b mut"><div class="plot-caption">Direction split for 5mC and 5hmC significant gene-body DMRs.</div></div></div>
+</div>
+
+<details>
+  <summary>DMR count by region and composite panels</summary>
+  <div class="inner">
+    <div class="side-by-side">
+      <div><div class="genotype-label">Control</div><div class="plot-wrap"><img src="timecourse/plots/ctrl/visualizations/03a_dmr_by_region/03a_dmr_by_region.jpg" alt="03a ctrl"></div></div>
+      <div><div class="genotype-label">Mutant</div><div class="plot-wrap"><img src="timecourse/plots/mut/visualizations/03a_dmr_by_region/03a_dmr_by_region.jpg" alt="03a mut"></div></div>
+    </div>
+    <div class="side-by-side">
+      <div><div class="genotype-label">Control</div><div class="plot-wrap"><img src="timecourse/plots/ctrl/visualizations/03_dmr_region_statistics/03_dmr_region_statistics.jpg" alt="03 ctrl"></div></div>
+      <div><div class="genotype-label">Mutant</div><div class="plot-wrap"><img src="timecourse/plots/mut/visualizations/03_dmr_region_statistics/03_dmr_region_statistics.jpg" alt="03 mut"></div></div>
+    </div>
+  </div>
+</details>
+
+<!-- ============================================================ -->
+<!-- VOLCANO PLOTS (04) -->
+<!-- ============================================================ -->
+
+<h2 id="volcanos">Volcano plots</h2>
+
+<div class="method"><span class="tag">Method</span> Section 04. x = methylation difference (P60 minus P12, percent). y = &minus;log10(q-value), capped at 300. Bold labels = top 10 coordinated-dominant genes (KEY_GENES_TIMECOURSE). Plain labels = top 10 per direction by q-value.</div>
+
+<h3>5mC</h3>
+<div class="side-by-side">
+  <div><div class="genotype-label">Control</div><div class="plot-wrap"><img src="timecourse/plots/ctrl/visualizations/04a_volcano_mc/04a_volcano_mc.jpg" alt="mC volcano ctrl"></div></div>
+  <div><div class="genotype-label">Mutant</div><div class="plot-wrap"><img src="timecourse/plots/mut/visualizations/04a_volcano_mc/04a_volcano_mc.jpg" alt="mC volcano mut"></div></div>
+</div>
+
+<h3>5hmC</h3>
+<div class="side-by-side">
+  <div><div class="genotype-label">Control</div><div class="plot-wrap"><img src="timecourse/plots/ctrl/visualizations/04b_volcano_hmc/04b_volcano_hmc.jpg" alt="hmC volcano ctrl"></div></div>
+  <div><div class="genotype-label">Mutant</div><div class="plot-wrap"><img src="timecourse/plots/mut/visualizations/04b_volcano_hmc/04b_volcano_hmc.jpg" alt="hmC volcano mut"></div></div>
+</div>
+
+<!-- ============================================================ -->
+<!-- EFFECT SIZES (07) -->
+<!-- ============================================================ -->
+
+<h2 id="effect-sizes">Effect size distributions</h2>
+
+<div class="method"><span class="tag">Method</span> Section 07. Histograms of mod_difference (P60 minus P12, percent) for all genes (50 bins), colored by significance. Violin plot of significant genes with 25th, 50th, 75th percentile lines.</div>
+
+<div class="side-by-side">
+  <div><div class="genotype-label">Control</div><div class="plot-wrap"><img src="timecourse/plots/ctrl/visualizations/07_effect_size_distributions/07_effect_size_distributions.jpg" alt="07 ctrl"></div></div>
+  <div><div class="genotype-label">Mutant</div><div class="plot-wrap"><img src="timecourse/plots/mut/visualizations/07_effect_size_distributions/07_effect_size_distributions.jpg" alt="07 mut"></div></div>
+</div>
+
+<!-- ============================================================ -->
+<!-- COORDINATED CHANGES (05) -->
+<!-- ============================================================ -->
+
+<h2 id="coordinated">Coordinated mC/hmC changes</h2>
+
+<div class="method"><span class="tag">Method</span> Section 05. A gene is coordinated if it has q &lt; 0.05 in both 5mC and 5hmC. The dominant pattern (mC&#x2193;/hmC&#x2191;) is detected from the data. <code>combined_effect = |mC change| + |hmC change|</code>. Four-quadrant scatter with annotated counts.</div>
+
+<div class="side-by-side">
+  <div><div class="genotype-label">Control</div><div class="plot-wrap"><img src="timecourse/plots/ctrl/visualizations/05a_mc_hmc_scatter/05a_mc_hmc_scatter.jpg" alt="05a ctrl"><div class="plot-caption">Four-quadrant scatter. 10,814 genes show mC&#x2193;/hmC&#x2191; (73.2% of coordinated).</div></div></div>
+  <div><div class="genotype-label">Mutant</div><div class="plot-wrap"><img src="timecourse/plots/mut/visualizations/05a_mc_hmc_scatter/05a_mc_hmc_scatter.jpg" alt="05a mut"><div class="plot-caption">Four-quadrant scatter. 10,149 genes show mC&#x2193;/hmC&#x2191; (73.0% of coordinated).</div></div></div>
+</div>
+
+<details>
+  <summary>Top 20 coordinated genes and locus plots</summary>
+  <div class="inner">
+    <div class="side-by-side">
+      <div><div class="genotype-label">Control</div><div class="plot-wrap"><img src="timecourse/plots/ctrl/visualizations/05b_top_coordinated_genes/05b_top_coordinated_genes.jpg" alt="05b ctrl"></div></div>
+      <div><div class="genotype-label">Mutant</div><div class="plot-wrap"><img src="timecourse/plots/mut/visualizations/05b_top_coordinated_genes/05b_top_coordinated_genes.jpg" alt="05b mut"></div></div>
+    </div>
+  </div>
+</details>
+
+<!-- ============================================================ -->
+<!-- TOP GENES (06) -->
+<!-- ============================================================ -->
+
+<h2 id="top-genes">Top DMR genes</h2>
+
+<div class="method"><span class="tag">Method</span> Section 06. Top 20 genes per mark ranked by q-value (one row per gene, lowest q kept). Venn diagram of 5mC vs 5hmC significant gene overlap (<code>ggVennDiagram</code>).</div>
+
+<div class="side-by-side">
+  <div><div class="genotype-label">Control</div><div class="plot-wrap"><img src="timecourse/plots/ctrl/visualizations/06a_top_dmrs/06a_top_dmrs.jpg" alt="06a ctrl"></div></div>
+  <div><div class="genotype-label">Mutant</div><div class="plot-wrap"><img src="timecourse/plots/mut/visualizations/06a_top_dmrs/06a_top_dmrs.jpg" alt="06a mut"></div></div>
+</div>
+
+<details>
+  <summary>Venn overlap</summary>
+  <div class="inner">
+    <div class="side-by-side">
+      <div><div class="genotype-label">Control</div><div class="plot-wrap"><img src="timecourse/plots/ctrl/visualizations/06b_venn_overlap/06b_venn_overlap.jpg" alt="06b ctrl"></div></div>
+      <div><div class="genotype-label">Mutant</div><div class="plot-wrap"><img src="timecourse/plots/mut/visualizations/06b_venn_overlap/06b_venn_overlap.jpg" alt="06b mut"></div></div>
+    </div>
+  </div>
+</details>
+
+<!-- ============================================================ -->
+<!-- DEMETHYLATION RATIO (22) -->
+<!-- ============================================================ -->
+
+<h2 id="demethylation-ratio">Demethylation ratio</h2>
+
+<div class="method"><span class="tag">Method</span> Section 22. ratio = 5hmC/(5mC+5hmC) from DMR group means. delta_ratio = ratio_P60 &minus; ratio_P12. Genes filtered where total methylation &lt; 0.01 at both timepoints. Chromatin state annotated from early-timepoint ChIP peaks (H3K27ac, H3K27me3, H3K4me1, H3K4me3, Bivalent). Tests: Wilcoxon signed-rank (ratio P12 vs P60), Kruskal-Wallis (delta_ratio by DMR status), per-chromatin-state Wilcoxon (BH-corrected).</div>
+
+<h3>P12 vs P60 ratio</h3>
+<div class="side-by-side">
+  <div><div class="genotype-label">Control</div><div class="plot-wrap"><img src="timecourse/plots/ctrl/visualizations/22b_p12_vs_p60_ratio/22b_p12_vs_p60_ratio.jpg" alt="22b ctrl"></div></div>
+  <div><div class="genotype-label">Mutant</div><div class="plot-wrap"><img src="timecourse/plots/mut/visualizations/22b_p12_vs_p60_ratio/22b_p12_vs_p60_ratio.jpg" alt="22b mut"></div></div>
+</div>
+
+<h3>Delta ratio by chromatin state</h3>
+<div class="side-by-side">
+  <div><div class="genotype-label">Control</div><div class="plot-wrap"><img src="timecourse/plots/ctrl/visualizations/22f_delta_ratio_by_chromatin_state/22f_delta_ratio_by_chromatin_state.jpg" alt="22f ctrl"></div></div>
+  <div><div class="genotype-label">Mutant</div><div class="plot-wrap"><img src="timecourse/plots/mut/visualizations/22f_delta_ratio_by_chromatin_state/22f_delta_ratio_by_chromatin_state.jpg" alt="22f mut"></div></div>
+</div>
+
+<details>
+  <summary>Additional ratio panels</summary>
+  <div class="inner">
+    <div class="side-by-side">
+      <div><div class="genotype-label">Control</div><div class="plot-wrap"><img src="timecourse/plots/ctrl/visualizations/22a_p12_ratio_density/22a_p12_ratio_density.jpg" alt="22a ctrl"><div class="plot-caption">P12 ratio density.</div></div></div>
+      <div><div class="genotype-label">Mutant</div><div class="plot-wrap"><img src="timecourse/plots/mut/visualizations/22a_p12_ratio_density/22a_p12_ratio_density.jpg" alt="22a mut"><div class="plot-caption">P12 ratio density.</div></div></div>
+    </div>
+    <div class="side-by-side">
+      <div><div class="genotype-label">Control</div><div class="plot-wrap"><img src="timecourse/plots/ctrl/visualizations/22c_delta_ratio_histogram/22c_delta_ratio_histogram.jpg" alt="22c ctrl"></div></div>
+      <div><div class="genotype-label">Mutant</div><div class="plot-wrap"><img src="timecourse/plots/mut/visualizations/22c_delta_ratio_histogram/22c_delta_ratio_histogram.jpg" alt="22c mut"></div></div>
+    </div>
+    <div class="side-by-side">
+      <div><div class="genotype-label">Control</div><div class="plot-wrap"><img src="timecourse/plots/ctrl/visualizations/22e_delta_ratio_by_dmr_status/22e_delta_ratio_by_dmr_status.jpg" alt="22e ctrl"></div></div>
+      <div><div class="genotype-label">Mutant</div><div class="plot-wrap"><img src="timecourse/plots/mut/visualizations/22e_delta_ratio_by_dmr_status/22e_delta_ratio_by_dmr_status.jpg" alt="22e mut"></div></div>
+    </div>
+    <div class="side-by-side">
+      <div><div class="genotype-label">Control</div><div class="plot-wrap"><img src="timecourse/plots/ctrl/visualizations/22g_top30_increased_ratio/22g_top30_increased_ratio.jpg" alt="22g ctrl"></div></div>
+      <div><div class="genotype-label">Mutant</div><div class="plot-wrap"><img src="timecourse/plots/mut/visualizations/22g_top30_increased_ratio/22g_top30_increased_ratio.jpg" alt="22g mut"></div></div>
+    </div>
+    <div class="side-by-side">
+      <div><div class="genotype-label">Control</div><div class="plot-wrap"><img src="timecourse/plots/ctrl/visualizations/22h_per_sample_ratio/22h_per_sample_ratio.jpg" alt="22h ctrl"></div></div>
+      <div><div class="genotype-label">Mutant</div><div class="plot-wrap"><img src="timecourse/plots/mut/visualizations/22h_per_sample_ratio/22h_per_sample_ratio.jpg" alt="22h mut"></div></div>
+    </div>
+  </div>
+</details>
+
+<!-- ============================================================ -->
+<!-- GO/KEGG ENRICHMENT (08) -->
+<!-- ============================================================ -->
+
+<h2 id="enrichment">GO/KEGG enrichment</h2>
+
+<div class="method"><span class="tag">Method</span> Section 08. <code>clusterProfiler::enrichGO</code> (BP/CC/MF, q &lt; 0.05, BH) and <code>enrichKEGG</code> (q &lt; 0.1) per direction gene set. <code>compareCluster</code> across all 6 direction gene sets. Universe = tested genes per mark. Organism: <code>mmu</code>.</div>
+
+<h3>compareCluster GO BP</h3>
+<div class="side-by-side">
+  <div><div class="genotype-label">Control</div><div class="plot-wrap"><img src="timecourse/plots/ctrl/visualizations/08_enrichment_compare_sets/08_compare_sets_go_bp/08_compare_sets_go_bp.jpg" alt="08 compare ctrl"></div></div>
+  <div><div class="genotype-label">Mutant</div><div class="plot-wrap"><img src="timecourse/plots/mut/visualizations/08_enrichment_compare_sets/08_compare_sets_go_bp/08_compare_sets_go_bp.jpg" alt="08 compare mut"></div></div>
+</div>
+
+<details>
+  <summary>Per-set and decile enrichment plots</summary>
+  <div class="inner">
+    <h3>Coordinated dominant (mC&#x2193;/hmC&#x2191;) GO BP</h3>
+    <div class="side-by-side">
+      <div><div class="genotype-label">Control</div><div class="plot-wrap"><img src="timecourse/plots/ctrl/visualizations/08_enrichment_coord_dominant/08_coord_dominant_go_bp/08_coord_dominant_go_bp.jpg" alt="coord dom ctrl"></div></div>
+      <div><div class="genotype-label">Mutant</div><div class="plot-wrap"><img src="timecourse/plots/mut/visualizations/08_enrichment_coord_dominant/08_coord_dominant_go_bp/08_coord_dominant_go_bp.jpg" alt="coord dom mut"></div></div>
+    </div>
+    <h3>Delta-ratio decile comparison GO BP</h3>
+    <div class="side-by-side">
+      <div><div class="genotype-label">Control</div><div class="plot-wrap"><img src="timecourse/plots/ctrl/visualizations/08e_enrichment_delta_ratio_compare_go_bp/08e_enrichment_delta_ratio_compare_go_bp.jpg" alt="08e ctrl"></div></div>
+      <div><div class="genotype-label">Mutant</div><div class="plot-wrap"><img src="timecourse/plots/mut/visualizations/08e_enrichment_delta_ratio_compare_go_bp/08e_enrichment_delta_ratio_compare_go_bp.jpg" alt="08e mut"></div></div>
+    </div>
+  </div>
+</details>
+
+<!-- ============================================================ -->
+<!-- CROSS-GENOTYPE METHODS -->
+<!-- ============================================================ -->
+
+<h2 id="cross-methods">Cross-genotype comparison: methods</h2>
+
+<p>Each genotype's timecourse was run independently as a separate modality pipeline job (P12 vs P60, <code>--condition-order P12 P60</code>). The cross-genotype comparison joins the two results tables gene by gene. It does not re-test the methylation data. It compares the q &lt; 0.05 significance calls from the two separate runs.</p>
+
+<p>A gene is "Mutant-unique" for a given pattern (e.g., mC&#x2193;/hmC&#x2191; in both marks) if it has that pattern at q &lt; 0.05 in the Mutant timecourse and does not have it in the Control timecourse. "Shared" means both genotypes call it. "Control-unique" means only Control calls it. This is a comparison of two independent q &lt; 0.05 calls, not a direct statistical test of genotype difference. Control has more significant genes than Mutant in all categories, so some of the "unique" sets reflect power differences.</p>
+
+<p>The gene universe is the 20,887 genes present in both genotypes' <code>demethylation_ratio_all_genes.tsv</code> tables (from section 22).</p>
+
+<!-- ============================================================ -->
+<!-- CROSS-GENOTYPE OVERLAP (90) -->
+<!-- ============================================================ -->
+
+<h2 id="cross-overlap">Cross-genotype overlap</h2>
+
+<div class="method"><span class="tag">Method</span> Section 90. Three parallel classifications per gene: <code>coord_class</code> (mC&#x2193;/hmC&#x2191; in both marks), <code>any_sig_class</code> (q &lt; 0.05 in either mark), <code>opposite_class</code> (mC&#x2191;/hmC&#x2193; in both marks). Each gene is Shared, Mutant-unique, Control-unique or Neither.</div>
+
+<div class="stats">
+  <div class="stat highlight">
+    <div class="value">9,660</div>
+    <div class="label">Shared mC&#x2193;/hmC&#x2191;</div>
+  </div>
+  <div class="stat">
+    <div class="value">489</div>
+    <div class="label">Mutant-unique mC&#x2193;/hmC&#x2191;</div>
+  </div>
+  <div class="stat">
+    <div class="value">1,154</div>
+    <div class="label">Control-unique mC&#x2193;/hmC&#x2191;</div>
+  </div>
+</div>
+
+<div class="table-wrap">
+<table>
+<thead>
+  <tr><th>Category</th><th>Control</th><th>Mutant</th><th>Shared</th><th>Mut-unique</th><th>Ctrl-unique</th></tr>
+</thead>
+<tbody>
+  <tr><td>5mC significant</td><td class="num">16,173</td><td class="num">15,437</td><td class="num">13,916</td><td class="num">1,521</td><td class="num">2,257</td></tr>
+  <tr><td>5hmC significant</td><td class="num">18,106</td><td class="num">17,781</td><td class="num">17,378</td><td class="num">403</td><td class="num">728</td></tr>
+  <tr><td>5mC decreased</td><td class="num">10,907</td><td class="num">10,227</td><td class="num">9,735</td><td class="num">492</td><td class="num">1,172</td></tr>
+  <tr><td>5mC increased</td><td class="num">5,266</td><td class="num">5,210</td><td class="num">3,953</td><td class="num">1,257</td><td class="num">1,313</td></tr>
+  <tr><td>5hmC increased</td><td class="num">18,019</td><td class="num">17,597</td><td class="num">17,321</td><td class="num">276</td><td class="num">698</td></tr>
+  <tr><td>5hmC decreased</td><td class="num">87</td><td class="num">184</td><td class="num">51</td><td class="num">133</td><td class="num">36</td></tr>
+  <tr><td>mC&#x2193;/hmC&#x2191; both marks</td><td class="num">10,814</td><td class="num">10,149</td><td class="num">9,660</td><td class="num">489</td><td class="num">1,154</td></tr>
+  <tr><td>mC&#x2191;/hmC&#x2193; both marks</td><td class="num">60</td><td class="num">160</td><td class="num">39</td><td class="num">121</td><td class="num">21</td></tr>
+</tbody>
+</table>
+</div>
+
+<div class="plot-wrap">
+  <img src="timecourse/plots/cross/visualizations/90_cross_genotype_overlap/90a_venn_overlap/90a_venn_overlap.jpg" alt="Venn overlap">
+  <div class="plot-caption">Venn diagrams: Control vs Mutant overlap for 5mC significant, 5hmC significant, mC&#x2193;/hmC&#x2191; and any significant genes.</div>
+</div>
+
+<div class="plot-wrap">
+  <img src="timecourse/plots/cross/visualizations/90_cross_genotype_overlap/90b_summary_bar/90b_summary_bar.jpg" alt="Summary bar">
+  <div class="plot-caption">Shared, Mutant-unique and Control-unique counts per category.</div>
+</div>
+
+<details>
+  <summary>Effect sizes, top genes and scatter</summary>
+  <div class="inner">
+    <div class="plot-wrap"><img src="timecourse/plots/cross/visualizations/90_cross_genotype_overlap/90c_effect_sizes_coordinated/90c_effect_sizes_coordinated.jpg" alt="90c"><div class="plot-caption">Effect sizes by coord_class. Mutant-unique genes have smaller median changes.</div></div>
+    <div class="plot-wrap"><img src="timecourse/plots/cross/visualizations/90_cross_genotype_overlap/90d_top_mutant_unique_genes/90d_top_mutant_unique_genes.jpg" alt="90d"><div class="plot-caption">Top 20 Mutant-unique mC&#x2193;/hmC&#x2191; genes, with both genotypes' changes shown.</div></div>
+    <div class="plot-wrap"><img src="timecourse/plots/cross/visualizations/90_cross_genotype_overlap/90e_effect_scatter_coordinated/90e_effect_scatter_coordinated.jpg" alt="90e"><div class="plot-caption">Mutant change vs Control change per gene, colored by coord_class.</div></div>
+  </div>
+</details>
+
+<!-- ============================================================ -->
+<!-- GO/KEGG OF CLASSES (91) -->
+<!-- ============================================================ -->
+
+<h2 id="cross-enrichment">GO/KEGG enrichment of cross-genotype classes</h2>
+
+<div class="method"><span class="tag">Method</span> Section 91. <code>enrichGO</code> and <code>enrichKEGG</code> per class (Mutant-unique, Shared, Control-unique mC&#x2193;/hmC&#x2191; genes). <code>compareCluster</code> across the three classes. Universe = all 20,887 cross-genotype genes. BH correction.</div>
+
+<div class="plot-wrap">
+  <img src="timecourse/plots/cross/visualizations/91_mutant_unique_enrichment/91c_compare_classes_go_bp/91c_compare_classes_go_bp.jpg" alt="91c compareCluster">
+  <div class="plot-caption">compareCluster GO BP across Mutant-unique, Shared and Control-unique mC&#x2193;/hmC&#x2191; classes. Shared genes dominate the enrichment signal (1,010 terms vs 11 for Mutant-unique, 0 for Control-unique).</div>
+</div>
+
+<details>
+  <summary>Per-class enrichment plots</summary>
+  <div class="inner">
+    <div class="plot-wrap"><img src="timecourse/plots/cross/visualizations/91_mutant_unique_enrichment/91a_go_bp_mut_unique_coord/91a_go_bp_mut_unique_coord.jpg" alt="91a mut unique"><div class="plot-caption">GO BP for Mutant-unique mC&#x2193;/hmC&#x2191; genes (489 genes, 11 terms). Top: regulation of acute inflammatory response, extracellular matrix organization.</div></div>
+    <div class="plot-wrap"><img src="timecourse/plots/cross/visualizations/91_mutant_unique_enrichment/91a_go_bp_shared_coord/91a_go_bp_shared_coord.jpg" alt="91a shared"><div class="plot-caption">GO BP for Shared mC&#x2193;/hmC&#x2191; genes (9,660 genes, 1,010 terms). Top: ribonucleoprotein complex biogenesis, mRNA processing.</div></div>
+  </div>
+</details>
+
+<!-- ============================================================ -->
+<!-- FOCAL: hmC RISE LOST IN MUTANT -->
+<!-- ============================================================ -->
+
+<h2 id="focal-methods">Focal set: genes with 5hmC rise in Control and not in Mutant</h2>
+
+<div class="method"><span class="tag">Method</span> Section 94. "Control only" = significant 5hmC increase in Control (q &lt; 0.05, positive change) and no significant 5hmC increase in Mutant. Most of these genes (588/698) have a positive Mutant 5hmC change that did not reach q &lt; 0.05. Fisher exact tests against K119ub Gained (universe: tested genes), MeCP2 Mutant-unique aging (universe: genes with a TxDb annotation), and the late mC&#x2191;/hmC&#x2193; set (universe: all genes). Binomial test of 5mC status asymmetry. GO BP and KEGG on the focal set.</div>
+
+<p>Over development (P12 to P60), TET enzymes convert 5mC to 5hmC. The dominant pattern is mC&#x2193;/hmC&#x2191;. In the BAP1-mutant at the late timepoint, there is less 5hmC and more 5mC, consistent with reduced TET activity. The focal set captures genes where this reduction is visible in the timecourse: 5hmC rises in Control but the Mutant does not reach significance.</p>
+
+<div class="stats">
+  <div class="stat highlight">
+    <div class="value">698</div>
+    <div class="label">Genes with 5hmC rise in Control only</div>
+  </div>
+  <div class="stat">
+    <div class="value">347</div>
+    <div class="label">Of those, 5mC increased in Mutant (49.7%)</div>
+  </div>
+  <div class="stat">
+    <div class="value">588</div>
+    <div class="label">Of those, Mutant 5hmC change positive but NS</div>
+  </div>
+</div>
+
+<h2 id="focal-results">Focal set results</h2>
+
+<h3>5mC status per genotype</h3>
+
+<p>At the 698 genes where 5hmC rises only in Control, 5mC increases more often in Mutant (347, 49.7%) than in Control (282, 40.4%). The paired binomial test confirms this asymmetry (p = 1.0e-5): 139 genes have 5mC increased only in Mutant vs 74 only in Control. This is consistent with reduced TET activity at these loci.</p>
+
+<div class="plot-wrap">
+  <img src="timecourse/plots/cross/visualizations/94_hmc_rise_lost_in_mutant/94a_mc_status_by_genotype/94a_mc_status_by_genotype.jpg" alt="94a mc status">
+  <div class="plot-caption">5mC status at genes by where 5hmC rises. Left: Control-only rise (focal set). Center: Mutant-only rise. Right: both genotypes.</div>
+</div>
+
+<h3>Mutant vs Control change</h3>
+<div class="plot-wrap">
+  <img src="timecourse/plots/cross/visualizations/94_hmc_rise_lost_in_mutant/94b_mutant_vs_control_change/94b_mutant_vs_control_change.jpg" alt="94b scatter">
+  <div class="plot-caption">Per-gene change in Mutant (y) vs Control (x), colored by where 5hmC rises.</div>
+</div>
+
+<h3>Fisher enrichment: K119ub, MeCP2 and late DMRs</h3>
+
+<p>The focal genes are depleted, not enriched, for K119ub Gained and MeCP2 Mutant-unique aging genes. All odds ratios are below 1. The "Mutant-only rise" comparison set shows the same pattern.</p>
+
+<div class="table-wrap">
+<table>
+<thead>
+  <tr><th>Test</th><th>Observed</th><th>Expected</th><th>OR</th><th>p</th></tr>
+</thead>
+<tbody>
+  <tr><td>Ctrl-only rise x K119ub Gained</td><td class="num">9</td><td class="num">32.2</td><td class="num">0.26</td><td class="num">1.0e&minus;6</td></tr>
+  <tr><td>Ctrl-only rise + Mut 5mC up x K119ub Gained</td><td class="num">3</td><td class="num">11.2</td><td class="num">0.25</td><td class="num">7.1e&minus;3</td></tr>
+  <tr><td>Ctrl-only rise x MeCP2 Mut-unique aging</td><td class="num">14</td><td class="num">33.2</td><td class="num">0.40</td><td class="num">1.6e&minus;4</td></tr>
+  <tr><td>Ctrl-only rise x Late mC&#x2191;/hmC&#x2193;</td><td class="num">3</td><td class="num">202.8</td><td class="num">0.01</td><td class="num">4.2e&minus;100</td></tr>
+</tbody>
+</table>
+</div>
+
+<div class="plot-wrap">
+  <img src="timecourse/plots/cross/visualizations/94_hmc_rise_lost_in_mutant/94d_forest/94d_forest.jpg" alt="94d forest">
+  <div class="plot-caption">Forest plot of Fisher exact test odds ratios. All tests for the focal set (Control-only rise) show OR &lt; 1.</div>
+</div>
+
+<h3>K119ub logFC at focal genes</h3>
+
+<p>The focal genes have lower K119ub signal in Mutant than Control at P12 (median logFC = &minus;0.09). Genes where 5hmC rises in both genotypes have higher K119ub in Mutant (median logFC = +0.06).</p>
+
+<div class="plot-wrap">
+  <img src="timecourse/plots/cross/visualizations/94_hmc_rise_lost_in_mutant/94e_k119ub_logfc_by_class/94e_k119ub_logfc_by_class.jpg" alt="94e K119ub logFC">
+  <div class="plot-caption">P12 K119ub logFC (log2 Mutant minus Control) by hmC rise class. Wilcoxon rank-sum p values in the table.</div>
+</div>
+
+<details>
+  <summary>Observed vs expected bars, top genes, GO/KEGG</summary>
+  <div class="inner">
+    <div class="plot-wrap"><img src="timecourse/plots/cross/visualizations/94_hmc_rise_lost_in_mutant/94c_observed_vs_expected/94c_observed_vs_expected.jpg" alt="94c"><div class="plot-caption">Observed vs expected overlap for each Fisher test.</div></div>
+    <div class="plot-wrap"><img src="timecourse/plots/cross/visualizations/94_hmc_rise_lost_in_mutant/94f_top_focal_genes/94f_top_focal_genes.jpg" alt="94f"><div class="plot-caption">Top 20 genes by Control minus Mutant 5hmC change.</div></div>
+    <div class="plot-wrap"><img src="timecourse/plots/cross/visualizations/94_hmc_rise_lost_in_mutant/94g_go_bp/94g_go_bp.jpg" alt="94g GO BP"><div class="plot-caption">GO BP for focal genes (698 genes, 66 terms). Top: response to pheromone, defense response to bacterium, cell killing, NK cell mediated cytotoxicity.</div></div>
+    <div class="plot-wrap"><img src="timecourse/plots/cross/visualizations/94_hmc_rise_lost_in_mutant/94g_kegg/94g_kegg.jpg" alt="94g KEGG"><div class="plot-caption">KEGG for focal genes (15 terms). Top: Graft-versus-host disease, Allograft rejection, Antigen processing and presentation.</div></div>
+  </div>
+</details>
+
+<!-- ============================================================ -->
+<!-- K119ub (92) -->
+<!-- ============================================================ -->
+
+<h2 id="k119ub">H2AK119ub x cross-genotype classes</h2>
+
+<div class="method"><span class="tag">Method</span> Section 92. K119ub from <code>data/k119ub_p12_limma_gb.tsv</code> (P12 Mutant vs Control, limma on gene-body bigwig signal, 1,161 Gained / 124 Lost). Universe = 15,646 section 90 genes with <code>tested == TRUE</code>. Fisher exact test of each coord_class x K119ub Gained/Lost. Wilcoxon rank-sum of K119ub logFC per class vs all other tested genes.</div>
+
+<div class="warn">The Control-unique mC&#x2193;/hmC&#x2191; class shows strong enrichment for K119ub Gained (OR = 2.58, p = 1.6e-21). Mutant-unique genes do not (OR = 1.19, NS). Shared genes are depleted (OR = 0.77, p = 1.8e-5).</div>
+
+<div class="table-wrap">
+<table>
+<thead>
+  <tr><th>Test</th><th>Observed</th><th>Expected</th><th>OR</th><th>p</th></tr>
+</thead>
+<tbody>
+  <tr><td>Mut-unique mC&#x2193;/hmC&#x2191; x K119ub Gained</td><td class="num">40</td><td class="num">34.3</td><td class="num">1.19</td><td class="num">0.32</td></tr>
+  <tr><td>Ctrl-unique mC&#x2193;/hmC&#x2191; x K119ub Gained</td><td class="num">163</td><td class="num">76.1</td><td class="num">2.58</td><td class="num">1.6e&minus;21</td></tr>
+  <tr><td>Shared mC&#x2193;/hmC&#x2191; x K119ub Gained</td><td class="num">465</td><td class="num">534.9</td><td class="num">0.77</td><td class="num">1.8e&minus;5</td></tr>
+</tbody>
+</table>
+</div>
+
+<div class="plot-wrap">
+  <img src="timecourse/plots/cross/visualizations/92_k119ub_timecourse_enrichment/92b_forest/92b_forest.jpg" alt="92b forest">
+  <div class="plot-caption">Odds ratios for coord_class and any_sig_class x K119ub Gained/Lost.</div>
+</div>
+
+<div class="plot-wrap">
+  <img src="timecourse/plots/cross/visualizations/92_k119ub_timecourse_enrichment/92c_k119ub_logfc_by_class/92c_k119ub_logfc_by_class.jpg" alt="92c logFC">
+  <div class="plot-caption">P12 K119ub logFC by cross-genotype class. Control-unique mC&#x2193;/hmC&#x2191; genes have the highest median K119ub logFC (+0.14).</div>
+</div>
+
+<details>
+  <summary>Observed vs expected bars</summary>
+  <div class="inner">
+    <div class="plot-wrap"><img src="timecourse/plots/cross/visualizations/92_k119ub_timecourse_enrichment/92a_observed_vs_expected/92a_observed_vs_expected.jpg" alt="92a"></div>
+  </div>
+</details>
+
+<!-- ============================================================ -->
+<!-- MeCP2 AGING (93) -->
+<!-- ============================================================ -->
+
+<h2 id="mecp2">MeCP2 aging x cross-genotype classes</h2>
+
+<div class="method"><span class="tag">Method</span> Section 93. MeCP2 aging genes from DiffBind (adult vs young ChIP, FDR &lt; 0.05, adult &gt; young). Peaks annotated to nearest gene via <code>ChIPseeker::annotatePeak</code>. Mutant-unique aging = <code>setdiff(mut_aging, ctrl_aging)</code> = 1,654 genes. Section 84 result reproduced: MeCP2 Mut-unique aging x late mC&#x2191;/hmC&#x2193;, OR = 1.876, p = 9.0e-26.</div>
+
+<div class="stats">
+  <div class="stat">
+    <div class="value">1.876</div>
+    <div class="label">Section 84 OR (reproduced)</div>
+  </div>
+  <div class="stat">
+    <div class="value">1.42</div>
+    <div class="label">MeCP2 Mut-unique x timecourse Ctrl-unique mC&#x2193;/hmC&#x2191;</div>
+  </div>
+  <div class="stat">
+    <div class="value">22.07</div>
+    <div class="label">Late mC&#x2191;/hmC&#x2193; x timecourse Shared (samples overlap)</div>
+  </div>
+</div>
+
+<div class="plot-wrap">
+  <img src="timecourse/plots/cross/visualizations/93_mecp2_aging_timecourse/93b_forest/93b_forest.jpg" alt="93b forest">
+  <div class="plot-caption">Forest plot of MeCP2 aging and late DMR sets vs timecourse classes. Solid line = stored section 84 OR (1.876).</div>
+</div>
+
+<div class="warn">The "Late mC&#x2191;/hmC&#x2193; x timecourse Shared" row (OR = 22.07) shares the 8 P60 samples between the two sets. It is not an independent test.</div>
+
+<details>
+  <summary>Observed vs expected bars</summary>
+  <div class="inner">
+    <div class="plot-wrap"><img src="timecourse/plots/cross/visualizations/93_mecp2_aging_timecourse/93a_observed_vs_expected/93a_observed_vs_expected.jpg" alt="93a"></div>
+  </div>
+</details>
+
+</main>
+</div>
+
+<script>
+(function() {
+  var links = document.querySelectorAll('nav.sidebar a');
+  var sections = [];
+  links.forEach(function(a) {
+    var id = a.getAttribute('href');
+    if (id && id.startsWith('#')) {
+      var el = document.getElementById(id.slice(1));
+      if (el) sections.push({ el: el, link: a });
+    }
+  });
+  function update() {
+    var scrollY = window.scrollY + 80;
+    var current = null;
+    for (var i = sections.length - 1; i >= 0; i--) {
+      if (sections[i].el.offsetTop <= scrollY) { current = sections[i]; break; }
+    }
+    links.forEach(function(a) { a.classList.remove('active'); });
+    if (current) current.link.classList.add('active');
+  }
+  window.addEventListener('scroll', update, { passive: true });
+  update();
+})();
+</script>
+</body>
+</html>

@@ -37,6 +37,7 @@ if [[ "$GENOTYPE" == "cross" ]]; then
     section_92_k119ub_timecourse_enrichment
     section_93_mecp2_aging_timecourse
     section_94_hmc_rise_lost_in_mutant
+    section_95_ratio_heatmap_and_pca
   )
 else
   OUTPUT_BASE="timecourse/outputs_CG_${GENOTYPE}_timecourse"

@@ -1,0 +1,76 @@
+========================================
+Timecourse visualization: cross
+Sections: section_95_ratio_heatmap_and_pca
+========================================
+
+--- Running section_95_ratio_heatmap_and_pca (cross) ---
+
+================================================================================
+P12 vs P60 TIMECOURSE VISUALIZATION (CROSS genotype)
+================================================================================
+Date: 2026-11-04 14:31:08 
+Base directory: /Users/zakiralibhai/early-modality 
+Output directory: /Users/zakiralibhai/early-modality/timecourse/plots/cross/visualizations 
+
+Loading required packages...
+Loaded multi_format_output.R - Functions available:
+  - save_multiformat_ggplot(plot, base_path, width, height, dpi)
+  - save_multiformat_base(plot_expr, base_path, width, height, dpi)
+  - save_multiformat_pheatmap(pheatmap_call, base_path, width, height, dpi)
+Packages loaded successfully.
+
+================================================================================
+SECTION 95: RATIO CORRELATION HEATMAP AND PCA (ALL 16 SAMPLES)
+================================================================================
+
+Loading ctrl Extract files...
+  21673 genes x 8 samples
+Loading mut Extract files...
+  21673 genes x 8 samples
+Common genes: 21650
+
+Sample metadata:
+        label genotype timepoint    sex
+       ctrl-M  Control       P60   Male
+       ctrl-F  Control       P60 Female
+    ctrl-M-B2  Control       P60   Male
+    ctrl-F-B2  Control       P60 Female
+ P12-ctrl-M-1  Control       P12   Male
+ P12-ctrl-M-2  Control       P12   Male
+ P12-ctrl-F-1  Control       P12 Female
+ P12-ctrl-F-2  Control       P12 Female
+        mut-M   Mutant       P60   Male
+        mut-F   Mutant       P60 Female
+     mut-M-B2   Mutant       P60   Male
+     mut-F-B2   Mutant       P60 Female
+  P12-mut-M-1   Mutant       P12   Male
+  P12-mut-M-2   Mutant       P12   Male
+  P12-mut-F-1   Mutant       P12 Female
+  P12-mut-F-2   Mutant       P12 Female
+Genes with complete data: 20826 / 21650
+
+Creating Figure 95a: ratio correlation heatmap...
+  Saved: 95a_ratio_correlation_heatmap/{pdf,svg,jpg}
+  Ratio correlation range: [0.700, 0.976] (off-diagonal)
+  Saved: 95a_mc_correlation_heatmap/{pdf,svg,jpg}
+  Saved: 95a_hmc_correlation_heatmap/{pdf,svg,jpg}
+
+Creating PCA plots...
+  5mC PCA: PC1 57.9%, PC2 9.4%, PC3 4.3%
+  Saved: 95b_pca_pc1_pc2/{pdf,svg,jpg}
+  Saved: 95b_pca_pc1_pc3/{pdf,svg,jpg}
+  5hmC PCA: PC1 78.0%, PC2 3.8%, PC3 2.8%
+  Saved: 95c_pca_pc1_pc2/{pdf,svg,jpg}
+  Saved: 95c_pca_pc1_pc3/{pdf,svg,jpg}
+  5hmC/(5mC+5hmC) Ratio PCA: PC1 77.0%, PC2 3.9%, PC3 2.7%
+  Saved: 95d_pca_pc1_pc2/{pdf,svg,jpg}
+  Saved: 95d_pca_pc1_pc3/{pdf,svg,jpg}
+
+Section 95 complete.
+
+--- section_95_ratio_heatmap_and_pca complete ---
+
+========================================
+All 1 sections completed successfully.
+Plots: timecourse/plots/cross/visualizations/
+Tables: timecourse/plots/cross/visualizations/tables/
