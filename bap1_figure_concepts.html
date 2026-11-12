@@ -1,0 +1,1021 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>BAP1 figure concepts</title>
+<style>
+/* --- Tokens --- */
+:root {
+  --surface: #F7F8FA;
+  --surface-raised: #FFFFFF;
+  --text: #1E2328;
+  --text-secondary: #4A5568;
+  --accent: #2E6B8A;
+  --accent-light: #E8F1F5;
+  --emphasis: #D4713B;
+  --emphasis-light: #FDF0E8;
+  --subtle: #8B95A2;
+  --border: #D8DCE2;
+  --loss: #3A7CA5;
+  --gain: #C24B3F;
+  --warn-bg: #FFF3CD;
+  --warn-border: #E6C85C;
+  --warn-text: #6B5900;
+  --sidebar-bg: #EEF0F3;
+  --sidebar-active: #2E6B8A;
+  --row-alt: #F2F4F7;
+  --code-bg: #ECEEF2;
+  --gap-bg: #FDF0E8;
+  --gap-border: #D4713B;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --surface: #1A1D23;
+    --surface-raised: #22262E;
+    --text: #E1E4E8;
+    --text-secondary: #9CA3AF;
+    --accent: #5BA3C9;
+    --accent-light: #1E3040;
+    --emphasis: #E8935A;
+    --emphasis-light: #3A2A1A;
+    --subtle: #6B7585;
+    --border: #353A44;
+    --loss: #5BA3C9;
+    --gain: #E07060;
+    --warn-bg: #3A3520;
+    --warn-border: #8A7A30;
+    --warn-text: #E6D88A;
+    --sidebar-bg: #16191F;
+    --sidebar-active: #5BA3C9;
+    --row-alt: #1E222A;
+    --code-bg: #282C34;
+    --gap-bg: #3A2A1A;
+    --gap-border: #E8935A;
+  }
+}
+:root[data-theme="dark"] {
+  --surface: #1A1D23;
+  --surface-raised: #22262E;
+  --text: #E1E4E8;
+  --text-secondary: #9CA3AF;
+  --accent: #5BA3C9;
+  --accent-light: #1E3040;
+  --emphasis: #E8935A;
+  --emphasis-light: #3A2A1A;
+  --subtle: #6B7585;
+  --border: #353A44;
+  --loss: #5BA3C9;
+  --gain: #E07060;
+  --warn-bg: #3A3520;
+  --warn-border: #8A7A30;
+  --warn-text: #E6D88A;
+  --sidebar-bg: #16191F;
+  --sidebar-active: #5BA3C9;
+  --row-alt: #1E222A;
+  --code-bg: #282C34;
+  --gap-bg: #3A2A1A;
+  --gap-border: #E8935A;
+}
+
+/* --- Reset --- */
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+body {
+  font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  font-size: 15px;
+  line-height: 1.6;
+  color: var(--text);
+  background: var(--surface);
+}
+
+/* --- Layout --- */
+.page { display: flex; min-height: 100vh; }
+
+nav.sidebar {
+  position: sticky;
+  top: 0;
+  height: 100vh;
+  width: 240px;
+  min-width: 240px;
+  background: var(--sidebar-bg);
+  border-right: 1px solid var(--border);
+  overflow-y: auto;
+  padding: 1.5rem 0;
+  font-size: 13px;
+  z-index: 10;
+}
+nav.sidebar .nav-title {
+  font-weight: 600;
+  font-size: 14px;
+  color: var(--accent);
+  padding: 0 1rem 0.75rem;
+  letter-spacing: -0.01em;
+}
+nav.sidebar a {
+  display: block;
+  padding: 0.35rem 1rem;
+  color: var(--text-secondary);
+  text-decoration: none;
+  border-left: 3px solid transparent;
+  transition: background 0.15s, border-color 0.15s;
+}
+nav.sidebar a:hover { background: var(--accent-light); }
+nav.sidebar a.active {
+  color: var(--sidebar-active);
+  border-left-color: var(--sidebar-active);
+  font-weight: 600;
+  background: var(--accent-light);
+}
+nav.sidebar .nav-group { margin-top: 1rem; }
+nav.sidebar .nav-group-label {
+  font-size: 10px;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: var(--subtle);
+  padding: 0 1rem 0.25rem;
+}
+
+main {
+  flex: 1;
+  max-width: 900px;
+  margin: 0 auto;
+  padding: 2.5rem 2rem 4rem;
+}
+
+/* --- Typography --- */
+h1 {
+  font-size: 1.75rem;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  color: var(--text);
+  margin-bottom: 0.5rem;
+}
+h1 .subtitle {
+  display: block;
+  font-size: 0.9rem;
+  font-weight: 400;
+  color: var(--text-secondary);
+  margin-top: 0.25rem;
+}
+h2 {
+  font-size: 1.25rem;
+  font-weight: 600;
+  color: var(--accent);
+  margin: 3rem 0 1rem;
+  padding-bottom: 0.5rem;
+  border-bottom: 2px solid var(--accent);
+  letter-spacing: -0.01em;
+}
+h3 {
+  font-size: 1rem;
+  font-weight: 600;
+  color: var(--text);
+  margin: 1.5rem 0 0.75rem;
+}
+p { margin-bottom: 0.75rem; max-width: 65ch; }
+code {
+  font-family: ui-monospace, "SF Mono", "Cascadia Code", Menlo, monospace;
+  font-size: 0.85em;
+  background: var(--code-bg);
+  padding: 0.15em 0.35em;
+  border-radius: 3px;
+}
+
+/* --- Stat tiles --- */
+.stats {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1rem;
+  margin: 1rem 0 1.5rem;
+}
+.stat {
+  flex: 1;
+  min-width: 140px;
+  background: var(--surface-raised);
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  padding: 1rem 1.25rem;
+}
+.stat .value {
+  font-family: ui-monospace, "SF Mono", Menlo, monospace;
+  font-variant-numeric: tabular-nums;
+  font-size: 1.6rem;
+  font-weight: 700;
+  color: var(--emphasis);
+  line-height: 1.2;
+}
+.stat .label {
+  font-size: 0.8rem;
+  color: var(--text-secondary);
+  margin-top: 0.25rem;
+}
+.stat.highlight { border-color: var(--emphasis); background: var(--emphasis-light); }
+.stat.highlight .value { color: var(--emphasis); }
+
+/* --- Tables --- */
+.table-wrap { overflow-x: auto; margin: 1rem 0 1.5rem; }
+table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.875rem;
+  font-variant-numeric: tabular-nums;
+}
+thead th {
+  text-align: left;
+  padding: 0.6rem 0.75rem;
+  background: var(--accent);
+  color: #fff;
+  font-weight: 600;
+  font-size: 0.8rem;
+  position: sticky;
+  top: 0;
+}
+tbody td {
+  padding: 0.5rem 0.75rem;
+  border-bottom: 1px solid var(--border);
+}
+tbody tr:nth-child(even) { background: var(--row-alt); }
+td.num {
+  font-family: ui-monospace, "SF Mono", Menlo, monospace;
+  text-align: right;
+}
+
+/* --- Method/result boxes --- */
+.method {
+  background: var(--accent-light);
+  border-radius: 6px;
+  padding: 0.75rem 1rem;
+  margin: 0.75rem 0;
+  font-size: 0.875rem;
+}
+.method .tag {
+  display: inline-block;
+  background: var(--accent);
+  color: #fff;
+  font-size: 0.7rem;
+  font-weight: 700;
+  padding: 0.15em 0.5em;
+  border-radius: 3px;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  margin-right: 0.5rem;
+}
+
+/* --- Plots --- */
+.plot-wrap {
+  margin: 1.25rem 0;
+  background: var(--surface-raised);
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  overflow: hidden;
+}
+.plot-wrap img {
+  display: block;
+  width: 100%;
+  max-width: 100%;
+  height: auto;
+}
+.plot-caption {
+  padding: 0.5rem 1rem;
+  font-size: 0.8rem;
+  color: var(--text-secondary);
+  border-top: 1px solid var(--border);
+}
+
+/* --- Plot grid (two side by side) --- */
+.plot-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 1rem;
+  margin: 1.25rem 0;
+}
+.plot-grid .plot-wrap { margin: 0; }
+
+/* --- Direction bar --- */
+.dir-bar {
+  display: flex;
+  height: 32px;
+  border-radius: 4px;
+  overflow: hidden;
+  margin: 0.75rem 0;
+  font-size: 0.8rem;
+  font-weight: 600;
+  color: #fff;
+}
+.dir-bar .loss { background: var(--loss); display: flex; align-items: center; justify-content: center; }
+.dir-bar .gain { background: var(--gain); display: flex; align-items: center; justify-content: center; }
+
+/* --- Warning / gap banners --- */
+.warn {
+  background: var(--warn-bg);
+  border: 1px solid var(--warn-border);
+  color: var(--warn-text);
+  border-radius: 6px;
+  padding: 1rem 1.25rem;
+  margin: 1rem 0;
+  font-weight: 600;
+  font-size: 0.95rem;
+}
+.gap {
+  background: var(--gap-bg);
+  border: 1px solid var(--gap-border);
+  color: var(--text);
+  border-radius: 6px;
+  padding: 0.75rem 1rem;
+  margin: 0.75rem 0;
+  font-size: 0.875rem;
+}
+.gap strong { color: var(--emphasis); }
+
+/* --- Collapsible --- */
+details {
+  background: var(--surface-raised);
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  margin: 0.75rem 0;
+}
+details summary {
+  padding: 0.75rem 1rem;
+  font-weight: 600;
+  cursor: pointer;
+  color: var(--accent);
+  user-select: none;
+}
+details summary:hover { background: var(--accent-light); border-radius: 6px; }
+details[open] summary { border-bottom: 1px solid var(--border); border-radius: 6px 6px 0 0; }
+details .inner { padding: 1rem; }
+
+/* --- Responsive --- */
+@media (max-width: 900px) {
+  nav.sidebar { display: none; }
+  main { padding: 1.5rem 1rem; }
+  .plot-grid { grid-template-columns: 1fr; }
+}
+
+/* --- Focus --- */
+a:focus-visible, summary:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+
+/* --- Figure label --- */
+.fig-label {
+  display: inline-block;
+  background: var(--accent);
+  color: #fff;
+  font-size: 0.75rem;
+  font-weight: 700;
+  padding: 0.2em 0.6em;
+  border-radius: 3px;
+  letter-spacing: 0.03em;
+  margin-right: 0.5rem;
+  vertical-align: middle;
+}
+</style>
+</head>
+<body>
+<div class="page">
+
+<nav class="sidebar">
+  <div class="nav-title">BAP1 Figure Concepts</div>
+
+  <div class="nav-group">
+    <div class="nav-group-label">Story</div>
+    <a href="#narrative">Narrative arc</a>
+    <a href="#two-phase">Two-phase model</a>
+  </div>
+
+  <div class="nav-group">
+    <div class="nav-group-label">Main figures</div>
+    <a href="#fig1">Fig 1: Methylation phenotype</a>
+    <a href="#fig2">Fig 2: Chromatin context</a>
+    <a href="#fig3">Fig 3: H2AK119ub</a>
+    <a href="#fig4">Fig 4: 3D genome</a>
+    <a href="#fig5">Fig 5: Timecourse</a>
+    <a href="#fig6">Fig 6: Expression</a>
+  </div>
+
+  <div class="nav-group">
+    <div class="nav-group-label">Supplementary</div>
+    <a href="#supp-qc">QC and PCA</a>
+    <a href="#supp-regions">Regional and chromosomal</a>
+    <a href="#supp-mecp2">MeCP2</a>
+    <a href="#supp-ratio">Demethylation ratio</a>
+  </div>
+
+  <div class="nav-group">
+    <div class="nav-group-label">Status</div>
+    <a href="#gaps">Data gaps</a>
+    <a href="#cole">Cole's requests</a>
+  </div>
+</nav>
+
+<main>
+
+<h1>BAP1-KO: figure concepts for the story
+  <span class="subtitle">What we can show with existing P12 + timecourse data. Plots are live from the pipeline.</span>
+</h1>
+
+<div class="warn">This is a planning document. It maps existing pipeline plots to proposed paper figures. No new analyses are run here.</div>
+
+<!-- ============================================================ -->
+<h2 id="narrative">Narrative arc</h2>
+
+<p>BAP1 is a deubiquitinase. Its loss causes different methylation phenotypes at different developmental stages. The data shows two patterns:</p>
+
+<div class="stats">
+  <div class="stat highlight">
+    <div class="value">mC&#8595; / hmC&#8593;</div>
+    <div class="label">P12 dominant pattern (1,404 coordinated genes)</div>
+  </div>
+  <div class="stat">
+    <div class="value">mC&#8593; / hmC&#8595;</div>
+    <div class="label">Adult dominant pattern (and 96 genes at P12)</div>
+  </div>
+</div>
+
+<p>The adult key genes (Syt1, Trpm3, Cntnap2, Mcu, Cdh8, Dlgap1) go in the adult direction even at P12. The P12 key genes (Tenm4, Sgcz, Galnt2l, Ntn1, Fgfr2, Zfhx3, Agap1, Pard3, Wwox, Shb) show the P12 pattern. Both coexist in the same tissue at the same age.</p>
+
+<h3 id="two-phase">Two-phase model (from Jai)</h3>
+
+<p><strong>P12 (young, aerobic glycolysis):</strong> BAP1 loss leads to H2AK119ub accumulation at Polycomb-regulated loci that maintain the early/proliferative state. This pushes neurons into premature maturation. Mature genes get demethylated: 5hmC up, 5mC down.</p>
+
+<p><strong>Adult (OXPHOS-dependent):</strong> BAP1 loss impairs mitochondrial function, reducing metabolite substrates for TETs (alpha-ketoglutarate). TETs can't convert 5mC to 5hmC. Result: 5mC up, 5hmC down.</p>
+
+<p>The timecourse data (P12 to P60) shows the transition: genes that gain 5hmC in control mice across development fail to gain 5hmC in the mutant (section 94). The H2AK119ub enrichment links ubiquitination directly to the methylation changes (sections 14p12, 92).</p>
+
+<!-- ============================================================ -->
+<h2 id="fig1"><span class="fig-label">Fig 1</span> The P12 methylation phenotype</h2>
+
+<p>What BAP1 KO does to DNA methylation at P12. This is the opening figure: establish that the phenotype exists and that it's the opposite of adult.</p>
+
+<div class="stats">
+  <div class="stat">
+    <div class="value">4,549</div>
+    <div class="label">mC decreased genes (q &lt; 0.05)</div>
+  </div>
+  <div class="stat">
+    <div class="value">2,516</div>
+    <div class="label">hmC increased genes</div>
+  </div>
+  <div class="stat highlight">
+    <div class="value">1,404</div>
+    <div class="label">Coordinated mC&#8595;/hmC&#8593;</div>
+  </div>
+  <div class="stat">
+    <div class="value">96</div>
+    <div class="label">Opposite (adult pattern at P12)</div>
+  </div>
+</div>
+
+<div class="dir-bar">
+  <div class="loss" style="flex: 89.6%;">mC&#8595; 4549</div>
+  <div class="gain" style="flex: 10.4%;">mC&#8593; 531</div>
+</div>
+<div class="dir-bar">
+  <div class="gain" style="flex: 90.9%;">hmC&#8593; 2516</div>
+  <div class="loss" style="flex: 9.1%;">hmC&#8595; 252</div>
+</div>
+
+<h3>Panel A: Figure 1 composite</h3>
+<p>The section 79 composite gives a ready-made overview panel. Global shift, region breakdown, dual volcano, quadrant scatter, effect size density.</p>
+
+<div class="plot-wrap">
+  <img src="plots/visualizations/79_methylation_phenotype/79_composite/79_composite.jpg" alt="Figure 1 composite">
+  <div class="plot-caption">Section 79 composite: panels A (global shift), B (region breakdown), C (dual volcano), D (quadrant scatter), E (effect size density). Source: <code>section_79_methylation_phenotype.R</code></div>
+</div>
+
+<h3>Panel B: Volcanos (individual)</h3>
+<div class="plot-grid">
+  <div class="plot-wrap">
+    <img src="plots/visualizations/04a_volcano_mc/04a_volcano_mc.jpg" alt="mC volcano">
+    <div class="plot-caption">5mC volcano. Bold labels: KEY_GENES_P12. Plain: top 10 by q per direction.</div>
+  </div>
+  <div class="plot-wrap">
+    <img src="plots/visualizations/04b_volcano_hmc/04b_volcano_hmc.jpg" alt="hmC volcano">
+    <div class="plot-caption">5hmC volcano. Same label scheme.</div>
+  </div>
+</div>
+
+<h3>Panel C: Coordinated changes scatter</h3>
+<p>The four-quadrant plot. Shows the dominant mC&#8595;/hmC&#8593; cloud and the 96 opposite-direction genes.</p>
+
+<div class="plot-wrap">
+  <img src="plots/visualizations/05a_mc_hmc_scatter/05a_mc_hmc_scatter.jpg" alt="Coordinated scatter">
+  <div class="plot-caption">Section 05: mC diff (x) vs hmC diff (y) for genes significant in both marks. Quadrant counts labeled.</div>
+</div>
+
+<h3>Panel D: Adult key genes at P12</h3>
+<p>The adult key genes (Syt1, Trpm3, etc.) each plotted at P12 with their real quadrant in the subtitle. These genes go mC&#8593;/hmC&#8595; at P12. This is the visual for "the adult mechanism is already present in the minority at P12."</p>
+
+<div class="plot-wrap">
+  <img src="plots/visualizations/05f_adult_key_genes_at_p12/05f_adult_key_genes_at_p12.jpg" alt="Adult key genes at P12">
+  <div class="plot-caption">Section 05f: locus plots for each adult KEY_GENES gene, with its P12 quadrant labeled.</div>
+</div>
+
+<h3>Panel E: P12 key gene loci (representative)</h3>
+<div class="plot-grid">
+  <div class="plot-wrap">
+    <img src="plots/visualizations/05e_p12_key_gene_loci/05e_Tenm4_detail/05e_Tenm4_detail.jpg" alt="Tenm4 detail">
+    <div class="plot-caption">Tenm4: top P12 coordinated gene by combined significance.</div>
+  </div>
+  <div class="plot-wrap">
+    <img src="plots/visualizations/05e_p12_key_gene_loci/05e_Ntn1_detail/05e_Ntn1_detail.jpg" alt="Ntn1 detail">
+    <div class="plot-caption">Ntn1: axon guidance gene, coordinated mC&#8595;/hmC&#8593;.</div>
+  </div>
+</div>
+
+<h3>Panel F: Browser track</h3>
+<div class="plot-wrap">
+  <img src="plots/visualizations/79_methylation_phenotype/79f_tenm4_browser/79f_tenm4_browser.jpg" alt="Tenm4 browser">
+  <div class="plot-caption">Tenm4 locus from merged CG bigwigs (mC and hmC ctrl vs mut). Scale not verified; values may not be per-CpG fractions.</div>
+</div>
+<div class="gap"><strong>Gap:</strong> Per-CpG merged bigwigs are written but not run. Current merged bigwigs use 10 bp bins from deepTools bigwigAverage. The TODO in PLAN.md covers this.</div>
+
+
+<!-- ============================================================ -->
+<h2 id="fig2"><span class="fig-label">Fig 2</span> Chromatin context: why those genes</h2>
+
+<p>The mC&#8595;/hmC&#8593; genes sit at Polycomb-regulated and bivalent loci. This connects BAP1 loss to Polycomb dysregulation.</p>
+
+<h3>Panel A: Chromatin state of DMR genes</h3>
+<div class="plot-grid">
+  <div class="plot-wrap">
+    <img src="plots/visualizations/10a_chromatin_state_distribution/10a_chromatin_state_distribution.jpg" alt="mC chromatin states">
+    <div class="plot-caption">Section 10a: chromatin state distribution for 5mC DMR genes. Two-window classification (TSS +/- 2 kb for promoter states, gene body for distal states).</div>
+  </div>
+  <div class="plot-wrap">
+    <img src="plots/visualizations/10g_hmc_chromatin_state_distribution/10g_hmc_chromatin_state_distribution.jpg" alt="hmC chromatin states">
+    <div class="plot-caption">Section 10g: same for 5hmC DMR genes.</div>
+  </div>
+</div>
+
+<h3>Panel B: Coordinated genes chromatin</h3>
+<div class="plot-grid">
+  <div class="plot-wrap">
+    <img src="plots/visualizations/10d_coordinated_genes_chromatin/10d_coordinated_genes_chromatin.jpg" alt="Dominant quadrant chromatin">
+    <div class="plot-caption">Section 10d: 1,404 mC&#8595;/hmC&#8593; coordinated genes by chromatin state.</div>
+  </div>
+  <div class="plot-wrap">
+    <img src="plots/visualizations/10d2_opposite_quadrant_genes_chromatin/10d2_opposite_quadrant_genes_chromatin.jpg" alt="Opposite quadrant chromatin">
+    <div class="plot-caption">Section 10d2: 96 opposite-direction (mC&#8593;/hmC&#8595;) genes.</div>
+  </div>
+</div>
+
+<h3>Panel C: Polycomb enrichment</h3>
+<p>The hmC hyper set is strongly enriched at Polycomb targets (OR = 4.67, p = 1.99e-230). This is the strongest enrichment in the Fisher battery.</p>
+
+<div class="plot-wrap">
+  <img src="plots/visualizations/30_polycomb_enrichment/30b_fisher_forest_plot/30b_fisher_forest_plot.jpg" alt="Polycomb Fisher forest">
+  <div class="plot-caption">Section 30: Fisher's exact test ORs for Polycomb definitions x DMR sets, BH-corrected. Three Polycomb definitions: Chromatin State, Strict (no bivalent), H3K27me3 overlap.</div>
+</div>
+
+<div class="plot-wrap">
+  <img src="plots/visualizations/30_polycomb_enrichment/30f_composite_polycomb_summary/30f_composite_polycomb_summary.jpg" alt="Polycomb composite">
+  <div class="plot-caption">Section 30 composite: stacked bar, forest plot, effect size violins, per-state DMR rate.</div>
+</div>
+
+<h3>Panel D: Bivalent promoters</h3>
+<div class="plot-wrap">
+  <img src="plots/visualizations/66e_bivalent_methylation/66e_bivalent_combined/66e_bivalent_combined.jpg" alt="Bivalent methylation">
+  <div class="plot-caption">Section 66e: Fisher's test of dominant-direction DMR genes at bivalent (H3K4me3 + H3K27me3) promoters. Tests mC decrease and hmC increase separately.</div>
+</div>
+
+<h3>Panel E: Expanded mark heatmaps</h3>
+<div class="plot-grid">
+  <div class="plot-wrap">
+    <img src="plots/visualizations/10f_expanded_chip_heatmap/10f_expanded_chip_heatmap.jpg" alt="Expanded chip heatmap mC">
+    <div class="plot-caption">Section 10f: 10-mark heatmap for 5mC DMR genes. Includes late K119ub/ATAC/H3K36 (noted in subtitle).</div>
+  </div>
+  <div class="plot-wrap">
+    <img src="plots/visualizations/10f_expanded_chip_heatmap_hmc/10f_expanded_chip_heatmap_hmc.jpg" alt="Expanded chip heatmap hmC">
+    <div class="plot-caption">Section 10f: same for 5hmC DMR genes.</div>
+  </div>
+</div>
+
+<!-- ============================================================ -->
+<h2 id="fig3"><span class="fig-label">Fig 3</span> H2AK119ub: the mechanistic link</h2>
+
+<p>BAP1 removes H2AK119ub. If BAP1 is lost, ub accumulates. The question: do the mC&#8595;/hmC&#8593; genes carry more ub signal?</p>
+
+<h3>P12 K119ub signal from bigwigs (section 14p12)</h3>
+<p>These panels use P12 per-sample bigwigs (8 samples, 2 batches) processed through limma. Gene-body signal, median-ratio size factors, log2(x + 0.69), batch + condition model.</p>
+
+<div class="plot-grid">
+  <div class="plot-wrap">
+    <img src="plots/visualizations/14p12a_k119ub_p12_signal_by_condition/14p12a_k119ub_p12_signal_by_condition.jpg" alt="K119ub by condition">
+    <div class="plot-caption">14p12a: K119ub signal at mC DMR genes by condition (ctrl vs mut).</div>
+  </div>
+  <div class="plot-wrap">
+    <img src="plots/visualizations/14p12b_k119ub_p12_differential_by_direction/14p12b_k119ub_p12_differential_by_direction.jpg" alt="K119ub differential by direction">
+    <div class="plot-caption">14p12b: Gained vs Lost K119ub (adj.P.Val &lt; 0.05) overlap with mC DMR direction.</div>
+  </div>
+</div>
+
+<div class="plot-wrap">
+  <img src="plots/visualizations/14p12c_k119ub_p12_coordinated_genes/14p12c_k119ub_p12_coordinated_genes.jpg" alt="K119ub coordinated genes">
+  <div class="plot-caption">14p12c: K119ub status of coordinated mC&#8595;/hmC&#8593; genes.</div>
+</div>
+
+<div class="plot-grid">
+  <div class="plot-wrap">
+    <img src="plots/visualizations/14p12d_mc_vs_k119ub_p12_logfc_scatter/14p12d_mc_vs_k119ub_p12_logfc_scatter.jpg" alt="mC vs K119ub logFC">
+    <div class="plot-caption">14p12d: mC difference vs K119ub logFC scatter.</div>
+  </div>
+  <div class="plot-wrap">
+    <img src="plots/visualizations/14p12e_k119ub_p12_integration_heatmap/14p12e_k119ub_p12_integration_heatmap.jpg" alt="K119ub integration heatmap">
+    <div class="plot-caption">14p12e: integration heatmap (Obs/Exp tiles) for K119ub logFC sign x mC direction.</div>
+  </div>
+</div>
+
+<details>
+  <summary>P51 K119ub peaks (late timepoint, for context)</summary>
+  <div class="inner">
+    <p>These use P51 peak BEDs, not P12 bigwig signal. The timepoint mismatch is noted in the subtitles.</p>
+    <div class="plot-grid">
+      <div class="plot-wrap">
+        <img src="plots/visualizations/14a_k119ub_condition_overlap/14a_k119ub_condition_overlap.jpg" alt="P51 K119ub condition overlap">
+        <div class="plot-caption">14a: P51 K119ub ctrl-only/mut-only peak overlap with 5mC DMR direction. OR = 0.51, p = 9.71e-03.</div>
+      </div>
+      <div class="plot-wrap">
+        <img src="plots/visualizations/14b_k119ub_differential_overlap/14b_k119ub_differential_overlap.jpg" alt="P51 K119ub differential overlap">
+        <div class="plot-caption">14b: P51 K119ub gained/lost overlap with 5mC DMR direction. OR = 2.86, p = 3.85e-11.</div>
+      </div>
+    </div>
+  </div>
+</details>
+
+<!-- ============================================================ -->
+<h2 id="fig4"><span class="fig-label">Fig 4</span> 3D genome context</h2>
+
+<p>Methylation changes track with compartment structure and loop anchors.</p>
+
+<h3>Panel A: A/B compartments</h3>
+<div class="plot-wrap">
+  <img src="plots/visualizations/29_ab_compartment_methylation/29g_composite_compartment_summary/29g_composite_compartment_summary.jpg" alt="Compartment composite">
+  <div class="plot-caption">Section 29 composite: mC and hmC by compartment identity and shift direction. Early Homer diffcompartments.</div>
+</div>
+
+<h3>Panel B: Subcompartment gradient</h3>
+<div class="plot-wrap">
+  <img src="plots/visualizations/90k_descriptive_composite/90k_descriptive_composite.jpg" alt="Subcompartment descriptive composite">
+  <div class="plot-caption">Section 90 composite: 5hmC subcompartment gradient (CALDER2 labels), PC1 regression, variance partition.</div>
+</div>
+
+<h3>Panel C: Compartment shift stoichiometry</h3>
+<div class="plot-wrap">
+  <img src="plots/visualizations/91g_combined_shift_stoichiometry/91g_combined_shift_stoichiometry.jpg" alt="Shift stoichiometry composite">
+  <div class="plot-caption">Section 91: mC/hmC stoichiometric balance across A-to-B and B-to-A compartment shifts.</div>
+</div>
+
+<h3>Panel D: Loop anchor methylation</h3>
+<div class="plot-grid">
+  <div class="plot-wrap">
+    <img src="plots/visualizations/27_methylation_loop_integration/27a_coordinated_enrichment_at_loop_anchors/27a_coordinated_enrichment_at_loop_anchors.jpg" alt="Loop anchor enrichment">
+    <div class="plot-caption">Section 27a: coordinated gene enrichment at early differential loop anchors (165 loops). GREAT-style and nearest-gene annotation.</div>
+  </div>
+  <div class="plot-wrap">
+    <img src="plots/visualizations/47_ctcf_anchor_methylation_overlay/47b_multiregion_OR_forest/47b_multiregion_OR_forest.jpg" alt="CTCF anchor forest">
+    <div class="plot-caption">Section 47b: regional mC/hmC DMR odds at CTCF-anchored lost vs gained loops.</div>
+  </div>
+</div>
+
+<!-- ============================================================ -->
+<h2 id="fig5"><span class="fig-label">Fig 5</span> Developmental trajectory: P12 to P60</h2>
+
+<p>Both genotypes show mC&#8595;/hmC&#8593; across the P12-to-P60 timecourse, but different genes are affected. The cross-genotype comparison reveals where the mutant diverges.</p>
+
+<div class="stats">
+  <div class="stat">
+    <div class="value">9,660</div>
+    <div class="label">Shared coordinated (both genotypes)</div>
+  </div>
+  <div class="stat">
+    <div class="value">1,154</div>
+    <div class="label">Control-unique coordinated</div>
+  </div>
+  <div class="stat">
+    <div class="value">489</div>
+    <div class="label">Mutant-unique coordinated</div>
+  </div>
+</div>
+
+<h3>Panel A: Cross-genotype Venn and summary</h3>
+<div class="plot-grid">
+  <div class="plot-wrap">
+    <img src="timecourse/plots/cross/visualizations/90_cross_genotype_overlap/90a_venn_overlap/90a_venn_overlap.jpg" alt="Cross-genotype Venn">
+    <div class="plot-caption">Timecourse section 90a: Venn diagrams for mC sig, hmC sig, and coordinated dominant genes in ctrl vs mut timecourse.</div>
+  </div>
+  <div class="plot-wrap">
+    <img src="timecourse/plots/cross/visualizations/90_cross_genotype_overlap/90b_summary_bar/90b_summary_bar.jpg" alt="Summary bar">
+    <div class="plot-caption">Timecourse section 90b: shared / ctrl-unique / mut-unique counts by category.</div>
+  </div>
+</div>
+
+<h3>Panel B: hmC rise lost in mutant (section 94)</h3>
+<p>The focal question: genes where 5hmC rises across development in control but not in mutant. These are candidates for reduced TET activity in the mutant.</p>
+
+<div class="plot-grid">
+  <div class="plot-wrap">
+    <img src="timecourse/plots/cross/visualizations/94_hmc_rise_lost_in_mutant/94c_observed_vs_expected/94c_observed_vs_expected.jpg" alt="Section 94 observed vs expected">
+    <div class="plot-caption">Section 94c: observed vs expected overlap of control-only hmC rise with K119ub classes.</div>
+  </div>
+  <div class="plot-wrap">
+    <img src="timecourse/plots/cross/visualizations/94_hmc_rise_lost_in_mutant/94d_forest/94d_forest.jpg" alt="Section 94 forest">
+    <div class="plot-caption">Section 94d: Fisher OR forest plot. Control-only hmC rise depleted in Adult K119ub Gained (OR = 0.48).</div>
+  </div>
+</div>
+
+<div class="plot-wrap">
+  <img src="timecourse/plots/cross/visualizations/94_hmc_rise_lost_in_mutant/94f_top_focal_genes/94f_top_focal_genes.jpg" alt="Top focal genes">
+  <div class="plot-caption">Section 94f: top control-only hmC-rise genes ranked by significance.</div>
+</div>
+
+<h3>Panel C: K119ub enrichment across timecourse classes</h3>
+<div class="plot-grid">
+  <div class="plot-wrap">
+    <img src="timecourse/plots/cross/visualizations/92_k119ub_timecourse_enrichment/92a_observed_vs_expected/92a_observed_vs_expected.jpg" alt="K119ub timecourse obs vs exp">
+    <div class="plot-caption">Section 92a: observed vs expected overlap of timecourse classes with K119ub gained/lost at P12, Adult, and Dev.</div>
+  </div>
+  <div class="plot-wrap">
+    <img src="timecourse/plots/cross/visualizations/92_k119ub_timecourse_enrichment/92b_forest/92b_forest.jpg" alt="K119ub timecourse forest">
+    <div class="plot-caption">Section 92b: Fisher ORs. Shared mC&#8595;/hmC&#8593; enriched in Adult K119ub Gained (OR = 1.80). Control-unique enriched in P12 K119ub Gained (OR = 1.57).</div>
+  </div>
+</div>
+
+<div class="plot-wrap">
+  <img src="timecourse/plots/cross/visualizations/92_k119ub_timecourse_enrichment/92c_k119ub_logfc_by_class/92c_k119ub_logfc_by_class.jpg" alt="K119ub logFC by class">
+  <div class="plot-caption">Section 92c: K119ub logFC distribution by timecourse class (ctrl-unique, mut-unique, shared).</div>
+</div>
+
+<h3>Panel D: Timecourse effect scatter</h3>
+<div class="plot-wrap">
+  <img src="timecourse/plots/cross/visualizations/90_cross_genotype_overlap/90e_effect_scatter_coordinated/90e_effect_scatter_coordinated.jpg" alt="Effect scatter coordinated">
+  <div class="plot-caption">Section 90e: ctrl mC diff (x) vs mut mC diff (y) for coordinated genes, colored by uniqueness class.</div>
+</div>
+
+<details>
+  <summary>MeCP2 aging sanity check (section 93)</summary>
+  <div class="inner">
+    <p>Validates section 84's finding (OR = 1.876) against real timecourse data.</p>
+    <div class="plot-grid">
+      <div class="plot-wrap">
+        <img src="timecourse/plots/cross/visualizations/93_mecp2_aging_timecourse/93a_observed_vs_expected/93a_observed_vs_expected.jpg" alt="MeCP2 aging obs vs exp">
+        <div class="plot-caption">Section 93a: mut-unique MeCP2 aging genes overlap with timecourse coordinated genes.</div>
+      </div>
+      <div class="plot-wrap">
+        <img src="timecourse/plots/cross/visualizations/93_mecp2_aging_timecourse/93b_forest/93b_forest.jpg" alt="MeCP2 aging forest">
+        <div class="plot-caption">Section 93b: Fisher ORs with section 84 reference line.</div>
+      </div>
+    </div>
+  </div>
+</details>
+
+
+<!-- ============================================================ -->
+<h2 id="fig6"><span class="fig-label">Fig 6</span> Expression and pathways</h2>
+
+<h3>Panel A: RNA-seq of coordinated genes</h3>
+<div class="plot-grid">
+  <div class="plot-wrap">
+    <img src="plots/visualizations/20a_coordinated_expression_breakdown/20a_coordinated_expression_breakdown.jpg" alt="Expression breakdown">
+    <div class="plot-caption">Section 20a: expression status of the 1,404 coordinated mC&#8595;/hmC&#8593; genes. Up, down, not significant, or not detected in the P12 RNA-seq.</div>
+  </div>
+  <div class="plot-wrap">
+    <img src="plots/visualizations/20c_log2fc_violin_comparison/20c_log2fc_violin_comparison.jpg" alt="log2FC violin">
+    <div class="plot-caption">Section 20c: log2FC distribution by DMR status. Coordinated genes vs non-DMR background.</div>
+  </div>
+</div>
+
+<div class="plot-wrap">
+  <img src="plots/visualizations/20d_mc_expression_heatmap/20d_mc_expression_heatmap.jpg" alt="Expression heatmap">
+  <div class="plot-caption">Section 20d: mC direction x expression direction heatmap. mC Down has 245 up / 178 down; mC Up has 161 down / 5 up.</div>
+</div>
+
+<h3>Panel B: GO/KEGG enrichment</h3>
+<div class="plot-grid">
+  <div class="plot-wrap">
+    <img src="plots/visualizations/08_enrichment_coord_dominant/08_coord_dominant_go_bp/08_coord_dominant_go_bp.jpg" alt="Coord dominant GO BP">
+    <div class="plot-caption">Section 08: GO Biological Process for the 1,404 coordinated mC&#8595;/hmC&#8593; genes. Universe = genes tested in both marks.</div>
+  </div>
+  <div class="plot-wrap">
+    <img src="plots/visualizations/08_enrichment_coord_dominant/08_coord_dominant_kegg/08_coord_dominant_kegg.jpg" alt="Coord dominant KEGG">
+    <div class="plot-caption">Section 08: KEGG pathways for the same set.</div>
+  </div>
+</div>
+
+<div class="plot-wrap">
+  <img src="plots/visualizations/08_enrichment_compare_sets/08_compare_sets_go_bp/08_compare_sets_go_bp.jpg" alt="CompareCluster GO BP">
+  <div class="plot-caption">Section 08: compareCluster across all six gene sets (mc_hypo, mc_hyper, hmc_hyper, hmc_hypo, coord_dominant, coord_opposite).</div>
+</div>
+
+<h3>Panel C: Quadrant characterization</h3>
+<div class="plot-wrap">
+  <img src="plots/visualizations/2128_quadrant_characterization/2128a_dominant_vs_other_composite/2128a_dominant_vs_other_composite.jpg" alt="Quadrant characterization composite">
+  <div class="plot-caption">Section 2128a: dominant quadrant (mC&#8595;/hmC&#8593;) vs all other genes. Panels: effect size, RNA-seq, chromatin state, loop involvement, GO BP.</div>
+</div>
+
+<details>
+  <summary>Opposite vs dominant characterization</summary>
+  <div class="inner">
+    <div class="plot-wrap">
+      <img src="plots/visualizations/2128_quadrant_characterization/2128b_opposite_vs_dominant_composite/2128b_opposite_vs_dominant_composite.jpg" alt="Opposite vs dominant">
+      <div class="plot-caption">Section 2128b: the 96 opposite-direction genes vs the 1,404 dominant genes.</div>
+    </div>
+  </div>
+</details>
+
+<details>
+  <summary>Timecourse enrichment for control-only hmC rise (section 94)</summary>
+  <div class="inner">
+    <div class="plot-grid">
+      <div class="plot-wrap">
+        <img src="timecourse/plots/cross/visualizations/94_hmc_rise_lost_in_mutant/94g_go_bp/94g_go_bp.jpg" alt="Section 94 GO BP">
+        <div class="plot-caption">Section 94g: GO Biological Process for control-only hmC-rise genes.</div>
+      </div>
+      <div class="plot-wrap">
+        <img src="timecourse/plots/cross/visualizations/94_hmc_rise_lost_in_mutant/94g_kegg/94g_kegg.jpg" alt="Section 94 KEGG">
+        <div class="plot-caption">Section 94g: KEGG pathways for the same set.</div>
+      </div>
+    </div>
+  </div>
+</details>
+
+
+<!-- ============================================================ -->
+<h2 id="supp-qc">Supplementary: QC and PCA</h2>
+
+<div class="plot-grid">
+  <div class="plot-wrap">
+    <img src="plots/visualizations/85_qc_pca_sex/85_composite/85_composite.jpg" alt="PCA composite">
+    <div class="plot-caption">Section 85: PCA from regional fractions. Condition and sex separation.</div>
+  </div>
+  <div class="plot-wrap">
+    <img src="plots/visualizations/01_qc_overview/01_qc_overview.jpg" alt="QC overview">
+    <div class="plot-caption">Section 01: sequencing QC from the upstream summary CSV.</div>
+  </div>
+</div>
+
+<details>
+  <summary>Upstream QC metrics (section 01b)</summary>
+  <div class="inner">
+    <div class="plot-grid">
+      <div class="plot-wrap">
+        <img src="plots/visualizations/01b_upstream_qc_metrics/01b_a_spikein_controls/01b_a_spikein_controls.jpg" alt="Spike-in controls">
+        <div class="plot-caption">01b-a: spike-in control metrics with threshold lines.</div>
+      </div>
+      <div class="plot-wrap">
+        <img src="plots/visualizations/01b_upstream_qc_metrics/01b_c_coverage/01b_c_coverage.jpg" alt="Coverage">
+        <div class="plot-caption">01b-c: coverage metrics.</div>
+      </div>
+    </div>
+  </div>
+</details>
+
+
+<!-- ============================================================ -->
+<h2 id="supp-regions">Supplementary: regional and chromosomal</h2>
+
+<div class="plot-grid">
+  <div class="plot-wrap">
+    <img src="plots/visualizations/03_dmr_region_statistics/03_dmr_region_statistics.jpg" alt="DMR region statistics">
+    <div class="plot-caption">Section 03: DMR counts by region and context.</div>
+  </div>
+  <div class="plot-wrap">
+    <img src="plots/visualizations/43_cg_exploratory/43f_cg_chr_obs_exp_heatmap/43f_cg_chr_obs_exp_heatmap.jpg" alt="Chromosome obs/exp heatmap">
+    <div class="plot-caption">Section 43f: per-chromosome observed/expected DMR heatmap.</div>
+  </div>
+</div>
+
+<!-- ============================================================ -->
+<h2 id="supp-mecp2">Supplementary: MeCP2 (late timepoint)</h2>
+
+<div class="plot-grid">
+  <div class="plot-wrap">
+    <img src="plots/visualizations/11a_mecp2_overlap/11a_mecp2_overlap.jpg" alt="MeCP2 overlap">
+    <div class="plot-caption">Section 11a: adult MeCP2 up/down overlap with P12 mC DMR direction. OR = 7.62, p = 6.81e-16.</div>
+  </div>
+  <div class="plot-wrap">
+    <img src="plots/visualizations/11e_mecp2_integration_heatmap/11e_mecp2_integration_heatmap.jpg" alt="MeCP2 integration heatmap">
+    <div class="plot-caption">Section 11e: Obs/Exp heatmap of MeCP2 change x methylation direction.</div>
+  </div>
+</div>
+
+<!-- ============================================================ -->
+<h2 id="supp-ratio">Supplementary: demethylation ratio</h2>
+
+<div class="plot-grid">
+  <div class="plot-wrap">
+    <img src="plots/visualizations/22a_wt_ratio_density/22a_wt_ratio_density.jpg" alt="WT ratio density">
+    <div class="plot-caption">Section 22a: control 5hmC/(5mC+5hmC) ratio density.</div>
+  </div>
+  <div class="plot-wrap">
+    <img src="plots/visualizations/22b_wt_vs_ko_ratio/22b_wt_vs_ko_ratio.jpg" alt="WT vs KO ratio">
+    <div class="plot-caption">Section 22b: control vs mutant ratio.</div>
+  </div>
+</div>
+
+<div class="plot-grid">
+  <div class="plot-wrap">
+    <img src="plots/visualizations/22c_delta_ratio_histogram/22c_delta_ratio_histogram.jpg" alt="Delta ratio histogram">
+    <div class="plot-caption">Section 22c: delta ratio histogram (mut - ctrl).</div>
+  </div>
+  <div class="plot-wrap">
+    <img src="plots/visualizations/22f_delta_ratio_by_chromatin_state/22f_delta_ratio_by_chromatin_state.jpg" alt="Delta ratio by chromatin state">
+    <div class="plot-caption">Section 22f: delta ratio grouped by chromatin state.</div>
+  </div>
+</div>
+
+<!-- ============================================================ -->
+<h2 id="gaps">Data gaps and missing analyses</h2>
+
+<p>These are the pieces that don't exist yet, organized by what they need.</p>
+
+<div class="gap"><strong>Per-CpG merged bigwigs:</strong> Browser tracks (79f, section 46) show 10 bp binned averages, not per-CpG fractions. The merge scripts are written but not run. This affects all browser-style panels.</div>
+
+<div class="gap"><strong>P12 merged H2AK119ub bigwig:</strong> Only per-sample bigwigs exist. Merging ctrl and mut enables multi-mark locus plots (Cole request 1). A section 18 port needs this.</div>
+
+<div class="gap"><strong>GSEA:</strong> Over-representation (enrichGO/enrichKEGG) is done. Proper GSEA (gseGO/gseKEGG) with RNA-seq ranking is not. Cole request 3.</div>
+
+<div class="gap"><strong>H3K4me1 bigwigs:</strong> Peak BEDs exist at both timepoints. No merged signal bigwig. Blocks enhancer classification and multi-mark locus plots.</div>
+
+<div class="gap"><strong>H3K36me2 bigwigs:</strong> Only per-sample narrowPeaks. H3K36me3 has adult merged bigwigs. No P12 merged for either.</div>
+
+<div class="gap"><strong>Tet/SLC expression heatmap:</strong> Cole request 10. Needs adult RNA-seq xlsx parsing. Infrastructure exists. Only 2 timepoints (P12 + adult) vs the 6 in the reference figure.</div>
+
+<div class="gap"><strong>GO-grouped expression heatmap:</strong> Cole request 4. Group DM genes by GO terms (transcription factor, ion channel, synapse, etc.), plot expression at P12 and adult. Math1 (Atoh1) expression prediction. 2 timepoints only.</div>
+
+<div class="gap"><strong>Regulatory element metagene profiles:</strong> Cole requests 6, 7, 8. Need peak intersections + deeptools computeMatrix. Cluster compute.</div>
+
+<div class="gap"><strong>1 kb bin modC composition:</strong> Cole request 5. Mellen-style plot. Needs per-C resolution from the cluster.</div>
+
+<div class="gap"><strong>Exon-level methylation:</strong> Cole request 12. deeptools over exon coordinates from gencode vM25.</div>
+
+<div class="gap"><strong>EC/HC ratio heatmap:</strong> Cole request 13. Blocked on H3K9me3 bigwigs and non-CG split.</div>
+
+<div class="gap"><strong>Permutation tests (section 36):</strong> Written, not run. DMR direction x compartments and x Polycomb domains. Needs regioneR/regioneReloaded and compute time.</div>
+
+<div class="gap"><strong>Subcellular BAP1 localization:</strong> Jai suggested staining for cytoplasmic vs nuclear BAP1. This is wet lab, not computational.</div>
+
+<!-- ============================================================ -->
+<h2 id="cole">Cole's analysis requests (triage)</h2>
+
+<p>From <code>docs/pi_analysis_requests_triage.md</code>. Ordered by feasibility.</p>
+
+<div class="table-wrap">
+<table>
+  <thead>
+    <tr>
+      <th>#</th>
+      <th>Request</th>
+      <th>Tier</th>
+      <th>Main bottleneck</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr><td class="num">1</td><td>Multi-mark locus plot (syt1, tenm4, pawr)</td><td>2</td><td>H3K4me1, H3K36me2 bw missing; P12 K119ub needs merging</td></tr>
+    <tr><td class="num">2</td><td>Pairwise timepoint multi-mark comparison</td><td>2</td><td>Same bigwig gaps as #1</td></tr>
+    <tr><td class="num">3</td><td>GSEA (mC down, hmC up, coordinated)</td><td>2</td><td>Infrastructure exists; define sets + run</td></tr>
+    <tr><td class="num">4</td><td>GO-grouped expression heatmap + Math1</td><td>2</td><td>GO grouping + adult xlsx parsing</td></tr>
+    <tr><td class="num">10</td><td>Tet/SLC heatmap (P12 vs P90)</td><td>2</td><td>Adult xlsx parsing; 2-timepoint limitation</td></tr>
+    <tr><td class="num">5</td><td>1 kb bin modC composition (Mellen-style)</td><td>1</td><td>Per-C resolution, all contexts, cluster</td></tr>
+    <tr><td class="num">6</td><td>5mCG/5hmCG at regulatory elements</td><td>1</td><td>Peak intersection, deeptools, cluster</td></tr>
+    <tr><td class="num">7</td><td>Methylation quartiles vs eRNA/TSS RNA</td><td>1</td><td>Enhancer calling, non-CG split, metagene</td></tr>
+    <tr><td class="num">8</td><td>H3K4me3 quartiles vs methylation</td><td>1</td><td>Signal quantification at promoters</td></tr>
+    <tr><td class="num">12</td><td>5mC/5hmC at exon boundaries</td><td>1</td><td>Exon extraction, deeptools, cluster</td></tr>
+    <tr><td class="num">13</td><td>EC/HC ratio heatmap</td><td>1</td><td>H3K9me3 bw missing, non-CG split missing</td></tr>
+  </tbody>
+</table>
+</div>
+
+<p>Cross-cutting dependencies: H3K4me1 bigwigs (3 requests), enhancer coordinate sets (3 requests), deeptools metagene computation (4 requests), non-CG methylation split by modification type (3 requests).</p>
+
+</main>
+</div>
+
+<script>
+(function() {
+  var links = document.querySelectorAll('nav.sidebar a');
+  var sections = [];
+  links.forEach(function(a) {
+    var id = a.getAttribute('href');
+    if (id && id.startsWith('#')) {
+      var el = document.getElementById(id.slice(1));
+      if (el) sections.push({ el: el, link: a });
+    }
+  });
+  function update() {
+    var scrollY = window.scrollY + 80;
+    var current = null;
+    for (var i = sections.length - 1; i >= 0; i--) {
+      if (sections[i].el.offsetTop <= scrollY) { current = sections[i]; break; }
+    }
+    links.forEach(function(a) { a.classList.remove('active'); });
+    if (current) current.link.classList.add('active');
+  }
+  window.addEventListener('scroll', update, { passive: true });
+  update();
+})();
+</script>
+</body>
+</html>

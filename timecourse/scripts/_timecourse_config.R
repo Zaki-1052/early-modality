@@ -476,8 +476,33 @@ annotate_gene_body_chromatin <- function(dmr_df, chip_peaks) {
 # CROSS-GENOTYPE INPUTS AND HELPERS (sections 90-94)
 # =============================================================================
 
-# P12 gene-level K119ub limma table. logFC is log2(Mutant - Control).
-K119UB_P12_LIMMA <- file.path(BASE_DIR, "data/k119ub_p12_limma_gb.tsv")
+# PI DiffBind H2AK119ub peak BEDs. Up = gained in mutant.
+PI_K119UB_FILES <- list(
+  p12_up        = file.path(BASE_DIR, "data/PI/p12/P12_H2AK119ub_up.bed"),
+  p12_down      = file.path(BASE_DIR, "data/PI/p12/P12_H2AK119ub_down.bed"),
+  p12_invariant = file.path(BASE_DIR, "data/PI/p12/P12_H2AK119ub_invariant.bed"),
+  adult_up        = file.path(BASE_DIR, "data/PI/adult/K119ub_fullpeak_up.bed"),
+  adult_down      = file.path(BASE_DIR, "data/PI/adult/K119ub_fullpeak_down.bed"),
+  adult_invariant = file.path(BASE_DIR, "data/PI/adult/K119ub_fullpeak_invariant.bed"),
+  dev_all  = file.path(BASE_DIR, "data/PI/dev/H2AubDevAll261012.bed"),
+  dev_up   = file.path(BASE_DIR, "data/PI/dev/H2AubDevSigUp261012.bed"),
+  dev_down = file.path(BASE_DIR, "data/PI/dev/H2AubDevSigDown261012.bed")
+)
+
+diffbind_peaks_to_genes <- function(bed_path, label) {
+  if (!file.exists(bed_path)) stop("BED not found: ", bed_path)
+  df <- read.table(bed_path, header = FALSE, sep = "\t", stringsAsFactors = FALSE,
+                   fill = TRUE, blank.lines.skip = TRUE)
+  df <- df[!is.na(df$V1) & !is.na(df$V2) & !is.na(df$V3), ]
+  gr <- GenomicRanges::GRanges(seqnames = df$V1,
+                               ranges = IRanges::IRanges(start = df$V2, end = df$V3))
+  anno <- ChIPseeker::annotatePeak(gr, TxDb = TxDb.Mmusculus.UCSC.mm10.knownGene,
+                                   annoDb = "org.Mm.eg.db", level = "gene", verbose = FALSE)
+  symbols <- as.data.frame(anno)$SYMBOL
+  genes <- unique(symbols[!is.na(symbols) & symbols != ""])
+  cat(sprintf("  %s: %d peaks -> %d unique genes\n", label, length(gr), length(genes)))
+  genes
+}
 
 MECP2_AGING_FILES <- list(
   ctrl_aging = file.path(REPO_ROOT, "biomodal/downstream/peaks/MeCP2_ctrl_adultvsyoung_diffbind_results.txt"),

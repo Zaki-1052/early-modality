@@ -894,7 +894,7 @@ a:focus-visible, summary:focus-visible {
 
 <h2 id="focal-methods">Focal set: genes with 5hmC rise in Control and not in Mutant</h2>
 
-<div class="method"><span class="tag">Method</span> Section 94. "Control only" = significant 5hmC increase in Control (q &lt; 0.05, positive change) and no significant 5hmC increase in Mutant. Most of these genes (588/698) have a positive Mutant 5hmC change that did not reach q &lt; 0.05. Fisher exact tests against K119ub Gained (universe: tested genes), MeCP2 Mutant-unique aging (universe: genes with a TxDb annotation), and the late mC&#x2191;/hmC&#x2193; set (universe: all genes). Binomial test of 5mC status asymmetry. GO BP and KEGG on the focal set.</div>
+<div class="method"><span class="tag">Method</span> <span class="tag" style="background:var(--emphasis)">Updated</span> Section 94. "Control only" = significant 5hmC increase in Control (q &lt; 0.05, positive change) and no significant 5hmC increase in Mutant. Most of these genes (588/698) have a positive Mutant 5hmC change that did not reach q &lt; 0.05. Fisher exact tests against K119ub Gained at P12, adult and dev (PI DiffBind peaks, annotated to genes via ChIPseeker), MeCP2 Mutant-unique aging (universe: genes with a TxDb annotation), and the late mC&#x2191;/hmC&#x2193; set (universe: all genes). Binomial test of 5mC status asymmetry. GO BP and KEGG on the focal set.</div>
 
 <p>Over development (P12 to P60), TET enzymes convert 5mC to 5hmC. The dominant pattern is mC&#x2193;/hmC&#x2191;. In the BAP1-mutant at the late timepoint, there is less 5hmC and more 5mC, consistent with reduced TET activity. The focal set captures genes where this reduction is visible in the timecourse: 5hmC rises in Control but the Mutant does not reach significance.</p>
 
@@ -932,7 +932,7 @@ a:focus-visible, summary:focus-visible {
 
 <h3>Fisher enrichment: K119ub, MeCP2 and late DMRs</h3>
 
-<p>The focal genes are depleted, not enriched, for K119ub Gained and MeCP2 Mutant-unique aging genes. All odds ratios are below 1. The "Mutant-only rise" comparison set shows the same pattern.</p>
+<p>The focal genes are depleted for K119ub Gained at all three timepoints and for MeCP2 Mutant-unique aging genes. The "Mutant-only rise" comparison set shows the same pattern. The P12 DiffBind result is weaker than the adult result (P12 OR = 0.57, NS at p = 0.09; Adult OR = 0.48, p = 8e-4).</p>
 
 <div class="table-wrap">
 <table>
@@ -940,8 +940,9 @@ a:focus-visible, summary:focus-visible {
   <tr><th>Test</th><th>Observed</th><th>Expected</th><th>OR</th><th>p</th></tr>
 </thead>
 <tbody>
-  <tr><td>Ctrl-only rise x K119ub Gained</td><td class="num">9</td><td class="num">32.2</td><td class="num">0.26</td><td class="num">1.0e&minus;6</td></tr>
-  <tr><td>Ctrl-only rise + Mut 5mC up x K119ub Gained</td><td class="num">3</td><td class="num">11.2</td><td class="num">0.25</td><td class="num">7.1e&minus;3</td></tr>
+  <tr><td>Ctrl-only rise x P12 K119ub Gained</td><td class="num">11</td><td class="num">18.0</td><td class="num">0.57</td><td class="num">0.09</td></tr>
+  <tr><td>Ctrl-only rise x Adult K119ub Gained</td><td class="num">30</td><td class="num">46.7</td><td class="num">0.48</td><td class="num">8e&minus;4</td></tr>
+  <tr><td>Ctrl-only rise x Dev K119ub Up</td><td class="num">42</td><td class="num">60.9</td><td class="num">0.49</td><td class="num">3e&minus;4</td></tr>
   <tr><td>Ctrl-only rise x MeCP2 Mut-unique aging</td><td class="num">14</td><td class="num">33.2</td><td class="num">0.40</td><td class="num">1.6e&minus;4</td></tr>
   <tr><td>Ctrl-only rise x Late mC&#x2191;/hmC&#x2193;</td><td class="num">3</td><td class="num">202.8</td><td class="num">0.01</td><td class="num">4.2e&minus;100</td></tr>
 </tbody>
@@ -950,16 +951,14 @@ a:focus-visible, summary:focus-visible {
 
 <div class="plot-wrap">
   <img src="timecourse/plots/cross/visualizations/94_hmc_rise_lost_in_mutant/94d_forest/94d_forest.jpg" alt="94d forest">
-  <div class="plot-caption">Forest plot of Fisher exact test odds ratios. All tests for the focal set (Control-only rise) show OR &lt; 1.</div>
+  <div class="plot-caption"><span style="color:var(--emphasis);font-weight:600">[Updated]</span> Fisher ORs across P12, Adult and Dev K119ub (PI DiffBind), MeCP2 aging, and late DMR set. All focal-set ORs are below 1.</div>
 </div>
 
-<h3>K119ub logFC at focal genes</h3>
-
-<p>The focal genes have lower K119ub signal in Mutant than Control at P12 (median logFC = &minus;0.09). Genes where 5hmC rises in both genotypes have higher K119ub in Mutant (median logFC = +0.06).</p>
+<h3>K119ub DiffBind class composition</h3>
 
 <div class="plot-wrap">
-  <img src="timecourse/plots/cross/visualizations/94_hmc_rise_lost_in_mutant/94e_k119ub_logfc_by_class/94e_k119ub_logfc_by_class.jpg" alt="94e K119ub logFC">
-  <div class="plot-caption">P12 K119ub logFC (log2 Mutant minus Control) by hmC rise class. Wilcoxon rank-sum p values in the table.</div>
+  <img src="timecourse/plots/cross/visualizations/94_hmc_rise_lost_in_mutant/94e_k119ub_class_composition/94e_k119ub_class_composition.jpg" alt="94e K119ub composition">
+  <div class="plot-caption"><span style="color:var(--emphasis);font-weight:600">[Updated]</span> K119ub DiffBind class composition per hmC rise class at P12, Adult and Dev. Replaces the logFC violin.</div>
 </div>
 
 <details>
@@ -978,9 +977,56 @@ a:focus-visible, summary:focus-visible {
 
 <h2 id="k119ub">H2AK119ub x cross-genotype classes</h2>
 
-<div class="method"><span class="tag">Method</span> Section 92. K119ub from <code>data/k119ub_p12_limma_gb.tsv</code> (P12 Mutant vs Control, limma on gene-body bigwig signal, 1,161 Gained / 124 Lost). Universe = 15,646 section 90 genes with <code>tested == TRUE</code>. Fisher exact test of each coord_class x K119ub Gained/Lost. Wilcoxon rank-sum of K119ub logFC per class vs all other tested genes.</div>
+<div class="method"><span class="tag">Method</span> <span class="tag" style="background:var(--emphasis)">Updated</span> Section 92. K119ub from the PI's DiffBind peak BEDs in <code>data/PI/</code> at three timepoints (P12, adult, dev). Three-column BED files annotated to nearest gene via <code>ChIPseeker::annotatePeak</code>. Up = gained in mutant. Universe per timepoint = section 90 genes with any K119ub peak (P12: 8,643 genes; Adult: 8,703; Dev: 7,382). Fisher exact test of each coord_class x K119ub Gained/Lost.</div>
 
-<div class="warn">The Control-unique mC&#x2193;/hmC&#x2191; class shows strong enrichment for K119ub Gained (OR = 2.58, p = 1.6e-21). Mutant-unique genes do not (OR = 1.19, NS). Shared genes are depleted (OR = 0.77, p = 1.8e-5).</div>
+<div class="warn">Control-unique mC&#x2193;/hmC&#x2191; genes are enriched for K119ub Gained at all three timepoints. Mutant-unique genes are depleted. At the adult timepoint, Mutant-unique genes are enriched for K119ub Lost (OR = 1.34, p = 0.03), a clean mirror.</div>
+
+<h3>P12 K119ub (Mutant vs Control)</h3>
+<div class="table-wrap">
+<table>
+<thead>
+  <tr><th>Test</th><th>Observed</th><th>Expected</th><th>OR</th><th>p</th></tr>
+</thead>
+<tbody>
+  <tr><td>Mut-unique mC&#x2193;/hmC&#x2191; x P12 K119ub Gained</td><td class="num">27</td><td class="num">41.6</td><td class="num">0.60</td><td class="num">0.01</td></tr>
+  <tr><td>Ctrl-unique mC&#x2193;/hmC&#x2191; x P12 K119ub Gained</td><td class="num">117</td><td class="num">83.1</td><td class="num">1.57</td><td class="num">6.1e&minus;5</td></tr>
+  <tr><td>Shared mC&#x2193;/hmC&#x2191; x P12 K119ub Gained</td><td class="num">633</td><td class="num">598.7</td><td class="num">1.13</td><td class="num">0.04</td></tr>
+</tbody>
+</table>
+</div>
+
+<h3>Adult K119ub (Mutant vs Control)</h3>
+<div class="table-wrap">
+<table>
+<thead>
+  <tr><th>Test</th><th>Observed</th><th>Expected</th><th>OR</th><th>p</th></tr>
+</thead>
+<tbody>
+  <tr><td>Mut-unique mC&#x2193;/hmC&#x2191; x Adult Gained</td><td class="num">90</td><td class="num">129.8</td><td class="num">0.53</td><td class="num">1.1e&minus;6</td></tr>
+  <tr><td>Ctrl-unique mC&#x2193;/hmC&#x2191; x Adult Gained</td><td class="num">334</td><td class="num">282.7</td><td class="num">1.45</td><td class="num">1.5e&minus;5</td></tr>
+  <tr><td>Shared mC&#x2193;/hmC&#x2191; x Adult Gained</td><td class="num">2,221</td><td class="num">1,904.6</td><td class="num">1.80</td><td class="num">2.6e&minus;42</td></tr>
+  <tr><td>Mut-unique mC&#x2193;/hmC&#x2191; x Adult Lost</td><td class="num">83</td><td class="num">67.5</td><td class="num">1.34</td><td class="num">0.03</td></tr>
+  <tr><td>Ctrl-unique mC&#x2193;/hmC&#x2191; x Adult Lost</td><td class="num">107</td><td class="num">147.0</td><td class="num">0.65</td><td class="num">6.5e&minus;5</td></tr>
+  <tr><td>Shared mC&#x2193;/hmC&#x2191; x Adult Lost</td><td class="num">674</td><td class="num">990.6</td><td class="num">0.44</td><td class="num">1.8e&minus;57</td></tr>
+</tbody>
+</table>
+</div>
+
+<div class="plot-wrap">
+  <img src="timecourse/plots/cross/visualizations/92_k119ub_timecourse_enrichment/92b_forest/92b_forest.jpg" alt="92b forest">
+  <div class="plot-caption"><span style="color:var(--emphasis);font-weight:600">[Updated]</span> Odds ratios for coord_class x K119ub Gained/Lost across P12, Adult and Dev timepoints (PI DiffBind peaks).</div>
+</div>
+
+<div class="plot-wrap">
+  <img src="timecourse/plots/cross/visualizations/92_k119ub_timecourse_enrichment/92c_k119ub_class_composition/92c_k119ub_class_composition.jpg" alt="92c composition">
+  <div class="plot-caption"><span style="color:var(--emphasis);font-weight:600">[Updated]</span> K119ub DiffBind class composition per timecourse class at each timepoint. Replaces the logFC violin.</div>
+</div>
+
+<h3>K119ub developmental trajectory</h3>
+
+<p>By intersecting P12 and Adult genotype comparisons, each gene gets a trajectory: Persistent (Gained at both), Emerging (Adult Gained, not P12), Resolving (P12 Gained, not Adult), or Neither. "Emerging" marks loci where the mutant's K119ub advantage grew during development. The trajectory universe is 7,297 genes with a K119ub peak at both timepoints.</p>
+
+<p>The K119ub enrichment at Control-unique coordinated genes is Persistent (OR = 1.68, p = 1.5e-5), not Emerging (OR = 1.02, NS). The mutant already had more K119ub at those loci at P12, and it stayed through adulthood. Mutant-unique genes are depleted for both Emerging and Persistent K119ub. 65% of their trajectory-universe genes have no K119ub genotype difference at either timepoint.</p>
 
 <div class="table-wrap">
 <table>
@@ -988,27 +1034,25 @@ a:focus-visible, summary:focus-visible {
   <tr><th>Test</th><th>Observed</th><th>Expected</th><th>OR</th><th>p</th></tr>
 </thead>
 <tbody>
-  <tr><td>Mut-unique mC&#x2193;/hmC&#x2191; x K119ub Gained</td><td class="num">40</td><td class="num">34.3</td><td class="num">1.19</td><td class="num">0.32</td></tr>
-  <tr><td>Ctrl-unique mC&#x2193;/hmC&#x2191; x K119ub Gained</td><td class="num">163</td><td class="num">76.1</td><td class="num">2.58</td><td class="num">1.6e&minus;21</td></tr>
-  <tr><td>Shared mC&#x2193;/hmC&#x2191; x K119ub Gained</td><td class="num">465</td><td class="num">534.9</td><td class="num">0.77</td><td class="num">1.8e&minus;5</td></tr>
+  <tr><td>Mut-unique x Emerging</td><td class="num">56</td><td class="num">74.5</td><td class="num">0.67</td><td class="num">0.008</td></tr>
+  <tr><td>Ctrl-unique x Emerging</td><td class="num">158</td><td class="num">155.6</td><td class="num">1.02</td><td class="num">0.80</td></tr>
+  <tr><td>Shared x Emerging</td><td class="num">1,197</td><td class="num">1,031.3</td><td class="num">1.53</td><td class="num">6.5e&minus;17</td></tr>
+  <tr><td>Mut-unique x Persistent</td><td class="num">20</td><td class="num">34.3</td><td class="num">0.54</td><td class="num">0.006</td></tr>
+  <tr><td>Ctrl-unique x Persistent</td><td class="num">106</td><td class="num">71.6</td><td class="num">1.68</td><td class="num">1.5e&minus;5</td></tr>
+  <tr><td>Shared x Persistent</td><td class="num">568</td><td class="num">474.8</td><td class="num">1.51</td><td class="num">6.6e&minus;10</td></tr>
 </tbody>
 </table>
 </div>
 
 <div class="plot-wrap">
-  <img src="timecourse/plots/cross/visualizations/92_k119ub_timecourse_enrichment/92b_forest/92b_forest.jpg" alt="92b forest">
-  <div class="plot-caption">Odds ratios for coord_class and any_sig_class x K119ub Gained/Lost.</div>
-</div>
-
-<div class="plot-wrap">
-  <img src="timecourse/plots/cross/visualizations/92_k119ub_timecourse_enrichment/92c_k119ub_logfc_by_class/92c_k119ub_logfc_by_class.jpg" alt="92c logFC">
-  <div class="plot-caption">P12 K119ub logFC by cross-genotype class. Control-unique mC&#x2193;/hmC&#x2191; genes have the highest median K119ub logFC (+0.14).</div>
+  <img src="timecourse/plots/cross/visualizations/92_k119ub_timecourse_enrichment/92d_k119ub_trajectory/92d_k119ub_trajectory.jpg" alt="92d trajectory">
+  <div class="plot-caption"><span style="color:var(--emphasis);font-weight:600">[New]</span> K119ub trajectory composition per timecourse class. Emerging (red) = K119ub genotype difference grew over development. Persistent (purple) = present at both timepoints.</div>
 </div>
 
 <details>
-  <summary>Observed vs expected bars</summary>
+  <summary>Observed vs expected bars (all Fisher tests)</summary>
   <div class="inner">
-    <div class="plot-wrap"><img src="timecourse/plots/cross/visualizations/92_k119ub_timecourse_enrichment/92a_observed_vs_expected/92a_observed_vs_expected.jpg" alt="92a"></div>
+    <div class="plot-wrap"><img src="timecourse/plots/cross/visualizations/92_k119ub_timecourse_enrichment/92a_observed_vs_expected/92a_observed_vs_expected.jpg" alt="92a"><div class="plot-caption"><span style="color:var(--emphasis);font-weight:600">[Updated]</span> All Fisher tests across three timepoints plus trajectory.</div></div>
   </div>
 </details>
 

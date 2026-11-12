@@ -53,6 +53,7 @@ ALL_SECTIONS=(
   section_91_compartment_shift_stoichiometry
   section_85_qc_pca_sex
   section_85b_bioqc_pca
+  section_94_tet_slc_expression
 )
 
 # Select sections: all, or the ones whose ID matches an argument

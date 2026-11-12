@@ -9,9 +9,9 @@
 #
 #   94a  5mC status per genotype, for each hmC rise class
 #   94b  Mutant vs Control change per gene, 5hmC and 5mC
-#   94c  observed vs expected overlap with K119ub Gained, MeCP2 aging genes and the late DMR set
+#   94c  observed vs expected overlap with K119ub (P12, adult, dev), MeCP2 aging and late DMR set
 #   94d  forest plot of the same tests
-#   94e  P12 K119ub logFC by hmC rise class
+#   94e  K119ub DiffBind class composition per hmC rise class
 #   94f  top focal genes by Control minus Mutant 5hmC change
 #   94g  GO BP and KEGG of the focal set
 #
@@ -38,6 +38,8 @@ MC_STATUS_LEVELS <- c("5mC increased", "5mC not significant", "5mC decreased")
 MC_STATUS_COLORS <- c("5mC increased" = COLORS$direction[["Hypermethylated"]],
                       "5mC not significant" = "grey80",
                       "5mC decreased" = COLORS$direction[["Hypomethylated"]])
+K119UB_CLASS_COLORS <- c("Gained" = "#756BB1", "Lost" = "#74C476",
+                         "Invariant" = "grey70", "No peak" = "grey90")
 
 cat("================================================================================\n")
 cat("SECTION 94: 5hmC RISE IN CONTROL AND NOT IN MUTANT\n")
@@ -51,7 +53,8 @@ genes_k119ub <- read_gene_table(
   file.path(TABLES_DIR, "92_cross_genotype_genes_with_k119ub.tsv"),
   c("gene", "ctrl_hmc_sig", "ctrl_hmc_diff", "ctrl_hmc_q", "mut_hmc_sig", "mut_hmc_diff", "mut_hmc_q",
     "ctrl_mc_sig", "ctrl_mc_diff", "ctrl_mc_q", "mut_mc_sig", "mut_mc_diff", "mut_mc_q",
-    "gene_length", "mut_chromatin_state", "tested", "logFC", "adj.P.Val", "k119ub_class"))
+    "gene_length", "mut_chromatin_state", "p12_k119ub", "adult_k119ub", "dev_k119ub",
+    "k119ub_trajectory"))
 genes_mecp2 <- read_gene_table(
   file.path(TABLES_DIR, "93_mecp2_x_timecourse_genes.tsv"),
   c("gene", "mecp2_aging_class", "in_late_coordinated", "in_universe"))
@@ -132,7 +135,7 @@ write.table(focal_hmc_status, file.path(TABLES_DIR, "94_focal_mutant_hmc_status.
 focal_table <- focal %>%
   dplyr::select(gene, hmc_gap, ctrl_hmc_diff, ctrl_hmc_q, mut_hmc_diff, mut_hmc_q, mut_hmc_status,
                 ctrl_mc_diff, ctrl_mc_q, ctrl_mc_status, mut_mc_diff, mut_mc_q, mut_mc_status,
-                concordant, tested, k119ub_class, logFC, adj.P.Val, mecp2_aging_class,
+                concordant, p12_k119ub, adult_k119ub, dev_k119ub, k119ub_trajectory, mecp2_aging_class,
                 in_late_coordinated, gene_length, mut_chromatin_state)
 write.table(focal_table, file.path(TABLES_DIR, "94_hmc_rise_control_only_genes.tsv"),
             sep = "\t", quote = FALSE, row.names = FALSE)
@@ -257,10 +260,23 @@ rise_sets <- list(
   "Mutant-only rise" = genes$gene[genes$hmc_rise_class == "Mutant only"]
 )
 
+p12_gained   <- genes$gene[genes$p12_k119ub == "Gained"]
+p12_with_peak <- genes$gene[genes$p12_k119ub != "No peak"]
+adult_gained   <- genes$gene[genes$adult_k119ub == "Gained"]
+adult_with_peak <- genes$gene[genes$adult_k119ub != "No peak"]
+dev_up_genes    <- genes$gene[genes$dev_k119ub == "Gained"]
+dev_with_peak   <- genes$gene[genes$dev_k119ub != "No peak"]
+
+trajectory_universe <- intersect(p12_with_peak, adult_with_peak)
+emerging_genes <- intersect(setdiff(adult_gained, p12_gained), trajectory_universe)
+cat(sprintf("Trajectory universe: %d | Emerging (Adult Gained, not P12): %d\n",
+            length(trajectory_universe), length(emerging_genes)))
+
 mark_sets <- list(
-  list(label = "K119ub Gained",
-       genes = genes$gene[!is.na(genes$k119ub_class) & genes$k119ub_class == "Gained"],
-       universe = genes$gene[!is.na(genes$tested) & genes$tested]),
+  list(label = "P12 K119ub Gained",    genes = p12_gained,   universe = p12_with_peak),
+  list(label = "Adult K119ub Gained",   genes = adult_gained, universe = adult_with_peak),
+  list(label = "Dev K119ub Up",         genes = dev_up_genes, universe = dev_with_peak),
+  list(label = "K119ub Emerging",       genes = emerging_genes, universe = trajectory_universe),
   list(label = "MeCP2 Mutant-unique aging",
        genes = genes$gene[genes$mecp2_aging_class == "Mutant-unique"],
        universe = genes$gene[genes$in_universe]),
@@ -282,50 +298,60 @@ fisher_results <- dplyr::bind_rows(lapply(mark_sets, function(mark) {
 write.table(fisher_results, file.path(TABLES_DIR, "94_fisher_results.tsv"),
             sep = "\t", quote = FALSE, row.names = FALSE)
 
-fisher_subtitle <- "K119ub universe: tested genes | MeCP2 universe: genes with a TxDb gene | Late set shares the P60 samples"
+fisher_subtitle <- "K119ub: PI DiffBind peaks | Emerging = Adult Gained, not P12 | MeCP2: TxDb universe | Late set shares P60 samples"
 save_multiformat_ggplot(
   plot_observed_vs_expected(fisher_results, "Where 5hmC Rises x K119ub, MeCP2 and the Late DMR Set",
                             fisher_subtitle, ncol = 3),
-  file.path(SEC94_DIR, "94c_observed_vs_expected"), width = 14, height = 10)
+  file.path(SEC94_DIR, "94c_observed_vs_expected"), width = 14, height = 14)
 save_multiformat_ggplot(
   plot_fisher_forest(fisher_results, "Where 5hmC Rises x K119ub, MeCP2 and the Late DMR Set",
                      fisher_subtitle),
-  file.path(SEC94_DIR, "94d_forest"), width = 12, height = 7)
+  file.path(SEC94_DIR, "94d_forest"), width = 12, height = 9)
 
 # =============================================================================
-# 94e: K119ub logFC BY CLASS
+# 94e: K119ub CLASS COMPOSITION PER HMC RISE CLASS
 # =============================================================================
 
-cat("\nCreating Figure 94e: K119ub logFC by class...\n")
+cat("\nCreating Figure 94e: K119ub class composition per hmC rise class...\n")
 
-tested_genes <- genes %>% dplyr::filter(!is.na(tested), tested)
-stopifnot(!anyNA(tested_genes$logFC))
+composition_data <- dplyr::bind_rows(
+  genes %>%
+    dplyr::filter(p12_k119ub != "No peak") %>%
+    dplyr::count(hmc_rise_class, k119ub_class = p12_k119ub, name = "n") %>%
+    dplyr::mutate(timepoint = "P12"),
+  genes %>%
+    dplyr::filter(adult_k119ub != "No peak") %>%
+    dplyr::count(hmc_rise_class, k119ub_class = adult_k119ub, name = "n") %>%
+    dplyr::mutate(timepoint = "Adult"),
+  genes %>%
+    dplyr::filter(dev_k119ub != "No peak") %>%
+    dplyr::count(hmc_rise_class, k119ub_class = dev_k119ub, name = "n") %>%
+    dplyr::mutate(timepoint = "Dev")
+) %>%
+  dplyr::group_by(hmc_rise_class, timepoint) %>%
+  dplyr::mutate(percent = 100 * n / sum(n)) %>%
+  dplyr::ungroup() %>%
+  dplyr::mutate(
+    k119ub_class = factor(k119ub_class, levels = c("Gained", "Lost", "Invariant")),
+    hmc_rise_class = factor(hmc_rise_class, levels = names(HMC_RISE_COLORS))
+  )
 
-logfc_tests <- dplyr::bind_rows(lapply(unique(tested_genes$hmc_rise_class), function(class_name) {
-  in_class <- tested_genes$hmc_rise_class == class_name
-  data.frame(hmc_rise_class = class_name, n = sum(in_class),
-             median_logFC = median(tested_genes$logFC[in_class]),
-             median_logFC_other = median(tested_genes$logFC[!in_class]),
-             p_value = wilcox.test(tested_genes$logFC[in_class], tested_genes$logFC[!in_class])$p.value,
-             stringsAsFactors = FALSE)
-})) %>%
-  dplyr::mutate(p_adj = p.adjust(p_value, method = "BH"))
-print(logfc_tests, row.names = FALSE)
-write.table(logfc_tests, file.path(TABLES_DIR, "94_k119ub_logfc_by_class.tsv"),
+write.table(composition_data, file.path(TABLES_DIR, "94_k119ub_class_composition.tsv"),
             sep = "\t", quote = FALSE, row.names = FALSE)
 
-p_logfc <- ggplot(tested_genes %>%
-                    dplyr::mutate(hmc_rise_class = factor(hmc_rise_class, levels = names(HMC_RISE_COLORS))),
-                  aes(x = hmc_rise_class, y = logFC, fill = hmc_rise_class)) +
-  geom_hline(yintercept = 0, linetype = "dashed", color = "grey40") +
-  geom_violin(alpha = 0.6, scale = "width", linewidth = 0.3) +
-  geom_boxplot(width = 0.15, outlier.shape = NA, alpha = 0.8, linewidth = 0.4) +
-  scale_fill_manual(values = HMC_RISE_COLORS, guide = "none") +
-  labs(title = "P12 K119ub logFC by Where 5hmC Rises",
-       subtitle = "log2(Mutant - Control) | statistics in 94_k119ub_logfc_by_class.tsv",
-       x = NULL, y = "K119ub logFC") +
-  theme_biomodal()
-save_multiformat_ggplot(p_logfc, file.path(SEC94_DIR, "94e_k119ub_logfc_by_class"), width = 8, height = 6)
+p_comp <- ggplot(composition_data, aes(x = hmc_rise_class, y = percent, fill = k119ub_class)) +
+  geom_col(width = 0.75) +
+  geom_text(aes(label = ifelse(percent > 3, sprintf("%.0f%%", percent), "")),
+            position = position_stack(vjust = 0.5), size = 2.8) +
+  facet_wrap(~timepoint) +
+  scale_fill_manual(values = K119UB_CLASS_COLORS, name = "K119ub DiffBind class") +
+  labs(title = "K119ub Class Composition per hmC Rise Class (PI DiffBind)",
+       subtitle = "Genes with any K119ub peak, by where 5hmC rises",
+       x = NULL, y = "Percent of class genes with a peak") +
+  theme_biomodal() +
+  theme(axis.text.x = element_text(angle = 25, hjust = 1), legend.position = "top")
+save_multiformat_ggplot(p_comp, file.path(SEC94_DIR, "94e_k119ub_class_composition"),
+                        width = 14, height = 7)
 
 # =============================================================================
 # 94f: TOP FOCAL GENES

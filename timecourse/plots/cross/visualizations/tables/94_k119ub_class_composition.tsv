@@ -1,0 +1,37 @@
+hmc_rise_class	k119ub_class	n	timepoint	percent
+Both	Gained	1259	P12	15.1924701339447
+Both	Invariant	6907	P12	83.3474116085435
+Both	Lost	121	P12	1.46011825751177
+Control only	Gained	11	P12	9.16666666666667
+Control only	Invariant	102	P12	85
+Control only	Lost	7	P12	5.83333333333333
+Mutant only	Gained	5	P12	6.84931506849315
+Mutant only	Invariant	61	P12	83.5616438356164
+Mutant only	Lost	7	P12	9.58904109589041
+Neither	Gained	19	P12	11.6564417177914
+Neither	Invariant	127	P12	77.9141104294479
+Neither	Lost	17	P12	10.4294478527607
+Both	Gained	4012	Adult	47.8359365684989
+Both	Invariant	2869	Adult	34.2077023965661
+Both	Lost	1506	Adult	17.956361034935
+Control only	Gained	30	Adult	30.3030303030303
+Control only	Invariant	26	Adult	26.2626262626263
+Control only	Lost	43	Adult	43.4343434343434
+Mutant only	Gained	16	Adult	26.2295081967213
+Mutant only	Invariant	13	Adult	21.3114754098361
+Mutant only	Lost	32	Adult	52.4590163934426
+Neither	Gained	49	Adult	31.4102564102564
+Neither	Invariant	43	Adult	27.5641025641026
+Neither	Lost	64	Adult	41.025641025641
+Both	Gained	3999	Dev	56.3874788494078
+Both	Invariant	1752	Dev	24.7038917089679
+Both	Lost	1341	Dev	18.9086294416244
+Control only	Gained	42	Dev	38.1818181818182
+Control only	Invariant	32	Dev	29.0909090909091
+Control only	Lost	36	Dev	32.7272727272727
+Mutant only	Gained	23	Dev	36.5079365079365
+Mutant only	Invariant	16	Dev	25.3968253968254
+Mutant only	Lost	24	Dev	38.0952380952381
+Neither	Gained	50	Dev	31.25
+Neither	Invariant	48	Dev	30
+Neither	Lost	62	Dev	38.75

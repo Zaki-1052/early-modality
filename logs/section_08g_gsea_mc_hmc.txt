@@ -1,0 +1,227 @@
+
+================================================================================
+BIOMODAL DUET evoC DIFFERENTIAL METHYLATION VISUALIZATION
+================================================================================
+Date: 2026-11-12 12:26:38 
+Base directory: /Users/zakiralibhai/early-modality 
+Output directory: /Users/zakiralibhai/early-modality/plots/visualizations 
+
+Loading required packages...
+Loaded multi_format_output.R - Functions available:
+  - save_multiformat_ggplot(plot, base_path, width, height, dpi)
+  - save_multiformat_base(plot_expr, base_path, width, height, dpi)
+  - save_multiformat_pheatmap(pheatmap_call, base_path, width, height, dpi)
+Packages loaded successfully.
+
+================================================================================
+LOADING DATA
+================================================================================
+
+Loading gene body mC DMRs...
+  Loaded 20994 rows, deduplicated to 20972 unique genes
+Loading gene body hmC DMRs...
+  Loaded 20994 rows, deduplicated to 20972 unique genes
+Loading Biological QC data...
+  Loaded QC data successfully
+Loading upstream sequencing metrics...
+  Loaded 8 samples
+
+Loading regional DMR data for comparison...
+  CpG islands: 7626 rows, 7626 after removing 0 duplicate-coordinate rows
+  CpG shores: 32416 rows, 31474 after removing 942 duplicate-coordinate rows
+  CpG shelves: 29064 rows, 28608 after removing 456 duplicate-coordinate rows
+  Promoters: 20286 rows, 20273 after removing 13 duplicate-coordinate rows
+  TSS regions: 12999 rows, 12987 after removing 12 duplicate-coordinate rows
+  Gene bodies: 5080 significant / 20972 total (24.2%)
+  CpG islands: 155 significant / 7626 total (2.0%)
+  CpG shores: 1993 significant / 31474 total (6.3%)
+  CpG shelves: 715 significant / 28608 total (2.5%)
+  Promoters: 240 significant / 20273 total (1.2%)
+  TSS regions: 36 significant / 12987 total (0.3%)
+
+Data loading complete.
+
+Dominant pattern: mC decreases (4549 vs 531), hmC increases (252 vs 2516)
+Coordinated pattern: mC decreases + hmC increases
+
+Direction gene sets:
+  mc_hypo         4549 genes
+  mc_hyper        531 genes
+  hmc_hyper       2516 genes
+  hmc_hypo        252 genes
+  coord_dominant  1404 genes
+  coord_opposite  96 genes
+KEY_GENES_P12 (top 10 mC↓/hmC↑ by -log10(mC q) + -log10(hmC q)): Tenm4, Sgcz, Galnt2l, Ntn1, Fgfr2, Zfhx3, Agap1, Pard3, Wwox, Shb
+
+================================================================================
+SECTION 08g: GSEA — METHYLATION-RANKED GENE LISTS + CUSTOM EPIGENETIC SETS
+  Part A: mC / hmC / coordinated rankings → gseGO(BP) + gseKEGG
+  Part B: RNA-seq ranking → custom epigenetic gene sets
+================================================================================
+
+================================================================================
+PART A: METHYLATION-RANKED GSEA
+================================================================================
+
+--- Building ranked gene lists ---
+
+'select()' returned 1:1 mapping between keys and columns
+  mC mod_difference (all genes): 18840 genes ranked (range: 0.2496 to -0.2588)
+Warning message:
+In bitr(g, fromType = "SYMBOL", toType = "ENTREZID", OrgDb = org.Mm.eg.db) :
+  10.17% of input gene IDs are fail to map...
+'select()' returned 1:1 mapping between keys and columns
+  hmC mod_difference (all genes): 18840 genes ranked (range: 0.2506 to -0.1451)
+Warning message:
+In bitr(g, fromType = "SYMBOL", toType = "ENTREZID", OrgDb = org.Mm.eg.db) :
+  10.17% of input gene IDs are fail to map...
+  Building coordinated ranking (hmc_diff - mc_diff)...
+  Genes with both mC and hmC data: 20972
+'select()' returned 1:1 mapping between keys and columns
+  Coordinated hmc-mc (all genes): 18840 genes ranked (range: 0.2734 to -0.3330)
+Warning message:
+In bitr(g, fromType = "SYMBOL", toType = "ENTREZID", OrgDb = org.Mm.eg.db) :
+  10.17% of input gene IDs are fail to map...
+
+--- Running GSEA (Part A: 3 rankings x {GO BP, KEGG}) ---
+
+--- GSEA GO BP: mC mod_difference ---
+no term enriched under specific pvalueCutoff...
+  Significant terms (q < 0.05): 0 (positive NES: 0, negative: 0)
+Warning messages:
+1: In preparePathwaysAndStats(pathways, stats, minSize, maxSize, gseaParam,  :
+  There are ties in the preranked stats (0.01% of the list).
+The order of those tied genes will be arbitrary, which may produce unexpected results.
+2: In fgseaMultilevel(pathways = pathways, stats = stats, minSize = minSize,  :
+  There were 1 pathways for which P-values were not calculated properly due to unbalanced (positive and negative) gene-level statistic values. For such pathways pval, padj, NES, log2err are set to NA. You can try to increase the value of the argument nPermSimple (for example set it nPermSimple = 10000)
+3: In fgseaMultilevel(pathways = pathways, stats = stats, minSize = minSize,  :
+  For some of the pathways the P-values were likely overestimated. For such pathways log2err is set to NA.
+
+--- GSEA GO BP: hmC mod_difference ---
+no term enriched under specific pvalueCutoff...
+  Significant terms (q < 0.05): 0 (positive NES: 0, negative: 0)
+Warning messages:
+1: In preparePathwaysAndStats(pathways, stats, minSize, maxSize, gseaParam,  :
+  There are ties in the preranked stats (0.02% of the list).
+The order of those tied genes will be arbitrary, which may produce unexpected results.
+2: In fgseaMultilevel(pathways = pathways, stats = stats, minSize = minSize,  :
+  For some of the pathways the P-values were likely overestimated. For such pathways log2err is set to NA.
+
+--- GSEA GO BP: Coordinated (hmc - mc) ---
+no term enriched under specific pvalueCutoff...
+  Significant terms (q < 0.05): 0 (positive NES: 0, negative: 0)
+Warning message:
+In preparePathwaysAndStats(pathways, stats, minSize, maxSize, gseaParam,  :
+  There are ties in the preranked stats (0.01% of the list).
+The order of those tied genes will be arbitrary, which may produce unexpected results.
+
+--- GSEA KEGG: mC mod_difference ---
+Reading KEGG annotation online: "https://rest.kegg.jp/link/mmu/pathway"...
+Reading KEGG annotation online: "https://rest.kegg.jp/list/pathway/mmu"...
+no term enriched under specific pvalueCutoff...
+  Significant pathways (q < 0.05): 0 (positive NES: 0, negative: 0)
+Warning message:
+In preparePathwaysAndStats(pathways, stats, minSize, maxSize, gseaParam,  :
+  There are ties in the preranked stats (0.01% of the list).
+The order of those tied genes will be arbitrary, which may produce unexpected results.
+
+--- GSEA KEGG: hmC mod_difference ---
+no term enriched under specific pvalueCutoff...
+  Significant pathways (q < 0.05): 0 (positive NES: 0, negative: 0)
+Warning message:
+In preparePathwaysAndStats(pathways, stats, minSize, maxSize, gseaParam,  :
+  There are ties in the preranked stats (0.02% of the list).
+The order of those tied genes will be arbitrary, which may produce unexpected results.
+
+--- GSEA KEGG: Coordinated (hmc - mc) ---
+no term enriched under specific pvalueCutoff...
+  Significant pathways (q < 0.05): 0 (positive NES: 0, negative: 0)
+Warning message:
+In preparePathwaysAndStats(pathways, stats, minSize, maxSize, gseaParam,  :
+  There are ties in the preranked stats (0.01% of the list).
+The order of those tied genes will be arbitrary, which may produce unexpected results.
+
+--- Saving Part A plots ---
+  Skipping 08g_gsea_mc_go dotplot (< 3 significant terms)
+  Skipping 08g_gsea_hmc_go dotplot (< 3 significant terms)
+  Skipping 08g_gsea_coord_go dotplot (< 3 significant terms)
+  Skipping 08g_gsea_mc_kegg dotplot (< 3 significant pathways)
+  Skipping 08g_gsea_hmc_kegg dotplot (< 3 significant pathways)
+  Skipping 08g_gsea_coord_kegg dotplot (< 3 significant pathways)
+
+--- Saving Part A tables ---
+  Saved: 08g_gsea_mc_go_bp.tsv
+  Saved: 08g_gsea_hmc_go_bp.tsv
+  Saved: 08g_gsea_coord_go_bp.tsv
+  Saved: 08g_gsea_mc_kegg.tsv
+  Saved: 08g_gsea_hmc_kegg.tsv
+  Saved: 08g_gsea_coord_kegg.tsv
+
+================================================================================
+PART B: RNA-seq RANKED GSEA WITH CUSTOM EPIGENETIC GENE SETS
+================================================================================
+
+Loading RNA-seq data...
+  Loaded 15704 genes with non-NA log2FC
+
+Building RNA-seq ranked list...
+'select()' returned 1:1 mapping between keys and columns
+  RNA-seq log2FC (all genes): 15103 genes ranked (range: 3.2680 to -2.9592)
+Warning message:
+In bitr(g, fromType = "SYMBOL", toType = "ENTREZID", OrgDb = org.Mm.eg.db) :
+  3.83% of input gene IDs are fail to map...
+
+Defining custom epigenetic gene sets...
+'select()' returned 1:1 mapping between keys and columns
+'select()' returned 1:1 mapping between keys and columns
+'select()' returned 1:1 mapping between keys and columns
+  mc_decreased:      4549 symbols → 4369 Entrez IDs
+  hmc_increased:     2516 symbols → 2433 Entrez IDs
+  coord_mc_dn_hmc_up: 1404 symbols → 1365 Entrez IDs
+
+--- GSEA: Custom epigenetic gene sets vs RNA-seq ranking ---
+Warning messages:
+1: In fgseaMultilevel(pathways = pathways, stats = stats, minSize = minSize,  :
+  There were 2 pathways for which P-values were not calculated properly due to unbalanced (positive and negative) gene-level statistic values. For such pathways pval, padj, NES, log2err are set to NA. You can try to increase the value of the argument nPermSimple (for example set it nPermSimple = 10000)
+2: In fgseaMultilevel(pathways = pathways, stats = stats, minSize = minSize,  :
+  For some of the pathways the P-values were likely overestimated. For such pathways log2err is set to NA.
+3: In fgseaMultilevel(pathways = pathways, stats = stats, minSize = minSize,  :
+  For some pathways, in reality P-values are less than 1e-10. You can set the `eps` argument to zero for better estimation.
+  Custom gene sets tested: 1
+  Significant (q < 0.05): 1
+
+  Results:
+    Coordinated (mC dn / hmC up)   NES=+1.70  p=1.00e-10  q=1.00e-10  size=1218 ***
+
+--- Saving Part B plots ---
+  Saved: 08g_gsea_custom_coord_mc_dn_hmc_up_running/{pdf,svg,jpg}
+Warning messages:
+1: `aes_()` was deprecated in ggplot2 3.0.0.
+ℹ Please use tidy evaluation idioms with `aes()`
+ℹ The deprecated feature was likely used in the enrichplot package.
+  Please report the issue at
+  <https://github.com/GuangchuangYu/enrichplot/issues>. 
+2: Using `size` aesthetic for lines was deprecated in ggplot2 3.4.0.
+ℹ Please use `linewidth` instead.
+ℹ The deprecated feature was likely used in the enrichplot package.
+  Please report the issue at
+  <https://github.com/GuangchuangYu/enrichplot/issues>. 
+  Saved: 08g_gsea_custom_nes_bar/{pdf,svg,jpg}
+
+--- Saving Part B table ---
+  Saved: 08g_gsea_custom_epigenetic_sets.tsv
+
+================================================================================
+SECTION 08g SUMMARY
+================================================================================
+
+PART A — Methylation-ranked GSEA (pathway discovery):
+  mC ranking:     18840 genes, GO BP: 0 sig terms, KEGG: 0 sig pathways
+  hmC ranking:    18840 genes, GO BP: 0 sig terms, KEGG: 0 sig pathways
+  Coord ranking:  18840 genes, GO BP: 0 sig terms, KEGG: 0 sig pathways
+
+PART B — RNA-seq ranked, custom epigenetic gene sets:
+  RNA-seq ranking: 15103 genes
+  Custom sets tested: 1, significant (q < 0.05): 1
+
+Section 08g complete.

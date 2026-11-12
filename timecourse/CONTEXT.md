@@ -89,7 +89,7 @@ These sections are new to the timecourse. They compare the ctrl and mut timecour
 |---------|-------------|-------|
 | 90 | Shared and genotype-unique timecourse genes | Venns (90a), counts (90b), effect sizes (90c), top Mutant-unique genes (90d), Mutant vs Control scatter (90e). Writes the gene table that 91, 92 and 93 read. |
 | 91 | GO and KEGG enrichment per class | 91a GO, 91b KEGG, 91c compareCluster across the three mC↓/hmC↑ classes. Universe: all section 90 genes. |
-| 92 | Classes x P12 H2AK119ub | Fisher tests against K119ub Gained and Lost (92a, 92b). K119ub logFC by class (92c). Universe: section 90 genes with `tested == TRUE` in the K119ub table. |
+| 92 | Classes x H2AK119ub DiffBind | Fisher tests against K119ub Gained and Lost at P12, adult and dev timepoints (92a, 92b). K119ub class composition per timecourse class (92c). Universe per timepoint: section 90 genes with any K119ub peak. |
 | 93 | Classes x MeCP2 aging genes | Re-derives the stored section 84 result and stops on a mismatch. Then runs Fisher tests against the timecourse classes (93a, 93b). |
 | 94 | Genes that gain 5hmC in Control and not in Mutant | The focused analysis. 5mC status per genotype (94a), Mutant vs Control change (94b), Fisher tests against K119ub Gained, MeCP2 Mutant-unique aging genes and the late DMR set (94c, 94d), K119ub logFC (94e), top genes (94f), GO BP and KEGG (94g). Reads the section 92 and 93 gene tables. |
 
@@ -138,7 +138,9 @@ Same peaks as the main pipeline, from `mariner_hi-c/peaks/beds/`: H3K27ac, H3K27
 
 ### Cross-genotype inputs
 
-- `data/k119ub_p12_limma_gb.tsv`: P12 gene-level K119ub limma table. `logFC` is log2(Mutant − Control). Column `k119ub_class` is Gained, Lost, Not significant or Not tested.
+- `data/PI/p12/`: P12 H2AK119ub DiffBind peak BEDs from the PI. Up = gained in mutant. 3-column BED, no gene annotation. Peaks annotated to nearest gene via ChIPseeker in sections 92 and 94.
+- `data/PI/adult/`: Adult H2AK119ub DiffBind peak BEDs. Variable-width full peaks.
+- `data/PI/dev/`: Developmental H2AK119ub DiffBind (P12 vs adult) peak BEDs.
 - `mariner_hi-c/biomodal/downstream/peaks/MeCP2_{ctrl,mut}_adultvsyoung_diffbind_results.txt`: MeCP2 aging DiffBind results.
 - `mariner_hi-c/biomodal/downstream/plots/visualizations/tables/`: `84_aging_methylation_overlap.tsv`, `mecp2_coordinated_genes.tsv` and `demethylation_ratio_all_genes.tsv` from section 84.
 

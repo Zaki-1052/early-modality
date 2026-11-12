@@ -2,7 +2,7 @@
 ================================================================================
 P12 vs P60 TIMECOURSE VISUALIZATION (CROSS genotype)
 ================================================================================
-Date: 2026-11-03 15:10:10 
+Date: 2026-11-11 14:34:34 
 Base directory: /Users/zakiralibhai/early-modality 
 Output directory: /Users/zakiralibhai/early-modality/timecourse/plots/cross/visualizations 
 
@@ -69,12 +69,31 @@ Creating Figure 94b: Mutant vs Control change...
   Saved: 94b_mutant_vs_control_change/{pdf,svg,jpg}
 
 Fisher exact tests:
-  Control-only rise x K119ub Gained
-    a=9 b=425 c=1152 d=14060 | observed 9 vs expected 32.2 | OR=0.258 [0.117, 0.497] p=1.006e-06
-  Control-only rise + Mutant 5mC up x K119ub Gained
-    a=3 b=148 c=1158 d=14337 | observed 3 vs expected 11.2 | OR=0.251 [0.051, 0.750] p=7.065e-03
-  Mutant-only rise x K119ub Gained
-    a=4 b=211 c=1157 d=14274 | observed 4 vs expected 16.0 | OR=0.234 [0.063, 0.610] p=5.446e-04
+Trajectory universe: 7297 | Emerging (Adult Gained, not P12): 2322
+  Control-only rise x P12 K119ub Gained
+    a=11 b=109 c=1283 d=7240 | observed 11 vs expected 18.0 | OR=0.570 [0.275, 1.064] p=9.233e-02
+  Control-only rise + Mutant 5mC up x P12 K119ub Gained
+    a=3 b=38 c=1291 d=7311 | observed 3 vs expected 6.1 | OR=0.447 [0.088, 1.412] p=2.682e-01
+  Mutant-only rise x P12 K119ub Gained
+    a=5 b=68 c=1289 d=7281 | observed 5 vs expected 10.9 | OR=0.415 [0.130, 1.020] p=4.836e-02
+  Control-only rise x Adult K119ub Gained
+    a=30 b=69 c=4077 d=4527 | observed 30 vs expected 46.7 | OR=0.483 [0.303, 0.753] p=7.595e-04
+  Control-only rise + Mutant 5mC up x Adult K119ub Gained
+    a=12 b=19 c=4095 d=4577 | observed 12 vs expected 14.6 | OR=0.706 [0.312, 1.534] p=3.726e-01
+  Mutant-only rise x Adult K119ub Gained
+    a=16 b=45 c=4091 d=4551 | observed 16 vs expected 28.8 | OR=0.396 [0.208, 0.715] p=1.121e-03
+  Control-only rise x Dev K119ub Up
+    a=42 b=68 c=4072 d=3243 | observed 42 vs expected 60.9 | OR=0.492 [0.326, 0.736] p=3.130e-04
+  Control-only rise + Mutant 5mC up x Dev K119ub Up
+    a=12 b=30 c=4102 d=3281 | observed 12 vs expected 23.3 | OR=0.320 [0.149, 0.645] p=5.083e-04
+  Mutant-only rise x Dev K119ub Up
+    a=23 b=40 c=4091 d=3271 | observed 23 vs expected 34.9 | OR=0.460 [0.262, 0.789] p=3.135e-03
+  Control-only rise x K119ub Emerging
+    a=20 b=65 c=2302 d=4910 | observed 20 vs expected 27.0 | OR=0.656 [0.376, 1.101] p=1.023e-01
+  Control-only rise + Mutant 5mC up x K119ub Emerging
+    a=7 b=18 c=2315 d=4957 | observed 7 vs expected 8.0 | OR=0.833 [0.294, 2.093] p=8.307e-01
+  Mutant-only rise x K119ub Emerging
+    a=8 b=43 c=2314 d=4932 | observed 8 vs expected 16.2 | OR=0.397 [0.161, 0.855] p=1.480e-02
   Control-only rise x MeCP2 Mutant-unique aging
     a=14 b=461 c=1268 d=16626 | observed 14 vs expected 33.2 | OR=0.398 [0.215, 0.678] p=1.632e-04
   Control-only rise + Mutant 5mC up x MeCP2 Mutant-unique aging
@@ -91,18 +110,8 @@ Fisher exact tests:
   Not drawn on the log axis (OR is 0 or infinite): Mutant-only rise x Late mC↑/hmC↓
   Saved: 94d_forest/{pdf,svg,jpg}
 
-Creating Figure 94e: K119ub logFC by class...
- hmc_rise_class     n median_logFC median_logFC_other       p_value
-           Both 14010   0.06486665        -0.08299786 7.945216e-135
-    Mutant only   215  -0.03616281         0.05516631  5.524350e-07
-        Neither   987  -0.09435121         0.06032091  3.947403e-86
-   Control only   434  -0.09067085         0.05724466  8.218092e-41
-         p_adj
- 3.178086e-134
-  5.524350e-07
-  7.894807e-86
-  1.095746e-40
-  Saved: 94e_k119ub_logfc_by_class/{pdf,svg,jpg}
+Creating Figure 94e: K119ub class composition per hmC rise class...
+  Saved: 94e_k119ub_class_composition/{pdf,svg,jpg}
 Creating Figure 94f: top focal genes...
   Saved: 94f_top_focal_genes/{pdf,svg,jpg}
 
@@ -116,7 +125,7 @@ Running GO BP and KEGG on the focal genes...
   Saved: 94g_go_bp/{pdf,svg,jpg}
 Reading KEGG annotation online: "https://rest.kegg.jp/link/mmu/pathway"...
 Reading KEGG annotation online: "https://rest.kegg.jp/list/pathway/mmu"...
-  kegg: 210 terms tested, 15 pass cutoff
+  kegg: 211 terms tested, 15 pass cutoff
     top terms: Graft-versus-host disease; Allograft rejection; Type I diabetes mellitus; Autoimmune thyroid disease; Antigen processing and presentation; Staphylococcus aureus infection; Steroid hormone biosynthesis; Virion - Human immunodeficiency virus; Human cytomegalovirus infection; Retinol metabolism
   Saved: 94g_kegg/{pdf,svg,jpg}
 
