@@ -1,0 +1,68 @@
+<?xml version='1.0' encoding='UTF-8' ?>
+<svg xmlns='http://www.w3.org/2000/svg' xmlns:xlink='http://www.w3.org/1999/xlink' width='720.00pt' height='360.00pt' viewBox='0 0 720.00 360.00'>
+<g class='svglite'>
+<defs>
+  <style type='text/css'><![CDATA[
+    .svglite line, .svglite polyline, .svglite polygon, .svglite path, .svglite rect, .svglite circle {
+      fill: none;
+      stroke: #000000;
+      stroke-linecap: round;
+      stroke-linejoin: round;
+      stroke-miterlimit: 10.00;
+    }
+    .svglite text {
+      white-space: pre;
+    }
+    .svglite g.glyphgroup path {
+      fill: inherit;
+      stroke: none;
+    }
+  ]]></style>
+</defs>
+<rect width='100%' height='100%' style='stroke: none; fill: #FFFFFF;'/>
+<defs>
+  <clipPath id='cpMC4wMHw3MjAuMDB8MC4wMHwzNjAuMDA='>
+    <rect x='0.00' y='0.00' width='720.00' height='360.00' />
+  </clipPath>
+</defs>
+<g clip-path='url(#cpMC4wMHw3MjAuMDB8MC4wMHwzNjAuMDA=)'>
+<rect x='0.00' y='0.00' width='720.00' height='360.00' style='stroke-width: 1.16; stroke: #FFFFFF; fill: #FFFFFF;' />
+</g>
+<defs>
+  <clipPath id='cpMTQyLjQyfDcxNC4wMnw0MS4xMHwzMjUuNjU='>
+    <rect x='142.42' y='41.10' width='571.60' height='284.56' />
+  </clipPath>
+</defs>
+<g clip-path='url(#cpMTQyLjQyfDcxNC4wMnw0MS4xMHwzMjUuNjU=)'>
+<rect x='142.42' y='41.10' width='571.60' height='284.56' style='stroke-width: 1.16; stroke: none; fill: #FFFFFF;' />
+<polyline points='142.42,248.05 714.02,248.05 ' style='stroke-width: 1.16; stroke: #EBEBEB; stroke-linecap: butt;' />
+<polyline points='142.42,118.70 714.02,118.70 ' style='stroke-width: 1.16; stroke: #EBEBEB; stroke-linecap: butt;' />
+<polyline points='168.40,325.65 168.40,41.10 ' style='stroke-width: 1.16; stroke: #EBEBEB; stroke-linecap: butt;' />
+<polyline points='316.33,325.65 316.33,41.10 ' style='stroke-width: 1.16; stroke: #EBEBEB; stroke-linecap: butt;' />
+<polyline points='464.25,325.65 464.25,41.10 ' style='stroke-width: 1.16; stroke: #EBEBEB; stroke-linecap: butt;' />
+<polyline points='612.17,325.65 612.17,41.10 ' style='stroke-width: 1.16; stroke: #EBEBEB; stroke-linecap: butt;' />
+<rect x='168.40' y='79.90' width='504.85' height='77.61' style='stroke-width: 1.16; stroke: none; stroke-linecap: butt; stroke-linejoin: miter; fill: #D7191C;' />
+<rect x='168.40' y='209.24' width='396.99' height='77.61' style='stroke-width: 1.16; stroke: none; stroke-linecap: butt; stroke-linejoin: miter; fill: #D7191C;' />
+<text x='688.04' y='123.79' style='font-size: 14.23px; font-family: "Arial";' textLength='16.59px' lengthAdjust='spacingAndGlyphs'>***</text>
+<text x='580.18' y='253.14' style='font-size: 14.23px; font-family: "Arial";' textLength='16.59px' lengthAdjust='spacingAndGlyphs'>***</text>
+<rect x='142.42' y='41.10' width='571.60' height='284.56' style='stroke-width: 1.16; stroke: #333333;' />
+</g>
+<g clip-path='url(#cpMC4wMHw3MjAuMDB8MC4wMHwzNjAuMDA=)'>
+<text x='137.04' y='251.48' text-anchor='end' style='font-size: 9.60px;fill: #4D4D4D; font-family: "Arial";' textLength='98.56px' lengthAdjust='spacingAndGlyphs'>5hmC increased genes</text>
+<text x='137.04' y='122.14' text-anchor='end' style='font-size: 9.60px;fill: #4D4D4D; font-family: "Arial";' textLength='131.06px' lengthAdjust='spacingAndGlyphs'>Coordinated (mC dn / hmC up)</text>
+<polyline points='139.43,248.05 142.42,248.05 ' style='stroke-width: 1.16; stroke: #333333; stroke-linecap: butt;' />
+<polyline points='139.43,118.70 142.42,118.70 ' style='stroke-width: 1.16; stroke: #333333; stroke-linecap: butt;' />
+<polyline points='168.40,328.64 168.40,325.65 ' style='stroke-width: 1.16; stroke: #333333; stroke-linecap: butt;' />
+<polyline points='316.33,328.64 316.33,325.65 ' style='stroke-width: 1.16; stroke: #333333; stroke-linecap: butt;' />
+<polyline points='464.25,328.64 464.25,325.65 ' style='stroke-width: 1.16; stroke: #333333; stroke-linecap: butt;' />
+<polyline points='612.17,328.64 612.17,325.65 ' style='stroke-width: 1.16; stroke: #333333; stroke-linecap: butt;' />
+<text x='168.40' y='337.90' text-anchor='middle' style='font-size: 9.60px;fill: #4D4D4D; font-family: "Arial";' textLength='13.33px' lengthAdjust='spacingAndGlyphs'>0.0</text>
+<text x='316.33' y='337.90' text-anchor='middle' style='font-size: 9.60px;fill: #4D4D4D; font-family: "Arial";' textLength='13.33px' lengthAdjust='spacingAndGlyphs'>0.5</text>
+<text x='464.25' y='337.90' text-anchor='middle' style='font-size: 9.60px;fill: #4D4D4D; font-family: "Arial";' textLength='13.33px' lengthAdjust='spacingAndGlyphs'>1.0</text>
+<text x='612.17' y='337.90' text-anchor='middle' style='font-size: 9.60px;fill: #4D4D4D; font-family: "Arial";' textLength='13.33px' lengthAdjust='spacingAndGlyphs'>1.5</text>
+<text x='428.22' y='351.50' text-anchor='middle' style='font-size: 12.00px; font-weight: bold; font-family: "Arial";' textLength='206.67px' lengthAdjust='spacingAndGlyphs'>Normalized Enrichment Score (NES)</text>
+<text x='428.22' y='32.60' text-anchor='middle' style='font-size: 12.00px; font-family: "Arial";' textLength='259.08px' lengthAdjust='spacingAndGlyphs'>Positive NES = set genes tend to be upregulated</text>
+<text x='428.22' y='15.29' text-anchor='middle' style='font-size: 13.00px; font-weight: bold; font-family: "Arial";' textLength='307.05px' lengthAdjust='spacingAndGlyphs'>Custom epigenetic gene sets vs RNA-seq ranking</text>
+</g>
+</g>
+</svg>

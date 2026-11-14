@@ -1,0 +1,137 @@
+
+================================================================================
+BIOMODAL DUET evoC DIFFERENTIAL METHYLATION VISUALIZATION
+================================================================================
+Date: 2026-11-13 12:45:30 
+Base directory: /Users/zakiralibhai/early-modality 
+Output directory: /Users/zakiralibhai/early-modality/plots/visualizations 
+
+Loading required packages...
+Loaded multi_format_output.R - Functions available:
+  - save_multiformat_ggplot(plot, base_path, width, height, dpi)
+  - save_multiformat_base(plot_expr, base_path, width, height, dpi)
+  - save_multiformat_pheatmap(pheatmap_call, base_path, width, height, dpi)
+Packages loaded successfully.
+
+================================================================================
+LOADING DATA
+================================================================================
+
+Loading gene body mC DMRs...
+  Loaded 20994 rows, deduplicated to 20972 unique genes
+Loading gene body hmC DMRs...
+  Loaded 20994 rows, deduplicated to 20972 unique genes
+Loading Biological QC data...
+  Loaded QC data successfully
+Loading upstream sequencing metrics...
+  Loaded 8 samples
+
+Loading regional DMR data for comparison...
+  CpG islands: 7626 rows, 7626 after removing 0 duplicate-coordinate rows
+  CpG shores: 32416 rows, 31474 after removing 942 duplicate-coordinate rows
+  CpG shelves: 29064 rows, 28608 after removing 456 duplicate-coordinate rows
+  Promoters: 20286 rows, 20273 after removing 13 duplicate-coordinate rows
+  TSS regions: 12999 rows, 12987 after removing 12 duplicate-coordinate rows
+  Gene bodies: 5080 significant / 20972 total (24.2%)
+  CpG islands: 155 significant / 7626 total (2.0%)
+  CpG shores: 1993 significant / 31474 total (6.3%)
+  CpG shelves: 715 significant / 28608 total (2.5%)
+  Promoters: 240 significant / 20273 total (1.2%)
+  TSS regions: 36 significant / 12987 total (0.3%)
+
+Data loading complete.
+
+Dominant pattern: mC decreases (4549 vs 531), hmC increases (252 vs 2516)
+Coordinated pattern: mC decreases + hmC increases
+
+Direction gene sets:
+  mc_hypo         4549 genes
+  mc_hyper        531 genes
+  hmc_hyper       2516 genes
+  hmc_hypo        252 genes
+  coord_dominant  1404 genes
+  coord_opposite  96 genes
+KEY_GENES_P12 (top 10 mC↓/hmC↑ by -log10(mC q) + -log10(hmC q)): Tenm4, Sgcz, Galnt2l, Ntn1, Fgfr2, Zfhx3, Agap1, Pard3, Wwox, Shb
+
+================================================================================
+SECTION 95: METHYLATION STATUS AT B-COMPARTMENT ESCAPER LOCI
+  Do B-compartment peaks gaining K27ac/ATAC/expression also change methylation?
+================================================================================
+
+--- Loading escaper loci ---
+  113 peaks total, 89 with gene annotations, 24 intergenic
+  79 unique genes for gene-body analysis
+
+--- Loading DMR tables ---
+  Adult mC: 20991 genes | Adult hmC: 20991 genes
+  P12 mC:   20994 genes | P12 hmC:   20994 genes
+
+--- Matching escaper genes to DMR tables ---
+  adult_mC: matched 77 / 79 escaper genes (unmatched: 9330158H04Rik, 4932441J04Rik)
+  adult_hmC: matched 77 / 79 escaper genes (unmatched: 9330158H04Rik, 4932441J04Rik)
+  p12_mC: matched 77 / 79 escaper genes (unmatched: 9330158H04Rik, 4932441J04Rik)
+  p12_hmC: matched 77 / 79 escaper genes (unmatched: 9330158H04Rik, 4932441J04Rik)
+
+  Merged DMR table: 77 genes × 31 columns
+
+--- Genome-wide background ---
+  Enrichment of significant DMRs among escapers:
+    adult_mC: genome-wide 51.4%, escapers 64.9% (OR=1.75, p = 2.18e-02)
+    adult_hmC: genome-wide 54.8%, escapers 75.3% (OR=2.52, p = 3.14e-04)
+    p12_mC: genome-wide 24.2%, escapers 42.9% (OR=2.35, p = 4.24e-04)
+    p12_hmC: genome-wide 13.2%, escapers 62.3% (OR=10.88, p < 2.2e-16)
+
+--- Loading cached peak signal ---
+  Loaded 113 peaks × 16 columns
+
+--- Loading cached gene-body signal ---
+  Loaded 79 genes × 14 columns
+
+--- Panel A: DMR significance enrichment ---
+  Saved: 95a_dmr_enrichment/{pdf,svg,jpg}
+
+--- Panel B: Methylation levels ---
+  Paired Wilcoxon tests (Mut vs Ctrl at escaper gene bodies):
+    Adult 5mC: median Δ = -0.0051, p = 6.84e-06
+    Adult 5hmC: median Δ = +0.0076, p = 1.78e-05
+    P12 5mC: median Δ = -0.0035, p = 1.18e-09
+    P12 5hmC: median Δ = +0.0030, p = 5.48e-10
+  Saved: 95b_methylation_levels/{pdf,svg,jpg}
+
+--- Panel C: mC vs hmC delta scatter ---
+Warning message:
+In inner_join(., adult_hmc %>% select(gene, mod_difference), by = "gene",  :
+  Detected an unexpected many-to-many relationship between `x` and `y`.
+ℹ Row 291 of `x` matches multiple rows in `y`.
+ℹ Row 291 of `y` matches multiple rows in `x`.
+ℹ If a many-to-many relationship is expected, set `relationship =
+  "many-to-many"` to silence this warning.
+  Saved: 95c_mc_vs_hmc_scatter_adult/{pdf,svg,jpg}
+
+--- Panel D: Per-peak methylation delta heatmap ---
+  Saved: 95d_peak_delta_heatmap/{pdf,svg,jpg}
+
+--- Panel E: Timepoint comparison ---
+  Saved: 95e_timepoint_comparison/{pdf,svg,jpg}
+
+--- Panel F: Composite ---
+  Saved: 95f_composite/{pdf,svg,jpg}
+
+--- Writing output tables ---
+  /Users/zakiralibhai/early-modality/plots/visualizations/tables/95_escaper_methylation_dmr_lookup.tsv (77 genes)
+  /Users/zakiralibhai/early-modality/plots/visualizations/tables/95_escaper_methylation_peak_signal.tsv (113 peaks)
+
+================================================================================
+SECTION 95 COMPLETE
+================================================================================
+  Escaper loci: 113 peaks, 79 unique genes
+  DMR lookup: 77 genes matched across all 4 tables
+
+  Key findings:
+    Adult 5mC: median Δ = -0.0051 (SIGNIFICANT)
+    Adult 5hmC: median Δ = +0.0076 (SIGNIFICANT)
+    P12 5mC: median Δ = -0.0035 (SIGNIFICANT)
+    P12 5hmC: median Δ = +0.0030 (SIGNIFICANT)
+
+  Output: /Users/zakiralibhai/early-modality/plots/visualizations/95_escaper_methylation
+================================================================================
