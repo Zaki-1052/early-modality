@@ -1,0 +1,178 @@
+
+================================================================================
+BIOMODAL DUET evoC DIFFERENTIAL METHYLATION VISUALIZATION
+================================================================================
+Date: 2026-11-17 20:37:14 
+Base directory: /Users/zakiralibhai/early-modality 
+Output directory: /Users/zakiralibhai/early-modality/plots/visualizations 
+
+Loading required packages...
+Loaded multi_format_output.R - Functions available:
+  - save_multiformat_ggplot(plot, base_path, width, height, dpi)
+  - save_multiformat_base(plot_expr, base_path, width, height, dpi)
+  - save_multiformat_pheatmap(pheatmap_call, base_path, width, height, dpi)
+Packages loaded successfully.
+
+================================================================================
+LOADING DATA
+================================================================================
+
+Loading gene body mC DMRs...
+  Loaded 20994 rows, deduplicated to 20972 unique genes
+Loading gene body hmC DMRs...
+  Loaded 20994 rows, deduplicated to 20972 unique genes
+Loading Biological QC data...
+  Loaded QC data successfully
+Loading upstream sequencing metrics...
+  Loaded 8 samples
+
+Loading regional DMR data for comparison...
+  CpG islands: 7626 rows, 7626 after removing 0 duplicate-coordinate rows
+  CpG shores: 32416 rows, 31474 after removing 942 duplicate-coordinate rows
+  CpG shelves: 29064 rows, 28608 after removing 456 duplicate-coordinate rows
+  Promoters: 20286 rows, 20273 after removing 13 duplicate-coordinate rows
+  TSS regions: 12999 rows, 12987 after removing 12 duplicate-coordinate rows
+  Gene bodies: 5080 significant / 20972 total (24.2%)
+  CpG islands: 155 significant / 7626 total (2.0%)
+  CpG shores: 1993 significant / 31474 total (6.3%)
+  CpG shelves: 715 significant / 28608 total (2.5%)
+  Promoters: 240 significant / 20273 total (1.2%)
+  TSS regions: 36 significant / 12987 total (0.3%)
+
+Data loading complete.
+
+Dominant pattern: mC decreases (4549 vs 531), hmC increases (252 vs 2516)
+Coordinated pattern: mC decreases + hmC increases
+
+Direction gene sets:
+  mc_hypo         4549 genes
+  mc_hyper        531 genes
+  hmc_hyper       2516 genes
+  hmc_hypo        252 genes
+  coord_dominant  1404 genes
+  coord_opposite  96 genes
+KEY_GENES_P12 (top 10 mC↓/hmC↑ by -log10(mC q) + -log10(hmC q)): Tenm4, Sgcz, Galnt2l, Ntn1, Fgfr2, Zfhx3, Agap1, Pard3, Wwox, Shb
+
+
+================================================================================
+SECTION 98: GO-GROUPED EXPRESSION HEATMAP (P12 vs ADULT)
+================================================================================
+
+  P12 file:   /Users/zakiralibhai/early-modality/data/BAP1_WT_KO_P12_Results_5ctrl5mut (1).xlsx
+  Adult file: /Users/zakiralibhai/Documents/GitHub/mariner_hi-c/tads/adult_timepoint_rna-seq-BAP1_WT_KO_v2_Results.xlsx
+  Allen file: /Users/zakiralibhai/early-modality/data/allen_cerebellum_enriched_genes.tsv
+
+Loading P12 RNA-seq...
+  15704 genes loaded
+Loading adult RNA-seq...
+  16572 genes loaded
+
+Loading Allen cerebellum enriched genes...
+  393 unique Allen cerebellum-enriched genes (fold-change 10.5 to 2.7)
+
+--- Deriving GO category gene sets ---
+'select()' returned 1:1 mapping between keys and columns
+  GO.db: 40268 terms loaded
+  coord_dominant universe: 1404 genes
+
+  Transcription factor:
+    Pattern: 'transcription factor'
+    GO terms matched: 53
+    Examples: transcription factor TFIIIB complex; transcription factor TFIIIC complex; transcription factor TFIIH core complex
+'select()' returned 1:many mapping between keys and columns
+    All annotated genes: 2096
+    In coord_dominant: 146
+
+  Ion channel:
+    Pattern: 'ion channel'
+    GO terms matched: 82
+    Examples: extracellularly ATP-gated monoatomic cation channel activity; monoatomic ion channel activity; intracellularly ligand-gated monoatomic ion channel activity
+'select()' returned 1:many mapping between keys and columns
+    All annotated genes: 730
+    In coord_dominant: 77
+
+  Ligand-gated ion channel:
+    Pattern: 'ligand.gated.*ion channel'
+    GO terms matched: 9
+    Examples: intracellularly ligand-gated monoatomic ion channel activity; extracellular ligand-gated monoatomic ion channel activity; excitatory extracellular ligand-gated monoatomic ion channel activity
+'select()' returned 1:many mapping between keys and columns
+    All annotated genes: 207
+    In coord_dominant: 29
+
+  Synapse:
+    Pattern: 'synap'
+    GO terms matched: 604
+    Examples: synaptonemal complex; acetylcholine catabolic process in synaptic cleft; immunological synapse formation
+'select()' returned 1:many mapping between keys and columns
+    All annotated genes: 2461
+    In coord_dominant: 268
+
+  Axon guidance:
+    Pattern: 'axon guidance'
+    GO terms matched: 57
+    Examples: axon guidance; motor neuron axon guidance; axon guidance receptor activity
+'select()' returned 1:many mapping between keys and columns
+    All annotated genes: 263
+    In coord_dominant: 48
+
+  Adult cerebellum:
+    Allen genes in coord_dominant: 35 / 393
+    GO cerebellar BP terms: 49
+'select()' returned 1:many mapping between keys and columns
+    GO cerebellar genes in coord_dominant: 15
+    Overlap (Allen AND GO): 0
+
+  Atoh1 force-added to Transcription factor
+
+--- Assigning genes to categories (priority dedup) ---
+  Ligand-gated ion channel    : 29 genes (0 removed as duplicates)
+  Ion channel                 : 48 genes (29 removed as duplicates)
+  Synapse                     : 223 genes (45 removed as duplicates)
+  Axon guidance               : 23 genes (25 removed as duplicates)
+  Transcription factor        : 122 genes (25 removed as duplicates)
+  Adult cerebellum            : 24 genes (11 removed as duplicates)
+
+  Total assigned: 469 genes across 6 categories
+
+--- Capping at 25 genes per category ---
+  Transcription factor        : 122 → 26 (capped)
+  Adult cerebellum            : 24 (no cap needed)
+  Ion channel                 : 48 → 25 (capped)
+  Ligand-gated ion channel    : 29 → 25 (capped)
+  Synapse                     : 223 → 25 (capped)
+  Axon guidance               : 23 (no cap needed)
+
+--- Joining with RNA-seq ---
+  130 / 148 genes have P12 RNA-seq data
+  133 / 148 genes have adult RNA-seq data
+
+  Atoh1: P12 log2FC = +0.88 (padj = 0.33, baseMean = 68.0)
+         Adult log2FC = +0.00 (baseMean = 0.0)
+
+--- Panel 98a: GO-grouped expression heatmap ---
+  Saved: 98a_go_expression_heatmap/{pdf,svg,jpg}
+
+--- Panel 98b: Expression direction summary ---
+  Saved: 98b_expression_direction_summary/{pdf,svg,jpg}
+
+--- Panel 98c: Atoh1 detail ---
+  Saved: 98c_atoh1_detail/{pdf,svg,jpg}
+
+--- Writing gene assignment table ---
+  Saved: 98_go_category_gene_assignments.tsv (148 genes)
+
+================================================================================
+SECTION 98 COMPLETE
+================================================================================
+
+  Categories: 6
+  Total genes in heatmap: 148
+    Transcription factor        : 26
+    Adult cerebellum            : 24
+    Ion channel                 : 25
+    Ligand-gated ion channel    : 25
+    Synapse                     : 25
+    Axon guidance               : 23
+
+  Atoh1 in Transcription factor: yes
+  Output: /Users/zakiralibhai/early-modality/plots/visualizations/98_go_grouped_expression_heatmap

@@ -1,0 +1,74 @@
+<?xml version='1.0' encoding='UTF-8' ?>
+<svg xmlns='http://www.w3.org/2000/svg' xmlns:xlink='http://www.w3.org/1999/xlink' width='720.00pt' height='216.00pt' viewBox='0 0 720.00 216.00'>
+<g class='svglite'>
+<defs>
+  <style type='text/css'><![CDATA[
+    .svglite line, .svglite polyline, .svglite polygon, .svglite path, .svglite rect, .svglite circle {
+      fill: none;
+      stroke: #000000;
+      stroke-linecap: round;
+      stroke-linejoin: round;
+      stroke-miterlimit: 10.00;
+    }
+    .svglite text {
+      white-space: pre;
+    }
+    .svglite g.glyphgroup path {
+      fill: inherit;
+      stroke: none;
+    }
+  ]]></style>
+</defs>
+<rect width='100%' height='100%' style='stroke: none; fill: #FFFFFF;'/>
+<defs>
+  <clipPath id='cpMC4wMHw3MjAuMDB8MC4wMHwyMTYuMDA='>
+    <rect x='0.00' y='0.00' width='720.00' height='216.00' />
+  </clipPath>
+</defs>
+<g clip-path='url(#cpMC4wMHw3MjAuMDB8MC4wMHwyMTYuMDA=)'>
+<rect x='0.00' y='0.000000000000028' width='720.00' height='216.00' style='stroke-width: 1.16; stroke: #FFFFFF; fill: #FFFFFF;' />
+</g>
+<defs>
+  <clipPath id='cpOTEuMzZ8NjUxLjQyfDQ4Ljk1fDE5My41Mw=='>
+    <rect x='91.36' y='48.95' width='560.07' height='144.58' />
+  </clipPath>
+</defs>
+<g clip-path='url(#cpOTEuMzZ8NjUxLjQyfDQ4Ljk1fDE5My41Mw==)'>
+<rect x='91.36' y='48.95' width='560.07' height='144.58' style='stroke-width: 1.16; stroke: none; fill: #FFFFFF;' />
+<rect x='142.27' y='73.05' width='203.66' height='96.38' style='stroke-width: 3.20; stroke: #FFFFFF; stroke-linecap: butt; stroke-linejoin: miter; fill: #FEBFB2;' />
+<rect x='396.85' y='73.05' width='203.66' height='96.38' style='stroke-width: 3.20; stroke: #FFFFFF; stroke-linecap: butt; stroke-linejoin: miter; fill: #FFFFFF;' />
+<text x='244.10' y='126.33' text-anchor='middle' style='font-size: 14.23px;fill: #333333; font-family: "Arial";' textLength='35.97px' lengthAdjust='spacingAndGlyphs'>+0.88</text>
+<text x='498.68' y='126.33' text-anchor='middle' style='font-size: 14.23px;fill: #333333; font-family: "Arial";' textLength='35.97px' lengthAdjust='spacingAndGlyphs'>+0.00</text>
+<rect x='91.36' y='48.95' width='560.07' height='144.58' style='stroke-width: 1.16; stroke: #333333;' />
+</g>
+<g clip-path='url(#cpMC4wMHw3MjAuMDB8MC4wMHwyMTYuMDA=)'>
+<text x='85.98' y='125.54' text-anchor='end' style='font-size: 12.00px; font-weight: bold; font-style: italic;fill: #4D4D4D; font-family: "Arial";' textLength='80.00px' lengthAdjust='spacingAndGlyphs'>Atoh1 (Math1)</text>
+<polyline points='88.37,121.24 91.36,121.24 ' style='stroke-width: 1.16; stroke: #333333; stroke-linecap: butt;' />
+<polyline points='244.10,196.51 244.10,193.53 ' style='stroke-width: 1.16; stroke: #333333; stroke-linecap: butt;' />
+<polyline points='498.68,196.51 498.68,193.53 ' style='stroke-width: 1.16; stroke: #333333; stroke-linecap: butt;' />
+<text x='244.10' y='207.50' text-anchor='middle' style='font-size: 12.00px; font-weight: bold;fill: #4D4D4D; font-family: "Arial";' textLength='21.34px' lengthAdjust='spacingAndGlyphs'>P12</text>
+<text x='498.68' y='207.50' text-anchor='middle' style='font-size: 12.00px; font-weight: bold;fill: #4D4D4D; font-family: "Arial";' textLength='30.66px' lengthAdjust='spacingAndGlyphs'>Adult</text>
+<rect x='663.38' y='63.51' width='50.64' height='115.45' style='stroke-width: 1.16; stroke: none; fill: #FFFFFF;' />
+<text x='669.36' y='79.35' style='font-size: 12.00px; font-family: "Arial";' textLength='38.69px' lengthAdjust='spacingAndGlyphs'>log2FC</text>
+<image width='17.28' height='86.40' x='669.36' y='86.59' preserveAspectRatio='none' xlink:href='data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAEAAAEsCAYAAAACUNnVAAAAvElEQVQ4jZ2RwRXDIAxDZS3Ta/dfpNME91AwBNsEepPkH9m84PN+KYUCgkRTAgppyqzIDZEbAqGb1kFQcDIdbfaZ2BPEPus2HawXSXvMaP3KaunhYNtD3xJJs+F/zFN/GqLDhyxqybKpdLmoZhvI0S0HiEJAVQVVARZTquptwQhXpGeTtb5yAves9Cy9LyrYWP7XQSFcTuDn5q0HenjRl5yRNpclHKu0pSlnASqaiuB44NXVrfX17PohVX0BIaiAmOvFMP8AAAAASUVORK5CYII='/>
+<polyline points='683.18,162.25 686.64,162.25 ' style='stroke-width: 0.38; stroke: #FFFFFF; stroke-linecap: butt;' />
+<polyline points='683.18,146.02 686.64,146.02 ' style='stroke-width: 0.38; stroke: #FFFFFF; stroke-linecap: butt;' />
+<polyline points='683.18,129.79 686.64,129.79 ' style='stroke-width: 0.38; stroke: #FFFFFF; stroke-linecap: butt;' />
+<polyline points='683.18,113.55 686.64,113.55 ' style='stroke-width: 0.38; stroke: #FFFFFF; stroke-linecap: butt;' />
+<polyline points='683.18,97.32 686.64,97.32 ' style='stroke-width: 0.38; stroke: #FFFFFF; stroke-linecap: butt;' />
+<polyline points='672.81,162.25 669.36,162.25 ' style='stroke-width: 0.38; stroke: #FFFFFF; stroke-linecap: butt;' />
+<polyline points='672.81,146.02 669.36,146.02 ' style='stroke-width: 0.38; stroke: #FFFFFF; stroke-linecap: butt;' />
+<polyline points='672.81,129.79 669.36,129.79 ' style='stroke-width: 0.38; stroke: #FFFFFF; stroke-linecap: butt;' />
+<polyline points='672.81,113.55 669.36,113.55 ' style='stroke-width: 0.38; stroke: #FFFFFF; stroke-linecap: butt;' />
+<polyline points='672.81,97.32 669.36,97.32 ' style='stroke-width: 0.38; stroke: #FFFFFF; stroke-linecap: butt;' />
+<text x='692.61' y='165.69' style='font-size: 9.60px; font-family: "Arial";' textLength='8.52px' lengthAdjust='spacingAndGlyphs'>-2</text>
+<text x='692.61' y='149.45' style='font-size: 9.60px; font-family: "Arial";' textLength='8.52px' lengthAdjust='spacingAndGlyphs'>-1</text>
+<text x='692.61' y='133.22' style='font-size: 9.60px; font-family: "Arial";' textLength='5.33px' lengthAdjust='spacingAndGlyphs'>0</text>
+<text x='692.61' y='116.99' style='font-size: 9.60px; font-family: "Arial";' textLength='5.33px' lengthAdjust='spacingAndGlyphs'>1</text>
+<text x='692.61' y='100.75' style='font-size: 9.60px; font-family: "Arial";' textLength='5.33px' lengthAdjust='spacingAndGlyphs'>2</text>
+<text x='371.39' y='31.37' text-anchor='middle' style='font-size: 9.00px;fill: #666666; font-family: "Arial";' textLength='430.34px' lengthAdjust='spacingAndGlyphs'>P12: log2FC = +0.88, padj = 0.33, baseMean = 68 | Adult: no expression (gene absent from DESeq2 output)</text>
+<text x='371.39' y='41.09' text-anchor='middle' style='font-size: 9.00px;fill: #666666; font-family: "Arial";' textLength='361.22px' lengthAdjust='spacingAndGlyphs'>Cole's prediction: Math1 still highly expressed in mut vs ctrl at P12, no transcription in adult</text>
+<text x='371.39' y='16.00' text-anchor='middle' style='font-size: 14.00px; font-weight: bold; font-family: "Arial";' textLength='264.64px' lengthAdjust='spacingAndGlyphs'>Atoh1 (Math1) Expression: P12 vs Adult</text>
+</g>
+</g>
+</svg>
