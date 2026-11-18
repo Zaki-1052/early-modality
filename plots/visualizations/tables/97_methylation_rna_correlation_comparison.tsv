@@ -1,0 +1,13 @@
+region	mark	rho	p	n	sig
+Gene body (escapers)	Adult gene body mC	-0.407056148177387	0.000238845329900828	77	p < 0.05
+Gene body (escapers)	Adult gene body hmC	0.534942261317756	5.38903707433324e-07	77	p < 0.05
+Gene body (escapers)	P12 gene body mC	-0.0391058882303009	0.73561245117894	77	n.s.
+Gene body (escapers)	P12 gene body hmC	0.162128411910094	0.158911843887033	77	n.s.
+CpG island (genome-wide)	Adult CpG island mC	-0.0582437934997127	4.55561255696672e-06	6187	p < 0.05
+CpG island (genome-wide)	Adult CpG island hmC	-0.000433021803409009	0.972834468117951	6187	n.s.
+CpG island (genome-wide)	P12 CpG island mC	-0.000788796173860824	0.954131002662399	5320	n.s.
+CpG island (genome-wide)	P12 CpG island hmC	-0.00283282178989323	0.83634322973324	5320	n.s.
+CpG island (escapers)	Adult CpG island mC (escapers)	0.108925423486971	0.566666686387021	30	n.s.
+CpG island (escapers)	Adult CpG island hmC (escapers)	-0.13390086039621	0.480543725632065	30	n.s.
+CpG island (escapers)	P12 CpG island mC (escapers)	0.0796125885222163	0.711540802023465	24	n.s.
+CpG island (escapers)	P12 CpG island hmC (escapers)	-0.0299925028113286	0.889355553870683	24	n.s.

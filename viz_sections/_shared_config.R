@@ -72,8 +72,8 @@ MECP2_FILES <- list(
   annotated = file.path(REPO_ROOT, "peaks/mecp2/MeCP2_annotated.txt"),
   up      = file.path(REPO_ROOT, "peaks/mecp2/MeCP2_up.bed"),
   down    = file.path(REPO_ROOT, "peaks/mecp2/MeCP2_down.bed"),
-  ctrl_bw = "/Users/zakiralibhai/sdsc/bigwigs/MeCP2Ctrl.bw",
-  mut_bw  = "/Users/zakiralibhai/sdsc/bigwigs/MeCP2Mut.bw",
+  ctrl_bw = "/Users/zakiralibhai/bigwigs/MeCP2Ctrl.bw",
+  mut_bw  = "/Users/zakiralibhai/bigwigs/MeCP2Mut.bw",
   ctrl_aging = file.path(BASE_DIR, "peaks/MeCP2_ctrl_adultvsyoung_diffbind_results.txt"),
   mut_aging  = file.path(BASE_DIR, "peaks/MeCP2_mut_adultvsyoung_diffbind_results.txt")
 )
@@ -98,20 +98,20 @@ ECKER_BIGWIGS <- list(
 
 # Histone/chromatin mark BigWigs (merged, from sdsc/bigwigs/)
 HISTONE_BIGWIGS <- list(
-  k27me3_ctrl = "/Users/zakiralibhai/sdsc/bigwigs/H3K27me3Ctrl.bw",
-  k27me3_mut  = "/Users/zakiralibhai/sdsc/bigwigs/H3K27me3Mut.bw",
-  k27ac_ctrl  = "/Users/zakiralibhai/sdsc/bigwigs/H3K27acCtrl.bw",
-  k27ac_mut   = "/Users/zakiralibhai/sdsc/bigwigs/H3K27acMut.bw",
-  k119ub_ctrl = "/Users/zakiralibhai/sdsc/bigwigs/H2AK119ubCtrl.bw",
-  k119ub_mut  = "/Users/zakiralibhai/sdsc/bigwigs/H2AK119ubMut.bw",
-  atac_ctrl   = "/Users/zakiralibhai/sdsc/bigwigs/ATACctrl.bw",
-  atac_mut    = "/Users/zakiralibhai/sdsc/bigwigs/ATACmut.bw",
-  k4me3_ctrl  = "/Users/zakiralibhai/sdsc/bigwigs/H3K4me3Ctrl.bw",
-  k4me3_mut   = "/Users/zakiralibhai/sdsc/bigwigs/H3K4me3Mut.bw",
-  k36me3_ctrl = "/Users/zakiralibhai/sdsc/bigwigs/H3K36me3Ctrl.bw",
-  k36me3_mut  = "/Users/zakiralibhai/sdsc/bigwigs/H3K36me3Mut.bw",
-  k27me1_ctrl = "/Users/zakiralibhai/sdsc/bigwigs/H3K27me1Ctrl.bw",
-  k27me1_mut  = "/Users/zakiralibhai/sdsc/bigwigs/H3K27me1Mut.bw"
+  k27me3_ctrl = "/Users/zakiralibhai/bigwigs/H3K27me3Ctrl.bw",
+  k27me3_mut  = "/Users/zakiralibhai/bigwigs/H3K27me3Mut.bw",
+  k27ac_ctrl  = "/Users/zakiralibhai/bigwigs/H3K27acCtrl.bw",
+  k27ac_mut   = "/Users/zakiralibhai/bigwigs/H3K27acMut.bw",
+  k119ub_ctrl = "/Users/zakiralibhai/bigwigs/H2AK119ubCtrl.bw",
+  k119ub_mut  = "/Users/zakiralibhai/bigwigs/H2AK119ubMut.bw",
+  atac_ctrl   = "/Users/zakiralibhai/bigwigs/ATACctrl.bw",
+  atac_mut    = "/Users/zakiralibhai/bigwigs/ATACmut.bw",
+  k4me3_ctrl  = "/Users/zakiralibhai/bigwigs/H3K4me3Ctrl.bw",
+  k4me3_mut   = "/Users/zakiralibhai/bigwigs/H3K4me3Mut.bw",
+  k36me3_ctrl = "/Users/zakiralibhai/bigwigs/H3K36me3Ctrl.bw",
+  k36me3_mut  = "/Users/zakiralibhai/bigwigs/H3K36me3Mut.bw",
+  k27me1_ctrl = "/Users/zakiralibhai/bigwigs/H3K27me1Ctrl.bw",
+  k27me1_mut  = "/Users/zakiralibhai/bigwigs/H3K27me1Mut.bw"
 )
 
 # ATAC-seq differential and consensus peak files (from peaks/atac_seq/)

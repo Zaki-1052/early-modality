@@ -153,54 +153,54 @@
 <circle cx='126.71' cy='151.16' r='3.05' style='stroke-width: 0.77; stroke: #3E0595; stroke-opacity: 0.70; fill: #3E0595; fill-opacity: 0.70;' />
 <circle cx='91.68' cy='160.21' r='3.05' style='stroke-width: 0.77; stroke: #8A129E; stroke-opacity: 0.70; fill: #8A129E; fill-opacity: 0.70;' />
 <circle cx='73.85' cy='225.00' r='3.05' style='stroke-width: 0.77; stroke: #3D0594; stroke-opacity: 0.70; fill: #3D0594; fill-opacity: 0.70;' />
-<line x1='138.67' y1='206.01' x2='135.02' y2='199.29' style='stroke-width: 1.07; stroke: #000000; stroke-opacity: 0.30;' />
-<line x1='110.88' y1='192.86' x2='116.81' y2='188.02' style='stroke-width: 1.07; stroke: #000000; stroke-opacity: 0.30;' />
-<line x1='97.60' y1='169.16' x2='106.27' y2='165.90' style='stroke-width: 1.07; stroke: #000000; stroke-opacity: 0.30;' />
-<line x1='106.50' y1='145.30' x2='114.96' y2='148.53' style='stroke-width: 1.07; stroke: #000000; stroke-opacity: 0.30;' />
-<line x1='212.66' y1='188.20' x2='166.72' y2='175.97' style='stroke-width: 1.07; stroke: #000000; stroke-opacity: 0.30;' />
-<line x1='81.97' y1='156.91' x2='90.67' y2='159.87' style='stroke-width: 1.07; stroke: #000000; stroke-opacity: 0.30;' />
-<text x='184.15' y='187.50' text-anchor='middle' style='font-size: 6.54px; font-family: "Arial";' textLength='46.42px' lengthAdjust='spacingAndGlyphs'>4930469K13Rik</text>
-<text x='130.55' y='244.99' text-anchor='middle' style='font-size: 6.54px; font-family: "Arial";' textLength='20.31px' lengthAdjust='spacingAndGlyphs'>Amotl1</text>
-<text x='258.15' y='160.72' text-anchor='middle' style='font-size: 6.54px; font-family: "Arial";' textLength='18.50px' lengthAdjust='spacingAndGlyphs'>Asap2</text>
-<text x='123.29' y='172.01' text-anchor='middle' style='font-size: 6.54px; font-family: "Arial";' textLength='18.86px' lengthAdjust='spacingAndGlyphs'>Cdk14</text>
-<text x='139.77' y='212.49' text-anchor='middle' style='font-size: 6.54px; font-family: "Arial";' textLength='15.23px' lengthAdjust='spacingAndGlyphs'>Cdk6</text>
-<text x='111.26' y='159.82' text-anchor='middle' style='font-size: 6.54px; font-family: "Arial";' textLength='20.67px' lengthAdjust='spacingAndGlyphs'>Csmd1</text>
-<text x='150.34' y='93.37' text-anchor='middle' style='font-size: 6.54px; font-family: "Arial";' textLength='11.61px' lengthAdjust='spacingAndGlyphs'>Ddc</text>
-<text x='258.33' y='209.19' text-anchor='middle' style='font-size: 6.54px; font-family: "Arial";' textLength='22.48px' lengthAdjust='spacingAndGlyphs'>Dusp26</text>
-<text x='99.52' y='113.02' text-anchor='middle' style='font-size: 6.54px; font-family: "Arial";' textLength='18.86px' lengthAdjust='spacingAndGlyphs'>Epha5</text>
-<text x='168.83' y='158.64' text-anchor='middle' style='font-size: 6.54px; font-family: "Arial";' textLength='18.86px' lengthAdjust='spacingAndGlyphs'>Epha6</text>
-<text x='99.65' y='196.02' text-anchor='middle' style='font-size: 6.54px; font-family: "Arial";' textLength='18.86px' lengthAdjust='spacingAndGlyphs'>Ephb6</text>
-<text x='172.06' y='98.99' text-anchor='middle' style='font-size: 6.54px; font-family: "Arial";' textLength='14.88px' lengthAdjust='spacingAndGlyphs'>Eya1</text>
-<text x='146.97' y='180.11' text-anchor='middle' style='font-size: 6.54px; font-family: "Arial";' textLength='13.41px' lengthAdjust='spacingAndGlyphs'>Far2</text>
-<text x='62.92' y='171.12' text-anchor='middle' style='font-size: 6.54px; font-family: "Arial";' textLength='13.05px' lengthAdjust='spacingAndGlyphs'>Fat3</text>
-<text x='131.84' y='114.02' text-anchor='middle' style='font-size: 6.54px; font-family: "Arial";' textLength='14.50px' lengthAdjust='spacingAndGlyphs'>Fzd8</text>
-<text x='173.09' y='170.86' text-anchor='middle' style='font-size: 6.54px; font-family: "Arial";' textLength='16.31px' lengthAdjust='spacingAndGlyphs'>Grm3</text>
-<text x='88.19' y='171.72' text-anchor='middle' style='font-size: 6.54px; font-family: "Arial";' textLength='15.23px' lengthAdjust='spacingAndGlyphs'>Hopx</text>
-<text x='392.32' y='107.39' text-anchor='middle' style='font-size: 6.54px; font-family: "Arial";' textLength='20.31px' lengthAdjust='spacingAndGlyphs'>Hpcal1</text>
-<text x='137.43' y='289.91' text-anchor='middle' style='font-size: 6.54px; font-family: "Arial";' textLength='24.30px' lengthAdjust='spacingAndGlyphs'>Khdrbs3</text>
-<text x='95.46' y='147.41' text-anchor='middle' style='font-size: 6.54px; font-family: "Arial";' textLength='18.48px' lengthAdjust='spacingAndGlyphs'>Lrrc55</text>
-<text x='123.66' y='194.05' text-anchor='middle' style='font-size: 6.54px; font-family: "Arial";' textLength='14.86px' lengthAdjust='spacingAndGlyphs'>Lrrc7</text>
-<text x='199.71' y='139.17' text-anchor='middle' style='font-size: 6.54px; font-family: "Arial";' textLength='21.75px' lengthAdjust='spacingAndGlyphs'>Lurap1l</text>
-<text x='167.62' y='212.44' text-anchor='middle' style='font-size: 6.54px; font-family: "Arial";' textLength='11.97px' lengthAdjust='spacingAndGlyphs'>Mkx</text>
-<text x='234.42' y='154.99' text-anchor='middle' style='font-size: 6.54px; font-family: "Arial";' textLength='14.50px' lengthAdjust='spacingAndGlyphs'>Mtpn</text>
-<text x='187.29' y='125.08' text-anchor='middle' style='font-size: 6.54px; font-family: "Arial";' textLength='20.31px' lengthAdjust='spacingAndGlyphs'>Nkain3</text>
-<text x='215.91' y='114.34' text-anchor='middle' style='font-size: 6.54px; font-family: "Arial";' textLength='18.86px' lengthAdjust='spacingAndGlyphs'>Nyap2</text>
-<text x='177.82' y='86.98' text-anchor='middle' style='font-size: 6.54px; font-family: "Arial";' textLength='13.42px' lengthAdjust='spacingAndGlyphs'>Pam</text>
-<text x='223.35' y='190.60' text-anchor='middle' style='font-size: 6.54px; font-family: "Arial";' textLength='17.78px' lengthAdjust='spacingAndGlyphs'>Pcsk1</text>
-<text x='116.81' y='138.26' text-anchor='middle' style='font-size: 6.54px; font-family: "Arial";' textLength='10.16px' lengthAdjust='spacingAndGlyphs'>Pgr</text>
-<text x='170.94' y='242.63' text-anchor='middle' style='font-size: 6.54px; font-family: "Arial";' textLength='26.11px' lengthAdjust='spacingAndGlyphs'>S100a10</text>
-<text x='98.46' y='183.83' text-anchor='middle' style='font-size: 6.54px; font-family: "Arial";' textLength='19.22px' lengthAdjust='spacingAndGlyphs'>Sh3rf1</text>
-<text x='152.11' y='77.15' text-anchor='middle' style='font-size: 6.54px; font-family: "Arial";' textLength='23.58px' lengthAdjust='spacingAndGlyphs'>Slc24a2</text>
-<text x='179.29' y='200.16' text-anchor='middle' style='font-size: 6.54px; font-family: "Arial";' textLength='23.58px' lengthAdjust='spacingAndGlyphs'>Slc40a1</text>
-<text x='157.92' y='224.42' text-anchor='middle' style='font-size: 6.54px; font-family: "Arial";' textLength='19.95px' lengthAdjust='spacingAndGlyphs'>Sncaip</text>
-<text x='188.62' y='113.05' text-anchor='middle' style='font-size: 6.54px; font-family: "Arial";' textLength='20.67px' lengthAdjust='spacingAndGlyphs'>Sorbs2</text>
-<text x='149.23' y='200.51' text-anchor='middle' style='font-size: 6.54px; font-family: "Arial";' textLength='22.12px' lengthAdjust='spacingAndGlyphs'>St3gal6</text>
-<text x='211.07' y='164.93' text-anchor='middle' style='font-size: 6.54px; font-family: "Arial";' textLength='16.69px' lengthAdjust='spacingAndGlyphs'>Stim2</text>
-<text x='119.85' y='207.54' text-anchor='middle' style='font-size: 6.54px; font-family: "Arial";' textLength='10.53px' lengthAdjust='spacingAndGlyphs'>Svil</text>
-<text x='237.62' y='178.56' text-anchor='middle' style='font-size: 6.54px; font-family: "Arial";' textLength='29.36px' lengthAdjust='spacingAndGlyphs'>Tmem135</text>
-<text x='121.40' y='441.08' text-anchor='middle' style='font-size: 6.54px; font-family: "Arial";' textLength='18.50px' lengthAdjust='spacingAndGlyphs'>Tspyl5</text>
-<text x='73.46' y='159.09' text-anchor='middle' style='font-size: 6.54px; font-family: "Arial";' textLength='13.42px' lengthAdjust='spacingAndGlyphs'>Xkr4</text>
-<text x='67.51' y='234.60' text-anchor='middle' style='font-size: 6.54px; font-family: "Arial";' textLength='20.30px' lengthAdjust='spacingAndGlyphs'>Zfp462</text>
+<line x1='165.25' y1='194.05' x2='157.20' y2='185.93' style='stroke-width: 1.07; stroke: #000000; stroke-opacity: 0.30;' />
+<line x1='127.74' y1='217.01' x2='134.15' y2='199.35' style='stroke-width: 1.07; stroke: #000000; stroke-opacity: 0.30;' />
+<line x1='110.23' y1='193.03' x2='116.79' y2='188.00' style='stroke-width: 1.07; stroke: #000000; stroke-opacity: 0.30;' />
+<line x1='106.35' y1='146.04' x2='114.94' y2='148.61' style='stroke-width: 1.07; stroke: #000000; stroke-opacity: 0.30;' />
+<line x1='146.69' y1='210.03' x2='154.11' y2='209.15' style='stroke-width: 1.07; stroke: #000000; stroke-opacity: 0.30;' />
+<line x1='165.29' y1='208.15' x2='162.70' y2='199.65' style='stroke-width: 1.07; stroke: #000000; stroke-opacity: 0.30;' />
+<text x='190.26' y='197.13' text-anchor='middle' style='font-size: 6.54px; font-family: "Arial";' textLength='46.42px' lengthAdjust='spacingAndGlyphs'>4930469K13Rik</text>
+<text x='130.47' y='245.00' text-anchor='middle' style='font-size: 6.54px; font-family: "Arial";' textLength='20.31px' lengthAdjust='spacingAndGlyphs'>Amotl1</text>
+<text x='255.09' y='175.01' text-anchor='middle' style='font-size: 6.54px; font-family: "Arial";' textLength='18.50px' lengthAdjust='spacingAndGlyphs'>Asap2</text>
+<text x='126.34' y='174.83' text-anchor='middle' style='font-size: 6.54px; font-family: "Arial";' textLength='18.86px' lengthAdjust='spacingAndGlyphs'>Cdk14</text>
+<text x='118.32' y='220.10' text-anchor='middle' style='font-size: 6.54px; font-family: "Arial";' textLength='15.23px' lengthAdjust='spacingAndGlyphs'>Cdk6</text>
+<text x='111.33' y='160.38' text-anchor='middle' style='font-size: 6.54px; font-family: "Arial";' textLength='20.67px' lengthAdjust='spacingAndGlyphs'>Csmd1</text>
+<text x='150.30' y='93.36' text-anchor='middle' style='font-size: 6.54px; font-family: "Arial";' textLength='11.61px' lengthAdjust='spacingAndGlyphs'>Ddc</text>
+<text x='245.74' y='223.48' text-anchor='middle' style='font-size: 6.54px; font-family: "Arial";' textLength='22.48px' lengthAdjust='spacingAndGlyphs'>Dusp26</text>
+<text x='99.53' y='113.05' text-anchor='middle' style='font-size: 6.54px; font-family: "Arial";' textLength='18.86px' lengthAdjust='spacingAndGlyphs'>Epha5</text>
+<text x='168.83' y='158.79' text-anchor='middle' style='font-size: 6.54px; font-family: "Arial";' textLength='18.86px' lengthAdjust='spacingAndGlyphs'>Epha6</text>
+<text x='99.00' y='196.10' text-anchor='middle' style='font-size: 6.54px; font-family: "Arial";' textLength='18.86px' lengthAdjust='spacingAndGlyphs'>Ephb6</text>
+<text x='172.06' y='99.06' text-anchor='middle' style='font-size: 6.54px; font-family: "Arial";' textLength='14.88px' lengthAdjust='spacingAndGlyphs'>Eya1</text>
+<text x='149.62' y='180.19' text-anchor='middle' style='font-size: 6.54px; font-family: "Arial";' textLength='13.41px' lengthAdjust='spacingAndGlyphs'>Far2</text>
+<text x='62.92' y='185.30' text-anchor='middle' style='font-size: 6.54px; font-family: "Arial";' textLength='13.05px' lengthAdjust='spacingAndGlyphs'>Fat3</text>
+<text x='131.71' y='113.94' text-anchor='middle' style='font-size: 6.54px; font-family: "Arial";' textLength='14.50px' lengthAdjust='spacingAndGlyphs'>Fzd8</text>
+<text x='172.96' y='170.88' text-anchor='middle' style='font-size: 6.54px; font-family: "Arial";' textLength='16.31px' lengthAdjust='spacingAndGlyphs'>Grm3</text>
+<text x='91.91' y='172.12' text-anchor='middle' style='font-size: 6.54px; font-family: "Arial";' textLength='15.23px' lengthAdjust='spacingAndGlyphs'>Hopx</text>
+<text x='392.33' y='107.34' text-anchor='middle' style='font-size: 6.54px; font-family: "Arial";' textLength='20.31px' lengthAdjust='spacingAndGlyphs'>Hpcal1</text>
+<text x='137.37' y='289.93' text-anchor='middle' style='font-size: 6.54px; font-family: "Arial";' textLength='24.30px' lengthAdjust='spacingAndGlyphs'>Khdrbs3</text>
+<text x='95.30' y='148.28' text-anchor='middle' style='font-size: 6.54px; font-family: "Arial";' textLength='18.48px' lengthAdjust='spacingAndGlyphs'>Lrrc55</text>
+<text x='123.16' y='195.83' text-anchor='middle' style='font-size: 6.54px; font-family: "Arial";' textLength='14.86px' lengthAdjust='spacingAndGlyphs'>Lrrc7</text>
+<text x='199.87' y='139.24' text-anchor='middle' style='font-size: 6.54px; font-family: "Arial";' textLength='21.75px' lengthAdjust='spacingAndGlyphs'>Lurap1l</text>
+<text x='138.90' y='212.37' text-anchor='middle' style='font-size: 6.54px; font-family: "Arial";' textLength='11.97px' lengthAdjust='spacingAndGlyphs'>Mkx</text>
+<text x='234.96' y='155.04' text-anchor='middle' style='font-size: 6.54px; font-family: "Arial";' textLength='14.50px' lengthAdjust='spacingAndGlyphs'>Mtpn</text>
+<text x='187.33' y='125.09' text-anchor='middle' style='font-size: 6.54px; font-family: "Arial";' textLength='20.31px' lengthAdjust='spacingAndGlyphs'>Nkain3</text>
+<text x='215.88' y='114.39' text-anchor='middle' style='font-size: 6.54px; font-family: "Arial";' textLength='18.86px' lengthAdjust='spacingAndGlyphs'>Nyap2</text>
+<text x='178.00' y='86.84' text-anchor='middle' style='font-size: 6.54px; font-family: "Arial";' textLength='13.42px' lengthAdjust='spacingAndGlyphs'>Pam</text>
+<text x='172.51' y='185.07' text-anchor='middle' style='font-size: 6.54px; font-family: "Arial";' textLength='17.78px' lengthAdjust='spacingAndGlyphs'>Pcsk1</text>
+<text x='116.89' y='138.26' text-anchor='middle' style='font-size: 6.54px; font-family: "Arial";' textLength='10.16px' lengthAdjust='spacingAndGlyphs'>Pgr</text>
+<text x='170.90' y='242.80' text-anchor='middle' style='font-size: 6.54px; font-family: "Arial";' textLength='26.11px' lengthAdjust='spacingAndGlyphs'>S100a10</text>
+<text x='100.57' y='184.04' text-anchor='middle' style='font-size: 6.54px; font-family: "Arial";' textLength='19.22px' lengthAdjust='spacingAndGlyphs'>Sh3rf1</text>
+<text x='152.08' y='77.14' text-anchor='middle' style='font-size: 6.54px; font-family: "Arial";' textLength='23.58px' lengthAdjust='spacingAndGlyphs'>Slc24a2</text>
+<text x='178.88' y='211.89' text-anchor='middle' style='font-size: 6.54px; font-family: "Arial";' textLength='23.58px' lengthAdjust='spacingAndGlyphs'>Slc40a1</text>
+<text x='162.35' y='223.97' text-anchor='middle' style='font-size: 6.54px; font-family: "Arial";' textLength='19.95px' lengthAdjust='spacingAndGlyphs'>Sncaip</text>
+<text x='188.66' y='113.03' text-anchor='middle' style='font-size: 6.54px; font-family: "Arial";' textLength='20.67px' lengthAdjust='spacingAndGlyphs'>Sorbs2</text>
+<text x='148.77' y='200.46' text-anchor='middle' style='font-size: 6.54px; font-family: "Arial";' textLength='22.12px' lengthAdjust='spacingAndGlyphs'>St3gal6</text>
+<text x='211.11' y='165.10' text-anchor='middle' style='font-size: 6.54px; font-family: "Arial";' textLength='16.69px' lengthAdjust='spacingAndGlyphs'>Stim2</text>
+<text x='120.44' y='208.15' text-anchor='middle' style='font-size: 6.54px; font-family: "Arial";' textLength='10.53px' lengthAdjust='spacingAndGlyphs'>Svil</text>
+<text x='223.86' y='181.75' text-anchor='middle' style='font-size: 6.54px; font-family: "Arial";' textLength='29.36px' lengthAdjust='spacingAndGlyphs'>Tmem135</text>
+<text x='108.87' y='455.44' text-anchor='middle' style='font-size: 6.54px; font-family: "Arial";' textLength='18.50px' lengthAdjust='spacingAndGlyphs'>Tspyl5</text>
+<text x='79.41' y='160.23' text-anchor='middle' style='font-size: 6.54px; font-family: "Arial";' textLength='13.42px' lengthAdjust='spacingAndGlyphs'>Xkr4</text>
+<text x='67.66' y='234.49' text-anchor='middle' style='font-size: 6.54px; font-family: "Arial";' textLength='20.30px' lengthAdjust='spacingAndGlyphs'>Zfp462</text>
 <rect x='52.79' y='63.77' width='353.30' height='400.40' style='stroke-width: 1.16; stroke: #333333;' />
 </g>
 <g clip-path='url(#cpMC4wMHwxMDA4LjAwfDAuMDB8NTA0LjAw)'>
@@ -337,82 +337,84 @@
 <circle cx='782.72' cy='191.72' r='3.05' style='stroke-width: 0.77; stroke: #3E0595; stroke-opacity: 0.70; fill: #3E0595; fill-opacity: 0.70;' />
 <circle cx='830.48' cy='171.73' r='3.05' style='stroke-width: 0.77; stroke: #8A129E; stroke-opacity: 0.70; fill: #8A129E; fill-opacity: 0.70;' />
 <circle cx='811.04' cy='213.97' r='3.05' style='stroke-width: 0.77; stroke: #3D0594; stroke-opacity: 0.70; fill: #3D0594; fill-opacity: 0.70;' />
-<line x1='770.89' y1='162.51' x2='767.58' y2='171.42' style='stroke-width: 1.07; stroke: #000000; stroke-opacity: 0.30;' />
-<line x1='795.43' y1='279.07' x2='767.36' y2='271.41' style='stroke-width: 1.07; stroke: #000000; stroke-opacity: 0.30;' />
-<line x1='749.42' y1='220.70' x2='760.69' y2='215.50' style='stroke-width: 1.07; stroke: #000000; stroke-opacity: 0.30;' />
-<line x1='730.04' y1='271.63' x2='738.03' y2='256.61' style='stroke-width: 1.07; stroke: #000000; stroke-opacity: 0.30;' />
-<line x1='759.46' y1='297.79' x2='753.04' y2='288.79' style='stroke-width: 1.07; stroke: #000000; stroke-opacity: 0.30;' />
-<line x1='726.33' y1='185.14' x2='758.83' y2='187.33' style='stroke-width: 1.07; stroke: #000000; stroke-opacity: 0.30;' />
-<line x1='785.59' y1='291.14' x2='777.24' y2='291.19' style='stroke-width: 1.07; stroke: #000000; stroke-opacity: 0.30;' />
-<line x1='796.38' y1='170.98' x2='780.02' y2='177.31' style='stroke-width: 1.07; stroke: #000000; stroke-opacity: 0.30;' />
-<line x1='703.56' y1='248.54' x2='717.40' y2='251.91' style='stroke-width: 1.07; stroke: #000000; stroke-opacity: 0.30;' />
-<line x1='718.37' y1='314.39' x2='723.33' y2='296.98' style='stroke-width: 1.07; stroke: #000000; stroke-opacity: 0.30;' />
-<line x1='736.34' y1='197.31' x2='751.21' y2='202.88' style='stroke-width: 1.07; stroke: #000000; stroke-opacity: 0.30;' />
-<line x1='774.42' y1='266.18' x2='767.66' y2='257.56' style='stroke-width: 1.07; stroke: #000000; stroke-opacity: 0.30;' />
-<line x1='728.20' y1='301.82' x2='728.38' y2='291.00' style='stroke-width: 1.07; stroke: #000000; stroke-opacity: 0.30;' />
-<line x1='783.82' y1='255.17' x2='768.40' y2='254.85' style='stroke-width: 1.07; stroke: #000000; stroke-opacity: 0.30;' />
-<text x='771.27' y='160.71' text-anchor='middle' style='font-size: 6.54px; font-family: "Arial";' textLength='46.42px' lengthAdjust='spacingAndGlyphs'>4930469K13Rik</text>
-<text x='740.38' y='175.71' text-anchor='middle' style='font-size: 6.54px; font-family: "Arial";' textLength='20.31px' lengthAdjust='spacingAndGlyphs'>Amotl1</text>
-<text x='633.97' y='272.33' text-anchor='middle' style='font-size: 6.54px; font-family: "Arial";' textLength='18.50px' lengthAdjust='spacingAndGlyphs'>Asap2</text>
-<text x='727.88' y='361.60' text-anchor='middle' style='font-size: 6.54px; font-family: "Arial";' textLength='13.42px' lengthAdjust='spacingAndGlyphs'>Btg3</text>
-<text x='738.24' y='211.45' text-anchor='middle' style='font-size: 6.54px; font-family: "Arial";' textLength='18.86px' lengthAdjust='spacingAndGlyphs'>Cdk14</text>
-<text x='749.35' y='198.37' text-anchor='middle' style='font-size: 6.54px; font-family: "Arial";' textLength='15.23px' lengthAdjust='spacingAndGlyphs'>Cdk6</text>
-<text x='807.02' y='281.50' text-anchor='middle' style='font-size: 6.54px; font-family: "Arial";' textLength='19.58px' lengthAdjust='spacingAndGlyphs'>Chrm3</text>
-<text x='798.35' y='225.13' text-anchor='middle' style='font-size: 6.54px; font-family: "Arial";' textLength='28.28px' lengthAdjust='spacingAndGlyphs'>Cntnap5a</text>
-<text x='719.22' y='247.34' text-anchor='middle' style='font-size: 6.54px; font-family: "Arial";' textLength='20.67px' lengthAdjust='spacingAndGlyphs'>Col8a1</text>
-<text x='829.20' y='265.54' text-anchor='middle' style='font-size: 6.54px; font-family: "Arial";' textLength='20.67px' lengthAdjust='spacingAndGlyphs'>Csmd1</text>
-<text x='770.18' y='124.47' text-anchor='middle' style='font-size: 6.54px; font-family: "Arial";' textLength='11.61px' lengthAdjust='spacingAndGlyphs'>Ddc</text>
-<text x='740.00' y='223.34' text-anchor='middle' style='font-size: 6.54px; font-family: "Arial";' textLength='15.23px' lengthAdjust='spacingAndGlyphs'>Dok6</text>
-<text x='710.12' y='174.66' text-anchor='middle' style='font-size: 6.54px; font-family: "Arial";' textLength='22.48px' lengthAdjust='spacingAndGlyphs'>Dusp26</text>
-<text x='775.21' y='187.89' text-anchor='middle' style='font-size: 6.54px; font-family: "Arial";' textLength='10.89px' lengthAdjust='spacingAndGlyphs'>Ell2</text>
-<text x='875.18' y='186.85' text-anchor='middle' style='font-size: 6.54px; font-family: "Arial";' textLength='18.86px' lengthAdjust='spacingAndGlyphs'>Epha5</text>
-<text x='718.81' y='274.72' text-anchor='middle' style='font-size: 6.54px; font-family: "Arial";' textLength='18.86px' lengthAdjust='spacingAndGlyphs'>Epha6</text>
-<text x='770.69' y='301.07' text-anchor='middle' style='font-size: 6.54px; font-family: "Arial";' textLength='18.86px' lengthAdjust='spacingAndGlyphs'>Ephb6</text>
-<text x='764.16' y='210.40' text-anchor='middle' style='font-size: 6.54px; font-family: "Arial";' textLength='14.88px' lengthAdjust='spacingAndGlyphs'>Eya1</text>
-<text x='897.05' y='162.01' text-anchor='middle' style='font-size: 6.54px; font-family: "Arial";' textLength='13.05px' lengthAdjust='spacingAndGlyphs'>Fat3</text>
-<text x='726.71' y='235.21' text-anchor='middle' style='font-size: 6.54px; font-family: "Arial";' textLength='18.84px' lengthAdjust='spacingAndGlyphs'>Frmd3</text>
-<text x='765.26' y='105.15' text-anchor='middle' style='font-size: 6.54px; font-family: "Arial";' textLength='14.50px' lengthAdjust='spacingAndGlyphs'>Fzd8</text>
-<text x='731.86' y='162.71' text-anchor='middle' style='font-size: 6.54px; font-family: "Arial";' textLength='18.12px' lengthAdjust='spacingAndGlyphs'>Grb10</text>
-<text x='761.06' y='267.61' text-anchor='middle' style='font-size: 6.54px; font-family: "Arial";' textLength='16.31px' lengthAdjust='spacingAndGlyphs'>Grm3</text>
-<text x='786.52' y='213.15' text-anchor='middle' style='font-size: 6.54px; font-family: "Arial";' textLength='15.23px' lengthAdjust='spacingAndGlyphs'>Hopx</text>
-<text x='576.42' y='395.49' text-anchor='middle' style='font-size: 6.54px; font-family: "Arial";' textLength='20.31px' lengthAdjust='spacingAndGlyphs'>Hpcal1</text>
-<text x='838.40' y='115.51' text-anchor='middle' style='font-size: 6.54px; font-family: "Arial";' textLength='24.30px' lengthAdjust='spacingAndGlyphs'>Khdrbs3</text>
-<text x='750.55' y='255.91' text-anchor='middle' style='font-size: 6.54px; font-family: "Arial";' textLength='12.69px' lengthAdjust='spacingAndGlyphs'>Lef1</text>
-<text x='797.11' y='185.05' text-anchor='middle' style='font-size: 6.54px; font-family: "Arial";' textLength='18.48px' lengthAdjust='spacingAndGlyphs'>Lrrc55</text>
-<text x='811.98' y='245.62' text-anchor='middle' style='font-size: 6.54px; font-family: "Arial";' textLength='18.84px' lengthAdjust='spacingAndGlyphs'>Lrrtm4</text>
-<text x='718.67' y='262.71' text-anchor='middle' style='font-size: 6.54px; font-family: "Arial";' textLength='21.75px' lengthAdjust='spacingAndGlyphs'>Lurap1l</text>
-<text x='807.88' y='197.15' text-anchor='middle' style='font-size: 6.54px; font-family: "Arial";' textLength='26.70px' lengthAdjust='spacingAndGlyphs'>Marchf11</text>
-<text x='678.86' y='211.98' text-anchor='middle' style='font-size: 6.54px; font-family: "Arial";' textLength='14.50px' lengthAdjust='spacingAndGlyphs'>Mtpn</text>
-<text x='779.74' y='281.40' text-anchor='middle' style='font-size: 6.54px; font-family: "Arial";' textLength='20.31px' lengthAdjust='spacingAndGlyphs'>Nkain3</text>
-<text x='715.10' y='187.48' text-anchor='middle' style='font-size: 6.54px; font-family: "Arial";' textLength='18.86px' lengthAdjust='spacingAndGlyphs'>Nxph1</text>
-<text x='673.38' y='289.74' text-anchor='middle' style='font-size: 6.54px; font-family: "Arial";' textLength='18.86px' lengthAdjust='spacingAndGlyphs'>Nyap2</text>
-<text x='750.34' y='238.78' text-anchor='middle' style='font-size: 6.54px; font-family: "Arial";' textLength='14.52px' lengthAdjust='spacingAndGlyphs'>Palld</text>
-<text x='771.46' y='249.81' text-anchor='middle' style='font-size: 6.54px; font-family: "Arial";' textLength='13.42px' lengthAdjust='spacingAndGlyphs'>Pam</text>
-<text x='732.91' y='325.01' text-anchor='middle' style='font-size: 6.54px; font-family: "Arial";' textLength='17.78px' lengthAdjust='spacingAndGlyphs'>Pcsk1</text>
-<text x='792.47' y='293.48' text-anchor='middle' style='font-size: 6.54px; font-family: "Arial";' textLength='10.16px' lengthAdjust='spacingAndGlyphs'>Pgr</text>
-<text x='703.03' y='376.82' text-anchor='middle' style='font-size: 6.54px; font-family: "Arial";' textLength='18.86px' lengthAdjust='spacingAndGlyphs'>Plppr5</text>
-<text x='786.86' y='237.93' text-anchor='middle' style='font-size: 6.54px; font-family: "Arial";' textLength='17.05px' lengthAdjust='spacingAndGlyphs'>Prkd1</text>
-<text x='806.88' y='173.13' text-anchor='middle' style='font-size: 6.54px; font-family: "Arial";' textLength='17.41px' lengthAdjust='spacingAndGlyphs'>Ptprm</text>
-<text x='743.73' y='297.35' text-anchor='middle' style='font-size: 6.54px; font-family: "Arial";' textLength='20.67px' lengthAdjust='spacingAndGlyphs'>Rbms1</text>
-<text x='748.05' y='312.97' text-anchor='middle' style='font-size: 6.54px; font-family: "Arial";' textLength='18.86px' lengthAdjust='spacingAndGlyphs'>Rspo3</text>
-<text x='755.65' y='280.56' text-anchor='middle' style='font-size: 6.54px; font-family: "Arial";' textLength='13.78px' lengthAdjust='spacingAndGlyphs'>Ryr3</text>
-<text x='752.09' y='91.53' text-anchor='middle' style='font-size: 6.54px; font-family: "Arial";' textLength='26.11px' lengthAdjust='spacingAndGlyphs'>S100a10</text>
-<text x='781.41' y='172.89' text-anchor='middle' style='font-size: 6.54px; font-family: "Arial";' textLength='19.22px' lengthAdjust='spacingAndGlyphs'>Sh3rf1</text>
-<text x='718.86' y='346.43' text-anchor='middle' style='font-size: 6.54px; font-family: "Arial";' textLength='23.58px' lengthAdjust='spacingAndGlyphs'>Slc24a2</text>
-<text x='689.97' y='250.80' text-anchor='middle' style='font-size: 6.54px; font-family: "Arial";' textLength='23.58px' lengthAdjust='spacingAndGlyphs'>Slc40a1</text>
-<text x='704.96' y='317.53' text-anchor='middle' style='font-size: 6.54px; font-family: "Arial";' textLength='23.22px' lengthAdjust='spacingAndGlyphs'>Slco4c1</text>
-<text x='724.56' y='199.45' text-anchor='middle' style='font-size: 6.54px; font-family: "Arial";' textLength='19.95px' lengthAdjust='spacingAndGlyphs'>Sncaip</text>
-<text x='703.94' y='289.76' text-anchor='middle' style='font-size: 6.54px; font-family: "Arial";' textLength='20.67px' lengthAdjust='spacingAndGlyphs'>Sorbs2</text>
-<text x='786.38' y='269.41' text-anchor='middle' style='font-size: 6.54px; font-family: "Arial";' textLength='20.31px' lengthAdjust='spacingAndGlyphs'>Sorcs1</text>
+<line x1='772.94' y1='162.39' x2='767.74' y2='171.50' style='stroke-width: 1.07; stroke: #000000; stroke-opacity: 0.30;' />
+<line x1='795.44' y1='279.19' x2='767.36' y2='271.41' style='stroke-width: 1.07; stroke: #000000; stroke-opacity: 0.30;' />
+<line x1='730.00' y1='271.24' x2='738.01' y2='256.60' style='stroke-width: 1.07; stroke: #000000; stroke-opacity: 0.30;' />
+<line x1='759.58' y1='297.90' x2='753.04' y2='288.78' style='stroke-width: 1.07; stroke: #000000; stroke-opacity: 0.30;' />
+<line x1='731.94' y1='232.78' x2='738.08' y2='240.11' style='stroke-width: 1.07; stroke: #000000; stroke-opacity: 0.30;' />
+<line x1='802.15' y1='194.61' x2='791.14' y2='193.41' style='stroke-width: 1.07; stroke: #000000; stroke-opacity: 0.30;' />
+<line x1='723.24' y1='180.93' x2='758.84' y2='187.22' style='stroke-width: 1.07; stroke: #000000; stroke-opacity: 0.30;' />
+<line x1='785.71' y1='291.20' x2='777.24' y2='291.20' style='stroke-width: 1.07; stroke: #000000; stroke-opacity: 0.30;' />
+<line x1='796.61' y1='170.93' x2='780.02' y2='177.32' style='stroke-width: 1.07; stroke: #000000; stroke-opacity: 0.30;' />
+<line x1='704.13' y1='248.03' x2='717.41' y2='251.86' style='stroke-width: 1.07; stroke: #000000; stroke-opacity: 0.30;' />
+<line x1='718.65' y1='314.19' x2='723.34' y2='296.98' style='stroke-width: 1.07; stroke: #000000; stroke-opacity: 0.30;' />
+<line x1='734.46' y1='193.00' x2='751.29' y2='202.72' style='stroke-width: 1.07; stroke: #000000; stroke-opacity: 0.30;' />
+<line x1='775.40' y1='266.15' x2='767.71' y2='257.52' style='stroke-width: 1.07; stroke: #000000; stroke-opacity: 0.30;' />
+<line x1='728.31' y1='301.84' x2='728.39' y2='291.00' style='stroke-width: 1.07; stroke: #000000; stroke-opacity: 0.30;' />
+<line x1='777.13' y1='255.00' x2='768.40' y2='254.85' style='stroke-width: 1.07; stroke: #000000; stroke-opacity: 0.30;' />
+<line x1='825.64' y1='209.63' x2='812.07' y2='213.66' style='stroke-width: 1.07; stroke: #000000; stroke-opacity: 0.30;' />
+<text x='774.73' y='160.59' text-anchor='middle' style='font-size: 6.54px; font-family: "Arial";' textLength='46.42px' lengthAdjust='spacingAndGlyphs'>4930469K13Rik</text>
+<text x='740.18' y='180.65' text-anchor='middle' style='font-size: 6.54px; font-family: "Arial";' textLength='20.31px' lengthAdjust='spacingAndGlyphs'>Amotl1</text>
+<text x='633.90' y='272.30' text-anchor='middle' style='font-size: 6.54px; font-family: "Arial";' textLength='18.50px' lengthAdjust='spacingAndGlyphs'>Asap2</text>
+<text x='727.82' y='361.66' text-anchor='middle' style='font-size: 6.54px; font-family: "Arial";' textLength='13.42px' lengthAdjust='spacingAndGlyphs'>Btg3</text>
+<text x='738.03' y='206.90' text-anchor='middle' style='font-size: 6.54px; font-family: "Arial";' textLength='18.86px' lengthAdjust='spacingAndGlyphs'>Cdk14</text>
+<text x='747.61' y='192.67' text-anchor='middle' style='font-size: 6.54px; font-family: "Arial";' textLength='15.23px' lengthAdjust='spacingAndGlyphs'>Cdk6</text>
+<text x='807.02' y='281.62' text-anchor='middle' style='font-size: 6.54px; font-family: "Arial";' textLength='19.58px' lengthAdjust='spacingAndGlyphs'>Chrm3</text>
+<text x='815.38' y='223.72' text-anchor='middle' style='font-size: 6.54px; font-family: "Arial";' textLength='28.28px' lengthAdjust='spacingAndGlyphs'>Cntnap5a</text>
+<text x='719.75' y='246.23' text-anchor='middle' style='font-size: 6.54px; font-family: "Arial";' textLength='20.67px' lengthAdjust='spacingAndGlyphs'>Col8a1</text>
+<text x='829.16' y='265.60' text-anchor='middle' style='font-size: 6.54px; font-family: "Arial";' textLength='20.67px' lengthAdjust='spacingAndGlyphs'>Csmd1</text>
+<text x='757.67' y='138.64' text-anchor='middle' style='font-size: 6.54px; font-family: "Arial";' textLength='11.61px' lengthAdjust='spacingAndGlyphs'>Ddc</text>
+<text x='748.76' y='218.86' text-anchor='middle' style='font-size: 6.54px; font-family: "Arial";' textLength='15.23px' lengthAdjust='spacingAndGlyphs'>Dok6</text>
+<text x='710.17' y='171.02' text-anchor='middle' style='font-size: 6.54px; font-family: "Arial";' textLength='22.48px' lengthAdjust='spacingAndGlyphs'>Dusp26</text>
+<text x='775.19' y='187.98' text-anchor='middle' style='font-size: 6.54px; font-family: "Arial";' textLength='10.89px' lengthAdjust='spacingAndGlyphs'>Ell2</text>
+<text x='875.17' y='186.86' text-anchor='middle' style='font-size: 6.54px; font-family: "Arial";' textLength='18.86px' lengthAdjust='spacingAndGlyphs'>Epha5</text>
+<text x='718.77' y='274.33' text-anchor='middle' style='font-size: 6.54px; font-family: "Arial";' textLength='18.86px' lengthAdjust='spacingAndGlyphs'>Epha6</text>
+<text x='770.81' y='301.16' text-anchor='middle' style='font-size: 6.54px; font-family: "Arial";' textLength='18.86px' lengthAdjust='spacingAndGlyphs'>Ephb6</text>
+<text x='764.11' y='204.72' text-anchor='middle' style='font-size: 6.54px; font-family: "Arial";' textLength='14.88px' lengthAdjust='spacingAndGlyphs'>Eya1</text>
+<text x='897.14' y='161.91' text-anchor='middle' style='font-size: 6.54px; font-family: "Arial";' textLength='13.05px' lengthAdjust='spacingAndGlyphs'>Fat3</text>
+<text x='720.72' y='234.17' text-anchor='middle' style='font-size: 6.54px; font-family: "Arial";' textLength='18.84px' lengthAdjust='spacingAndGlyphs'>Frmd3</text>
+<text x='765.32' y='119.46' text-anchor='middle' style='font-size: 6.54px; font-family: "Arial";' textLength='14.50px' lengthAdjust='spacingAndGlyphs'>Fzd8</text>
+<text x='735.46' y='159.08' text-anchor='middle' style='font-size: 6.54px; font-family: "Arial";' textLength='18.12px' lengthAdjust='spacingAndGlyphs'>Grb10</text>
+<text x='761.81' y='266.38' text-anchor='middle' style='font-size: 6.54px; font-family: "Arial";' textLength='16.31px' lengthAdjust='spacingAndGlyphs'>Grm3</text>
+<text x='786.33' y='216.72' text-anchor='middle' style='font-size: 6.54px; font-family: "Arial";' textLength='15.23px' lengthAdjust='spacingAndGlyphs'>Hopx</text>
+<text x='576.26' y='395.50' text-anchor='middle' style='font-size: 6.54px; font-family: "Arial";' textLength='20.31px' lengthAdjust='spacingAndGlyphs'>Hpcal1</text>
+<text x='838.26' y='115.65' text-anchor='middle' style='font-size: 6.54px; font-family: "Arial";' textLength='24.30px' lengthAdjust='spacingAndGlyphs'>Khdrbs3</text>
+<text x='744.67' y='251.06' text-anchor='middle' style='font-size: 6.54px; font-family: "Arial";' textLength='12.69px' lengthAdjust='spacingAndGlyphs'>Lef1</text>
+<text x='797.09' y='185.02' text-anchor='middle' style='font-size: 6.54px; font-family: "Arial";' textLength='18.48px' lengthAdjust='spacingAndGlyphs'>Lrrc55</text>
+<text x='812.13' y='245.36' text-anchor='middle' style='font-size: 6.54px; font-family: "Arial";' textLength='18.84px' lengthAdjust='spacingAndGlyphs'>Lrrtm4</text>
+<text x='717.65' y='262.13' text-anchor='middle' style='font-size: 6.54px; font-family: "Arial";' textLength='21.75px' lengthAdjust='spacingAndGlyphs'>Lurap1l</text>
+<text x='817.30' y='196.96' text-anchor='middle' style='font-size: 6.54px; font-family: "Arial";' textLength='26.70px' lengthAdjust='spacingAndGlyphs'>Marchf11</text>
+<text x='678.81' y='212.05' text-anchor='middle' style='font-size: 6.54px; font-family: "Arial";' textLength='14.50px' lengthAdjust='spacingAndGlyphs'>Mtpn</text>
+<text x='779.93' y='281.58' text-anchor='middle' style='font-size: 6.54px; font-family: "Arial";' textLength='20.31px' lengthAdjust='spacingAndGlyphs'>Nkain3</text>
+<text x='712.01' y='183.22' text-anchor='middle' style='font-size: 6.54px; font-family: "Arial";' textLength='18.86px' lengthAdjust='spacingAndGlyphs'>Nxph1</text>
+<text x='660.95' y='303.82' text-anchor='middle' style='font-size: 6.54px; font-family: "Arial";' textLength='18.86px' lengthAdjust='spacingAndGlyphs'>Nyap2</text>
+<text x='744.59' y='235.70' text-anchor='middle' style='font-size: 6.54px; font-family: "Arial";' textLength='14.52px' lengthAdjust='spacingAndGlyphs'>Palld</text>
+<text x='765.02' y='247.72' text-anchor='middle' style='font-size: 6.54px; font-family: "Arial";' textLength='13.42px' lengthAdjust='spacingAndGlyphs'>Pam</text>
+<text x='732.97' y='325.11' text-anchor='middle' style='font-size: 6.54px; font-family: "Arial";' textLength='17.78px' lengthAdjust='spacingAndGlyphs'>Pcsk1</text>
+<text x='792.59' y='293.54' text-anchor='middle' style='font-size: 6.54px; font-family: "Arial";' textLength='10.16px' lengthAdjust='spacingAndGlyphs'>Pgr</text>
+<text x='702.99' y='376.82' text-anchor='middle' style='font-size: 6.54px; font-family: "Arial";' textLength='18.86px' lengthAdjust='spacingAndGlyphs'>Plppr5</text>
+<text x='786.89' y='235.59' text-anchor='middle' style='font-size: 6.54px; font-family: "Arial";' textLength='17.05px' lengthAdjust='spacingAndGlyphs'>Prkd1</text>
+<text x='807.11' y='173.08' text-anchor='middle' style='font-size: 6.54px; font-family: "Arial";' textLength='17.41px' lengthAdjust='spacingAndGlyphs'>Ptprm</text>
+<text x='743.78' y='297.37' text-anchor='middle' style='font-size: 6.54px; font-family: "Arial";' textLength='20.67px' lengthAdjust='spacingAndGlyphs'>Rbms1</text>
+<text x='747.32' y='313.08' text-anchor='middle' style='font-size: 6.54px; font-family: "Arial";' textLength='18.86px' lengthAdjust='spacingAndGlyphs'>Rspo3</text>
+<text x='755.61' y='280.51' text-anchor='middle' style='font-size: 6.54px; font-family: "Arial";' textLength='13.78px' lengthAdjust='spacingAndGlyphs'>Ryr3</text>
+<text x='764.65' y='77.24' text-anchor='middle' style='font-size: 6.54px; font-family: "Arial";' textLength='26.11px' lengthAdjust='spacingAndGlyphs'>S100a10</text>
+<text x='781.55' y='172.88' text-anchor='middle' style='font-size: 6.54px; font-family: "Arial";' textLength='19.22px' lengthAdjust='spacingAndGlyphs'>Sh3rf1</text>
+<text x='718.87' y='346.29' text-anchor='middle' style='font-size: 6.54px; font-family: "Arial";' textLength='23.58px' lengthAdjust='spacingAndGlyphs'>Slc24a2</text>
+<text x='690.54' y='250.23' text-anchor='middle' style='font-size: 6.54px; font-family: "Arial";' textLength='23.58px' lengthAdjust='spacingAndGlyphs'>Slc40a1</text>
+<text x='705.24' y='317.35' text-anchor='middle' style='font-size: 6.54px; font-family: "Arial";' textLength='23.22px' lengthAdjust='spacingAndGlyphs'>Slco4c1</text>
+<text x='722.68' y='195.05' text-anchor='middle' style='font-size: 6.54px; font-family: "Arial";' textLength='19.95px' lengthAdjust='spacingAndGlyphs'>Sncaip</text>
+<text x='703.91' y='289.72' text-anchor='middle' style='font-size: 6.54px; font-family: "Arial";' textLength='20.67px' lengthAdjust='spacingAndGlyphs'>Sorbs2</text>
+<text x='787.36' y='269.28' text-anchor='middle' style='font-size: 6.54px; font-family: "Arial";' textLength='20.31px' lengthAdjust='spacingAndGlyphs'>Sorcs1</text>
 <text x='651.84' y='233.65' text-anchor='middle' style='font-size: 6.54px; font-family: "Arial";' textLength='16.69px' lengthAdjust='spacingAndGlyphs'>Stim2</text>
-<text x='817.16' y='209.05' text-anchor='middle' style='font-size: 6.54px; font-family: "Arial";' textLength='10.53px' lengthAdjust='spacingAndGlyphs'>Svil</text>
-<text x='715.52' y='305.46' text-anchor='middle' style='font-size: 6.54px; font-family: "Arial";' textLength='21.75px' lengthAdjust='spacingAndGlyphs'>Thsd7a</text>
-<text x='677.41' y='273.18' text-anchor='middle' style='font-size: 6.54px; font-family: "Arial";' textLength='29.36px' lengthAdjust='spacingAndGlyphs'>Tmem135</text>
-<text x='665.63' y='441.04' text-anchor='middle' style='font-size: 6.54px; font-family: "Arial";' textLength='18.50px' lengthAdjust='spacingAndGlyphs'>Tspyl5</text>
-<text x='795.05' y='257.51' text-anchor='middle' style='font-size: 6.54px; font-family: "Arial";' textLength='18.86px' lengthAdjust='spacingAndGlyphs'>Unc5d</text>
-<text x='776.58' y='200.91' text-anchor='middle' style='font-size: 6.54px; font-family: "Arial";' textLength='17.78px' lengthAdjust='spacingAndGlyphs'>Wwc1</text>
-<text x='836.83' y='181.16' text-anchor='middle' style='font-size: 6.54px; font-family: "Arial";' textLength='13.42px' lengthAdjust='spacingAndGlyphs'>Xkr4</text>
-<text x='829.79' y='221.13' text-anchor='middle' style='font-size: 6.54px; font-family: "Arial";' textLength='20.30px' lengthAdjust='spacingAndGlyphs'>Zfp462</text>
+<text x='814.91' y='209.16' text-anchor='middle' style='font-size: 6.54px; font-family: "Arial";' textLength='10.53px' lengthAdjust='spacingAndGlyphs'>Svil</text>
+<text x='715.63' y='305.48' text-anchor='middle' style='font-size: 6.54px; font-family: "Arial";' textLength='21.75px' lengthAdjust='spacingAndGlyphs'>Thsd7a</text>
+<text x='677.37' y='273.22' text-anchor='middle' style='font-size: 6.54px; font-family: "Arial";' textLength='29.36px' lengthAdjust='spacingAndGlyphs'>Tmem135</text>
+<text x='665.60' y='441.18' text-anchor='middle' style='font-size: 6.54px; font-family: "Arial";' textLength='18.50px' lengthAdjust='spacingAndGlyphs'>Tspyl5</text>
+<text x='788.36' y='257.34' text-anchor='middle' style='font-size: 6.54px; font-family: "Arial";' textLength='18.86px' lengthAdjust='spacingAndGlyphs'>Unc5d</text>
+<text x='787.75' y='203.21' text-anchor='middle' style='font-size: 6.54px; font-family: "Arial";' textLength='17.78px' lengthAdjust='spacingAndGlyphs'>Wwc1</text>
+<text x='836.81' y='166.86' text-anchor='middle' style='font-size: 6.54px; font-family: "Arial";' textLength='13.42px' lengthAdjust='spacingAndGlyphs'>Xkr4</text>
+<text x='837.59' y='211.83' text-anchor='middle' style='font-size: 6.54px; font-family: "Arial";' textLength='20.30px' lengthAdjust='spacingAndGlyphs'>Zfp462</text>
 <rect x='553.97' y='63.77' width='353.30' height='400.40' style='stroke-width: 1.16; stroke: #333333;' />
 </g>
 <g clip-path='url(#cpMC4wMHwxMDA4LjAwfDAuMDB8NTA0LjAw)'>

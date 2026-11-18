@@ -1,0 +1,79 @@
+=== RNA-seq at escaper genes ===
+  Genes with RNA data: 77 / 77
+  RNA up (>0): 58, RNA down (<0): 19
+  RNA sig (padj<0.05) & up: 29
+
+=== Correlations: RNA_log2FC vs methylation delta ===
+  RNA vs adult_mC_diff: rho=-0.407, p=2.39e-04 (n=77)
+  RNA vs adult_hmC_diff: rho=0.535, p=5.39e-07 (n=77)
+  RNA vs p12_mC_diff: rho=-0.039, p=7.36e-01 (n=77)
+  RNA vs p12_hmC_diff: rho=0.162, p=1.59e-01 (n=77)
+Warning messages:
+1: In cor.test.default(d$RNA_log2FC_KOvWT[ok], d[[col]][ok], method = "spearman") :
+  Cannot compute exact p-value with ties
+2: In cor.test.default(d$RNA_log2FC_KOvWT[ok], d[[col]][ok], method = "spearman") :
+  Cannot compute exact p-value with ties
+3: In cor.test.default(d$RNA_log2FC_KOvWT[ok], d[[col]][ok], method = "spearman") :
+  Cannot compute exact p-value with ties
+4: In cor.test.default(d$RNA_log2FC_KOvWT[ok], d[[col]][ok], method = "spearman") :
+  Cannot compute exact p-value with ties
+
+=== Genome-wide adult effect sizes (for comparison) ===
+  Genome-wide adult mC mod_difference:
+    All genes:  median=+0.0043, IQR=[-0.0074, +0.0228]
+    Sig genes:  median=+0.0203 (n=10789)
+  Genome-wide adult hmC mod_difference:
+    All genes:  median=-0.0069, IQR=[-0.0205, +0.0007]
+    Sig genes:  median=-0.0183 (n=11499)
+
+=== Known key genes (adult, for calibration) ===
+  Syt1: mC Δ=+0.1731 (q=4.8e-306), hmC Δ=-0.1497 (q=7.1e-306)
+  Zbtb20: mC Δ=+0.0775 (q=4.8e-306), hmC Δ=-0.0564 (q=7.1e-306)
+  Trpm3: mC Δ=+0.0899 (q=4.8e-306), hmC Δ=-0.0509 (q=7.1e-306)
+  Epha3: mC Δ=+0.0963 (q=4.8e-306), hmC Δ=-0.0763 (q=7.1e-306)
+  Mcu: mC Δ=+0.1421 (q=4.8e-306), hmC Δ=-0.0944 (q=7.1e-306)
+  Cntnap2: mC Δ=+0.0236 (q=5.1e-282), hmC Δ=-0.0365 (q=7.1e-306)
+  Lpp: mC Δ=+0.0851 (q=4.8e-306), hmC Δ=-0.0576 (q=7.1e-306)
+  Dlgap1: mC Δ=+0.0575 (q=4.8e-306), hmC Δ=-0.0436 (q=7.1e-306)
+  Arhgap26: mC Δ=+0.0846 (q=4.8e-306), hmC Δ=-0.0371 (q=1.9e-303)
+  Cdh8: mC Δ=+0.0852 (q=4.8e-306), hmC Δ=-0.0680 (q=7.1e-306)
+
+=== Top 15 escaper genes by |adult hmC delta| ===
+  Hpcal1       mC Δ=+0.1009 (q=7.0e-251), hmC Δ=-0.0550 (q=4.3e-92), RNA=-0.616 (padj=0.0e+00)
+  Fat3         mC Δ=-0.0439 (q=4.8e-306), hmC Δ=+0.0531 (q=7.1e-306), RNA=+1.273 (padj=0.0e+00)
+  Epha5        mC Δ=-0.0273 (q=1.1e-80), hmC Δ=+0.0456 (q=7.1e-306), RNA=+2.509 (padj=0.0e+00)
+  Khdrbs3      mC Δ=-0.0158 (q=9.1e-18), hmC Δ=+0.0332 (q=1.6e-139), RNA=+1.924 (padj=0.0e+00)
+  Xkr4         mC Δ=-0.0336 (q=1.4e-119), hmC Δ=+0.0327 (q=3.8e-176), RNA=+0.574 (padj=5.0e-03)
+  Asap2        mC Δ=+0.0369 (q=3.6e-145), hmC Δ=-0.0314 (q=3.5e-180), RNA=-0.584 (padj=0.0e+00)
+  Csmd1        mC Δ=-0.0218 (q=5.1e-218), hmC Δ=+0.0301 (q=7.1e-306), RNA=+1.023 (padj=0.0e+00)
+  Zfp462       mC Δ=-0.0416 (q=5.0e-118), hmC Δ=+0.0261 (q=4.6e-65), RNA=+0.907 (padj=0.0e+00)
+  Stim2        mC Δ=+0.0231 (q=5.2e-20), hmC Δ=-0.0254 (q=2.9e-29), RNA=+0.018 (padj=9.4e-01)
+  Tspyl5       mC Δ=-0.0230 (q=3.0e-01), hmC Δ=-0.0249 (q=1.9e-01), RNA=+0.071 (padj=7.8e-01)
+  Svil         mC Δ=-0.0164 (q=2.9e-24), hmC Δ=+0.0241 (q=1.6e-91), RNA=+0.642 (padj=0.0e+00)
+  Cntnap5a     mC Δ=-0.0048 (q=1.9e-05), hmC Δ=+0.0236 (q=7.1e-306), RNA=+1.944 (padj=0.0e+00)
+  Nyap2        mC Δ=+0.0196 (q=8.3e-24), hmC Δ=-0.0223 (q=2.1e-45), RNA=-0.712 (padj=0.0e+00)
+  Lrrtm4       mC Δ=-0.0063 (q=8.5e-10), hmC Δ=+0.0214 (q=2.5e-262), RNA=+1.468 (padj=0.0e+00)
+  Mtpn         mC Δ=+0.0338 (q=4.7e-07), hmC Δ=-0.0205 (q=7.0e-04), RNA=+0.179 (padj=1.5e-01)
+
+=== Escapers with significant adult hmC DMR AND significant RNA change ===
+  29 genes meet both thresholds (hmC q<0.05 & RNA padj<0.05)
+  Fat3         hmC Δ=+0.0531, RNA log2FC=+1.273, gene_length=591 kb
+  Epha5        hmC Δ=+0.0456, RNA log2FC=+2.509, gene_length=363 kb
+  Khdrbs3      hmC Δ=+0.0332, RNA log2FC=+1.924, gene_length=173 kb
+  Xkr4         hmC Δ=+0.0327, RNA log2FC=+0.574, gene_length=466 kb
+  Csmd1        hmC Δ=+0.0301, RNA log2FC=+1.023, gene_length=1643 kb
+  Zfp462       hmC Δ=+0.0261, RNA log2FC=+0.907, gene_length=138 kb
+  Svil         hmC Δ=+0.0241, RNA log2FC=+0.642, gene_length=199 kb
+  Cntnap5a     hmC Δ=+0.0236, RNA log2FC=+1.944, gene_length=903 kb
+  Lrrtm4       hmC Δ=+0.0214, RNA log2FC=+1.468, gene_length=791 kb
+  Wwc1         hmC Δ=+0.0166, RNA log2FC=+1.009, gene_length=142 kb
+  Pgr          hmC Δ=+0.0144, RNA log2FC=+0.819, gene_length=69 kb
+  Sh3rf1       hmC Δ=+0.0125, RNA log2FC=+0.694, gene_length=172 kb
+  Lrrc7        hmC Δ=+0.0121, RNA log2FC=+1.070, gene_length=479 kb
+  Ppargc1a     hmC Δ=+0.0118, RNA log2FC=+0.368, gene_length=114 kb
+  Unc5d        hmC Δ=+0.0114, RNA log2FC=+1.280, gene_length=573 kb
+  Nkain3       hmC Δ=+0.0113, RNA log2FC=+1.676, gene_length=660 kb
+  Chrm3        hmC Δ=+0.0111, RNA log2FC=+1.466, gene_length=485 kb
+  St3gal6      hmC Δ=+0.0103, RNA log2FC=+0.449, gene_length=56 kb
+  Ell2         hmC Δ=+0.0101, RNA log2FC=+0.729, gene_length=66 kb
+  Pam          hmC Δ=+0.0097, RNA log2FC=+0.585, gene_length=300 kb

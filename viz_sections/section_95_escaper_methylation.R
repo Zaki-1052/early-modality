@@ -603,12 +603,218 @@ p95e <- tc_mc + tc_hmc +
 save_plot(p95e, "95e_timepoint_comparison", w = 14, h = 7)
 
 # =============================================================================
+# RNA-METHYLATION CORRELATION ANALYSIS
+# =============================================================================
+
+cat("\n--- RNA vs methylation correlation ---\n")
+
+rna_corr_df <- dmr_merged %>%
+  filter(!is.na(RNA_log2FC_KOvWT))
+
+rna_corrs <- list()
+for (col in c("adult_mC_diff", "adult_hmC_diff", "p12_mC_diff", "p12_hmC_diff")) {
+  ok <- !is.na(rna_corr_df[[col]])
+  ct <- cor.test(rna_corr_df$RNA_log2FC_KOvWT[ok], rna_corr_df[[col]][ok],
+                 method = "spearman")
+  rna_corrs[[col]] <- list(rho = as.numeric(ct$estimate), p = ct$p.value, n = sum(ok))
+  cat(sprintf("  RNA vs %s: rho=%.3f, %s (n=%d)\n",
+              col, ct$estimate, fmt_p(ct$p.value), sum(ok)))
+}
+
+# Genome-wide effect size context
+gw_mc_med_sig  <- median(adult_mc$mod_difference[adult_mc$significant], na.rm = TRUE)
+gw_hmc_med_sig <- median(adult_hmc$mod_difference[adult_hmc$significant], na.rm = TRUE)
+cat(sprintf("\n  Genome-wide adult significant gene median: mC Δ=%+.4f, hmC Δ=%+.4f\n",
+            gw_mc_med_sig, gw_hmc_med_sig))
+cat(sprintf("  Escaper median: mC Δ=%+.4f, hmC Δ=%+.4f (opposite direction)\n",
+            median(dmr_merged$adult_mC_diff, na.rm = TRUE),
+            median(dmr_merged$adult_hmC_diff, na.rm = TRUE)))
+
+# Count genes in the validated set (sig hmC + sig RNA up)
+validated <- dmr_merged %>%
+  filter(adult_hmC_sig == TRUE & !is.na(RNA_padj) & RNA_padj < 0.05 &
+         RNA_log2FC_KOvWT > 0 & adult_hmC_diff > 0)
+cat(sprintf("  Validated set (sig hmC UP + sig RNA UP): %d / %d genes\n",
+            nrow(validated), nrow(dmr_merged)))
+
+# =============================================================================
+# PANEL G: RNA vs METHYLATION CORRELATION SCATTER
+# =============================================================================
+
+cat("\n--- Panel G: RNA vs methylation scatter ---\n")
+
+# Left: RNA vs adult mC delta
+rna_mc <- ggplot(rna_corr_df, aes(x = adult_mC_diff, y = RNA_log2FC_KOvWT)) +
+  geom_hline(yintercept = 0, linetype = "dashed", color = "grey60") +
+  geom_vline(xintercept = 0, linetype = "dashed", color = "grey60") +
+  geom_smooth(method = "lm", se = TRUE, color = "grey40", linewidth = 0.8, alpha = 0.2) +
+  geom_point(aes(color = adult_hmC_diff, size = gene_length_kb), alpha = 0.7) +
+  geom_text_repel(
+    data = rna_corr_df %>%
+      filter(abs(adult_mC_diff) > quantile(abs(adult_mC_diff), 0.80, na.rm = TRUE) |
+             abs(RNA_log2FC_KOvWT) > quantile(abs(RNA_log2FC_KOvWT), 0.80, na.rm = TRUE)),
+    aes(label = gene), size = 2.5, max.overlaps = 15, segment.alpha = 0.3) +
+  scale_color_distiller(palette = "PuOr", direction = -1, name = "5hmC Δ") +
+  scale_size_continuous(range = c(1.5, 5), guide = "none") +
+  annotate("text", x = Inf, y = -Inf, hjust = 1.1, vjust = -0.5, size = 3.5,
+           label = sprintf("ρ = %.3f\n%s",
+                           rna_corrs$adult_mC_diff$rho,
+                           fmt_p(rna_corrs$adult_mC_diff$p))) +
+  labs(title = "5mC change vs expression",
+       x = "Adult 5mC Δ (Mut − Ctrl)", y = "RNA log2FC (KO/WT)") +
+  theme_biomodal()
+
+# Right: RNA vs adult hmC delta
+rna_hmc <- ggplot(rna_corr_df, aes(x = adult_hmC_diff, y = RNA_log2FC_KOvWT)) +
+  geom_hline(yintercept = 0, linetype = "dashed", color = "grey60") +
+  geom_vline(xintercept = 0, linetype = "dashed", color = "grey60") +
+  geom_smooth(method = "lm", se = TRUE, color = "grey40", linewidth = 0.8, alpha = 0.2) +
+  geom_point(aes(color = adult_mC_diff, size = gene_length_kb), alpha = 0.7) +
+  geom_text_repel(
+    data = rna_corr_df %>%
+      filter(abs(adult_hmC_diff) > quantile(abs(adult_hmC_diff), 0.80, na.rm = TRUE) |
+             abs(RNA_log2FC_KOvWT) > quantile(abs(RNA_log2FC_KOvWT), 0.80, na.rm = TRUE)),
+    aes(label = gene), size = 2.5, max.overlaps = 15, segment.alpha = 0.3) +
+  scale_color_distiller(palette = "PuOr", name = "5mC Δ") +
+  scale_size_continuous(range = c(1.5, 5), guide = "none") +
+  annotate("text", x = -Inf, y = -Inf, hjust = -0.1, vjust = -0.5, size = 3.5,
+           label = sprintf("ρ = %.3f\n%s",
+                           rna_corrs$adult_hmC_diff$rho,
+                           fmt_p(rna_corrs$adult_hmC_diff$p))) +
+  labs(title = "5hmC change vs expression",
+       x = "Adult 5hmC Δ (Mut − Ctrl)", y = "RNA log2FC (KO/WT)") +
+  theme_biomodal()
+
+p95g <- rna_mc + rna_hmc +
+  plot_annotation(
+    title = "Expression Tracks with Methylation Change at Escaper Loci",
+    subtitle = sprintf("Spearman correlation | %d genes with sig hmC + sig RNA up (all hmC↑/RNA↑)",
+                       nrow(validated))
+  )
+
+save_plot(p95g, "95g_rna_vs_methylation", w = 16, h = 7)
+
+# =============================================================================
+# PANEL H: MEDIAN DELTAS BY GENE SET
+# =============================================================================
+
+cat("\n--- Panel H: Median deltas by gene set ---\n")
+
+# Define the gene sets
+validated_genes <- validated$gene
+all_esc_genes <- dmr_merged$gene
+
+# Build a long-form table of deltas per gene set per mark
+build_set_summary <- function(dmr_full, genes, set_label) {
+  sub <- dmr_full[dmr_full$gene %in% genes, ]
+  data.frame(
+    gene_set = set_label,
+    mark = c("5mC", "5hmC", "5mC", "5hmC"),
+    timepoint = c("Adult", "Adult", "P12", "P12"),
+    median_delta = c(
+      median(sub$adult_mC_diff, na.rm = TRUE),
+      median(sub$adult_hmC_diff, na.rm = TRUE),
+      median(sub$p12_mC_diff, na.rm = TRUE),
+      median(sub$p12_hmC_diff, na.rm = TRUE)
+    ),
+    q25 = c(
+      quantile(sub$adult_mC_diff, 0.25, na.rm = TRUE),
+      quantile(sub$adult_hmC_diff, 0.25, na.rm = TRUE),
+      quantile(sub$p12_mC_diff, 0.25, na.rm = TRUE),
+      quantile(sub$p12_hmC_diff, 0.25, na.rm = TRUE)
+    ),
+    q75 = c(
+      quantile(sub$adult_mC_diff, 0.75, na.rm = TRUE),
+      quantile(sub$adult_hmC_diff, 0.75, na.rm = TRUE),
+      quantile(sub$p12_mC_diff, 0.75, na.rm = TRUE),
+      quantile(sub$p12_hmC_diff, 0.75, na.rm = TRUE)
+    ),
+    n = nrow(sub),
+    stringsAsFactors = FALSE
+  )
+}
+
+# Genome-wide set from the adult DMR tables
+gw_mc_hmc <- adult_mc %>%
+  inner_join(adult_hmc %>% select(gene, mod_difference),
+             by = "gene", suffix = c("_mc", "_hmc"),
+             relationship = "many-to-many")
+gw_p12 <- p12_mc %>%
+  inner_join(p12_hmc %>% select(gene, mod_difference),
+             by = "gene", suffix = c("_mc", "_hmc"),
+             relationship = "many-to-many")
+
+gw_summary <- data.frame(
+  gene_set = sprintf("Genome-wide\n(n=%d)", nrow(adult_mc)),
+  mark = c("5mC", "5hmC", "5mC", "5hmC"),
+  timepoint = c("Adult", "Adult", "P12", "P12"),
+  median_delta = c(
+    median(adult_mc$mod_difference, na.rm = TRUE),
+    median(adult_hmc$mod_difference, na.rm = TRUE),
+    median(p12_mc$mod_difference, na.rm = TRUE),
+    median(p12_hmc$mod_difference, na.rm = TRUE)
+  ),
+  q25 = c(
+    quantile(adult_mc$mod_difference, 0.25, na.rm = TRUE),
+    quantile(adult_hmc$mod_difference, 0.25, na.rm = TRUE),
+    quantile(p12_mc$mod_difference, 0.25, na.rm = TRUE),
+    quantile(p12_hmc$mod_difference, 0.25, na.rm = TRUE)
+  ),
+  q75 = c(
+    quantile(adult_mc$mod_difference, 0.75, na.rm = TRUE),
+    quantile(adult_hmc$mod_difference, 0.75, na.rm = TRUE),
+    quantile(p12_mc$mod_difference, 0.75, na.rm = TRUE),
+    quantile(p12_hmc$mod_difference, 0.75, na.rm = TRUE)
+  ),
+  n = nrow(adult_mc),
+  stringsAsFactors = FALSE
+)
+
+set_df <- rbind(
+  gw_summary,
+  build_set_summary(dmr_merged, all_esc_genes,
+                    sprintf("All escapers\n(n=%d)", length(all_esc_genes))),
+  build_set_summary(dmr_merged, validated_genes,
+                    sprintf("Validated\n(sig hmC↑ + RNA↑)\n(n=%d)", length(validated_genes)))
+)
+
+set_df$gene_set <- factor(set_df$gene_set, levels = unique(set_df$gene_set))
+set_df$facet_label <- paste(set_df$timepoint, set_df$mark)
+set_df$facet_label <- factor(set_df$facet_label,
+  levels = c("Adult 5mC", "Adult 5hmC", "P12 5mC", "P12 5hmC"))
+
+p95h <- ggplot(set_df, aes(x = gene_set, y = median_delta * 100,
+                            fill = gene_set)) +
+  geom_hline(yintercept = 0, linetype = "dashed", color = "grey50") +
+  geom_col(width = 0.7, alpha = 0.85) +
+  geom_errorbar(aes(ymin = q25 * 100, ymax = q75 * 100),
+                width = 0.25, linewidth = 0.5) +
+  geom_text(aes(label = sprintf("%+.2f%%", median_delta * 100),
+                vjust = ifelse(median_delta >= 0, -0.8, 1.5)),
+            size = 3.2, fontface = "bold") +
+  facet_wrap(~ facet_label, nrow = 1, scales = "free_y") +
+  scale_fill_manual(values = c("grey60",  "#D95F02", "#7570B3"),
+                    guide = "none") +
+  labs(
+    title = "Methylation Effect Size by Gene Set",
+    subtitle = paste0(
+      "Bars = median Δ (Mut − Ctrl), ",
+      "whiskers = IQR | ",
+      "Validated = sig hmC DMR (q<0.05) + sig RNA up (padj<0.05)"),
+    x = NULL, y = "Median Δ methylation (%)"
+  ) +
+  theme_biomodal() +
+  theme(axis.text.x = element_text(size = 8, lineheight = 0.9))
+
+save_plot(p95h, "95h_median_deltas_by_set", w = 14, h = 6)
+
+# =============================================================================
 # PANEL F: COMPOSITE
 # =============================================================================
 
 cat("\n--- Panel F: Composite ---\n")
 
-p95f <- (p95a | p95b) / (p95c | p95e) +
+p95f <- (p95a | p95b) / (p95c | p95g) +
   plot_annotation(
     title = "Section 95: Methylation at B-Compartment Escaper Loci",
     tag_levels = "A"
@@ -650,12 +856,19 @@ cat("SECTION 95 COMPLETE\n")
 cat("================================================================================\n")
 cat(sprintf("  Escaper loci: %d peaks, %d unique genes\n", n_total, n_unique_genes))
 cat(sprintf("  DMR lookup: %d genes matched across all 4 tables\n", nrow(dmr_merged)))
-cat("\n  Key findings:\n")
+cat("\n  Methylation changes (paired Wilcoxon):\n")
 for (i in seq_len(nrow(test_results))) {
   sig_label <- ifelse(test_results$p[i] < 0.05, "SIGNIFICANT", "n.s.")
   cat(sprintf("    %s %s: median Δ = %+.4f (%s)\n",
               test_results$timepoint[i], test_results$mark[i],
               test_results$med_diff[i], sig_label))
 }
+cat("\n  RNA-methylation correlations (adult, Spearman):\n")
+cat(sprintf("    RNA vs mC Δ:  rho=%.3f (%s)\n",
+            rna_corrs$adult_mC_diff$rho, fmt_p(rna_corrs$adult_mC_diff$p)))
+cat(sprintf("    RNA vs hmC Δ: rho=%.3f (%s)\n",
+            rna_corrs$adult_hmC_diff$rho, fmt_p(rna_corrs$adult_hmC_diff$p)))
+cat(sprintf("    Validated (sig hmC↑ + sig RNA↑): %d / %d genes\n",
+            nrow(validated), nrow(dmr_merged)))
 cat(sprintf("\n  Output: %s\n", SEC95_DIR))
 cat("================================================================================\n")

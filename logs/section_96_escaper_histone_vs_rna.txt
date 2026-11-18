@@ -1,0 +1,167 @@
+
+================================================================================
+BIOMODAL DUET evoC DIFFERENTIAL METHYLATION VISUALIZATION
+================================================================================
+Date: 2026-11-16 00:42:21 
+Base directory: /Users/zakiralibhai/early-modality 
+Output directory: /Users/zakiralibhai/early-modality/plots/visualizations 
+
+Loading required packages...
+Loaded multi_format_output.R - Functions available:
+  - save_multiformat_ggplot(plot, base_path, width, height, dpi)
+  - save_multiformat_base(plot_expr, base_path, width, height, dpi)
+  - save_multiformat_pheatmap(pheatmap_call, base_path, width, height, dpi)
+Packages loaded successfully.
+
+================================================================================
+LOADING DATA
+================================================================================
+
+Loading gene body mC DMRs...
+  Loaded 20994 rows, deduplicated to 20972 unique genes
+Loading gene body hmC DMRs...
+  Loaded 20994 rows, deduplicated to 20972 unique genes
+Loading Biological QC data...
+  Loaded QC data successfully
+Loading upstream sequencing metrics...
+  Loaded 8 samples
+
+Loading regional DMR data for comparison...
+  CpG islands: 7626 rows, 7626 after removing 0 duplicate-coordinate rows
+  CpG shores: 32416 rows, 31474 after removing 942 duplicate-coordinate rows
+  CpG shelves: 29064 rows, 28608 after removing 456 duplicate-coordinate rows
+  Promoters: 20286 rows, 20273 after removing 13 duplicate-coordinate rows
+  TSS regions: 12999 rows, 12987 after removing 12 duplicate-coordinate rows
+  Gene bodies: 5080 significant / 20972 total (24.2%)
+  CpG islands: 155 significant / 7626 total (2.0%)
+  CpG shores: 1993 significant / 31474 total (6.3%)
+  CpG shelves: 715 significant / 28608 total (2.5%)
+  Promoters: 240 significant / 20273 total (1.2%)
+  TSS regions: 36 significant / 12987 total (0.3%)
+
+Data loading complete.
+
+Dominant pattern: mC decreases (4549 vs 531), hmC increases (252 vs 2516)
+Coordinated pattern: mC decreases + hmC increases
+
+Direction gene sets:
+  mc_hypo         4549 genes
+  mc_hyper        531 genes
+  hmc_hyper       2516 genes
+  hmc_hypo        252 genes
+  coord_dominant  1404 genes
+  coord_opposite  96 genes
+KEY_GENES_P12 (top 10 mC↓/hmC↑ by -log10(mC q) + -log10(hmC q)): Tenm4, Sgcz, Galnt2l, Ntn1, Fgfr2, Zfhx3, Agap1, Pard3, Wwox, Shb
+
+================================================================================
+SECTION 96: HISTONE MODIFICATION CHANGES vs EXPRESSION AT ESCAPERS
+  Which epigenetic marks track most closely with expression change?
+================================================================================
+
+--- Loading escaper loci ---
+  113 peaks (89 annotated)
+
+--- Extracting histone BigWig signal at escaper peaks ---
+
+  --- H3K27ac ---
+  H3K27ac ctrl (113 regions)... median=6.714, valid=113/113
+  H3K27ac mut (113 regions)... median=17.692, valid=113/113
+  --- H3K27me3 ---
+  H3K27me3 ctrl (113 regions)... median=5.217, valid=112/113
+  H3K27me3 mut (113 regions)... median=2.653, valid=104/113
+  --- H2AK119ub ---
+  H2AK119ub ctrl (113 regions)... median=6.353, valid=113/113
+  H2AK119ub mut (113 regions)... median=5.633, valid=113/113
+  --- ATAC ---
+  ATAC ctrl (113 regions)... median=5.253, valid=113/113
+  ATAC mut (113 regions)... median=9.553, valid=113/113
+  --- H3K4me3 ---
+  H3K4me3 ctrl (113 regions)... median=67.722, valid=111/113
+  H3K4me3 mut (113 regions)... median=123.304, valid=113/113
+  --- H3K36me3 ---
+  H3K36me3 ctrl (113 regions)... median=2.786, valid=113/113
+  H3K36me3 mut (113 regions)... median=2.151, valid=113/113
+  --- H3K27me1 ---
+  H3K27me1 ctrl (113 regions)... median=1.476, valid=108/113
+  H3K27me1 mut (113 regions)... median=2.997, valid=113/113
+  --- MeCP2 ---
+  MeCP2 ctrl (113 regions)... median=3.473, valid=113/113
+  MeCP2 mut (113 regions)... median=3.314, valid=113/113
+
+  Cached to /Users/zakiralibhai/early-modality/plots/visualizations/tables/96_escaper_histone_signal.tsv
+
+--- Merging with RNA and methylation data ---
+  Added methylation deltas from section 95
+  79 genes with RNA + histone data
+
+--- Spearman correlations: mark delta vs RNA_log2FC ---
+Warning messages:
+1: In cor.test.default(gene_df$RNA_log2FC_KOvWT[ok], gene_df[[col]][ok],  :
+  Cannot compute exact p-value with ties
+2: In cor.test.default(gene_df$RNA_log2FC_KOvWT[ok], gene_df[[col]][ok],  :
+  Cannot compute exact p-value with ties
+3: In cor.test.default(gene_df$RNA_log2FC_KOvWT[ok], gene_df[[col]][ok],  :
+  Cannot compute exact p-value with ties
+4: In cor.test.default(gene_df$RNA_log2FC_KOvWT[ok], gene_df[[col]][ok],  :
+  Cannot compute exact p-value with ties
+5: In cor.test.default(gene_df$RNA_log2FC_KOvWT[ok], gene_df[[col]][ok],  :
+  Cannot compute exact p-value with ties
+6: In cor.test.default(gene_df$RNA_log2FC_KOvWT[ok], gene_df[[col]][ok],  :
+  Cannot compute exact p-value with ties
+7: In cor.test.default(gene_df$RNA_log2FC_KOvWT[ok], gene_df[[col]][ok],  :
+  Cannot compute exact p-value with ties
+8: In cor.test.default(gene_df$RNA_log2FC_KOvWT[ok], gene_df[[col]][ok],  :
+  Cannot compute exact p-value with ties
+9: In cor.test.default(gene_df$RNA_log2FC_KOvWT[ok], gene_df[[col]][ok],  :
+  Cannot compute exact p-value with ties
+10: In cor.test.default(gene_df$RNA_log2FC_KOvWT[ok], gene_df[[col]][ok],  :
+  Cannot compute exact p-value with ties
+  Ranked by |rho|:
+    adult_hmC    rho=+0.535 (p = 5.39e-07, n=77)
+    adult_mC     rho=-0.407 (p = 2.39e-04, n=77)
+    H3K27me3     rho=-0.384 (p = 4.68e-04, n=79)
+    ATAC         rho=+0.337 (p = 2.42e-03, n=79)
+    H3K27ac      rho=+0.304 (p = 6.43e-03, n=79)
+    H3K27me1     rho=+0.206 (p = 6.79e-02, n=79)
+    H2AK119ub    rho=-0.111 (p = 3.31e-01, n=79)
+    H3K4me3      rho=+0.110 (p = 3.33e-01, n=79)
+    H3K36me3     rho=+0.039 (p = 7.32e-01, n=79)
+    MeCP2        rho=-0.036 (p = 7.53e-01, n=79)
+
+--- Panel 96a: Histone delta vs RNA scatter ---
+`geom_smooth()` using formula = 'y ~ x'
+`geom_smooth()` using formula = 'y ~ x'
+`geom_smooth()` using formula = 'y ~ x'
+  Saved: 96a_histone_vs_rna_scatter/{pdf,svg,jpg}
+
+--- Panel 96b: Correlation comparison ---
+  Saved: 96b_correlation_comparison/{pdf,svg,jpg}
+
+--- Panel 96c: Composite ---
+`geom_smooth()` using formula = 'y ~ x'
+`geom_smooth()` using formula = 'y ~ x'
+`geom_smooth()` using formula = 'y ~ x'
+  Saved: 96c_composite/{pdf,svg,jpg}
+
+--- Writing output tables ---
+  Tables written to /Users/zakiralibhai/early-modality/plots/visualizations/tables
+
+================================================================================
+SECTION 96 COMPLETE
+================================================================================
+  Peaks: 113 | Genes: 79
+
+  Mark correlations with RNA (ranked by |ρ|):
+    * 5hmC (gene body)   rho=+0.535 (p = 5.39e-07)
+    * 5mC (gene body)    rho=-0.407 (p = 2.39e-04)
+    * H3K27me3           rho=-0.384 (p = 4.68e-04)
+    * ATAC               rho=+0.337 (p = 2.42e-03)
+    * H3K27ac            rho=+0.304 (p = 6.43e-03)
+      H3K27me1           rho=+0.206 (p = 6.79e-02)
+      H2AK119ub          rho=-0.111 (p = 3.31e-01)
+      H3K4me3            rho=+0.110 (p = 3.33e-01)
+      H3K36me3           rho=+0.039 (p = 7.32e-01)
+      MeCP2              rho=-0.036 (p = 7.53e-01)
+
+  Output: /Users/zakiralibhai/early-modality/plots/visualizations/96_escaper_histone_vs_rna
+================================================================================

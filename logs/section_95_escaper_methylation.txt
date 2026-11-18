@@ -2,7 +2,7 @@
 ================================================================================
 BIOMODAL DUET evoC DIFFERENTIAL METHYLATION VISUALIZATION
 ================================================================================
-Date: 2026-11-13 12:45:30 
+Date: 2026-11-13 21:25:54 
 Base directory: /Users/zakiralibhai/early-modality 
 Output directory: /Users/zakiralibhai/early-modality/plots/visualizations 
 
@@ -114,7 +114,44 @@ In inner_join(., adult_hmc %>% select(gene, mod_difference), by = "gene",  :
 --- Panel E: Timepoint comparison ---
   Saved: 95e_timepoint_comparison/{pdf,svg,jpg}
 
+--- RNA vs methylation correlation ---
+  RNA vs adult_mC_diff: rho=-0.407, p = 2.39e-04 (n=77)
+  RNA vs adult_hmC_diff: rho=0.535, p = 5.39e-07 (n=77)
+  RNA vs p12_mC_diff: rho=-0.039, p = 7.36e-01 (n=77)
+  RNA vs p12_hmC_diff: rho=0.162, p = 1.59e-01 (n=77)
+Warning messages:
+1: In cor.test.default(rna_corr_df$RNA_log2FC_KOvWT[ok], rna_corr_df[[col]][ok],  :
+  Cannot compute exact p-value with ties
+2: In cor.test.default(rna_corr_df$RNA_log2FC_KOvWT[ok], rna_corr_df[[col]][ok],  :
+  Cannot compute exact p-value with ties
+3: In cor.test.default(rna_corr_df$RNA_log2FC_KOvWT[ok], rna_corr_df[[col]][ok],  :
+  Cannot compute exact p-value with ties
+4: In cor.test.default(rna_corr_df$RNA_log2FC_KOvWT[ok], rna_corr_df[[col]][ok],  :
+  Cannot compute exact p-value with ties
+
+  Genome-wide adult significant gene median: mC Δ=+0.0203, hmC Δ=-0.0183
+  Escaper median: mC Δ=-0.0051, hmC Δ=+0.0076 (opposite direction)
+  Validated set (sig hmC UP + sig RNA UP): 26 / 77 genes
+
+--- Panel G: RNA vs methylation scatter ---
+`geom_smooth()` using formula = 'y ~ x'
+`geom_smooth()` using formula = 'y ~ x'
+`geom_smooth()` using formula = 'y ~ x'
+`geom_smooth()` using formula = 'y ~ x'
+`geom_smooth()` using formula = 'y ~ x'
+`geom_smooth()` using formula = 'y ~ x'
+  Saved: 95g_rna_vs_methylation/{pdf,svg,jpg}
+
+--- Panel H: Median deltas by gene set ---
+  Saved: 95h_median_deltas_by_set/{pdf,svg,jpg}
+
 --- Panel F: Composite ---
+`geom_smooth()` using formula = 'y ~ x'
+`geom_smooth()` using formula = 'y ~ x'
+`geom_smooth()` using formula = 'y ~ x'
+`geom_smooth()` using formula = 'y ~ x'
+`geom_smooth()` using formula = 'y ~ x'
+`geom_smooth()` using formula = 'y ~ x'
   Saved: 95f_composite/{pdf,svg,jpg}
 
 --- Writing output tables ---
@@ -127,11 +164,16 @@ SECTION 95 COMPLETE
   Escaper loci: 113 peaks, 79 unique genes
   DMR lookup: 77 genes matched across all 4 tables
 
-  Key findings:
+  Methylation changes (paired Wilcoxon):
     Adult 5mC: median Δ = -0.0051 (SIGNIFICANT)
     Adult 5hmC: median Δ = +0.0076 (SIGNIFICANT)
     P12 5mC: median Δ = -0.0035 (SIGNIFICANT)
     P12 5hmC: median Δ = +0.0030 (SIGNIFICANT)
+
+  RNA-methylation correlations (adult, Spearman):
+    RNA vs mC Δ:  rho=-0.407 (p = 2.39e-04)
+    RNA vs hmC Δ: rho=0.535 (p = 5.39e-07)
+    Validated (sig hmC↑ + sig RNA↑): 26 / 77 genes
 
   Output: /Users/zakiralibhai/early-modality/plots/visualizations/95_escaper_methylation
 ================================================================================
