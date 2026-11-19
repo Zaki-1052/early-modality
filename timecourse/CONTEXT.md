@@ -65,6 +65,7 @@ All sections are parameterized by genotype. The config (`scripts/_timecourse_con
 | 64 | Global gene-body CpG methylation (5mC, 5hmC, modC) | Per-sample means from Extract regional-frac files (gene-body, not genome-wide). Welch t-test and lm(value ~ timepoint + sex). Panel 64b: each P60 minus same-sex P12 mean. |
 | 02 | Sample correlation heatmaps | BioQC JSON correlation matrices. Within-P12 / Within-P60 / Between grouping. |
 | 03 | DMR statistics by region | 3 panels: region bar, mC vs hmC, direction comparison. No baseline methylation panel (no upstream CSV in timecourse output). |
+| 40 | CpG island developmental changes | Nearest-TSS annotation via TxDb. 40a: significance overview (island vs gene body); 40b: direction bars; 40c: volcanos; 40d: coordinated scatter; 40e: island vs gene-body concordance; 40f: top coordinated islands. Exports `40_cpg_island_dmr_annotated.tsv`, significant and coordinated island lists. |
 | 04 | Volcano plots | KEY_GENES_TIMECOURSE in bold. |
 | 05 | Coordinated changes | Four-quadrant scatter (05a), top 20 bar (05b), locus plots for KEY_GENES_TIMECOURSE (05e). No 05f (adult key genes not applicable). |
 | 06 | Top DMR genes + Venn overlap | |
@@ -92,6 +93,7 @@ These sections are new to the timecourse. They compare the ctrl and mut timecour
 | 92 | Classes x H2AK119ub DiffBind | Fisher tests against K119ub Gained and Lost at P12, adult and dev timepoints (92a, 92b). K119ub class composition per timecourse class (92c). Universe per timepoint: section 90 genes with any K119ub peak. |
 | 93 | Classes x MeCP2 aging genes | Re-derives the stored section 84 result and stops on a mismatch. Then runs Fisher tests against the timecourse classes (93a, 93b). |
 | 94 | Genes that gain 5hmC in Control and not in Mutant | The focused analysis. 5mC status per genotype (94a), Mutant vs Control change (94b), Fisher tests against K119ub Gained, MeCP2 Mutant-unique aging genes and the late DMR set (94c, 94d), K119ub logFC (94e), top genes (94f), GO BP and KEGG (94g). Reads the section 92 and 93 gene tables. |
+| 96 | CpG island cross-genotype comparison | Reads section 40 output from both genotypes. 96a: Venn overlaps (mC sig, hmC sig, coordinated); 96b: effect-size scatter (ctrl vs mut per island); 96c: summary bar of shared/unique counts. Exports `96_cpg_island_cross_genotype.tsv`. |
 
 ### Class definitions
 
@@ -160,9 +162,9 @@ bash timecourse/run_timecourse_sections.sh mut 64 02 04 2>&1 | tee timecourse/lo
 bash timecourse/run_timecourse_sections.sh cross 2>&1 | tee timecourse/logs/run_all_cross.txt
 ```
 
-Per-genotype section order: 64, 02, 03, 04, 05, 06, 07, 22, 08, 09. Section 22 must run before 08. All others are independent.
+Per-genotype section order: 64, 02, 03, 40, 04, 05, 06, 07, 22, 08, 09. Section 22 must run before 08. Section 40 is independent. All others are independent.
 
-Cross-genotype section order: 90, 91, 92, 93, 94. Section 90 must run before 91, 92 and 93. Sections 92 and 93 must run before 94.
+Cross-genotype section order: 90, 91, 92, 93, 94, 96. Section 90 must run before 91, 92 and 93. Sections 92 and 93 must run before 94. Section 40 (ctrl and mut) must run before 96.
 
 ## Output locations
 
@@ -180,6 +182,7 @@ timecourse/logs/                                   — per-section per-genotype 
 timecourse/scripts/_timecourse_config.R            — shared config, parameterized by genotype or "cross"
 timecourse/scripts/section_02_correlation.R
 timecourse/scripts/section_03_dmr_statistics.R
+timecourse/scripts/section_40_cpg_island_developmental.R
 timecourse/scripts/section_04_volcano_plots.R
 timecourse/scripts/section_05_coordinated_changes.R
 timecourse/scripts/section_06_top_genes.R
@@ -193,6 +196,7 @@ timecourse/scripts/section_91_mutant_unique_enrichment.R
 timecourse/scripts/section_92_k119ub_timecourse_enrichment.R
 timecourse/scripts/section_93_mecp2_aging_timecourse.R
 timecourse/scripts/section_94_hmc_rise_lost_in_mutant.R
+timecourse/scripts/section_96_cpg_island_cross_genotype.R
 timecourse/run_timecourse_sections.sh              — runner script
 ```
 

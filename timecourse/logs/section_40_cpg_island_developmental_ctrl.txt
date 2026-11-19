@@ -1,0 +1,156 @@
+
+================================================================================
+P12 vs P60 TIMECOURSE VISUALIZATION (CTRL genotype)
+================================================================================
+Date: 2026-11-18 17:12:00 
+Base directory: /Users/zakiralibhai/early-modality 
+Timecourse output: /Users/zakiralibhai/early-modality/timecourse/outputs_CG_ctrl_timecourse 
+Output directory: /Users/zakiralibhai/early-modality/timecourse/plots/ctrl/visualizations 
+
+Loading required packages...
+Loaded multi_format_output.R - Functions available:
+  - save_multiformat_ggplot(plot, base_path, width, height, dpi)
+  - save_multiformat_base(plot_expr, base_path, width, height, dpi)
+  - save_multiformat_pheatmap(pheatmap_call, base_path, width, height, dpi)
+Packages loaded successfully.
+
+================================================================================
+LOADING DATA
+================================================================================
+
+Loading gene body mC DMRs...
+  Loaded 20988 rows, deduplicated to 20966 unique genes
+Loading gene body hmC DMRs...
+  Loaded 20988 rows, deduplicated to 20966 unique genes
+Loading Biological QC data...
+  Loaded QC data successfully
+
+Loading regional DMR data for comparison...
+  CpG islands: 8054 rows, 8054 after removing 0 duplicate-coordinate rows
+  CpG shores: 32493 rows, 31526 after removing 967 duplicate-coordinate rows
+  CpG shelves: 29079 rows, 28620 after removing 459 duplicate-coordinate rows
+  Promoters: 20339 rows, 20326 after removing 13 duplicate-coordinate rows
+  TSS regions: 13378 rows, 13366 after removing 12 duplicate-coordinate rows
+  Gene bodies: 16179 significant / 20966 total (77.2%)
+  CpG islands: 962 significant / 8054 total (11.9%)
+  CpG shores: 21963 significant / 31526 total (69.7%)
+  CpG shelves: 17552 significant / 28620 total (61.3%)
+  Promoters: 8899 significant / 20326 total (43.8%)
+  TSS regions: 1294 significant / 13366 total (9.7%)
+
+Building sample metadata from BioQC JSON...
+  8 samples, common prefix: 'evoC-Bap1-'
+    evoC-Bap1-ctrl-M -> ctrl-M (P60, Male)
+    evoC-Bap1-ctrl-F -> ctrl-F (P60, Female)
+    evoC-Bap1-ctrl-M-B2 -> ctrl-M-B2 (P60, Male)
+    evoC-Bap1-ctrl-F-B2 -> ctrl-F-B2 (P60, Female)
+    evoC-Bap1-P12-ctrl-M-1 -> P12-ctrl-M-1 (P12, Male)
+    evoC-Bap1-P12-ctrl-M-2 -> P12-ctrl-M-2 (P12, Male)
+    evoC-Bap1-P12-ctrl-F-1 -> P12-ctrl-F-1 (P12, Female)
+    evoC-Bap1-P12-ctrl-F-2 -> P12-ctrl-F-2 (P12, Female)
+
+Data loading complete.
+
+Dominant pattern (P60 vs P12, ctrl): mC decreases (10907 vs 5272), hmC increases (87 vs 18022)
+Coordinated pattern: mC decreases + hmC increases
+(Positive mod_difference = higher at P60)
+
+Direction gene sets:
+  mc_hypo         10907 genes
+  mc_hyper        5272 genes
+  hmc_hyper       18022 genes
+  hmc_hypo        87 genes
+  coord_dominant  10814 genes
+  coord_opposite  60 genes
+KEY_GENES_TIMECOURSE (top 10 mC↓/hmC↑): Ap2a1, Bicd2, Casc4, Cerkl, Tsc22d2, Zfp746, Agps, G3bp1, Tbc1d2b, 1700025G04Rik
+
+================================================================================
+SECTION 40: CpG ISLAND DEVELOPMENTAL CHANGES (Control, P12 vs P60)
+================================================================================
+
+--- Loading CpG island DMRs ---
+
+  CpG island mC: 8054 rows, 8054 after removing 0 duplicate-coordinate rows
+  CpG island hmC: 8054 rows, 8054 after removing 0 duplicate-coordinate rows
+  mC: 8054 islands, 962 significant (11.9%)
+  hmC: 8054 islands, 1076 significant (13.4%)
+
+--- Annotating CpG islands with nearest TSS gene ---
+
+  66 genes were dropped because they have exons located on both strands of the
+  same reference sequence or on more than one reference sequence, so cannot be
+  represented by a single genomic range.
+  Use 'single.strand.genes.only=FALSE' to get all the genes in a GRangesList
+  object, or use suppressMessages() to suppress this message.
+'select()' returned 1:1 mapping between keys and columns
+  24528 Entrez IDs mapped to 24509 gene symbols
+  mC: 8050 / 8054 annotated (100.0%), 7482 within 2000 bp of TSS (92.9%)
+  hmC: 8050 / 8054 annotated (100.0%), 7482 within 2000 bp of TSS (92.9%)
+
+--- Merging mC and hmC per island ---
+
+  8054 islands merged
+  725 significant in both marks (9.0%)
+  502 coordinated mC↓/hmC↑ (69.2% of both-sig)
+  8 opposite pattern
+
+  CpG island mC: 962 sig — 623 decreased, 339 increased
+  CpG island hmC: 1076 sig — 29 decreased, 1047 increased
+
+  Significance rates: gene body mC 77.2%, hmC 86.4% | CpG island mC 11.9%, hmC 13.4%
+
+--- Panel 40a: significance overview ---
+  Saved: 40a_significance_overview/{pdf,svg,jpg}
+
+--- Panel 40b: direction bars ---
+  Saved: 40b_direction_bars/{pdf,svg,jpg}
+
+--- Panel 40c: volcano plots ---
+  Saved: 40c_volcano_mc/{pdf,svg,jpg}
+  Saved: 40c_volcano_hmc/{pdf,svg,jpg}
+  Saved: 40c_volcano_combined/{pdf,svg,jpg}
+
+--- Panel 40d: coordinated changes scatter ---
+  Saved: 40d_coordinated_scatter/{pdf,svg,jpg}
+
+--- Panel 40e: CpG island vs gene-body concordance ---
+  7482 promoter islands, 6476 unique genes, 6045 matched to gene-body DMRs
+  mC concordance: rho = 0.219 (p = 1.67e-66, n = 6045)
+  hmC concordance: rho = 0.019 (p = 1.49e-01, n = 6045)
+`geom_smooth()` using formula = 'y ~ x'
+`geom_smooth()` using formula = 'y ~ x'
+`geom_smooth()` using formula = 'y ~ x'
+`geom_smooth()` using formula = 'y ~ x'
+`geom_smooth()` using formula = 'y ~ x'
+`geom_smooth()` using formula = 'y ~ x'
+  Saved: 40e_concordance/{pdf,svg,jpg}
+Warning messages:
+1: In cor.test.default(concordance$mc_diff, concordance$gb_mc_diff,  :
+  Cannot compute exact p-value with ties
+2: In cor.test.default(concordance$hmc_diff, concordance$gb_hmc_diff,  :
+  Cannot compute exact p-value with ties
+
+--- Panel 40f: top coordinated islands ---
+  Saved: 40f_top_coordinated_islands/{pdf,svg,jpg}
+
+--- Writing output tables ---
+  40_cpg_island_dmr_annotated.tsv: 8054 rows
+  40_cpg_island_significant_mc.tsv: 962 rows
+  40_cpg_island_significant_hmc.tsv: 1076 rows
+  40_cpg_island_coordinated.tsv: 725 rows
+
+================================================================================
+SECTION 40 COMPLETE
+================================================================================
+
+  Genotype: Control
+  CpG islands tested: 8054 (mC), 8054 (hmC)
+  Significant mC: 962 (11.9%) — 623 decreased, 339 increased
+  Significant hmC: 1076 (13.4%) — 29 decreased, 1047 increased
+  Both marks significant: 725
+  Coordinated mC↓/hmC↑: 502
+  Opposite pattern: 8
+  Concordance with gene body: mC rho=0.219, hmC rho=0.019
+
+  Output: /Users/zakiralibhai/early-modality/timecourse/plots/ctrl/visualizations/40_cpg_island_developmental
+================================================================================

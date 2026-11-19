@@ -38,6 +38,7 @@ if [[ "$GENOTYPE" == "cross" ]]; then
     section_93_mecp2_aging_timecourse
     section_94_hmc_rise_lost_in_mutant
     section_95_ratio_heatmap_and_pca
+    section_96_cpg_island_cross_genotype
   )
 else
   OUTPUT_BASE="timecourse/outputs_CG_${GENOTYPE}_timecourse"
@@ -51,6 +52,7 @@ else
     section_64_global_methylation_levels
     section_02_correlation
     section_03_dmr_statistics
+    section_40_cpg_island_developmental
     section_04_volcano_plots
     section_05_coordinated_changes
     section_06_top_genes
