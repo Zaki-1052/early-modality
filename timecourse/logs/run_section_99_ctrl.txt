@@ -1,0 +1,201 @@
+
+================================================================================
+P12 vs P60 TIMECOURSE VISUALIZATION (CTRL genotype)
+================================================================================
+Date: 2026-11-18 13:00:37 
+Base directory: /Users/zakiralibhai/early-modality 
+Timecourse output: /Users/zakiralibhai/early-modality/timecourse/outputs_CG_ctrl_timecourse 
+Output directory: /Users/zakiralibhai/early-modality/timecourse/plots/ctrl/visualizations 
+
+Loading required packages...
+Loaded multi_format_output.R - Functions available:
+  - save_multiformat_ggplot(plot, base_path, width, height, dpi)
+  - save_multiformat_base(plot_expr, base_path, width, height, dpi)
+  - save_multiformat_pheatmap(pheatmap_call, base_path, width, height, dpi)
+Packages loaded successfully.
+
+================================================================================
+LOADING DATA
+================================================================================
+
+Loading gene body mC DMRs...
+  Loaded 20988 rows, deduplicated to 20966 unique genes
+Loading gene body hmC DMRs...
+  Loaded 20988 rows, deduplicated to 20966 unique genes
+Loading Biological QC data...
+  Loaded QC data successfully
+
+Loading regional DMR data for comparison...
+  CpG islands: 8054 rows, 8054 after removing 0 duplicate-coordinate rows
+  CpG shores: 32493 rows, 31526 after removing 967 duplicate-coordinate rows
+  CpG shelves: 29079 rows, 28620 after removing 459 duplicate-coordinate rows
+  Promoters: 20339 rows, 20326 after removing 13 duplicate-coordinate rows
+  TSS regions: 13378 rows, 13366 after removing 12 duplicate-coordinate rows
+  Gene bodies: 16179 significant / 20966 total (77.2%)
+  CpG islands: 962 significant / 8054 total (11.9%)
+  CpG shores: 21963 significant / 31526 total (69.7%)
+  CpG shelves: 17552 significant / 28620 total (61.3%)
+  Promoters: 8899 significant / 20326 total (43.8%)
+  TSS regions: 1294 significant / 13366 total (9.7%)
+
+Building sample metadata from BioQC JSON...
+  8 samples, common prefix: 'evoC-Bap1-'
+    evoC-Bap1-ctrl-M -> ctrl-M (P60, Male)
+    evoC-Bap1-ctrl-F -> ctrl-F (P60, Female)
+    evoC-Bap1-ctrl-M-B2 -> ctrl-M-B2 (P60, Male)
+    evoC-Bap1-ctrl-F-B2 -> ctrl-F-B2 (P60, Female)
+    evoC-Bap1-P12-ctrl-M-1 -> P12-ctrl-M-1 (P12, Male)
+    evoC-Bap1-P12-ctrl-M-2 -> P12-ctrl-M-2 (P12, Male)
+    evoC-Bap1-P12-ctrl-F-1 -> P12-ctrl-F-1 (P12, Female)
+    evoC-Bap1-P12-ctrl-F-2 -> P12-ctrl-F-2 (P12, Female)
+
+Data loading complete.
+
+Dominant pattern (P60 vs P12, ctrl): mC decreases (10907 vs 5272), hmC increases (87 vs 18022)
+Coordinated pattern: mC decreases + hmC increases
+(Positive mod_difference = higher at P60)
+
+Direction gene sets:
+  mc_hypo         10907 genes
+  mc_hyper        5272 genes
+  hmc_hyper       18022 genes
+  hmc_hypo        87 genes
+  coord_dominant  10814 genes
+  coord_opposite  60 genes
+KEY_GENES_TIMECOURSE (top 10 mC↓/hmC↑): Ap2a1, Bicd2, Casc4, Cerkl, Tsc22d2, Zfp746, Agps, G3bp1, Tbc1d2b, 1700025G04Rik
+
+
+================================================================================
+SECTION 99: CONTROL TIMECOURSE REFERENCE FIGURES
+================================================================================
+
+Output directory: /Users/zakiralibhai/early-modality/timecourse/plots/ctrl_reference 
+
+Reading existing output tables...
+  global_summary: 8 rows
+  coordinated_changes: 14779 rows
+  demethylation_ratio_all_genes: 20907 rows
+Tables loaded.
+
+================================================================================
+FIGURE 1: Postnatal 5mC/5hmC Dynamics
+================================================================================
+
+Panel 1A: Composition stacked bar...
+  Saved: 1a_composition_bar/{pdf,svg,jpg}
+Panel 1B: Per-sample dotbar...
+  Saved: 1b_global_dotbar/{pdf,svg,jpg}
+Panels 1C/1D: Volcano plots...
+  Saved: 1c_volcano_mc/{pdf,svg,jpg}
+  Saved: 1d_volcano_hmc/{pdf,svg,jpg}
+Panel 1E: Coordinated mC/hmC scatter...
+  Saved: 1e_coordinated_scatter/{pdf,svg,jpg}
+Panel 1F: Demethylation ratio violin...
+  Saved: 1f_ratio_violin/{pdf,svg,jpg}
+Panel 1G: Delta-ratio histogram...
+  Saved: 1g_delta_ratio_histogram/{pdf,svg,jpg}
+Panel 1H: Top 10 coordinated genes...
+  Saved: 1h_top_coordinated_genes/{pdf,svg,jpg}
+
+================================================================================
+FIGURE 2: Genomic Context
+================================================================================
+
+Panel 2A: DMR counts by region...
+  Saved: 2a_dmr_by_region/{pdf,svg,jpg}
+Panel 2B: Direction comparison...
+  Saved: 2b_direction_comparison/{pdf,svg,jpg}
+Panel 2C: Delta-ratio by chromatin state...
+  Saved: 2c_delta_ratio_chromatin_state/{pdf,svg,jpg}
+Panel 2D: Top 30 genes lollipop...
+Warning message:
+Vectorized input to `element_text()` is not officially supported.
+ℹ Results may be unexpected or may change in future versions of ggplot2. 
+  Saved: 2d_top30_genes_lollipop/{pdf,svg,jpg}
+Panel 2E: GO BP enrichment for coordinated genes...
+  Saved: 2e_enrichment_coordinated_go_bp/{pdf,svg,jpg}
+Panel 2F: CompareCluster D10 vs D1...
+  Saved: 2f_enrichment_decile_compare/{pdf,svg,jpg}
+
+================================================================================
+SUPPLEMENTARY FIGURE S1: QC and Supporting Detail
+================================================================================
+
+Panel S1A: 5mC correlation heatmap...
+  Saved: s1a_mc_correlation_heatmap/{pdf,svg,jpg}
+Panel S1B: 5hmC correlation heatmap...
+  Saved: s1b_hmc_correlation_heatmap/{pdf,svg,jpg}
+Panel S1C: Correlation comparison...
+  Saved: s1c_correlation_comparison/{pdf,svg,jpg}
+Panel S1D: Effect size distributions...
+Warning message:
+The `draw_quantiles` argument of `geom_violin()` is deprecated as of ggplot2
+4.0.0.
+ℹ Please use the `quantiles.linetype` argument instead. 
+  Saved: s1d_effect_size_distributions/{pdf,svg,jpg}
+Panel S1E: Venn diagram...
+  Saved: s1e_venn_overlap/{pdf,svg,jpg}
+Panel S1F: Per-sample ratio distributions...
+  Saved: s1f_per_sample_ratio/{pdf,svg,jpg}
+
+================================================================================
+NEW PANELS
+================================================================================
+
+New panel: Per-chromosome coordinated gene count...
+  Saved: new_per_chromosome_coordinated/{pdf,svg,jpg}
+New panel: mC loss vs hmC gain stoichiometry scatter...
+Warning message:
+In cor.test.default(stoich_data$mc_loss_pct, stoich_data$hmc_gain_pct,  :
+  Cannot compute exact p-value with ties
+  Saved: new_stoichiometry_scatter/{pdf,svg,jpg}
+
+================================================================================
+COMPOSING MULTI-PANEL FIGURES
+================================================================================
+
+Composing Figure 1...
+  Saved: figure_1_postnatal_dynamics/{pdf,svg,jpg}
+Composing Figure 2...
+  Saved: figure_2_genomic_context/{pdf,svg,jpg}
+Composing Supplementary Figure S1...
+  Saved: figure_s1_qc_supporting/{pdf,svg,jpg}
+
+================================================================================
+SECTION 99 COMPLETE
+================================================================================
+
+Composite figures:
+  Figure 1: /Users/zakiralibhai/early-modality/timecourse/plots/ctrl_reference/figure_1_postnatal_dynamics/
+  Figure 2: /Users/zakiralibhai/early-modality/timecourse/plots/ctrl_reference/figure_2_genomic_context/
+  Figure S1: /Users/zakiralibhai/early-modality/timecourse/plots/ctrl_reference/figure_s1_qc_supporting/
+
+Individual panels (22):
+  1a_composition_bar/
+  1b_global_dotbar/
+  1c_volcano_mc/
+  1d_volcano_hmc/
+  1e_coordinated_scatter/
+  1f_ratio_violin/
+  1g_delta_ratio_histogram/
+  1h_top_coordinated_genes/
+  2a_dmr_by_region/
+  2b_direction_comparison/
+  2c_delta_ratio_chromatin_state/
+  2d_top30_genes_lollipop/
+  2e_enrichment_coordinated_go_bp/
+  2f_enrichment_decile_compare/
+  new_per_chromosome_coordinated/
+  new_stoichiometry_scatter/
+  s1a_mc_correlation_heatmap/
+  s1b_hmc_correlation_heatmap/
+  s1c_correlation_comparison/
+  s1d_effect_size_distributions/
+  s1e_venn_overlap/
+  s1f_per_sample_ratio/
+
+New analysis panels:
+  new_per_chromosome_coordinated: coordinated mC-down/hmC-up count per chromosome
+  new_stoichiometry_scatter: |mC loss| vs hmC gain with 1:1 reference line
+
+=== Section 99 complete ===

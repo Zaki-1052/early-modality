@@ -1,0 +1,886 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Escapers, GSEA, and GO Expression</title>
+<style>
+/* --- Tokens --- */
+:root {
+  --surface: #F7F8FA;
+  --surface-raised: #FFFFFF;
+  --text: #1E2328;
+  --text-secondary: #4A5568;
+  --accent: #2E6B8A;
+  --accent-light: #E8F1F5;
+  --emphasis: #D4713B;
+  --emphasis-light: #FDF0E8;
+  --subtle: #8B95A2;
+  --border: #D8DCE2;
+  --loss: #3A7CA5;
+  --gain: #C24B3F;
+  --warn-bg: #FFF3CD;
+  --warn-border: #E6C85C;
+  --warn-text: #6B5900;
+  --sidebar-bg: #EEF0F3;
+  --sidebar-active: #2E6B8A;
+  --row-alt: #F2F4F7;
+  --code-bg: #ECEEF2;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --surface: #1A1D23;
+    --surface-raised: #22262E;
+    --text: #E1E4E8;
+    --text-secondary: #9CA3AF;
+    --accent: #5BA3C9;
+    --accent-light: #1E3040;
+    --emphasis: #E8935A;
+    --emphasis-light: #3A2A1A;
+    --subtle: #6B7585;
+    --border: #353A44;
+    --loss: #5BA3C9;
+    --gain: #E07060;
+    --warn-bg: #3A3520;
+    --warn-border: #8A7A30;
+    --warn-text: #E6D88A;
+    --sidebar-bg: #16191F;
+    --sidebar-active: #5BA3C9;
+    --row-alt: #1E222A;
+    --code-bg: #282C34;
+  }
+}
+:root[data-theme="dark"] {
+  --surface: #1A1D23;
+  --surface-raised: #22262E;
+  --text: #E1E4E8;
+  --text-secondary: #9CA3AF;
+  --accent: #5BA3C9;
+  --accent-light: #1E3040;
+  --emphasis: #E8935A;
+  --emphasis-light: #3A2A1A;
+  --subtle: #6B7585;
+  --border: #353A44;
+  --loss: #5BA3C9;
+  --gain: #E07060;
+  --warn-bg: #3A3520;
+  --warn-border: #8A7A30;
+  --warn-text: #E6D88A;
+  --sidebar-bg: #16191F;
+  --sidebar-active: #5BA3C9;
+  --row-alt: #1E222A;
+  --code-bg: #282C34;
+}
+
+/* --- Reset --- */
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+body {
+  font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  font-size: 15px;
+  line-height: 1.6;
+  color: var(--text);
+  background: var(--surface);
+}
+
+/* --- Layout --- */
+.page { display: flex; min-height: 100vh; }
+
+nav.sidebar {
+  position: sticky;
+  top: 0;
+  height: 100vh;
+  width: 220px;
+  min-width: 220px;
+  background: var(--sidebar-bg);
+  border-right: 1px solid var(--border);
+  overflow-y: auto;
+  padding: 1.5rem 0;
+  font-size: 13px;
+  z-index: 10;
+}
+nav.sidebar .nav-title {
+  font-weight: 600;
+  font-size: 14px;
+  color: var(--accent);
+  padding: 0 1rem 0.75rem;
+  letter-spacing: -0.01em;
+}
+nav.sidebar a {
+  display: block;
+  padding: 0.35rem 1rem;
+  color: var(--text-secondary);
+  text-decoration: none;
+  border-left: 3px solid transparent;
+  transition: background 0.15s, border-color 0.15s;
+}
+nav.sidebar a:hover { background: var(--accent-light); }
+nav.sidebar a.active {
+  color: var(--sidebar-active);
+  border-left-color: var(--sidebar-active);
+  font-weight: 600;
+  background: var(--accent-light);
+}
+nav.sidebar .nav-group { margin-top: 1rem; }
+nav.sidebar .nav-group-label {
+  font-size: 10px;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: var(--subtle);
+  padding: 0 1rem 0.25rem;
+}
+
+main {
+  flex: 1;
+  max-width: 1100px;
+  margin: 0 auto;
+  padding: 2.5rem 2rem 4rem;
+}
+
+/* --- Typography --- */
+h1 {
+  font-size: 1.75rem;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  color: var(--text);
+  margin-bottom: 0.5rem;
+}
+h1 .subtitle {
+  display: block;
+  font-size: 0.9rem;
+  font-weight: 400;
+  color: var(--text-secondary);
+  margin-top: 0.25rem;
+}
+h2 {
+  font-size: 1.25rem;
+  font-weight: 600;
+  color: var(--accent);
+  margin: 3rem 0 1rem;
+  padding-bottom: 0.5rem;
+  border-bottom: 2px solid var(--accent);
+  letter-spacing: -0.01em;
+}
+h3 {
+  font-size: 1rem;
+  font-weight: 600;
+  color: var(--text);
+  margin: 1.5rem 0 0.75rem;
+}
+p { margin-bottom: 0.75rem; max-width: 65ch; }
+code {
+  font-family: ui-monospace, "SF Mono", "Cascadia Code", Menlo, monospace;
+  font-size: 0.85em;
+  background: var(--code-bg);
+  padding: 0.15em 0.35em;
+  border-radius: 3px;
+}
+
+/* --- Stat tiles --- */
+.stats {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1rem;
+  margin: 1rem 0 1.5rem;
+}
+.stat {
+  flex: 1;
+  min-width: 140px;
+  background: var(--surface-raised);
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  padding: 1rem 1.25rem;
+}
+.stat .value {
+  font-family: ui-monospace, "SF Mono", Menlo, monospace;
+  font-variant-numeric: tabular-nums;
+  font-size: 1.6rem;
+  font-weight: 700;
+  color: var(--emphasis);
+  line-height: 1.2;
+}
+.stat .label {
+  font-size: 0.8rem;
+  color: var(--text-secondary);
+  margin-top: 0.25rem;
+}
+.stat.highlight { border-color: var(--emphasis); background: var(--emphasis-light); }
+.stat.highlight .value { color: var(--emphasis); }
+
+/* --- Tables --- */
+.table-wrap { overflow-x: auto; margin: 1rem 0 1.5rem; }
+table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.875rem;
+  font-variant-numeric: tabular-nums;
+}
+thead th {
+  text-align: left;
+  padding: 0.6rem 0.75rem;
+  background: var(--accent);
+  color: #fff;
+  font-weight: 600;
+  font-size: 0.8rem;
+  position: sticky;
+  top: 0;
+}
+tbody td {
+  padding: 0.5rem 0.75rem;
+  border-bottom: 1px solid var(--border);
+}
+tbody tr:nth-child(even) { background: var(--row-alt); }
+td.num {
+  font-family: ui-monospace, "SF Mono", Menlo, monospace;
+  text-align: right;
+}
+
+/* --- Method/result boxes --- */
+.method {
+  background: var(--accent-light);
+  border-radius: 6px;
+  padding: 0.75rem 1rem;
+  margin: 0.75rem 0;
+  font-size: 0.875rem;
+}
+.method .tag {
+  display: inline-block;
+  background: var(--accent);
+  color: #fff;
+  font-size: 0.7rem;
+  font-weight: 700;
+  padding: 0.15em 0.5em;
+  border-radius: 3px;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  margin-right: 0.5rem;
+}
+
+/* --- Plots --- */
+.plot-wrap {
+  margin: 1.25rem 0;
+  background: var(--surface-raised);
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  overflow: hidden;
+}
+.plot-wrap img {
+  display: block;
+  width: 100%;
+  max-width: 100%;
+  height: auto;
+}
+.plot-caption {
+  padding: 0.5rem 1rem;
+  font-size: 0.8rem;
+  color: var(--text-secondary);
+  border-top: 1px solid var(--border);
+}
+
+/* --- Direction bar --- */
+.dir-bar {
+  display: flex;
+  height: 32px;
+  border-radius: 4px;
+  overflow: hidden;
+  margin: 0.75rem 0;
+  font-size: 0.8rem;
+  font-weight: 600;
+  color: #fff;
+}
+.dir-bar .loss { background: var(--loss); display: flex; align-items: center; justify-content: center; }
+.dir-bar .gain { background: var(--gain); display: flex; align-items: center; justify-content: center; }
+
+/* --- Warning banner --- */
+.warn {
+  background: var(--warn-bg);
+  border: 1px solid var(--warn-border);
+  color: var(--warn-text);
+  border-radius: 6px;
+  padding: 1rem 1.25rem;
+  margin: 1rem 0;
+  font-weight: 600;
+  font-size: 0.95rem;
+}
+
+/* --- Collapsible --- */
+details {
+  background: var(--surface-raised);
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  margin: 0.75rem 0;
+}
+details summary {
+  padding: 0.75rem 1rem;
+  font-weight: 600;
+  cursor: pointer;
+  color: var(--accent);
+  user-select: none;
+}
+details summary:hover { background: var(--accent-light); border-radius: 6px; }
+details[open] summary { border-bottom: 1px solid var(--border); border-radius: 6px 6px 6px 0; }
+details .inner { padding: 1rem; }
+
+/* --- Side-by-side --- */
+.side-by-side {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 1rem;
+  margin: 1.25rem 0;
+}
+.side-by-side .plot-wrap { margin: 0; }
+
+/* --- Responsive --- */
+@media (max-width: 1000px) {
+  nav.sidebar { display: none; }
+  main { padding: 1.5rem 1rem; }
+  .side-by-side { grid-template-columns: 1fr; }
+}
+
+/* --- Focus --- */
+a:focus-visible, summary:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+
+/* --- Blockquote --- */
+blockquote {
+  border-left: 3px solid var(--accent);
+  padding: 0.5rem 1rem;
+  margin: 0.75rem 0;
+  color: var(--text-secondary);
+  font-style: italic;
+  background: var(--accent-light);
+  border-radius: 0 6px 6px 0;
+}
+</style>
+</head>
+<body>
+<div class="page">
+
+<nav class="sidebar">
+  <div class="nav-title">New analyses</div>
+
+  <div class="nav-group">
+    <div class="nav-group-label">GSEA (section 09)</div>
+    <a href="#gsea-intro">Overview</a>
+    <a href="#gsea-pathway">Pathway GSEA</a>
+    <a href="#gsea-custom">Custom gene sets</a>
+  </div>
+  <div class="nav-group">
+    <div class="nav-group-label">TET/SLC (section 94)</div>
+    <a href="#tet-slc">Expression heatmap</a>
+  </div>
+  <div class="nav-group">
+    <div class="nav-group-label">Challana's escapers</div>
+    <a href="#esc-intro">Introduction</a>
+    <a href="#esc-enrichment">DMR enrichment</a>
+    <a href="#esc-levels">Methylation levels</a>
+    <a href="#esc-scatter">mC vs hmC scatter</a>
+    <a href="#esc-heatmap">Peak heatmap</a>
+    <a href="#esc-timepoint">Timepoint comparison</a>
+    <a href="#esc-rna">RNA vs methylation</a>
+    <a href="#esc-histone">Histone vs RNA</a>
+  </div>
+  <div class="nav-group">
+    <div class="nav-group-label">CpG island context</div>
+    <a href="#cpgi">Island vs gene body</a>
+  </div>
+  <div class="nav-group">
+    <div class="nav-group-label">GO expression (section 98)</div>
+    <a href="#go-intro">Methods</a>
+    <a href="#go-heatmap">Expression heatmap</a>
+    <a href="#go-atoh1">Atoh1 (Math1)</a>
+  </div>
+</nav>
+
+<main>
+
+<!-- ============================================================ -->
+<!-- GSEA -->
+<!-- ============================================================ -->
+
+<h1 id="gsea-intro">GSEA, escapers, and GO-grouped expression
+  <span class="subtitle">P12 BAP1-KO differential methylation, biomodal DUET evoC, GRCm38 (mm10)</span>
+</h1>
+
+<h2>Gene set enrichment analysis</h2>
+
+<div class="method"><span class="tag">Method</span> Section 09. Two parts. <strong>Part A</strong>: all ~20,972 genes ranked by two metrics (signed &minus;log10(pvalue) and test_statistic from modality XPLR DMR tables) for mC, hmC, and a coordinated score (hmC &minus; mC). <code>clusterProfiler::gseGO</code> (GO BP, q &lt; 0.05, BH) and <code>gseKEGG</code> (organism mmu). <strong>Part B</strong>: all 15,103 genes with RNA-seq data ranked by log2FC (KO vs ctrl). Three custom gene sets tested: mC decreased (4,549 genes), hmC increased (2,516), and coordinated mC&#x2193;/hmC&#x2191; (1,404). <code>fgsea</code> via clusterProfiler.</div>
+
+<h3 id="gsea-pathway">Part A: methylation-ranked pathway GSEA</h3>
+
+<p>Genes ranked by signed &minus;log10(pvalue): positive values = stronger methylation change in the dominant direction (mC decrease or hmC increase). GSEA tests whether GO BP pathways cluster at the extremes of each ranking.</p>
+
+<div class="stats">
+  <div class="stat">
+    <div class="value">34</div>
+    <div class="label">GO BP terms, mC ranking (all negative NES)</div>
+  </div>
+  <div class="stat highlight">
+    <div class="value">122</div>
+    <div class="label">GO BP terms, hmC ranking (all positive NES)</div>
+  </div>
+  <div class="stat">
+    <div class="value">102</div>
+    <div class="label">GO BP terms, coordinated ranking</div>
+  </div>
+</div>
+
+<p>The mC ranking yields 34 significant terms, all with negative NES (pathways enriched among genes with the strongest mC decrease). The hmC ranking yields 122 terms, all positive NES (pathways enriched among genes with the strongest hmC increase). Neuronal terms appear in all three rankings: axon guidance, synapse assembly, neuron migration, postsynaptic organization.</p>
+
+<div class="plot-wrap">
+  <img src="plots/visualizations/09_gsea_mc_hmc/09_gsea_hmc_sp_go_dotplot/09_gsea_hmc_sp_go_dotplot.jpg" alt="hmC GSEA GO BP dotplot">
+  <div class="plot-caption">GO BP GSEA dotplot for the hmC signed-pvalue ranking. 122 significant terms. Top: retina layer formation, motor neuron axon guidance, positive regulation of myelination.</div>
+</div>
+
+<details>
+  <summary>mC and coordinated GSEA dotplots</summary>
+  <div class="inner">
+    <div class="plot-wrap">
+      <img src="plots/visualizations/09_gsea_mc_hmc/09_gsea_mc_sp_go_dotplot/09_gsea_mc_sp_go_dotplot.jpg" alt="mC GSEA GO BP dotplot">
+      <div class="plot-caption">GO BP GSEA for the mC signed-pvalue ranking. 34 significant terms. Top: regulation of osteoblast proliferation, glial cell migration, spinal cord development.</div>
+    </div>
+    <div class="plot-wrap">
+      <img src="plots/visualizations/09_gsea_mc_hmc/09_gsea_coord_sp_go_dotplot/09_gsea_coord_sp_go_dotplot.jpg" alt="Coordinated GSEA GO BP dotplot">
+      <div class="plot-caption">GO BP GSEA for the coordinated ranking (hmC_sp &minus; mC_sp). 102 significant terms. Top: cerebral cortex radial glia-guided migration, glial cell fate commitment.</div>
+    </div>
+  </div>
+</details>
+
+<h3>Running score examples (neuronal terms)</h3>
+
+<div class="side-by-side">
+  <div class="plot-wrap">
+    <img src="plots/visualizations/09_gsea_mc_hmc/09_gsea_mc_sp_go_running_postsynaptic_membrane_organization/09_gsea_mc_sp_go_running_postsynaptic_membrane_organization.jpg" alt="mC running: postsynaptic membrane organization">
+    <div class="plot-caption">mC ranking: postsynaptic membrane organization.</div>
+  </div>
+  <div class="plot-wrap">
+    <img src="plots/visualizations/09_gsea_mc_hmc/09_gsea_hmc_sp_go_running_motor_neuron_axon_guidance/09_gsea_hmc_sp_go_running_motor_neuron_axon_guidance.jpg" alt="hmC running: motor neuron axon guidance">
+    <div class="plot-caption">hmC ranking: motor neuron axon guidance.</div>
+  </div>
+</div>
+
+<h3 id="gsea-custom">Part B: custom epigenetic gene sets vs RNA-seq ranking</h3>
+
+<p>All genes ranked by RNA-seq log2FC (KO vs ctrl, 15,103 genes). The coordinated mC&#x2193;/hmC&#x2191; gene set and the hmC-increased set are tested for enrichment at the expression extremes.</p>
+
+<div class="stats">
+  <div class="stat highlight">
+    <div class="value">NES +1.71</div>
+    <div class="label">Coordinated (mC&#x2193;/hmC&#x2191;) vs RNA-seq (q = 9.5e-19)</div>
+  </div>
+  <div class="stat">
+    <div class="value">NES +1.34</div>
+    <div class="label">hmC increased vs RNA-seq (q = 9.8e-10)</div>
+  </div>
+</div>
+
+<p>Both sets are enriched among upregulated genes in the KO. The coordinated set shows a stronger enrichment (NES +1.71) than hmC alone (+1.34).</p>
+
+<div class="plot-wrap">
+  <img src="plots/visualizations/09_gsea_mc_hmc/09_gsea_custom_nes_bar/09_gsea_custom_nes_bar.jpg" alt="Custom gene set NES comparison">
+  <div class="plot-caption">NES for the two custom epigenetic gene sets tested against RNA-seq ranking.</div>
+</div>
+
+<details>
+  <summary>Running score plots for custom gene sets</summary>
+  <div class="inner">
+    <div class="side-by-side">
+      <div class="plot-wrap">
+        <img src="plots/visualizations/09_gsea_mc_hmc/09_gsea_custom_coord_mc_dn_hmc_up_running/09_gsea_custom_coord_mc_dn_hmc_up_running.jpg" alt="Coordinated running score">
+        <div class="plot-caption">Coordinated mC&#x2193;/hmC&#x2191; set (1,218 genes with Entrez IDs) running enrichment score.</div>
+      </div>
+      <div class="plot-wrap">
+        <img src="plots/visualizations/09_gsea_mc_hmc/09_gsea_custom_hmc_increased_running/09_gsea_custom_hmc_increased_running.jpg" alt="hmC increased running score">
+        <div class="plot-caption">hmC increased set (2,013 genes) running enrichment score.</div>
+      </div>
+    </div>
+  </div>
+</details>
+
+<!-- ============================================================ -->
+<!-- TET / SLC EXPRESSION -->
+<!-- ============================================================ -->
+
+<h2 id="tet-slc">Tet and SLC expression (P12 vs adult)</h2>
+
+<div class="method"><span class="tag">Method</span> Section 94. DESeq2 baseMean from P12 RNA-seq (<code>data/BAP1_WT_KO_P12_Results_5ctrl5mut (1).xlsx</code>) and adult RNA-seq (<code>mariner_hi-c/tads/adult_timepoint_rna-seq-BAP1_WT_KO_v2_Results.xlsx</code>). Seven genes: Tet1, Tet2, Tet3, Slc2a1 (GLUT1), Slc2a3 (GLUT3), Slc23a1 (SVCT1), Slc23a2 (SVCT2). Reference: Zhu et al. 2016 (Neuron 89:100-112, PMID 26711116), Figure 3A.</div>
+
+<p>Six of seven genes are higher at P12 than adult. Tet1 shows the largest drop (log2 ratio = &minus;1.88). Slc2a1 is the only gene higher in the adult (+0.68).</p>
+
+<div class="table-wrap">
+<table>
+<thead><tr><th>Gene</th><th>Family</th><th>P12 baseMean</th><th>Adult baseMean</th><th>log2 ratio</th><th>Direction</th></tr></thead>
+<tbody>
+  <tr><td>Tet1</td><td>TET</td><td class="num">3,106</td><td class="num">843</td><td class="num">&minus;1.88</td><td>Higher in P12</td></tr>
+  <tr><td>Tet2</td><td>TET</td><td class="num">1,510</td><td class="num">1,236</td><td class="num">&minus;0.29</td><td>Higher in P12</td></tr>
+  <tr><td>Tet3</td><td>TET</td><td class="num">5,100</td><td class="num">2,328</td><td class="num">&minus;1.13</td><td>Higher in P12</td></tr>
+  <tr><td>Slc2a1</td><td>SLC (GLUT)</td><td class="num">123</td><td class="num">197</td><td class="num">+0.68</td><td>Higher in Adult</td></tr>
+  <tr><td>Slc2a3</td><td>SLC (GLUT)</td><td class="num">886</td><td class="num">598</td><td class="num">&minus;0.57</td><td>Higher in P12</td></tr>
+  <tr><td>Slc23a1</td><td>SLC (SVCT)</td><td class="num">110</td><td class="num">65</td><td class="num">&minus;0.75</td><td>Higher in P12</td></tr>
+  <tr><td>Slc23a2</td><td>SLC (SVCT)</td><td class="num">2,561</td><td class="num">1,685</td><td class="num">&minus;0.60</td><td>Higher in P12</td></tr>
+</tbody>
+</table>
+</div>
+
+<div class="side-by-side">
+  <div class="plot-wrap">
+    <img src="plots/visualizations/94a_tet_slc_expression_heatmap/94a_tet_slc_expression_heatmap.jpg" alt="94a expression heatmap">
+    <div class="plot-caption">log2(baseMean + 1) at P12 and adult. Sequential blue scale.</div>
+  </div>
+  <div class="plot-wrap">
+    <img src="plots/visualizations/94b_tet_slc_fold_change_heatmap/94b_tet_slc_fold_change_heatmap.jpg" alt="94b fold-change heatmap">
+    <div class="plot-caption">log2(adult/P12 baseMean). Diverging scale.</div>
+  </div>
+</div>
+
+<details>
+  <summary>Trajectory line plots</summary>
+  <div class="inner">
+    <div class="plot-wrap">
+      <img src="plots/visualizations/94c_tet_slc_trajectory/94c_tet_slc_trajectory.jpg" alt="94c trajectory">
+      <div class="plot-caption">Expression trajectories. All 7 genes, colored by family.</div>
+    </div>
+    <div class="plot-wrap">
+      <img src="plots/visualizations/94d_tet_slc_trajectory_faceted/94d_tet_slc_trajectory_faceted.jpg" alt="94d faceted trajectory">
+      <div class="plot-caption">Same data, faceted by family (free y-scale).</div>
+    </div>
+  </div>
+</details>
+
+<!-- ============================================================ -->
+<!-- ESCAPER INTRO -->
+<!-- ============================================================ -->
+
+<h2 id="esc-intro">Challana's B-compartment escapers: methylation status</h2>
+
+<blockquote>Can you guys see if methylation status is changed here &mdash; these are a set of low-signal K27ac peaks that are well into the B compartment and increase in K27ac, ATAC, and expression upon Bap1 knockout. These notably correspond to neuronal long genes or areas by them (median length 177kb), which are known to be regulated under methylation so I figure it's worth a look. &mdash; Challana Tea</blockquote>
+
+<div class="method"><span class="tag">Method</span> Section 95. 113 K27ac peaks from <code>escapers_FINAL.csv</code> (90 gene-annotated, 24 intergenic, 79 unique genes). Two approaches: (1) gene-body DMR lookup in modality XPLR tables (adult run-5 and P12), giving formal significance; (2) bigwig signal extraction at the 400 bp peak windows and at gene bodies, from merged CG mC/hmC bigwigs at both timepoints. Adult bigwigs from <code>/sdsc/bigwigs/methylation/merged/</code>, P12 from <code>bw/merged_percpg/</code>.</div>
+
+<div class="stats">
+  <div class="stat highlight">
+    <div class="value">113</div>
+    <div class="label">K27ac peaks in B compartment</div>
+  </div>
+  <div class="stat">
+    <div class="value">79</div>
+    <div class="label">Unique genes</div>
+  </div>
+  <div class="stat">
+    <div class="value">177 kb</div>
+    <div class="label">Median gene length</div>
+  </div>
+</div>
+
+<div class="warn">Escaper gene bodies show the opposite methylation direction from genome-wide. Genome-wide adult significant genes: median mC delta = +0.020, hmC delta = &minus;0.018. Escapers: mC delta = &minus;0.005, hmC delta = +0.008. The P12 direction (genome-wide mC&#x2193;/hmC&#x2191;) matches the escaper direction at both timepoints.</div>
+
+<!-- ============================================================ -->
+<!-- ESCAPER DMR ENRICHMENT -->
+<!-- ============================================================ -->
+
+<h2 id="esc-enrichment">DMR significance enrichment</h2>
+
+<div class="method"><span class="tag">Method</span> Section 95. <code>fisher.test()</code> on 2&times;2 table (escaper vs genome-wide &times; significant vs not) per mark and timepoint. 77 of 79 escaper genes matched in all four DMR tables (2 unmatched: 9330158H04Rik, 4932441J04Rik).</div>
+
+<div class="table-wrap">
+<table>
+<thead><tr><th>Test</th><th>Genome-wide</th><th>Escapers</th><th>OR</th><th>p</th></tr></thead>
+<tbody>
+  <tr><td>Adult 5mC</td><td class="num">51.4%</td><td class="num">64.9%</td><td class="num">1.75</td><td class="num">2.2e&minus;2</td></tr>
+  <tr><td>Adult 5hmC</td><td class="num">54.8%</td><td class="num">75.3%</td><td class="num">2.52</td><td class="num">3.1e&minus;4</td></tr>
+  <tr><td>P12 5mC</td><td class="num">24.2%</td><td class="num">42.9%</td><td class="num">2.35</td><td class="num">4.2e&minus;4</td></tr>
+  <tr><td>P12 5hmC</td><td class="num">13.2%</td><td class="num">62.3%</td><td class="num">10.88</td><td class="num">&lt;2.2e&minus;16</td></tr>
+</tbody>
+</table>
+</div>
+
+<p>Escaper genes are enriched for significant DMRs at both timepoints, in both marks. The strongest enrichment is P12 5hmC (OR = 10.88): 62% of escaper genes have a significant hmC DMR at P12, vs 13% genome-wide.</p>
+
+<div class="plot-wrap">
+  <img src="plots/visualizations/95_escaper_methylation/95a_dmr_enrichment/95a_dmr_enrichment.jpg" alt="95a DMR enrichment">
+  <div class="plot-caption">Fraction of genes with significant DMRs (q &lt; 0.05). Blue = genome-wide, orange = escapers. Fisher OR and p annotated.</div>
+</div>
+
+<!-- ============================================================ -->
+<!-- ESCAPER METHYLATION LEVELS -->
+<!-- ============================================================ -->
+
+<h2 id="esc-levels">Methylation levels at escaper gene bodies</h2>
+
+<div class="method"><span class="tag">Method</span> Section 95. Paired Wilcoxon signed-rank test (<code>wilcox.test(mut, ctrl, paired = TRUE)</code>) on mean gene-body methylation fraction from merged CG bigwigs. n = 79 genes per test.</div>
+
+<div class="table-wrap">
+<table>
+<thead><tr><th>Comparison</th><th>Median delta</th><th>p</th></tr></thead>
+<tbody>
+  <tr><td>Adult 5mC</td><td class="num">&minus;0.0051</td><td class="num">6.84e&minus;6</td></tr>
+  <tr><td>Adult 5hmC</td><td class="num">+0.0076</td><td class="num">1.78e&minus;5</td></tr>
+  <tr><td>P12 5mC</td><td class="num">&minus;0.0035</td><td class="num">1.18e&minus;9</td></tr>
+  <tr><td>P12 5hmC</td><td class="num">+0.0030</td><td class="num">5.48e&minus;10</td></tr>
+</tbody>
+</table>
+</div>
+
+<div class="plot-wrap">
+  <img src="plots/visualizations/95_escaper_methylation/95b_methylation_levels/95b_methylation_levels.jpg" alt="95b methylation levels">
+  <div class="plot-caption">Ctrl vs Mut methylation at escaper gene bodies. Paired lines per gene. Wilcoxon p annotated. mC decreases and hmC increases in KO at both timepoints.</div>
+</div>
+
+<!-- ============================================================ -->
+<!-- ESCAPER mC vs hmC SCATTER -->
+<!-- ============================================================ -->
+
+<h2 id="esc-scatter">mC vs hmC change at escaper genes (adult)</h2>
+
+<div class="method"><span class="tag">Method</span> Section 95. Per-gene scatter of adult mC <code>mod_difference</code> (x) vs adult hmC <code>mod_difference</code> (y) from gene-body DMR tables. Points colored by K27ac log2FC (KO vs WT), sized by gene length. Genome-wide density contours in background.</div>
+
+<div class="plot-wrap">
+  <img src="plots/visualizations/95_escaper_methylation/95c_mc_vs_hmc_scatter_adult/95c_mc_vs_hmc_scatter_adult.jpg" alt="95c scatter">
+  <div class="plot-caption">Adult mC vs hmC change at escaper genes. Most escaper genes cluster in the mC&#x2193;/hmC&#x2191; quadrant, opposite from the genome-wide center of mass.</div>
+</div>
+
+<!-- ============================================================ -->
+<!-- ESCAPER PEAK HEATMAP -->
+<!-- ============================================================ -->
+
+<h2 id="esc-heatmap">Per-peak methylation delta heatmap</h2>
+
+<div class="method"><span class="tag">Method</span> Section 95. Mean bigwig signal per 400 bp peak via <code>rtracklayer::import.bw()</code> &rarr; <code>coverage(weight="score")</code> &rarr; <code>Views()</code> &rarr; <code>viewMeans()</code>. Delta = mut &minus; ctrl. 113 peaks sorted by gene length (longest on top, intergenic at bottom). Diverging RdBu, capped at 98th percentile of |delta|.</div>
+
+<div class="plot-wrap">
+  <img src="plots/visualizations/95_escaper_methylation/95d_peak_delta_heatmap/95d_peak_delta_heatmap.jpg" alt="95d heatmap">
+  <div class="plot-caption">All 113 peaks. Columns: mC delta and hmC delta at adult and P12. Blue = decrease, red = increase in KO.</div>
+</div>
+
+<!-- ============================================================ -->
+<!-- ESCAPER TIMEPOINT COMPARISON -->
+<!-- ============================================================ -->
+
+<h2 id="esc-timepoint">Timepoint comparison (adult vs P12)</h2>
+
+<div class="method"><span class="tag">Method</span> Section 95. Adult gene-body DMR delta (x) vs P12 delta (y) per escaper gene. Points colored by gene length (viridis plasma). Diagonal = concordant change across timepoints.</div>
+
+<div class="plot-wrap">
+  <img src="plots/visualizations/95_escaper_methylation/95e_timepoint_comparison/95e_timepoint_comparison.jpg" alt="95e timepoint comparison">
+  <div class="plot-caption">Left: mC delta. Right: hmC delta. Points near the diagonal show concordant change at both timepoints.</div>
+</div>
+
+<!-- ============================================================ -->
+<!-- RNA vs METHYLATION -->
+<!-- ============================================================ -->
+
+<h2 id="esc-rna">RNA-seq vs methylation at escaper genes</h2>
+
+<div class="method"><span class="tag">Method</span> Section 95. Spearman correlation (<code>cor.test(method = "spearman")</code>) of <code>RNA_log2FC_KOvWT</code> vs methylation delta per mark and timepoint, n = 77 genes with both RNA and DMR data.</div>
+
+<div class="table-wrap">
+<table>
+<thead><tr><th>Comparison</th><th>rho</th><th>p</th></tr></thead>
+<tbody>
+  <tr><td>RNA vs adult mC delta</td><td class="num">&minus;0.407</td><td class="num">2.39e&minus;4</td></tr>
+  <tr><td>RNA vs adult hmC delta</td><td class="num">+0.535</td><td class="num">5.39e&minus;7</td></tr>
+  <tr><td>RNA vs P12 mC delta</td><td class="num">&minus;0.039</td><td class="num">0.74</td></tr>
+  <tr><td>RNA vs P12 hmC delta</td><td class="num">+0.162</td><td class="num">0.16</td></tr>
+</tbody>
+</table>
+</div>
+
+<p>Adult hmC change is the strongest correlate of expression change at escaper genes (rho = +0.535). The relationship is timepoint-specific: P12 methylation changes do not correlate with P12 RNA-seq (which measures ctrl-vs-mut expression at P12). 26 of 77 genes have both a significant hmC increase and significant RNA upregulation in the KO.</p>
+
+<div class="plot-wrap">
+  <img src="plots/visualizations/95_escaper_methylation/95g_rna_vs_methylation/95g_rna_vs_methylation.jpg" alt="95g RNA vs methylation">
+  <div class="plot-caption">RNA log2FC vs adult mC delta (left) and adult hmC delta (right). Spearman rho annotated. LM smooth line.</div>
+</div>
+
+<div class="plot-wrap">
+  <img src="plots/visualizations/95_escaper_methylation/95h_median_deltas_by_set/95h_median_deltas_by_set.jpg" alt="95h median deltas by set">
+  <div class="plot-caption">Median methylation delta with IQR for genome-wide, all escapers, and validated (sig hmC&#x2191; + sig RNA&#x2191;) gene sets.</div>
+</div>
+
+<!-- ============================================================ -->
+<!-- HISTONE vs RNA -->
+<!-- ============================================================ -->
+
+<h2 id="esc-histone">Histone modification changes vs expression at escapers</h2>
+
+<div class="method"><span class="tag">Method</span> Section 96. Adult histone/chromatin bigwigs extracted at 113 escaper peaks via the same <code>import.bw</code> &rarr; <code>viewMeans</code> pattern. 8 marks: H3K27ac, H3K27me3, H2AK119ub, ATAC, H3K4me3, H3K36me3, H3K27me1, MeCP2. Delta = mut &minus; ctrl per mark. Spearman correlation of each mark's delta with <code>RNA_log2FC_KOvWT</code> (n = 77&ndash;79).</div>
+
+<div class="table-wrap">
+<table>
+<thead><tr><th>Mark</th><th>rho</th><th>p</th><th>Sig</th></tr></thead>
+<tbody>
+  <tr><td>5hmC (gene body)</td><td class="num">+0.535</td><td class="num">5.4e&minus;7</td><td>Yes</td></tr>
+  <tr><td>5mC (gene body)</td><td class="num">&minus;0.407</td><td class="num">2.4e&minus;4</td><td>Yes</td></tr>
+  <tr><td>H3K27me3</td><td class="num">&minus;0.384</td><td class="num">4.7e&minus;4</td><td>Yes</td></tr>
+  <tr><td>ATAC</td><td class="num">+0.337</td><td class="num">2.4e&minus;3</td><td>Yes</td></tr>
+  <tr><td>H3K27ac</td><td class="num">+0.304</td><td class="num">6.4e&minus;3</td><td>Yes</td></tr>
+  <tr><td>H3K27me1</td><td class="num">+0.206</td><td class="num">0.068</td><td>No</td></tr>
+  <tr><td>H2AK119ub</td><td class="num">&minus;0.111</td><td class="num">0.33</td><td>No</td></tr>
+  <tr><td>H3K4me3</td><td class="num">+0.110</td><td class="num">0.33</td><td>No</td></tr>
+  <tr><td>H3K36me3</td><td class="num">+0.039</td><td class="num">0.73</td><td>No</td></tr>
+  <tr><td>MeCP2</td><td class="num">&minus;0.036</td><td class="num">0.75</td><td>No</td></tr>
+</tbody>
+</table>
+</div>
+
+<p>DNA methylation marks (5hmC, 5mC) are the strongest correlates of expression change at escaper loci, stronger than any histone mark. H3K27me3 decrease, ATAC increase, and H3K27ac increase are also significant but weaker.</p>
+
+<div class="plot-wrap">
+  <img src="plots/visualizations/96_escaper_histone_vs_rna/96b_correlation_comparison/96b_correlation_comparison.jpg" alt="96b correlation comparison">
+  <div class="plot-caption">Spearman rho with RNA log2FC, ranked by |rho|. Filled bars = significant (p &lt; 0.05).</div>
+</div>
+
+<details>
+  <summary>Per-mark scatter plots</summary>
+  <div class="inner">
+    <div class="plot-wrap">
+      <img src="plots/visualizations/96_escaper_histone_vs_rna/96a_histone_vs_rna_scatter/96a_histone_vs_rna_scatter.jpg" alt="96a histone vs RNA scatter">
+      <div class="plot-caption">Delta (mut &minus; ctrl) per mark vs RNA log2FC. One scatter per mark, Spearman rho annotated.</div>
+    </div>
+  </div>
+</details>
+
+<!-- ============================================================ -->
+<!-- CpG ISLAND CONTEXT -->
+<!-- ============================================================ -->
+
+<h2 id="cpgi">CpG island methylation vs gene body</h2>
+
+<div class="method"><span class="tag">Method</span> Section 97. PCA on per-sample CpG island regional fractions (8,910 adult / 7,625 P12 islands). CpG island DMRs annotated to nearest TSS gene via <code>TxDb.Mmusculus.UCSC.mm10.knownGene</code>. Spearman correlation of CpG island mC/hmC <code>mod_difference</code> with RNA log2FC. Compared to gene-body correlations from section 95.</div>
+
+<div class="table-wrap">
+<table>
+<thead><tr><th>Region</th><th>Mark</th><th>rho</th><th>p</th><th>n</th></tr></thead>
+<tbody>
+  <tr><td>Gene body (escapers)</td><td>Adult mC</td><td class="num">&minus;0.407</td><td class="num">2.4e&minus;4</td><td class="num">77</td></tr>
+  <tr><td>Gene body (escapers)</td><td>Adult hmC</td><td class="num">+0.535</td><td class="num">5.4e&minus;7</td><td class="num">77</td></tr>
+  <tr><td>CpG island (genome-wide)</td><td>Adult mC</td><td class="num">&minus;0.058</td><td class="num">4.6e&minus;6</td><td class="num">6,187</td></tr>
+  <tr><td>CpG island (genome-wide)</td><td>Adult hmC</td><td class="num">&minus;0.000</td><td class="num">0.97</td><td class="num">6,187</td></tr>
+  <tr><td>CpG island (escapers)</td><td>Adult mC</td><td class="num">+0.109</td><td class="num">0.57</td><td class="num">30</td></tr>
+  <tr><td>CpG island (escapers)</td><td>Adult hmC</td><td class="num">&minus;0.134</td><td class="num">0.48</td><td class="num">30</td></tr>
+</tbody>
+</table>
+</div>
+
+<p>CpG island methylation shows near-zero correlation with expression change, both genome-wide and at escaper loci. The methylation-expression relationship at escapers is a gene-body phenomenon, not a promoter/island one.</p>
+
+<div class="plot-wrap">
+  <img src="plots/visualizations/97_cpg_island_methylation/97c_genebody_vs_island_comparison/97c_genebody_vs_island_comparison.jpg" alt="97c comparison">
+  <div class="plot-caption">Spearman rho with RNA log2FC for gene-body methylation (escapers) vs CpG island methylation (genome-wide and escapers).</div>
+</div>
+
+<details>
+  <summary>CpG island PCA and scatter</summary>
+  <div class="inner">
+    <div class="plot-wrap">
+      <img src="plots/visualizations/97_cpg_island_methylation/97a_cpg_island_pca/97a_cpg_island_pca.jpg" alt="97a PCA">
+      <div class="plot-caption">PCA on per-sample CpG island methylation fractions. Adult and P12 mC/hmC.</div>
+    </div>
+    <div class="plot-wrap">
+      <img src="plots/visualizations/97_cpg_island_methylation/97b_cpg_island_vs_rna/97b_cpg_island_vs_rna.jpg" alt="97b island vs RNA">
+      <div class="plot-caption">CpG island mC/hmC mod_difference vs RNA log2FC scatter.</div>
+    </div>
+  </div>
+</details>
+
+<!-- ============================================================ -->
+<!-- GO EXPRESSION HEATMAP -->
+<!-- ============================================================ -->
+
+<h2 id="go-intro">GO-grouped expression heatmap: methods</h2>
+
+<div class="method"><span class="tag">Method</span> Section 98. coord_dominant genes (1,404 mC&#x2193;/hmC&#x2191; at P12) grouped into six biological categories from Zhu et al. 2016 (Neuron 89:100&ndash;112, PMID 26711116, Figure 1E). Five categories derived from <code>GO.db</code> + <code>org.Mm.eg.db</code>: query GO terms by regex, reverse-lookup annotated genes via <code>AnnotationDbi::select(keytype = "GOALL")</code>. "Adult cerebellum" from Allen Mouse Brain Atlas P56 ISH differential search (393 genes enriched in cerebellum vs grey matter, fold-change &ge; 2.7; file: <code>data/allen_cerebellum_enriched_genes.tsv</code>). Categories intersected with coord_dominant, deduplicated by priority, capped at 25 genes by combined mC+hmC effect. P12 and adult RNA-seq DESeq2 log2FC (KO vs ctrl).</div>
+
+<div class="stats">
+  <div class="stat highlight">
+    <div class="value">148</div>
+    <div class="label">Genes in heatmap</div>
+  </div>
+  <div class="stat">
+    <div class="value">6</div>
+    <div class="label">GO categories</div>
+  </div>
+  <div class="stat">
+    <div class="value">1,404</div>
+    <div class="label">coord_dominant universe</div>
+  </div>
+</div>
+
+<div class="table-wrap">
+<table>
+<thead><tr><th>Category</th><th>GO pattern / source</th><th>Total in coord_dom</th><th>In heatmap</th></tr></thead>
+<tbody>
+  <tr><td>Transcription factor</td><td><code>"transcription factor"</code> (53 GO terms)</td><td class="num">146</td><td class="num">26</td></tr>
+  <tr><td>Adult cerebellum</td><td>Allen P56 ISH (393 genes)</td><td class="num">35</td><td class="num">24</td></tr>
+  <tr><td>Ion channel</td><td><code>"ion channel"</code> (82 GO terms)</td><td class="num">77</td><td class="num">25</td></tr>
+  <tr><td>Ligand-gated ion channel</td><td><code>"ligand.gated.*ion channel"</code> (9 GO terms)</td><td class="num">29</td><td class="num">25</td></tr>
+  <tr><td>Synapse</td><td><code>"synap"</code> (604 GO terms)</td><td class="num">268</td><td class="num">25</td></tr>
+  <tr><td>Axon guidance</td><td><code>"axon guidance"</code> (57 GO terms)</td><td class="num">48</td><td class="num">23</td></tr>
+</tbody>
+</table>
+</div>
+
+<p>Allen-derived and GO-derived cerebellum gene sets have zero overlap. The Allen set captures genes expressed in adult cerebellum; the GO set captures genes annotated to cerebellar development processes. Atoh1 (Math1) is force-included in the Transcription factor category.</p>
+
+<h2 id="go-heatmap">Expression heatmap</h2>
+
+<div class="plot-wrap">
+  <img src="plots/visualizations/98_go_grouped_expression_heatmap/98a_go_expression_heatmap/98a_go_expression_heatmap.jpg" alt="98a GO expression heatmap">
+  <div class="plot-caption">log2FC (KO vs ctrl) at P12 and adult. Rows = coord_dominant genes grouped by GO category. Blue = down in KO, red = up. * = padj &lt; 0.05. Sorted by P12 log2FC within each category.</div>
+</div>
+
+<details>
+  <summary>Expression direction summary</summary>
+  <div class="inner">
+    <div class="plot-wrap">
+      <img src="plots/visualizations/98_go_grouped_expression_heatmap/98b_expression_direction_summary/98b_expression_direction_summary.jpg" alt="98b summary">
+      <div class="plot-caption">Stacked bar: genes per category classified as Up, Down, or NS at P12 (padj &lt; 0.05).</div>
+    </div>
+  </div>
+</details>
+
+<!-- ============================================================ -->
+<!-- ATOH1 -->
+<!-- ============================================================ -->
+
+<h2 id="go-atoh1">Atoh1 (Math1)</h2>
+
+<p>Cole's prediction: Math1 (Atoh1) is still highly expressed in KO vs ctrl at P12, with no transcription in the adult. Atoh1 is a bHLH transcription factor that drives cerebellar granule cell differentiation.</p>
+
+<p>At P12, Atoh1 has a baseMean of 68 and a log2FC of +0.88 (higher in KO), but it does not reach significance (padj = 0.33). In the adult RNA-seq, Atoh1 is absent from the DESeq2 output entirely: it has zero expression. The direction matches the prediction.</p>
+
+<div class="plot-wrap">
+  <img src="plots/visualizations/98_go_grouped_expression_heatmap/98c_atoh1_detail/98c_atoh1_detail.jpg" alt="98c Atoh1 detail">
+  <div class="plot-caption">Atoh1 (Math1) log2FC at P12 (+0.88, NS) and adult (0, no expression).</div>
+</div>
+
+</main>
+</div>
+
+<script>
+(function() {
+  var links = document.querySelectorAll('nav.sidebar a');
+  var sections = [];
+  links.forEach(function(a) {
+    var id = a.getAttribute('href');
+    if (id && id.startsWith('#')) {
+      var el = document.getElementById(id.slice(1));
+      if (el) sections.push({ el: el, link: a });
+    }
+  });
+  function update() {
+    var scrollY = window.scrollY + 80;
+    var current = null;
+    for (var i = sections.length - 1; i >= 0; i--) {
+      if (sections[i].el.offsetTop <= scrollY) { current = sections[i]; break; }
+    }
+    links.forEach(function(a) { a.classList.remove('active'); });
+    if (current) current.link.classList.add('active');
+  }
+  window.addEventListener('scroll', update, { passive: true });
+  update();
+})();
+</script>
+</body>
+</html>
