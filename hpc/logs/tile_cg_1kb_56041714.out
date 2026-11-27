@@ -1,0 +1,9 @@
+=========================================
+CG 1 kb window sums
+Job ID: 56041714  Node: exp-12-11  Start: Tue Nov 24 23:13:01 PST 2026
+Work dir: /expanse/lustre/projects/csd940/zalibhai/early-modality/hpc/outputs/tiled_bins/work_56041714
+=========================================
+Windows: 2725549
+Sample: evoC-Bap1-P12-ctrl-F-1  Tue Nov 24 23:13:06 PST 2026
+ERROR: inconsistent counts at line 19: chr1	3006782	10	8	2	8	20	.
+    CpG rows kept: 17, dropped by the chromosome filter: 0

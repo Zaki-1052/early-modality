@@ -1,0 +1,11 @@
+=========================================
+Exon start sites (protein-coding, gencode vM25)
+Job ID: 56041708  Node: exp-2-16  Start: Tue Nov 24 19:28:37 PST 2026
+=========================================
+  protein-coding exon rows read: 760017
+  unique exon start sites written: 305811
+  of which first exons (col 5 == 1): 93862
+chr1	3207316	3207317	Xkr4	2	-
+chr1	3215631	3215632	Xkr4	1	-
+chr1	3216343	3216344	Xkr4	1	-
+End: Tue Nov 24 19:28:42 PST 2026

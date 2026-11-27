@@ -1,0 +1,7 @@
+06  P12 merges           56092263
+04a item 6 matrix        56092264  after 56092263
+04b item 7 matrix        56092265  after 56092263
+04c item 8 matrix        56092266  after 56092263
+05b CG 1 kb windows      56092267
+
+Status: sacct -j 56092263,56092264,56092265,56092266,56092267 --format=JobID,JobName%30,State,ExitCode,Elapsed,MaxRSS

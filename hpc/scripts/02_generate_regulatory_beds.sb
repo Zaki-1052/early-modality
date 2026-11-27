@@ -1,0 +1,84 @@
+#!/bin/bash
+# hpc/scripts/02_generate_regulatory_beds.sb
+#SBATCH --job-name=regulatory_beds
+#SBATCH --output=/expanse/lustre/projects/csd940/zalibhai/early-modality/hpc/logs/%x_%j.out
+#SBATCH --partition=shared
+#SBATCH --nodes=1
+#SBATCH --ntasks=1
+#SBATCH --cpus-per-task=4
+#SBATCH --mem=16G
+#SBATCH --time=02:00:00
+#SBATCH --account=csd940
+
+# Build regulatory element BEDs from the P12 (Early) ChIP peaks with Cole's
+# definitions:
+#   active_promoters  = H3K4me3 peaks overlapping H3K27ac, within 2 kb of a protein-coding TSS
+#   active_enhancers  = H3K4me1 peaks overlapping H3K27ac, not H3K4me3, not within 2 kb of a TSS
+#   primed_enhancers  = H3K4me1 peaks not overlapping H3K27ac, H3K27me3 or H3K4me3, not within 2 kb of a TSS
+# Also writes tss_proteincoding.bed: one 1 bp row per protein-coding TSS
+# (midpoint of each 500 bp mm10_tss.bed window, strand kept).
+# Outputs are BED3 (peaks) or BED6 (TSS), sorted -k1,1 -k2,2n.
+
+source ~/.bashrc
+conda activate mariner_env
+set -eo pipefail
+export LC_ALL=C
+
+PEAKS="/expanse/lustre/projects/csd940/zalibhai/mariner_hi-c/peaks/beds"
+K4ME1="${PEAKS}/H3K4me1CerebellumEarly1.bed"
+K4ME3="${PEAKS}/H3K4me3CerebellumEarly2.bed"
+K27AC="${PEAKS}/H3K27acCerebellumEarly2.bed"
+K27ME3="${PEAKS}/H3K27me3CerebellumEarly1.bed"
+TSS_REF="/expanse/lustre/projects/csd940/zalibhai/mariner_hi-c/abc/reference/mm10_tss.bed"
+OUT_DIR="/expanse/lustre/projects/csd940/zalibhai/early-modality/hpc/outputs/regulatory_beds"
+WORK="${OUT_DIR}/intermediate"
+
+for F in "$K4ME1" "$K4ME3" "$K27AC" "$K27ME3" "$TSS_REF"; do
+    if [[ ! -s "$F" ]]; then
+        echo "ERROR: missing or empty input: $F"
+        exit 1
+    fi
+done
+
+mkdir -p "$OUT_DIR" "$WORK"
+
+echo "========================================="
+echo "Regulatory element BEDs (Cole's definitions)"
+echo "Job ID: $SLURM_JOB_ID  Node: $HOSTNAME  Start: $(date)"
+bedtools --version
+echo "========================================="
+
+count() { printf '  %-60s %8d\n' "$(basename "$1")" "$(wc -l < "$1")"; }
+
+# BED3 copies of the peak files, sorted
+for M in K4ME1 K4ME3 K27AC K27ME3; do
+    cut -f1-3 "${!M}" | sort -k1,1 -k2,2n > "${WORK}/${M}.bed"
+done
+echo "Input peaks:"
+for M in K4ME1 K4ME3 K27AC K27ME3; do count "${WORK}/${M}.bed"; done
+
+# Protein-coding TSS: 1 bp at the midpoint of each 500 bp window; and a +/- 2 kb window
+grep -v '^#' "$TSS_REF" \
+  | awk -F'\t' 'BEGIN { OFS = "\t" } $8 == "protein_coding" { m = int(($2 + $3) / 2); print $1, m, m + 1, $4, 0, $6 }' \
+  | sort -k1,1 -k2,2n > "${OUT_DIR}/tss_proteincoding.bed"
+awk 'BEGIN { OFS = "\t" } { s = $2 - 2000; if (s < 0) s = 0; print $1, s, $3 + 2000 }' "${OUT_DIR}/tss_proteincoding.bed" \
+  > "${WORK}/tss_2kb_window.bed"
+echo "TSS:"
+count "${OUT_DIR}/tss_proteincoding.bed"
+
+echo "Active promoters:"
+bedtools intersect -a "${WORK}/K4ME3.bed" -b "${WORK}/K27AC.bed" -u > "${WORK}/ap_1_k4me3_k27ac.bed"; count "${WORK}/ap_1_k4me3_k27ac.bed"
+bedtools intersect -a "${WORK}/ap_1_k4me3_k27ac.bed" -b "${WORK}/tss_2kb_window.bed" -u > "${OUT_DIR}/active_promoters.bed"; count "${OUT_DIR}/active_promoters.bed"
+
+echo "Active enhancers:"
+bedtools intersect -a "${WORK}/K4ME1.bed" -b "${WORK}/K27AC.bed" -u > "${WORK}/ae_1_k4me1_k27ac.bed"; count "${WORK}/ae_1_k4me1_k27ac.bed"
+bedtools intersect -a "${WORK}/ae_1_k4me1_k27ac.bed" -b "${WORK}/K4ME3.bed" -v > "${WORK}/ae_2_not_k4me3.bed"; count "${WORK}/ae_2_not_k4me3.bed"
+bedtools intersect -a "${WORK}/ae_2_not_k4me3.bed" -b "${WORK}/tss_2kb_window.bed" -v > "${OUT_DIR}/active_enhancers.bed"; count "${OUT_DIR}/active_enhancers.bed"
+
+echo "Primed enhancers:"
+bedtools intersect -a "${WORK}/K4ME1.bed" -b "${WORK}/K27AC.bed" -v > "${WORK}/pe_1_not_k27ac.bed"; count "${WORK}/pe_1_not_k27ac.bed"
+bedtools intersect -a "${WORK}/pe_1_not_k27ac.bed" -b "${WORK}/K27ME3.bed" -v > "${WORK}/pe_2_not_k27me3.bed"; count "${WORK}/pe_2_not_k27me3.bed"
+bedtools intersect -a "${WORK}/pe_2_not_k27me3.bed" -b "${WORK}/K4ME3.bed" -v > "${WORK}/pe_3_not_k4me3.bed"; count "${WORK}/pe_3_not_k4me3.bed"
+bedtools intersect -a "${WORK}/pe_3_not_k4me3.bed" -b "${WORK}/tss_2kb_window.bed" -v > "${OUT_DIR}/primed_enhancers.bed"; count "${OUT_DIR}/primed_enhancers.bed"
+
+echo "End: $(date)"

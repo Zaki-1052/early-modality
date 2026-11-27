@@ -1,0 +1,25 @@
+=========================================
+Regulatory element BEDs (Cole's definitions)
+Job ID: 56041707  Node: exp-1-16  Start: Tue Nov 24 19:28:50 PST 2026
+bedtools v2.31.1
+=========================================
+Input peaks:
+  K4ME1.bed                                                       93859
+  K4ME3.bed                                                       10370
+  K27AC.bed                                                       18178
+  K27ME3.bed                                                      12473
+TSS:
+  tss_proteincoding.bed                                           21833
+Active promoters:
+  ap_1_k4me3_k27ac.bed                                             7644
+  active_promoters.bed                                             6494
+Active enhancers:
+  ae_1_k4me1_k27ac.bed                                            17134
+  ae_2_not_k4me3.bed                                              10886
+  active_enhancers.bed                                            10060
+Primed enhancers:
+  pe_1_not_k27ac.bed                                              76725
+  pe_2_not_k27me3.bed                                             69546
+  pe_3_not_k4me3.bed                                              67850
+  primed_enhancers.bed                                            64461
+End: Tue Nov 24 19:28:52 PST 2026

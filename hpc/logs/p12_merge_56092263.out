@@ -1,0 +1,68 @@
+=========================================
+P12 ChIP/RNA bigwig merges
+Job ID: 56092263  Node: exp-5-02  Start: Thu Nov 26 21:46:27 PST 2026
+Input: /expanse/lustre/projects/csd940/zalibhai/early-tp
+Output: /expanse/lustre/projects/csd940/zalibhai/early-modality/hpc/outputs/p12_merged
+=========================================
+
+--- H3K27ac_P12_ctrl (4 inputs)
+  sorted_230815index11P12ctrl1H3K27ac_S15_L004_aligned_reads.bam_norm_rnorm_rnorm.bw
+  sorted_230815index13P12ctrl2H3K27ac_S17_L004_aligned_reads.bam_norm_rnorm_rnorm.bw
+  sorted_241206_index_29_Bap1_P12_ctrl_1_H3K27ac_S29_L004_aligned_reads.bam_norm_rnorm.bw
+  sorted_241206_index_31_Bap1_P12_ctrl_2_H3K27ac_S31_L004_aligned_reads.bam_norm_rnorm.bw
+  -> 145M
+
+--- H3K27ac_P12_mut (4 inputs)
+  sorted_230815index12P12mut1H3K27ac_S16_L004_aligned_reads.bam_norm_rnorm_rnorm.bw
+  sorted_230815index15P12mut2H3K27ac_S18_L004_aligned_reads.bam_norm_rnorm_rnorm.bw
+  sorted_241206_index_30_Bap1_P12_mut1_H3K27ac_S30_L004_aligned_reads.bam_norm_rnorm.bw
+  sorted_241206_index_32_Bap1_P12_mut_2_H3K27ac_S32_L004_aligned_reads.bam_norm_rnorm.bw
+  -> 127M
+
+--- H3K27me3_P12_ctrl (4 inputs)
+  sorted_230815index16P12ctrl1H3K27me3_S19_L004_aligned_reads.bam_norm_rnorm_rnorm.bw
+  sorted_230815index18P12ctrl2H3K27me3_S21_L004_aligned_reads.bam_norm_rnorm_rnorm.bw
+  sorted_241206_index_33_Bap1_P12_ctrl_1_H3K27me3_S33_L004_aligned_reads.bam_norm_rnorm.bw
+  sorted_241206_index_35_Bap1_P12_ctrl_2_H3K27me3_S35_L004_aligned_reads.bam_norm_rnorm.bw
+  -> 125M
+
+--- H3K27me3_P12_mut (4 inputs)
+  sorted_230815index17P12mut1H3K27me3_S20_L004_aligned_reads.bam_norm_rnorm_rnorm.bw
+  sorted_230815index19P12mut2H3K27me3_S22_L004_aligned_reads.bam_norm_rnorm_rnorm.bw
+  sorted_241206_index_34_Bap1_P12_mut1_H3K27me3_S34_L004_aligned_reads.bam_norm_rnorm.bw
+  sorted_241206_index_36_Bap1_P12_mut_2_H3K27me3_S36_L004_aligned_reads.bam_norm_rnorm.bw
+  -> 116M
+
+--- RNA_P12_ctrl (6 inputs)
+  250920_UDP0081_Bap1Math1_P12_ctrl_1_S13_L005Aligned.sortedByCoord.out.bam.bw
+  250920_UDP0085_Bap1Math1_P12_ctrl_2_S15_L005Aligned.sortedByCoord.out.bam.bw
+  250920_UDP0095_Bap1Math1_P12_ctrl_4_S19_L005Aligned.sortedByCoord.out.bam.bw
+  250920_UDP0065_Bap1Math1_P12_ctrl_5_S20_L005Aligned.sortedByCoord.out.bam.bw
+  250920_UDP0067_Bap1Math1_P12_ctrl_6_S22_L005Aligned.sortedByCoord.out.bam.bw
+  250920_UDP0071V3_Bap1Math1_P12_ctrl_8_S26_L005Aligned.sortedByCoord.out.bam.bw
+  -> 54M
+
+--- RNA_P12_mut (5 inputs)
+  250920_UDP0082_Bap1Math1_P12_mut_1_S14_L005Aligned.sortedByCoord.out.bam.bw
+  250920_UDP0087_Bap1Math1_P12_mut_2_S16_L005Aligned.sortedByCoord.out.bam.bw
+  250920_UDP0066_Bap1Math1_P12_mut_5_S21_L005Aligned.sortedByCoord.out.bam.bw
+  250920_UDP0068_Bap1Math1_P12_mut_6_S23_L005Aligned.sortedByCoord.out.bam.bw
+  250920_UDP0072V3_Bap1Math1_P12_mut_8_S27_L005Aligned.sortedByCoord.out.bam.bw
+  -> 56M
+
+--- H3K4me3_P12_ctrl (2 inputs)
+  H3K4me3CerebellumEarly1.bw
+  H3K4me3CerebellumEarly2.bw
+  -> 38M
+
+=========================================
+total 794M
+-rw-r--r-- 1 zalibhai csd940 183M Nov 26 21:58 H3K27ac_P12_ctrl.bw
+-rw-r--r-- 1 zalibhai csd940 165M Nov 26 22:09 H3K27ac_P12_mut.bw
+-rw-r--r-- 1 zalibhai csd940 160M Nov 26 22:21 H3K27me3_P12_ctrl.bw
+-rw-r--r-- 1 zalibhai csd940 151M Nov 26 22:34 H3K27me3_P12_mut.bw
+-rw-r--r-- 1 zalibhai csd940  51M Nov 26 23:10 H3K4me3_P12_ctrl.bw
+-rw-r--r-- 1 zalibhai csd940  71M Nov 26 22:49 RNA_P12_ctrl.bw
+-rw-r--r-- 1 zalibhai csd940  69M Nov 26 23:03 RNA_P12_mut.bw
+End: Thu Nov 26 23:10:57 PST 2026
+=========================================

@@ -1,0 +1,57 @@
+#!/bin/bash
+# hpc/scripts/03_extract_exon_starts.sb
+#SBATCH --job-name=exon_starts
+#SBATCH --output=/expanse/lustre/projects/csd940/zalibhai/early-modality/hpc/logs/%x_%j.out
+#SBATCH --partition=shared
+#SBATCH --nodes=1
+#SBATCH --ntasks=1
+#SBATCH --cpus-per-task=4
+#SBATCH --mem=16G
+#SBATCH --time=02:00:00
+#SBATCH --account=csd940
+
+# Exon start sites of protein-coding genes from gencode vM25, as 1 bp BED6:
+#   chr, start, start+1, gene_name, min exon_number, strand
+# The exon start is the 5' end in transcript orientation (GTF start on +,
+# GTF end on -). Exons from different transcripts with the same start site
+# and strand collapse to one row; column 5 keeps the smallest exon_number
+# among them (1 = first exon, which sits at a TSS).
+
+set -eo pipefail
+export LC_ALL=C
+
+GTF="/expanse/lustre/projects/csd940/zalibhai/mariner_hi-c/abc/reference/gencode.vM25.annotation.gtf.gz"
+OUT_DIR="/expanse/lustre/projects/csd940/zalibhai/early-modality/hpc/outputs/exon_beds"
+OUT="${OUT_DIR}/exon_starts.bed"
+
+if [[ ! -s "$GTF" ]]; then
+    echo "ERROR: missing or empty GTF: $GTF"
+    exit 1
+fi
+mkdir -p "$OUT_DIR"
+
+echo "========================================="
+echo "Exon start sites (protein-coding, gencode vM25)"
+echo "Job ID: $SLURM_JOB_ID  Node: $HOSTNAME  Start: $(date)"
+echo "========================================="
+
+zcat "$GTF" \
+  | awk -F'\t' 'BEGIN { OFS = "\t" }
+      $3 == "exon" && $9 ~ /gene_type "protein_coding"/ && $1 ~ /^chr[0-9XYM]+$/ {
+        n_exon++
+        match($9, /gene_name "[^"]+"/); g = substr($9, RSTART + 11, RLENGTH - 12)
+        match($9, /exon_number [0-9]+/); e = substr($9, RSTART + 12, RLENGTH - 12) + 0
+        if ($7 == "+") s = $4 - 1; else s = $5 - 1
+        key = $1 OFS s OFS $7
+        if (!(key in num) || e < num[key]) { num[key] = e; gene[key] = g }
+      }
+      END {
+        for (k in num) { split(k, a, OFS); print a[1], a[2], a[2] + 1, gene[k], num[k], a[3] }
+        printf("  protein-coding exon rows read: %d\n", n_exon) > "/dev/stderr"
+      }' \
+  | sort -k1,1 -k2,2n > "$OUT"
+
+echo "  unique exon start sites written: $(wc -l < "$OUT")"
+echo "  of which first exons (col 5 == 1): $(awk '$5 == 1' "$OUT" | wc -l)"
+head -3 "$OUT"
+echo "End: $(date)"

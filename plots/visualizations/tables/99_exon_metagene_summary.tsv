@@ -1,0 +1,5 @@
+quartile	quartile_label	n_genes	n_exons	n_first	n_internal	mean_mc_ctrl	mean_hmc_ctrl	mean_mc_mut	mean_hmc_mut
+1	Q1 (lowest)	5188	53784	22896	30888	0.4262	0.0496	0.4206	0.0508
+2	Q2 (low)	5187	77324	25728	51596	0.6145	0.0531	0.6083	0.0549
+3	Q3 (high)	5187	82551	22684	59867	0.7039	0.0466	0.6986	0.0481
+4	Q4 (highest)	5187	81120	18707	62413	0.7861	0.038	0.7811	0.0389

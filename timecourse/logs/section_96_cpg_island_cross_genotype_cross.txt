@@ -1,0 +1,79 @@
+
+================================================================================
+P12 vs P60 TIMECOURSE VISUALIZATION (CROSS genotype)
+================================================================================
+Date: 2026-11-18 17:15:42 
+Base directory: /Users/zakiralibhai/early-modality 
+Output directory: /Users/zakiralibhai/early-modality/timecourse/plots/cross/visualizations 
+
+Loading required packages...
+Loaded multi_format_output.R - Functions available:
+  - save_multiformat_ggplot(plot, base_path, width, height, dpi)
+  - save_multiformat_base(plot_expr, base_path, width, height, dpi)
+  - save_multiformat_pheatmap(pheatmap_call, base_path, width, height, dpi)
+Packages loaded successfully.
+
+================================================================================
+SECTION 96: CpG ISLAND CROSS-GENOTYPE COMPARISON
+================================================================================
+
+--- Loading section 40 tables ---
+
+  Control: 8054 islands
+  Mutant:  8254 islands
+
+--- Joining by island coordinates ---
+
+  8952 total islands
+  7356 in both genotypes, 698 ctrl-only, 898 mut-only
+
+--- Classifying shared / unique ---
+
+  5mC significant:
+    Control-unique   349
+    Missing          1596
+    Mutant-unique    201
+    Neither          6214
+    Shared           592
+  5hmC significant:
+    Control-unique   289
+    Missing          1596
+    Mutant-unique    132
+    Neither          6163
+    Shared           772
+  Coordinated pattern:
+    Control-unique   133
+    Missing          1596
+    Mutant-unique    77
+    Neither          6779
+    Shared           367
+
+--- Panel 96a: Venn diagrams ---
+  Saved: 96a_venn_overlap/{pdf,svg,jpg}
+
+--- Panel 96b: effect size scatter ---
+  Saved: 96b_effect_scatter/{pdf,svg,jpg}
+  mC: rho = 0.444 | hmC: rho = 0.528
+Warning messages:
+1: In cor.test.default(in_both$ctrl_mc_diff, in_both$mut_mc_diff, method = "spearman",  :
+  Cannot compute exact p-value with ties
+2: In cor.test.default(in_both$ctrl_hmc_diff, in_both$mut_hmc_diff,  :
+  Cannot compute exact p-value with ties
+
+--- Panel 96c: summary bar ---
+  Saved: 96c_summary_bar/{pdf,svg,jpg}
+
+--- Writing output table ---
+  96_cpg_island_cross_genotype.tsv: 8952 rows
+
+================================================================================
+SECTION 96 COMPLETE
+================================================================================
+
+  Islands in both genotypes: 7356
+  mc_class — Shared: 592, Ctrl-unique: 349, Mut-unique: 201
+  hmc_class — Shared: 772, Ctrl-unique: 289, Mut-unique: 132
+  coord_class — Shared: 367, Ctrl-unique: 133, Mut-unique: 77
+
+  Output: /Users/zakiralibhai/early-modality/timecourse/plots/cross/visualizations/96_cpg_island_cross_genotype
+================================================================================

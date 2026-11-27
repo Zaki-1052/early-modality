@@ -1,0 +1,28 @@
+logger: socket /dev/log: Connection refused
+=========================================
+CG 1 kb window sums
+Job ID: 56092267  Node: exp-13-19  Start: Thu Nov 26 21:48:49 PST 2026
+Work dir: /expanse/lustre/projects/csd940/zalibhai/early-modality/hpc/outputs/tiled_bins/work_56092267
+=========================================
+Windows: 2725549
+Sample: evoC-Bap1-P12-ctrl-F-1  Thu Nov 26 21:48:54 PST 2026
+    CpG rows kept: 20032279, dropped by the chromosome filter: 15357
+Sample: evoC-Bap1-P12-ctrl-F-2  Thu Nov 26 21:50:06 PST 2026
+    CpG rows kept: 20078363, dropped by the chromosome filter: 15406
+Sample: evoC-Bap1-P12-ctrl-M-1  Thu Nov 26 21:51:11 PST 2026
+    CpG rows kept: 20242953, dropped by the chromosome filter: 15527
+Sample: evoC-Bap1-P12-ctrl-M-2  Thu Nov 26 21:52:31 PST 2026
+    CpG rows kept: 20119878, dropped by the chromosome filter: 15262
+Sample: evoC-Bap1-P12-mut-F-1  Thu Nov 26 21:53:37 PST 2026
+    CpG rows kept: 20081730, dropped by the chromosome filter: 15331
+Sample: evoC-Bap1-P12-mut-F-2  Thu Nov 26 21:54:42 PST 2026
+    CpG rows kept: 20087293, dropped by the chromosome filter: 15398
+Sample: evoC-Bap1-P12-mut-M-1  Thu Nov 26 21:55:47 PST 2026
+    CpG rows kept: 20161344, dropped by the chromosome filter: 15412
+Sample: evoC-Bap1-P12-mut-M-2  Thu Nov 26 21:56:54 PST 2026
+    CpG rows kept: 20129494, dropped by the chromosome filter: 15350
+Joining samples -> /expanse/lustre/projects/csd940/zalibhai/early-modality/hpc/outputs/tiled_bins/CG_1kb_bins.tsv.gz
+Rows (with header): 2725550
+Windows with total_c >= 20 in the first sample: 2402253
+-rw-r--r-- 1 zalibhai csd940 123M Nov 26 21:58 /expanse/lustre/projects/csd940/zalibhai/early-modality/hpc/outputs/tiled_bins/CG_1kb_bins.tsv.gz
+End: Thu Nov 26 21:58:52 PST 2026

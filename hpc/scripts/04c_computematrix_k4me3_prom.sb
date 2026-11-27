@@ -1,0 +1,60 @@
+#!/bin/bash
+# hpc/scripts/04c_computematrix_k4me3_prom.sb
+#SBATCH --job-name=cm_item8_k4me3_promoter
+#SBATCH --output=/expanse/lustre/projects/csd940/zalibhai/early-modality/hpc/logs/%x_%j.out
+#SBATCH --partition=shared
+#SBATCH --nodes=1
+#SBATCH --ntasks=1
+#SBATCH --cpus-per-task=32
+#SBATCH --mem=128G
+#SBATCH --time=24:00:00
+#SBATCH --account=csd940
+
+# Item 8: P12 H3K4me3 (control only; no P12 mutant exists) and CG 5mC/5hmC
+# centered on active promoters, +/- 5 kb, 25 bp bins. H3K4me3 quartiles are
+# assigned in R from the control signal.
+# Missing bigwig data stays NaN (no --missingDataAsZero).
+
+source ~/.bashrc
+conda activate calder2_env
+set -eo pipefail
+
+NAME="item8_k4me3_promoter"
+CG="/expanse/lustre/projects/csd940/zalibhai/biomodal/evoC-run/exports/bigwig/merged_percpg"
+P12="/expanse/lustre/projects/csd940/zalibhai/early-modality/hpc/outputs/p12_merged"
+BEDS="/expanse/lustre/projects/csd940/zalibhai/early-modality/hpc/outputs/regulatory_beds"
+BLACKLIST="/expanse/lustre/projects/csd940/zalibhai/mariner_hi-c/tads/mm10-blacklist.v2.bed"
+OUT_DIR="/expanse/lustre/projects/csd940/zalibhai/early-modality/hpc/outputs/computematrix"
+
+BIGWIGS=("${P12}/H3K4me3_P12_ctrl.bw" "${CG}/CG_mc_ctrl.bw" "${CG}/CG_mc_mut.bw" "${CG}/CG_hmc_ctrl.bw" "${CG}/CG_hmc_mut.bw")
+LABELS=(H3K4me3_ctrl mC_ctrl mC_mut hmC_ctrl hmC_mut)
+REGIONS=("${BEDS}/active_promoters.bed")
+
+for F in "${BIGWIGS[@]}" "${REGIONS[@]}" "$BLACKLIST"; do
+    if [[ ! -s "$F" ]]; then
+        echo "ERROR: missing or empty input: $F"
+        exit 1
+    fi
+done
+mkdir -p "$OUT_DIR"
+
+echo "computeMatrix ${NAME}  Job ID: $SLURM_JOB_ID  Node: $HOSTNAME  Start: $(date)"
+printf '  bigwig: %s\n' "${BIGWIGS[@]}"
+printf '  region: %s (%d rows)\n' "${REGIONS[0]}" "$(wc -l < "${REGIONS[0]}")"
+
+computeMatrix reference-point \
+    --referencePoint center \
+    -S "${BIGWIGS[@]}" \
+    -R "${REGIONS[@]}" \
+    --samplesLabel "${LABELS[@]}" \
+    -b 5000 -a 5000 \
+    --binSize 25 \
+    --sortRegions keep \
+    -bl "$BLACKLIST" \
+    --numberOfProcessors 32 \
+    -o "${OUT_DIR}/${NAME}.gz" \
+    --outFileNameMatrix "${OUT_DIR}/${NAME}_values.tab" \
+    --outFileSortedRegions "${OUT_DIR}/${NAME}_regions.bed"
+
+ls -lh "${OUT_DIR}/${NAME}"*
+echo "End: $(date)"

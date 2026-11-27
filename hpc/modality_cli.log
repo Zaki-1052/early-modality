@@ -1,0 +1,21 @@
+2026-11-24 20:43:20 | IMPORTANT | [modality/interface/cli/provenance_singleton.py:154] Provenance information:
+2026-11-24 20:43:20 | CLI | [modality/interface/cli/provenance_singleton.py:155] cmd='/home/zalibhai/miniforge3/envs/modality/bin/modality export quant --zarr-path /expanse/lustre/projects/csd940/zalibhai/biomodal/evoC-run/output/early-output/sample_outputs/zarr_store/CG/evoC_Bap1_run.genome.GRCm38_primary_assembly.dedup.CG.zarrz --tag genome --skip-rows-zero-counts --tabix --output-dir /expanse/lustre/projects/csd940/zalibhai/biomodal/evoC-run/exports/quant_CG'
+timestamp=2026-11-24T20:43:20.912984
+version=1.0.0
+user=zalibhai
+
+
+2026-11-24 20:43:20 | IMPORTANT | [modality/interface/cli/log_params.py:108] Exporting quantification data:
+2026-11-24 20:43:20 | CLI | [modality/interface/cli/log_params.py:131] [38;5;248mZarr Path[39m: /expanse/lustre/projects/csd940/zalibhai/biomodal/evoC-run/output/early-output/sample_outputs/zarr_store/CG/evoC_Bap1_run.genome.GRCm38_primary_assembly.dedup.CG.zarrz
+2026-11-24 20:43:20 | CLI | [modality/interface/cli/log_params.py:131] [38;5;248mTag[39m: genome
+2026-11-24 20:43:20 | CLI | [modality/interface/cli/log_params.py:131] [38;5;248mSkip Rows Zero Counts[39m: True
+2026-11-24 20:43:20 | CLI | [modality/interface/cli/log_params.py:131] [38;5;248mTabix[39m: True
+2026-11-24 20:43:20 | CLI | [modality/interface/cli/log_params.py:131] [38;5;248mOutput Dir[39m: /expanse/lustre/projects/csd940/zalibhai/biomodal/evoC-run/exports/quant_CG
+2026-11-24 20:43:20 | CLI | [modality/interface/cli/log_params.py:131] [38;5;248mSample Ids[39m: None
+2026-11-24 20:43:20 | CLI | [modality/interface/cli/log_params.py:131] [38;5;248mMode[39m: infer
+2026-11-24 20:43:20 | CLI | [modality/interface/cli/log_params.py:131] [38;5;248mModc Degenerate In Evoc[39m: False
+2026-11-24 20:43:20 | CLI | [modality/interface/cli/log_params.py:131] [38;5;248mDisable Strand Merging[39m: False
+2026-11-24 20:43:20 | CLI | [modality/interface/cli/log_params.py:131] [38;5;248mMin Coverage[39m: 0
+2026-11-24 20:43:20 | CLI | [modality/interface/cli/log_params.py:131] [38;5;248mRegion[39m: None
+2026-11-24 21:01:53 | SUCCESS | [modality/interface/cli/export_cli.py:254] Quant export completed successfully! Outputs saved to: /expanse/lustre/projects/csd940/zalibhai/biomodal/evoC-run/exports/quant_CG
+2026-11-24 21:01:53 | CLI | [modality/interface/cli/provenance_singleton.py:183] Wrote provenance sidecar file to /expanse/lustre/projects/csd940/zalibhai/biomodal/evoC-run/exports/quant_CG/modality_metadata_20261124_210153.json

@@ -1,0 +1,48 @@
+#!/bin/bash
+# hpc/scripts/05a_export_bedgraph_CG.sb
+#SBATCH --job-name=export_cg_counts
+#SBATCH --output=/expanse/lustre/projects/csd940/zalibhai/early-modality/hpc/logs/%x_%j.out
+#SBATCH --partition=shared
+#SBATCH --nodes=1
+#SBATCH --ntasks=1
+#SBATCH --cpus-per-task=127
+#SBATCH --mem=200G
+#SBATCH --time=48:00:00
+#SBATCH --account=csd940
+
+# Per-CpG P12 CG counts, one file per sample, for the 1 kb bin composition
+# plot (item 5), with modality export quant.
+# Output per sample: <sample>.genome.modc_quant.tsv.gz, header line
+#   # Chrom Start num_modC num_mC num_hmC num_C num_total strand
+# Start is 1-based. num_modC = num_mC + num_hmC + uncertain calls;
+# num_modC + num_C = num_total (from the probe on 1:3000000-3010000).
+
+source ~/.bashrc
+conda activate modality
+set -eo pipefail
+
+ZARR="/expanse/lustre/projects/csd940/zalibhai/biomodal/evoC-run/output/early-output/sample_outputs/zarr_store/CG/evoC_Bap1_run.genome.GRCm38_primary_assembly.dedup.CG.zarrz"
+OUT_DIR="/expanse/lustre/projects/csd940/zalibhai/biomodal/evoC-run/exports/quant_CG"
+
+if [[ ! -e "$ZARR" ]]; then
+    echo "ERROR: missing zarr store: $ZARR"
+    exit 1
+fi
+mkdir -p "$OUT_DIR"
+
+echo "========================================="
+echo "CG quant export (per-CpG counts)"
+echo "Job ID: $SLURM_JOB_ID  Node: $HOSTNAME  Start: $(date)"
+echo "Zarr: $ZARR"
+echo "Output: $OUT_DIR"
+echo "========================================="
+
+modality export quant \
+  --zarr-path "$ZARR" \
+  --tag genome \
+  --skip-rows-zero-counts \
+  --tabix \
+  --output-dir "$OUT_DIR"
+
+ls -lh "$OUT_DIR"
+echo "End: $(date)"

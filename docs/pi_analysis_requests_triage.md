@@ -14,34 +14,40 @@ Cole's requests from `more_analysis.pdf`, transcribed and ordered from the most 
 
 ### 5. Genome-wide 1 kb bin modC composition plot
 
-**Request:** Divide the genome into 1 kb bins, require at least 20 reads per bin. X-axis: modC/C ratio (0-100%). Y-axis: fraction of total methylation at that level contributed by each modification type. The Mellen paper predicts that at high-modC bins the majority of modC is 5mCG, while at low-modC bins 5hmCG/5mCH/5hmCH dominate. Plot the composition breakdown across the modC spectrum.
+**Request:** Divide the genome into 1 kb bins, require at least 20 reads per bin. X-axis: modC/C ratio (0-100%). Y-axis: fraction of total methylation at that level contributed by each modification type. The Mellen paper predicts that at high-modC bins the majority of modC is 5mCG, while at low-modC bins 5hmCG and modCH dominate. Plot the composition breakdown across the modC spectrum.
 
 **Data available:**
 
 - CG methylation bigwigs (merged per-CpG): `bw/merged_percpg/CG_{mc,hmc}_{ctrl,mut}.bw`
-- Non-CG bigwigs exist in `mariner_hi-c/biomodal/emseq/` and `wgbs/` (e.g. `nonCG_ctrl-emseq.bw`)
-- Context-split non-CG bigwigs: `mariner_hi-c/biomodal/downstream/data/CHG_mc_{ctrl,mut}.bw` and `CHH_mc_{ctrl,mut}.bw` (5mC only, no 5hmC separation in non-CG)
+- No P12 non-CG data. Non-CG methylation comes from EM-seq (evoC has limited non-CG sensitivity), and EM-seq exists for the adult timepoint only: merged `nonCG_{ctrl,mut}-emseq.bw` at `mariner_hi-c/biomodal/emseq/`, per-sample at `/expanse/lustre/projects/csd940/zalibhai/emseq/bigwigs/bigwigs/noncg/`. The `CHG_mc_*`/`CHH_mc_*` bigwigs at `~/sdsc/bigwigs/methylation/merged/` and `downstream/data/` are also adult.
+- The adult CG bigwigs at `~/sdsc/bigwigs/methylation/merged/CG_*` are not the P12 ones. P12 merged CG bigwigs: `bw/merged_percpg/` locally, `/expanse/lustre/projects/csd940/zalibhai/biomodal/evoC-run/exports/bigwig/merged_percpg/` on HPC.
 - Per-CpG Extract files from modality pipeline: `Results/gencode.vM25.mouse.genes.annotation/Extract_*/`
+- Zarr stores on the cluster (P12, 6-base):
+  - CG: `/expanse/lustre/projects/csd940/zalibhai/biomodal/evoC-run/output/early-output/sample_outputs/zarr_store/CG/evoC_Bap1_run.genome.GRCm38_primary_assembly.dedup.CG.zarrz`
+  - CHG: `.../zarr_store/CHG/evoC_Bap1_run.genome.GRCm38_primary_assembly.dedup.CHG.zarrz`
+  - CHH: `.../zarr_store/CHH/evoC_Bap1_run.genome.GRCm38_primary_assembly.dedup.CHH.zarrz`
 
 **Missing / bottleneck:**
 
-- Needs per-cytosine resolution across the whole genome. The bigwigs store per-CpG fraction, not raw counts per C. The raw read-level data (coverage + fraction per C, split by context: CG vs CH, and by modification: 5mC vs 5hmC) lives on the cluster, not locally.
-- Non-CG at single-base resolution with 5mC vs 5hmC separation (not just modC) would need the DUET evoC output directly, which distinguishes 5mC from 5hmC in non-CG context.
+- Needs per-cytosine resolution across the whole genome. The bigwigs store per-CpG fraction, not raw counts per C. The raw read-level data (coverage + fraction per C, split by context) lives in the zarr stores on the cluster.
+- CH context cannot distinguish 5mC from 5hmC (strand chemistry limitation), so non-CG enters the composition plot as total modCH rather than separate 5mCH and 5hmCH curves. CG context retains full 5mC vs 5hmC separation.
 - Genome tiling at 1 kb, coverage filtering (>=20 reads), then summing modification types per bin, then plotting composition by total-modC level. Compute-heavy, cluster-scale.
-- The plot in the PDF references a Mellen-style figure that splits modCG, 5mCH, 5hmCG, 5hmCH as separate curves. Biomodal DUET evoC provides 5mC vs 5hmC in both CG and CH contexts, so the separation is possible in principle, but the raw per-C output is needed.
+- The Mellen-style figure becomes three curves: 5mCG, 5hmCG, and total modCH. Still shows the main prediction (high-modC bins dominated by 5mCG).
+- The modCH curve has no P12 source (see above). The P12 run is CG-only (5mCG, 5hmCG) for now. If the CG-only plot looks incomplete, try the P12 evoC CHG/CHH zarr stores for modCH (evoC has limited non-CG sensitivity, so check its signal first).
 
-**Intensity:** Very high. Genome-wide, single-C resolution, multi-context. Needs a cluster script to extract and tile the raw DUET evoC per-cytosine output.
+**Intensity:** Very high. Genome-wide, single-C resolution, multi-context. Needs a cluster script to extract and tile the DUET evoC per-cytosine output from the zarr stores.
 
 ---
 
 ### 7. Methylation quartiles vs eRNA and TSS RNA (metagene profiles)
 
-**Request:** Split 5mC and 5hmC each into 4 quartiles (by gene-level methylation). For each quartile, plot two metagene profiles: (1) eRNA (enhancer RNA) vs methylation enrichment, centered on enhancer core, +/- 2 kb flanking; (2) TSS RNA vs methylation enrichment, centered on TSS, +/- 2 kb flanking. Color each quartile differently. Compute Spearman rho for each. The reference figure shows 5mCA, 5hmCA, 5mCG, 5hmCG quartiles.
+**Request:** Split 5mC and 5hmC each into 4 quartiles (by gene-level methylation). For each quartile, plot two metagene profiles: (1) eRNA (enhancer RNA) vs methylation enrichment, centered on enhancer core, +/- 2 kb flanking; (2) TSS RNA vs methylation enrichment, centered on TSS, +/- 2 kb flanking. Color each quartile differently. Compute Spearman rho for each. The reference figure shows 5mCG, 5hmCG, and modCA quartiles (CH context cannot distinguish 5mC from 5hmC).
 
 **Data available:**
 
 - CG methylation bigwigs: `bw/merged_percpg/CG_{mc,hmc}_{ctrl,mut}.bw`
-- RNA-seq bigwigs: `mariner_hi-c/peaks/bws/RNA{ctrl,mut}.bw`
+- P12 RNA-seq bigwigs: per-sample only, at `~/early-tp/` (see "P12 bigwigs" under Cross-cutting dependencies). `mariner_hi-c/peaks/bws/RNA{ctrl,mut}.bw` is the late timepoint.
+- P12 gene-level RNA-seq: `mariner_hi-c/data/upstream/rna_seq/young_rnaseq_results.xlsx`
 - Gene-body DMR tables with per-gene methylation from modality pipeline
 - TSS coordinates from gencode vM25
 
@@ -49,10 +55,10 @@ Cole's requests from `more_analysis.pdf`, transcribed and ordered from the most 
 
 - Enhancer coordinates: need to define enhancers from ChIP peaks (H3K4me1+H3K27ac for active, H3K4me1 alone for primed). Peak BEDs exist in `mariner_hi-c/peaks/beds/` for H3K4me1 and H3K27ac at Early and Late timepoints.
 - eRNA quantification: RNA-seq signal specifically at enhancers (distal from TSS). The RNA bigwigs exist, so signal can be extracted at enhancer coordinates.
-- Non-CG methylation bigwigs: the reference figure shows 5mCA and 5hmCA quartiles, which would need non-CG bigwigs split by modification type. Only total nonCG bigwigs exist (`nonCG_ctrl-emseq.bw`), not split into 5mC vs 5hmC in non-CG context.
+- Non-CG methylation bigwigs: CH context cannot distinguish 5mC from 5hmC, so CA quartiles use total modCA. CG quartiles (5mCG, 5hmCG) retain full separation. No P12 non-CG data exists (EM-seq is adult only), so modCA quartiles have no P12 source.
 - Quartile computation genome-wide: needs to bin genes by methylation level, then compute RNA signal metagene profiles per quartile. Moderate compute.
 
-**Intensity:** High. Requires enhancer calling, non-CG methylation separation, and two-panel metagene computation per quartile per modification context.
+**Intensity:** High. Requires enhancer calling and two-panel metagene computation per quartile per modification context.
 
 ---
 
@@ -63,8 +69,9 @@ Cole's requests from `more_analysis.pdf`, transcribed and ordered from the most 
 **Data available:**
 
 - CG methylation bigwigs: `bw/merged_percpg/CG_{mc,hmc}_{ctrl,mut}.bw`
-- ChIP peak BEDs: `mariner_hi-c/peaks/beds/H3K4me1CerebellumEarly1.bed`, `H3K4me3CerebellumEarly2.bed`, `H3K27acCerebellumEarly2.bed`
+- ChIP peak BEDs (P12): `mariner_hi-c/peaks/beds/H3K4me1CerebellumEarly1.bed`, `H3K4me3CerebellumEarly2.bed`, `H3K27acCerebellumEarly2.bed`
 - These are the same peaks used in section 22 (chromatin state annotation)
+- P12 RNA-seq bigwigs: per-sample only, at `~/early-tp/`. `mariner_hi-c/peaks/bws/` is the late timepoint.
 
 **Missing / bottleneck:**
 
@@ -101,9 +108,10 @@ Cole's requests from `more_analysis.pdf`, transcribed and ordered from the most 
 
 **Data available:**
 
-- H3K4me3 bigwigs: `mariner_hi-c/peaks/bws/H3K4me3{Ctrl,Mut}.bw`
-- H3K27ac bigwigs: `mariner_hi-c/peaks/bws/H3K27ac{Ctrl,Mut}.bw`
-- Peak BEDs for both marks
+- P12 H3K4me3 bigwigs: `~/early-tp/H3K4me3CerebellumEarly{1,2}.bw`. The file names do not say ctrl or mut. Not resolved.
+- P12 H3K27ac bigwigs: per-sample, at `~/early-tp/`
+- `mariner_hi-c/peaks/bws/H3K4me3{Ctrl,Mut}.bw` and `H3K27ac{Ctrl,Mut}.bw` are the late timepoint.
+- Peak BEDs for both marks (P12, `*CerebellumEarly*`)
 - CG methylation bigwigs
 
 **Missing / bottleneck:**
@@ -116,75 +124,74 @@ Cole's requests from `more_analysis.pdf`, transcribed and ordered from the most 
 
 ---
 
+## Tier 2: Moderate work, existing data covers most requirements
+
 ### 13. Euchromatin/heterochromatin ratio heatmap with methylation marks
 
-**Request:** Plot a heatmap showing the change in euchromatin/heterochromatin ratio (H3K27ac/H3K9me3) alongside each methylation mark (5mCG, 5hmCG, 5mCA, 5hmCA). Reference figure shows a sorted heatmap with Spearman rho values per mark, with 3 replicates each. The EC/HC enrichment axis runs from -1 to +1.
+**Request:** Plot a heatmap showing the change in euchromatin/heterochromatin ratio (H3K27ac/H3K27me3) alongside each methylation mark (5mCG, 5hmCG, modCH). Reference figure shows a sorted heatmap with Spearman rho values per mark, with 3 replicates each. The EC/HC enrichment axis runs from -1 to +1.
 
 **Data available:**
 
-- H3K27ac bigwigs: `mariner_hi-c/peaks/bws/H3K27ac{Ctrl,Mut}.bw`
-- H3K9me3 peak BEDs: `mariner_hi-c/peaks/h3k9/H3K9me3CerebellumEarly{1,2}.bed` and consensus BEDs
-- CG methylation bigwigs
-- Non-CG bigwigs: total nonCG (`nonCG_{ctrl,mut}-emseq.bw`), plus context-split CHG and CHH 5mC bigwigs (`downstream/data/CH{G,H}_mc_{ctrl,mut}.bw`). No 5hmC non-CG bigwigs.
+- P12 H3K27ac and H3K27me3 bigwigs: per-sample only, 8 each (4 ctrl, 4 mut; batches 230815 and 241206), at `~/early-tp/`. `mariner_hi-c/peaks/bws/H3K27{ac,me3}{Ctrl,Mut}.bw` is the late timepoint.
+- CG methylation bigwigs: `bw/merged_percpg/CG_{mc,hmc}_{ctrl,mut}.bw` (merged only; per-sample CG bedgraphs are on HPC at `biomodal/evoC-run/exports/bedgraph/{mc,hmc}/`)
+- Non-CG bigwigs: adult only (EM-seq `nonCG_{ctrl,mut}-emseq.bw`, `downstream/data/CH{G,H}_mc_{ctrl,mut}.bw`). No P12 non-CG data, so the modCH column has no P12 source.
 
 **Missing / bottleneck:**
 
-- H3K9me3 bigwigs: only peak BEDs exist, not signal bigwigs. Would need to compute signal from BAMs or find/generate bigwigs.
-- Non-CG methylation split by modification (5mCA vs 5hmCA): CHG and CHH 5mC bigwigs exist in `downstream/data/`, but no 5hmC-specific non-CG bigwigs. The DUET evoC output can distinguish these, but the split was not exported.
-- Per-replicate computation: the reference figure shows R.1, R.2, R.3 per mark. Would need per-sample bigwigs, not merged.
+- CH context cannot distinguish 5mC from 5hmC, so the methylation columns are 5mCG, 5hmCG, and total modCH (three columns instead of four).
+- Per-replicate computation: the reference figure shows R.1, R.2, R.3 per mark. The P12 H3K27ac and H3K27me3 per-sample bigwigs support this.
 - Genome-wide binning, signal ratio computation, then sorting and heatmap rendering.
 
-**Intensity:** High. H3K9me3 bigwig generation is a blocker. Non-CG split is a second blocker. Per-replicate data needed.
+**Intensity:** Moderate-high. P12 H3K27ac and H3K27me3 exist as per-sample bigwigs. Main work is genome-wide binning, ratio computation, and per-replicate handling.
 
 ---
 
-## Tier 2: Moderate work, existing data covers most requirements
-
 ### 2. Pairwise timepoint comparisons (multi-mark bigwig profiles)
 
-**Request:** Once H2Aub data is in hand, make pairwise comparisons between timepoints for H3K27ac, H3K27me3, H3K4me1, H3K4me3, H3K36me2/3, H2Aub, 5mC, 5hmC, and RNA-seq.
+**Request:** Once H2Aub data is in hand, make pairwise comparisons between timepoints for H3K27ac, H3K27me3, H3K4me3, H3K36me3, H2Aub, 5mC, 5hmC, and RNA-seq.
 
 **Data available:**
 
 - **Adult/late merged bigwigs** at `~/bigwigs/`: H3K27ac, H3K27me3, H3K4me3, H3K36me3, H2AK119ub, MeCP2, ATAC, RNA-seq, CTCF, DNAmethylation, H3K27me1 — ctrl and mut for each.
-- **P12/early merged bigwigs** at `mariner_hi-c/peaks/bws/`: H3K27ac, H3K27me3, H3K4me3, RNA-seq, ATAC, DNAmethylation, H3K27me1 — ctrl and mut.
-- **Per-sample P12 K119ub bigwigs** at `~/bigwigs/k119ub/` (8 files, 2 batches).
+- **Late merged bigwigs** at `mariner_hi-c/peaks/bws/`: H3K27ac, H3K27me3, H3K4me3, RNA-seq, ATAC, DNAmethylation, H3K27me1 — ctrl and mut. These are not P12.
+- **P12 per-sample bigwigs** at `~/early-tp/`: H3K27ac, H3K27me3, RNA-seq; H3K4me3 as 2 files without ctrl/mut labels (see "P12 bigwigs" under Cross-cutting dependencies).
+- **P12 merged H2AK119ub**: `hpc/outputs/k119ub/H2AK119ub_P12_{ctrl,mut}.bw` (from 8 per-sample files at `~/bigwigs/k119ub/`)
 - H2AK119ub DiffBind peaks exist for P12, adult, and dev (P12 vs adult) in `data/PI/{p12,adult,dev}/`
 - CG methylation bigwigs for P12 only (merged ctrl/mut)
 - Timecourse DMR data covers P12 vs P60 methylation
+
 **Missing / bottleneck:**
 
-- **H3K4me1 bigwigs**: peak BEDs exist at both timepoints, but no merged signal bigwig at either `peaks/bws/` or `~/bigwigs/`.
-- **H3K36me2 bigwigs**: H3K36me3 merged bigwigs exist at `~/bigwigs/`, but H3K36me2 only has per-sample narrowPeaks. No merged me2 bigwig.
-- **P12 merged H2AK119ub bigwig**: only per-sample bigwigs exist in `~/bigwigs/k119ub/`. The adult merged H2AK119ub bigwigs exist at `~/bigwigs/H2AK119ub{Ctrl,Mut}.bw`. Merging the P12 per-sample files is straightforward.
+- **P12 merged H3K27ac, H3K27me3, RNA-seq**: only per-sample bigwigs exist.
+- **P12 H3K4me3**: ctrl/mut assignment of `H3K4me3CerebellumEarly{1,2}.bw` not known.
+- **P12 H3K36me3**: none.
 
-**Intensity:** Moderate. Most marks already have merged bigwigs at both timepoints. H3K4me1 and H3K36me2 merged bigwigs are the remaining gaps. Plotting is straightforward once those are generated.
+**Intensity:** Moderate. P12 merges and the H3K4me3 labels are the gaps. Plotting is straightforward once those are done.
 
 ---
 
 ### 1. Multi-mark bigwig profile plot for syt1, tenm4, pawr at P12
 
-**Request:** When bigwigs are done merging, make a bigwig plot overlapping H3K27ac, H3K27me3, H3K4me1, H3K4me3, H3K36me2/3, H2Aub, 5mC, 5hmC, and RNA-seq for syt1, tenm4, and pawr. P12 only.
+**Request:** When bigwigs are done merging, make a bigwig plot overlapping H3K27ac, H3K27me3, H3K4me3, H3K36me3, H2Aub, 5mC, 5hmC, and RNA-seq for syt1, tenm4, and pawr. P12 only. 8 tracks total.
 
 **Data available:**
 
-- H3K27ac: P12 bigwigs at `peaks/bws/`, adult at `~/bigwigs/`
-- H3K27me3: P12 bigwigs at `peaks/bws/`, adult at `~/bigwigs/`
-- H3K4me3: P12 bigwigs at `peaks/bws/`, adult at `~/bigwigs/`
-- H3K36me3: adult bigwigs at `~/bigwigs/H3K36me3{Ctrl,Mut}.bw` (no P12 merged)
-- H2AK119ub: adult merged at `~/bigwigs/H2AK119ub{Ctrl,Mut}.bw`, P12 per-sample at `~/bigwigs/k119ub/` (8 files)
-- RNA-seq: P12 at `peaks/bws/RNA{ctrl,mut}.bw`, adult at `~/bigwigs/RNA{ctrl,mut}.bw`
+- H3K27ac: P12 per-sample (8) at `~/early-tp/`; late merged at `peaks/bws/` and `~/bigwigs/`
+- H3K27me3: P12 per-sample (8) at `~/early-tp/`; late merged at `peaks/bws/` and `~/bigwigs/`
+- H3K4me3: P12 `~/early-tp/H3K4me3CerebellumEarly{1,2}.bw` (ctrl/mut not in the names); late merged at `peaks/bws/` and `~/bigwigs/`
+- H3K36me3: adult only, `~/bigwigs/H3K36me3{Ctrl,Mut}.bw`. No P12.
+- H2AK119ub: P12 merged at `hpc/outputs/k119ub/H2AK119ub_P12_{ctrl,mut}.bw`; adult merged at `~/bigwigs/H2AK119ub{Ctrl,Mut}.bw`
+- RNA-seq: P12 per-sample (11) at `~/early-tp/`; late merged at `peaks/bws/RNA{ctrl,mut}.bw` and `~/bigwigs/RNA{ctrl,mut}.bw`
 - 5mC/5hmC: CG bigwigs at `bw/merged_percpg/CG_{mc,hmc}_{ctrl,mut}.bw`
 - Genome browser locus scripts exist: `section_46_genome_browser_loci.R`
 
 **Missing / bottleneck:**
 
-- **H3K4me1 bigwigs**: peak BEDs exist, but no merged signal bigwig at either timepoint.
-- **H3K36me2 bigwigs**: only per-sample narrowPeaks. H3K36me3 has adult merged bigwigs but no P12 merged.
-- **P12 merged H2AK119ub**: per-sample bigwigs exist; need to merge ctrl and mut.
-- Cole's phrasing "when bigwigs are done merging" suggests these merges are expected. CG methylation merge scripts exist (`bw/scripts/merge_bigwigs_CG.sb`); ChIP merges need similar scripts.
+- **P12 merged H3K27ac, H3K27me3, RNA-seq**: per-sample bigwigs exist; need to merge ctrl and mut.
+- **P12 H3K4me3**: ctrl/mut assignment of the two files not known.
+- **P12 H3K36me3**: none. Not resolved how to handle this track.
 
-**Intensity:** Moderate-low for P12 only (the request). Most P12 marks have bigwigs. H3K4me1, H3K36me2/3, and a merged P12 K119ub are the gaps. The locus plotting itself is straightforward; `section_46` already handles multi-track locus plots with Gviz.
+**Intensity:** Low-moderate. P12 merges and the H3K4me3 labels are the gaps. The locus plotting itself is straightforward; `section_46` already handles multi-track locus plots with Gviz.
 
 ---
 
@@ -197,7 +204,7 @@ Cole's requests from `more_analysis.pdf`, transcribed and ordered from the most 
 - Gene-body DMR data: per-gene 5mC and 5hmC changes, full gene tables in `plots/visualizations/tables/`
 - GO/KEGG enrichment already run: section 08 in both main and timecourse pipelines
 - RNA-seq expression data: `coordinated_rnaseq_expression.tsv` has log2FC, padj, baseMean for P12 ctrl vs mut
-- Adult RNA-seq: `mariner_hi-c/data/upstream/rna_seq/adult_rnaseq_results.xlsx` and `young_rnaseq_results.xlsx`
+- Gene-level RNA-seq: adult `mariner_hi-c/data/upstream/rna_seq/adult_rnaseq_results.xlsx`; P12 `young_rnaseq_results.xlsx` (same folder)
 - Coordinated gene sets already defined
 
 **Missing / bottleneck:**
@@ -277,14 +284,14 @@ The PDF shows two items numbered 14. The second appears to be blank or a continu
 
 | # | Request | Tier | Main bottleneck |
 |---|---------|------|-----------------|
-| 5 | 1 kb bin modC composition (Mellen-style) | 1 | Per-C resolution, all contexts, cluster compute |
-| 7 | Methylation quartiles vs eRNA/TSS RNA | 1 | Enhancer calling, non-CG split, metagene compute |
-| 6 | 5mCG/5hmCG at regulatory elements vs RNA | 1 | Peak intersection, deeptools metagene, cluster |
+| 5 | 1 kb bin modC composition (Mellen-style) | 1 | Per-C resolution from zarr stores, cluster compute |
+| 7 | Methylation quartiles vs eRNA/TSS RNA | 1 | Enhancer calling, metagene compute |
+| 6 | 5mCG/5hmCG at regulatory elements vs RNA | 1 | Peak intersection (local), deeptools metagene (cluster) |
 | 12 | 5mC/5hmC at exon boundaries | 1 | Exon extraction, deeptools metagene, cluster |
 | 8 | H3K4me3 quartiles vs methylation | 1 | Signal quantification, promoter quartile binning |
-| 13 | EC/HC ratio heatmap with methylation | 1 | H3K9me3 bigwigs missing, non-CG split missing |
-| 2 | Pairwise timepoint multi-mark comparison | 2 | H3K4me1 + H3K36me2 bigwigs missing; P12 K119ub needs merging |
-| 1 | Multi-mark locus plot (syt1, tenm4, pawr) | 2 | H3K4me1, H3K36me2 bigwigs missing; P12 K119ub needs merging |
+| 13 | EC/HC ratio heatmap (H3K27ac/H3K27me3) | 2 | Genome-wide binning + per-replicate handling (P12 per-sample bigwigs exist) |
+| 2 | Pairwise timepoint multi-mark comparison | 2 | P12 H3K27ac/H3K27me3/RNA merges; H3K4me3 ctrl/mut labels; no P12 H3K36me3 |
+| 1 | Multi-mark locus plot (syt1, tenm4, pawr) | 2 | P12 H3K27ac/H3K27me3/RNA merges; H3K4me3 ctrl/mut labels; no P12 H3K36me3 |
 | 4 | GO-grouped expression heatmap + Math1 | 2 | GO grouping + adult expression parsing |
 | 10 | Tet/SLC heatmap (P12 vs P90) | 2 | Adult XLSX parsing, 2-timepoint limitation |
 | 3 | GSEA (5mC down, 5hmC up, coordinated) | 2 | Define gene sets + run GSEA (infrastructure exists) |
@@ -295,14 +302,25 @@ The PDF shows two items numbered 14. The second appears to be blank or a continu
 
 Several requests share upstream dependencies. Resolving these unlocks multiple items:
 
-1. **P12 merged H2AK119ub bigwig**: items 1, 2 need a merged P12 ctrl and mut K119ub bigwig. Per-sample bigwigs exist at `~/bigwigs/k119ub/` (8 files). Adult merged K119ub bigwigs already exist at `~/bigwigs/`. Merging the P12 per-sample files is a single bigwigMerge or deeptools command.
+1. **P12 bigwigs.** `mariner_hi-c/peaks/bws/` and `~/bigwigs/` are the late timepoint. P12 sources:
 
-2. **H3K4me1 bigwigs**: items 1, 2, 6 need merged H3K4me1 signal bigwigs. Peak BEDs exist at both timepoints, but no signal bigwig was generated. Needs BAM-to-bigwig on the cluster.
+   | Mark | P12 files | Merged? |
+   |------|-----------|---------|
+   | CG 5mC, 5hmC | `bw/merged_percpg/CG_{mc,hmc}_{ctrl,mut}.bw` (HPC: `biomodal/evoC-run/exports/bigwig/merged_percpg/`) | Yes |
+   | H2AK119ub | `hpc/outputs/k119ub/H2AK119ub_P12_{ctrl,mut}.bw`, from 8 per-sample files at `~/bigwigs/k119ub/` | Yes |
+   | H3K27ac | `~/early-tp/sorted_*P12*H3K27ac*.bw`: 8 per-sample (230815: ctrl1, ctrl2, mut1, mut2; 241206: ctrl_1, ctrl_2, mut1, mut_2) | No |
+   | H3K27me3 | `~/early-tp/sorted_*P12*H3K27me3*.bw`: 8 per-sample (same layout as H3K27ac) | No |
+   | RNA-seq | `~/early-tp/250920_*_Bap1Math1_P12_*Aligned.sortedByCoord.out.bam.bw`: 11 per-sample (ctrl 1, 2, 4, 5, 6, 8; mut 1, 2, 5, 6, 8) | No |
+   | H3K4me3 | `~/early-tp/H3K4me3CerebellumEarly{1,2}.bw`: 2 files; ctrl/mut not in the names | Not known |
+   | H3K36me3 | none | — |
+   | Non-CG | none (EM-seq is adult only) | — |
 
-3. **H3K36me2 bigwigs**: items 1, 2 list H3K36me2/3. H3K36me3 merged bigwigs exist at `~/bigwigs/`. H3K36me2 only has per-sample narrowPeaks. Needs BAM-to-bigwig or, if BAMs are unavailable, the analysis may be limited to me3.
+   P12 peak BEDs: `mariner_hi-c/peaks/beds/*CerebellumEarly*.bed`. P12 gene-level RNA-seq: `young_rnaseq_results.xlsx`. HPC location: `/expanse/lustre/projects/csd940/zalibhai/early-tp/`. Merged P12 bigwigs: `hpc/outputs/p12_merged/`.
 
-4. **Non-CG methylation split by modification type (5mC vs 5hmC in CH context)**: items 5, 7, 13 reference 5mCA and 5hmCA separately. CHG/CHH 5mC bigwigs exist (`downstream/data/`), but no 5hmC non-CG bigwigs. The raw DUET evoC output distinguishes these, but the 5hmC split was not exported.
+   The batch 1 computeMatrix runs 04a (RNA columns), 04b and 04c used late `peaks/bws/` tracks. Phase 2 (`submit_reruns.sh`) merges the P12 per-sample files and reruns those three jobs with P12 data. 04c uses H3K4me3 control only.
 
-5. **Enhancer/promoter coordinate sets**: items 6, 7, 8 all need regulatory element definitions from ChIP peak intersections. The peak BEDs exist; the intersection logic needs to be written once.
+2. **Enhancer/promoter coordinate sets**: items 6, 7, 8 all need regulatory element definitions from ChIP peak intersections. H3K4me1 peak BEDs exist at both timepoints (sufficient for region definition — signal bigwigs not needed). The intersection logic needs to be written once. Can be done locally with bedtools.
 
-6. **deeptools metagene computation**: items 6, 7, 8, 12 all need metagene profiles computed from bigwigs over genomic features. This is a common pattern: `computeMatrix reference-point` with the appropriate BED and bigwig inputs. A single parameterized script could serve all four.
+3. **deeptools metagene computation**: items 6, 7, 8, 12 all need metagene profiles computed from bigwigs over genomic features. This is a common pattern: `computeMatrix reference-point` with the appropriate BED and bigwig inputs. A single parameterized SLURM script could serve all four.
+
+4. **DUET evoC per-cytosine extraction**: item 5 needs genome-wide per-C data from the CG zarr store on the cluster. The `modality export bedgraph` command pattern exists in `bw/scripts/export_bedgraph_CG.sb`. Non-CG (modCH) comes from EM-seq rather than the evoC CHG/CHH zarr stores (evoC has limited non-CG sensitivity), and EM-seq exists for the adult timepoint only. The HPC batch (`hpc/scripts/05a`, `05b`) exports the CG zarr with `modality export quant` (per-CpG modC, mC, hmC, C and total counts) and sums them into 1 kb windows per sample. In evoC, modC also includes uncertain calls (not resolved between mC and hmC), so the composition plot has an uncertain share: modC − mC − hmC.

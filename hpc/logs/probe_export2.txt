@@ -1,0 +1,23 @@
+Logged in using stored credentials
+[38;5;23m2026-11-24 16:20:23[39m  [1m[38;5;123mProvenance information:[39m
+[38;5;23m2026-11-24 16:20:23[39m  cmd='/home/zalibhai/miniforge3/envs/modality/bin/modality export bedgraph --zarr-path /expanse/lustre/projects/csd940/zalibhai/biomodal/evoC-run/output/early-output/sample_outputs/zarr_store/CG/evoC_Bap1_run.genome.GRCm38_primary_assembly.dedup.CG.zarrz --sample-ids evoC-Bap1-P12-ctrl-F-1 --modification-count-column mc --denominator-column total_c -ac mc -ac hmc -ac total_c --tag probe2 --skip-rows-zero-counts --region 1:3000000-3010000 --output-dir /expanse/lustre/projects/csd940/zalibhai/early-modality/hpc/outputs/probe_export2'
+timestamp=2026-11-24T16:20:23.318830
+version=1.0.0
+user=zalibhai
+
+[39m
+[38;5;23m2026-11-24 16:20:23[39m  [1m[38;5;123mExporting BedGraph-style methylation data:[39m
+[38;5;23m2026-11-24 16:20:23[39m  [38;5;248mZarr Path[39m: /expanse/lustre/projects/csd940/zalibhai/biomodal/evoC-run/output/early-output/sample_outputs/zarr_store/CG/evoC_Bap1_run.genome.GRCm38_primary_assembly.dedup.CG.zarrz[39m
+[38;5;23m2026-11-24 16:20:23[39m  [38;5;248mSample Ids[39m: ['evoC-Bap1-P12-ctrl-F-1'][39m
+[38;5;23m2026-11-24 16:20:23[39m  [38;5;248mModification Count Column[39m: num_mc[39m
+[38;5;23m2026-11-24 16:20:23[39m  [38;5;248mDenominator Column[39m: num_total_c[39m
+[38;5;23m2026-11-24 16:20:23[39m  [38;5;248mAdditional Columns[39m: ['num_total_c'][39m
+[38;5;23m2026-11-24 16:20:23[39m  [38;5;248mTag[39m: probe2[39m
+[38;5;23m2026-11-24 16:20:23[39m  [38;5;248mSkip Rows Zero Counts[39m: True[39m
+[38;5;23m2026-11-24 16:20:23[39m  [38;5;248mRegion[39m: 1:3000000-3010000[39m
+[38;5;23m2026-11-24 16:20:23[39m  [38;5;248mOutput Dir[39m: /expanse/lustre/projects/csd940/zalibhai/early-modality/hpc/outputs/probe_export2[39m
+[38;5;23m2026-11-24 16:20:23[39m  [38;5;248mDisable Strand Merging[39m: False[39m
+[38;5;23m2026-11-24 16:20:23[39m  [38;5;248mMin Coverage[39m: 0[39m
+[38;5;23m2026-11-24 16:20:23[39m  [38;5;248mTabix[39m: False[39m
+[38;5;23m2026-11-24 16:20:26[39m  [1m[38;5;154mBedGraph export completed successfully! Outputs saved to: /expanse/lustre/projects/csd940/zalibhai/early-modality/hpc/outputs/probe_export2[39m
+[38;5;23m2026-11-24 16:20:26[39m  Wrote provenance sidecar file to /expanse/lustre/projects/csd940/zalibhai/early-modality/hpc/outputs/probe_export2/modality_metadata_20261124_162026.json[39m

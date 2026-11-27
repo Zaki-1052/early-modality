@@ -1,0 +1,18 @@
+=========================================
+P12 H2AK119ub bigwig merge
+Job ID: 56041706  Node: exp-12-11  Start: Tue Nov 24 19:28:45 PST 2026
+=========================================
+ctrl inputs:
+  /expanse/lustre/projects/csd940/zalibhai/sdsc/bigwigs/k119ub/sorted_230815index7P12ctrl1H2AK119ub_S11_L004_aligned_reads.bam_norm_rnorm_rnorm.bw
+  /expanse/lustre/projects/csd940/zalibhai/sdsc/bigwigs/k119ub/sorted_230815index9P12ctrl2H2AK119ub_S13_L004_aligned_reads.bam_norm_rnorm_rnorm.bw
+  /expanse/lustre/projects/csd940/zalibhai/sdsc/bigwigs/k119ub/sorted_241206_index_25_Bap1_P12_ctrl_1_H2AK119ub_S25_L004_aligned_reads.bam_norm_rnorm.bw
+  /expanse/lustre/projects/csd940/zalibhai/sdsc/bigwigs/k119ub/sorted_241206_index_27_Bap1_P12_ctrl_2_H2AK119ub_S27_L004_aligned_reads.bam_norm_rnorm.bw
+mut inputs:
+  /expanse/lustre/projects/csd940/zalibhai/sdsc/bigwigs/k119ub/sorted_230815index8P12mut1H2AK119ub_S12_L004_aligned_reads.bam_norm_rnorm_rnorm.bw
+  /expanse/lustre/projects/csd940/zalibhai/sdsc/bigwigs/k119ub/sorted_230815index10P12mut2H2AK119ub_S14_L004_aligned_reads.bam_norm_rnorm_rnorm.bw
+  /expanse/lustre/projects/csd940/zalibhai/sdsc/bigwigs/k119ub/sorted_241206_index_26_Bap1_P12_mut1_H2AK119ub_S26_L004_aligned_reads.bam_norm_rnorm.bw
+  /expanse/lustre/projects/csd940/zalibhai/sdsc/bigwigs/k119ub/sorted_241206_index_28_Bap1_P12_mut_2_H2AK119ub_S28_L004_aligned_reads.bam_norm_rnorm.bw
+total 321M
+-rw-r--r-- 1 zalibhai csd940 191M Nov 24 19:39 H2AK119ub_P12_ctrl.bw
+-rw-r--r-- 1 zalibhai csd940 181M Nov 24 19:50 H2AK119ub_P12_mut.bw
+End: Tue Nov 24 19:50:32 PST 2026

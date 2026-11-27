@@ -1,0 +1,66 @@
+#!/bin/bash
+# hpc/scripts/01_merge_k119ub_bigwigs.sb
+#SBATCH --job-name=k119ub_merge
+#SBATCH --output=/expanse/lustre/projects/csd940/zalibhai/early-modality/hpc/logs/%x_%j.out
+#SBATCH --partition=shared
+#SBATCH --nodes=1
+#SBATCH --ntasks=1
+#SBATCH --cpus-per-task=16
+#SBATCH --mem=128G
+#SBATCH --time=24:00:00
+#SBATCH --account=csd940
+
+# Merge the 8 per-sample P12 H2AK119ub bigwigs into one ctrl and one mut
+# group-mean bigwig with deepTools bigwigAverage (4 samples per group,
+# 2 batches: 230815 and 241206). Sample list matches data/k119ub_p12_samples.tsv.
+
+source ~/.bashrc
+conda activate calder2_env
+set -eo pipefail
+
+IN_DIR="/expanse/lustre/projects/csd940/zalibhai/sdsc/bigwigs/k119ub"
+OUT_DIR="/expanse/lustre/projects/csd940/zalibhai/early-modality/hpc/outputs/k119ub"
+
+CTRL=(
+  "${IN_DIR}/sorted_230815index7P12ctrl1H2AK119ub_S11_L004_aligned_reads.bam_norm_rnorm_rnorm.bw"
+  "${IN_DIR}/sorted_230815index9P12ctrl2H2AK119ub_S13_L004_aligned_reads.bam_norm_rnorm_rnorm.bw"
+  "${IN_DIR}/sorted_241206_index_25_Bap1_P12_ctrl_1_H2AK119ub_S25_L004_aligned_reads.bam_norm_rnorm.bw"
+  "${IN_DIR}/sorted_241206_index_27_Bap1_P12_ctrl_2_H2AK119ub_S27_L004_aligned_reads.bam_norm_rnorm.bw"
+)
+MUT=(
+  "${IN_DIR}/sorted_230815index8P12mut1H2AK119ub_S12_L004_aligned_reads.bam_norm_rnorm_rnorm.bw"
+  "${IN_DIR}/sorted_230815index10P12mut2H2AK119ub_S14_L004_aligned_reads.bam_norm_rnorm_rnorm.bw"
+  "${IN_DIR}/sorted_241206_index_26_Bap1_P12_mut1_H2AK119ub_S26_L004_aligned_reads.bam_norm_rnorm.bw"
+  "${IN_DIR}/sorted_241206_index_28_Bap1_P12_mut_2_H2AK119ub_S28_L004_aligned_reads.bam_norm_rnorm.bw"
+)
+
+for F in "${CTRL[@]}" "${MUT[@]}"; do
+    if [[ ! -s "$F" ]]; then
+        echo "ERROR: missing or empty input: $F"
+        exit 1
+    fi
+done
+
+mkdir -p "$OUT_DIR"
+
+echo "========================================="
+echo "P12 H2AK119ub bigwig merge"
+echo "Job ID: $SLURM_JOB_ID  Node: $HOSTNAME  Start: $(date)"
+echo "========================================="
+
+echo "ctrl inputs:"; printf '  %s\n' "${CTRL[@]}"
+bigwigAverage \
+    --bigwigs "${CTRL[@]}" \
+    --binSize 10 \
+    --numberOfProcessors 16 \
+    --outFileName "${OUT_DIR}/H2AK119ub_P12_ctrl.bw"
+
+echo "mut inputs:"; printf '  %s\n' "${MUT[@]}"
+bigwigAverage \
+    --bigwigs "${MUT[@]}" \
+    --binSize 10 \
+    --numberOfProcessors 16 \
+    --outFileName "${OUT_DIR}/H2AK119ub_P12_mut.bw"
+
+ls -lh "$OUT_DIR"
+echo "End: $(date)"

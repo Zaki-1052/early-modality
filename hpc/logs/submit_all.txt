@@ -1,0 +1,11 @@
+01  k119ub merge        56041706
+02  regulatory BEDs     56041707
+03  exon starts         56041708
+05a CG export (counts)  56041709
+04a item 6 matrix       56041710  after 56041707
+04b item 7 matrix       56041711  after 56041707
+04c item 8 matrix       56041712  after 56041707
+04d item 12 matrix      56041713  after 56041708
+05b CG 1 kb windows     56041714  after 56041709
+
+Status: sacct -j 56041706,56041707,56041708,56041709,56041710,56041711,56041712,56041713,56041714 --format=JobID,JobName%30,State,ExitCode,Elapsed,MaxRSS

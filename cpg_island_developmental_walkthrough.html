@@ -1,0 +1,751 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>CpG Island Developmental Methylation</title>
+<style>
+/* --- Tokens --- */
+:root {
+  --surface: #F7F8FA;
+  --surface-raised: #FFFFFF;
+  --text: #1E2328;
+  --text-secondary: #4A5568;
+  --accent: #2E6B8A;
+  --accent-light: #E8F1F5;
+  --emphasis: #D4713B;
+  --emphasis-light: #FDF0E8;
+  --subtle: #8B95A2;
+  --border: #D8DCE2;
+  --loss: #3A7CA5;
+  --gain: #C24B3F;
+  --warn-bg: #FFF3CD;
+  --warn-border: #E6C85C;
+  --warn-text: #6B5900;
+  --sidebar-bg: #EEF0F3;
+  --sidebar-active: #2E6B8A;
+  --row-alt: #F2F4F7;
+  --code-bg: #ECEEF2;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --surface: #1A1D23;
+    --surface-raised: #22262E;
+    --text: #E1E4E8;
+    --text-secondary: #9CA3AF;
+    --accent: #5BA3C9;
+    --accent-light: #1E3040;
+    --emphasis: #E8935A;
+    --emphasis-light: #3A2A1A;
+    --subtle: #6B7585;
+    --border: #353A44;
+    --loss: #5BA3C9;
+    --gain: #E07060;
+    --warn-bg: #3A3520;
+    --warn-border: #8A7A30;
+    --warn-text: #E6D88A;
+    --sidebar-bg: #16191F;
+    --sidebar-active: #5BA3C9;
+    --row-alt: #1E222A;
+    --code-bg: #282C34;
+  }
+}
+:root[data-theme="dark"] {
+  --surface: #1A1D23;
+  --surface-raised: #22262E;
+  --text: #E1E4E8;
+  --text-secondary: #9CA3AF;
+  --accent: #5BA3C9;
+  --accent-light: #1E3040;
+  --emphasis: #E8935A;
+  --emphasis-light: #3A2A1A;
+  --subtle: #6B7585;
+  --border: #353A44;
+  --loss: #5BA3C9;
+  --gain: #E07060;
+  --warn-bg: #3A3520;
+  --warn-border: #8A7A30;
+  --warn-text: #E6D88A;
+  --sidebar-bg: #16191F;
+  --sidebar-active: #5BA3C9;
+  --row-alt: #1E222A;
+  --code-bg: #282C34;
+}
+
+/* --- Reset --- */
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+body {
+  font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  font-size: 15px;
+  line-height: 1.6;
+  color: var(--text);
+  background: var(--surface);
+}
+
+/* --- Layout --- */
+.page { display: flex; min-height: 100vh; }
+
+nav.sidebar {
+  position: sticky;
+  top: 0;
+  height: 100vh;
+  width: 220px;
+  min-width: 220px;
+  background: var(--sidebar-bg);
+  border-right: 1px solid var(--border);
+  overflow-y: auto;
+  padding: 1.5rem 0;
+  font-size: 13px;
+  z-index: 10;
+}
+nav.sidebar .nav-title {
+  font-weight: 600;
+  font-size: 14px;
+  color: var(--accent);
+  padding: 0 1rem 0.75rem;
+  letter-spacing: -0.01em;
+}
+nav.sidebar a {
+  display: block;
+  padding: 0.35rem 1rem;
+  color: var(--text-secondary);
+  text-decoration: none;
+  border-left: 3px solid transparent;
+  transition: background 0.15s, border-color 0.15s;
+}
+nav.sidebar a:hover { background: var(--accent-light); }
+nav.sidebar a.active {
+  color: var(--sidebar-active);
+  border-left-color: var(--sidebar-active);
+  font-weight: 600;
+  background: var(--accent-light);
+}
+nav.sidebar .nav-group { margin-top: 1rem; }
+nav.sidebar .nav-group-label {
+  font-size: 10px;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: var(--subtle);
+  padding: 0 1rem 0.25rem;
+}
+
+main {
+  flex: 1;
+  max-width: 1100px;
+  margin: 0 auto;
+  padding: 2.5rem 2rem 4rem;
+}
+
+/* --- Typography --- */
+h1 {
+  font-size: 1.75rem;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  color: var(--text);
+  margin-bottom: 0.5rem;
+}
+h1 .subtitle {
+  display: block;
+  font-size: 0.9rem;
+  font-weight: 400;
+  color: var(--text-secondary);
+  margin-top: 0.25rem;
+}
+h2 {
+  font-size: 1.25rem;
+  font-weight: 600;
+  color: var(--accent);
+  margin: 3rem 0 1rem;
+  padding-bottom: 0.5rem;
+  border-bottom: 2px solid var(--accent);
+  letter-spacing: -0.01em;
+}
+h3 {
+  font-size: 1rem;
+  font-weight: 600;
+  color: var(--text);
+  margin: 1.5rem 0 0.75rem;
+}
+p { margin-bottom: 0.75rem; max-width: 65ch; }
+code {
+  font-family: ui-monospace, "SF Mono", "Cascadia Code", Menlo, monospace;
+  font-size: 0.85em;
+  background: var(--code-bg);
+  padding: 0.15em 0.35em;
+  border-radius: 3px;
+}
+
+/* --- Stat tiles --- */
+.stats {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1rem;
+  margin: 1rem 0 1.5rem;
+}
+.stat {
+  flex: 1;
+  min-width: 140px;
+  background: var(--surface-raised);
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  padding: 1rem 1.25rem;
+}
+.stat .value {
+  font-family: ui-monospace, "SF Mono", Menlo, monospace;
+  font-variant-numeric: tabular-nums;
+  font-size: 1.6rem;
+  font-weight: 700;
+  color: var(--emphasis);
+  line-height: 1.2;
+}
+.stat .label {
+  font-size: 0.8rem;
+  color: var(--text-secondary);
+  margin-top: 0.25rem;
+}
+.stat.highlight { border-color: var(--emphasis); background: var(--emphasis-light); }
+.stat.highlight .value { color: var(--emphasis); }
+
+/* --- Tables --- */
+.table-wrap { overflow-x: auto; margin: 1rem 0 1.5rem; }
+table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.875rem;
+  font-variant-numeric: tabular-nums;
+}
+thead th {
+  text-align: left;
+  padding: 0.6rem 0.75rem;
+  background: var(--accent);
+  color: #fff;
+  font-weight: 600;
+  font-size: 0.8rem;
+  position: sticky;
+  top: 0;
+}
+tbody td {
+  padding: 0.5rem 0.75rem;
+  border-bottom: 1px solid var(--border);
+}
+tbody tr:nth-child(even) { background: var(--row-alt); }
+td.num {
+  font-family: ui-monospace, "SF Mono", Menlo, monospace;
+  text-align: right;
+}
+
+/* --- Method/result boxes --- */
+.method {
+  background: var(--accent-light);
+  border-radius: 6px;
+  padding: 0.75rem 1rem;
+  margin: 0.75rem 0;
+  font-size: 0.875rem;
+}
+.method .tag {
+  display: inline-block;
+  background: var(--accent);
+  color: #fff;
+  font-size: 0.7rem;
+  font-weight: 700;
+  padding: 0.15em 0.5em;
+  border-radius: 3px;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  margin-right: 0.5rem;
+}
+
+/* --- Plots --- */
+.plot-wrap {
+  margin: 1.25rem 0;
+  background: var(--surface-raised);
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  overflow: hidden;
+}
+.plot-wrap img {
+  display: block;
+  width: 100%;
+  max-width: 100%;
+  height: auto;
+}
+.plot-caption {
+  padding: 0.5rem 1rem;
+  font-size: 0.8rem;
+  color: var(--text-secondary);
+  border-top: 1px solid var(--border);
+}
+
+/* --- Direction bar --- */
+.dir-bar {
+  display: flex;
+  height: 32px;
+  border-radius: 4px;
+  overflow: hidden;
+  margin: 0.75rem 0;
+  font-size: 0.8rem;
+  font-weight: 600;
+  color: #fff;
+}
+.dir-bar .loss { background: var(--loss); display: flex; align-items: center; justify-content: center; }
+.dir-bar .gain { background: var(--gain); display: flex; align-items: center; justify-content: center; }
+
+/* --- Warning banner --- */
+.warn {
+  background: var(--warn-bg);
+  border: 1px solid var(--warn-border);
+  color: var(--warn-text);
+  border-radius: 6px;
+  padding: 1rem 1.25rem;
+  margin: 1rem 0;
+  font-weight: 600;
+  font-size: 0.95rem;
+}
+
+/* --- Collapsible --- */
+details {
+  background: var(--surface-raised);
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  margin: 0.75rem 0;
+}
+details summary {
+  padding: 0.75rem 1rem;
+  font-weight: 600;
+  cursor: pointer;
+  color: var(--accent);
+  user-select: none;
+}
+details summary:hover { background: var(--accent-light); border-radius: 6px; }
+details[open] summary { border-bottom: 1px solid var(--border); border-radius: 6px 6px 0 0; }
+details .inner { padding: 1rem; }
+
+/* --- Side-by-side --- */
+.side-by-side {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 1rem;
+  margin: 1.25rem 0;
+}
+.side-by-side .plot-wrap { margin: 0; }
+.genotype-label {
+  font-size: 0.85rem;
+  font-weight: 600;
+  color: var(--accent);
+  margin-bottom: 0.25rem;
+}
+
+/* --- Responsive --- */
+@media (max-width: 1000px) {
+  nav.sidebar { display: none; }
+  main { padding: 1.5rem 1rem; }
+  .side-by-side { grid-template-columns: 1fr; }
+}
+
+/* --- Focus --- */
+a:focus-visible, summary:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+</style>
+</head>
+<body>
+<div class="page">
+
+<nav class="sidebar">
+  <div class="nav-title">CpG island timecourse</div>
+
+  <div class="nav-group">
+    <div class="nav-group-label">Overview</div>
+    <a href="#intro">Introduction</a>
+    <a href="#significance">Significance rates</a>
+    <a href="#direction">Direction</a>
+  </div>
+  <div class="nav-group">
+    <div class="nav-group-label">Per-genotype</div>
+    <a href="#volcanos">Volcanos</a>
+    <a href="#coordinated">Coordinated scatter</a>
+    <a href="#concordance">Island vs gene body</a>
+    <a href="#top-islands">Top islands</a>
+  </div>
+  <div class="nav-group">
+    <div class="nav-group-label">Cross-genotype</div>
+    <a href="#cross-overlap">Overlap</a>
+    <a href="#cross-effect">Effect sizes</a>
+  </div>
+</nav>
+
+<main>
+
+<!-- ============================================================ -->
+<!-- INTRODUCTION -->
+<!-- ============================================================ -->
+
+<h1 id="intro">CpG island developmental methylation
+  <span class="subtitle">P12 vs P60 timecourse | CG context | biomodal DUET evoC | GRCm38 (mm10)</span>
+</h1>
+
+<p>CpG island mC and hmC DMRs from the P12-vs-P60 timecourse, run separately for each genotype. <code>mod_difference = P60 - P12</code>. Each island is annotated with its nearest TSS gene via <code>TxDb.Mmusculus.UCSC.mm10.knownGene</code> and <code>org.Mm.eg.db</code>. 93% of islands fall within 2 kb of a TSS.</p>
+
+<p>Gene bodies show widespread developmental methylation remodeling (77-86% significant). CpG islands are far more resistant: only 10-13% reach significance. The islands that do change follow the same mC&#x2193;/hmC&#x2191; direction as gene bodies.</p>
+
+<div class="method"><span class="tag">Method</span> Section 40. CpG island DMR BEDs (13-column, no gene name) loaded via <code>load_dmr_bed()</code> + <code>dedup_by_coordinates()</code>. Nearest gene via <code>GenomicRanges::nearest()</code> against <code>GenomicFeatures::genes(TxDb)</code>, Entrez-to-symbol via <code>AnnotationDbi::select(org.Mm.eg.db)</code>. mC and hmC tables joined by island coordinates. Cross-genotype comparison (section 96) reads section 40 output tables and classifies by shared/unique significance.</div>
+
+<div class="stats">
+  <div class="stat">
+    <div class="value">8,054</div>
+    <div class="label">Islands tested (Control)</div>
+  </div>
+  <div class="stat">
+    <div class="value">8,254</div>
+    <div class="label">Islands tested (Mutant)</div>
+  </div>
+  <div class="stat highlight">
+    <div class="value">~12%</div>
+    <div class="label">Significant (vs 77-86% at gene bodies)</div>
+  </div>
+</div>
+
+<!-- ============================================================ -->
+<!-- SIGNIFICANCE OVERVIEW -->
+<!-- ============================================================ -->
+
+<h2 id="significance">Significance: CpG island vs gene body</h2>
+
+<div class="table-wrap">
+<table>
+<thead>
+  <tr><th>Genotype</th><th>Region</th><th>5mC sig</th><th>5mC %</th><th>5hmC sig</th><th>5hmC %</th></tr>
+</thead>
+<tbody>
+  <tr><td>Control</td><td>Gene body</td><td class="num">16,179</td><td class="num">77.2%</td><td class="num">18,109</td><td class="num">86.4%</td></tr>
+  <tr><td>Control</td><td>CpG island</td><td class="num">962</td><td class="num">11.9%</td><td class="num">1,076</td><td class="num">13.4%</td></tr>
+  <tr><td>Mutant</td><td>Gene body</td><td class="num">15,439</td><td class="num">73.6%</td><td class="num">17,784</td><td class="num">84.8%</td></tr>
+  <tr><td>Mutant</td><td>CpG island</td><td class="num">812</td><td class="num">9.8%</td><td class="num">913</td><td class="num">11.1%</td></tr>
+</tbody>
+</table>
+</div>
+
+<div class="side-by-side">
+  <div>
+    <div class="genotype-label">Control</div>
+    <div class="plot-wrap">
+      <img src="timecourse/plots/ctrl/visualizations/40_cpg_island_developmental/40a_significance_overview/40a_significance_overview.jpg" alt="40a ctrl">
+      <div class="plot-caption">Fraction significant at gene bodies vs CpG islands.</div>
+    </div>
+  </div>
+  <div>
+    <div class="genotype-label">Mutant</div>
+    <div class="plot-wrap">
+      <img src="timecourse/plots/mut/visualizations/40_cpg_island_developmental/40a_significance_overview/40a_significance_overview.jpg" alt="40a mut">
+      <div class="plot-caption">Same comparison for the mutant timecourse.</div>
+    </div>
+  </div>
+</div>
+
+<!-- ============================================================ -->
+<!-- DIRECTION -->
+<!-- ============================================================ -->
+
+<h2 id="direction">Direction of CpG island changes</h2>
+
+<p>Among significant CpG islands, the direction matches gene bodies: hmC increases at P60 in &gt;97% of significant islands; mC decreases in ~65%. The mC split is less extreme than at gene bodies (67% gene-body mC decreases vs 65% island mC decreases) but the hmC direction is nearly absolute.</p>
+
+<div class="table-wrap">
+<table>
+<thead>
+  <tr><th>Genotype</th><th>Mark</th><th>Decreased</th><th>Increased</th><th>% decreased</th></tr>
+</thead>
+<tbody>
+  <tr><td>Control</td><td>5mC</td><td class="num">623</td><td class="num">339</td><td class="num">64.8%</td></tr>
+  <tr><td>Control</td><td>5hmC</td><td class="num">29</td><td class="num">1,047</td><td class="num">2.7%</td></tr>
+  <tr><td>Mutant</td><td>5mC</td><td class="num">579</td><td class="num">233</td><td class="num">71.3%</td></tr>
+  <tr><td>Mutant</td><td>5hmC</td><td class="num">34</td><td class="num">879</td><td class="num">3.7%</td></tr>
+</tbody>
+</table>
+</div>
+
+<h3>Control: CpG island 5mC direction</h3>
+<div class="dir-bar">
+  <div class="loss" style="flex:64.8">623 decreased (64.8%)</div>
+  <div class="gain" style="flex:35.2">339 increased (35.2%)</div>
+</div>
+
+<h3>Control: CpG island 5hmC direction</h3>
+<div class="dir-bar">
+  <div class="gain" style="flex:97.3">1,047 increased (97.3%)</div>
+  <div class="loss" style="flex:2.7">29 decreased (2.7%)</div>
+</div>
+
+<div class="side-by-side">
+  <div>
+    <div class="genotype-label">Control</div>
+    <div class="plot-wrap">
+      <img src="timecourse/plots/ctrl/visualizations/40_cpg_island_developmental/40b_direction_bars/40b_direction_bars.jpg" alt="40b ctrl">
+    </div>
+  </div>
+  <div>
+    <div class="genotype-label">Mutant</div>
+    <div class="plot-wrap">
+      <img src="timecourse/plots/mut/visualizations/40_cpg_island_developmental/40b_direction_bars/40b_direction_bars.jpg" alt="40b mut">
+    </div>
+  </div>
+</div>
+
+<!-- ============================================================ -->
+<!-- VOLCANO PLOTS -->
+<!-- ============================================================ -->
+
+<h2 id="volcanos">Volcano plots</h2>
+
+<div class="method"><span class="tag">Method</span> x = methylation difference (P60 minus P12, percent). y = -log10(q-value), capped at 300. Top 10 islands per direction labeled with nearest TSS gene. Source: CpG island mC and hmC DMR BEDs from the modality pipeline.</div>
+
+<h3>Control</h3>
+<div class="plot-wrap">
+  <img src="timecourse/plots/ctrl/visualizations/40_cpg_island_developmental/40c_volcano_combined/40c_volcano_combined.jpg" alt="40c ctrl">
+  <div class="plot-caption">Control CpG island volcanos. The mC volcano shows islands spread in both directions; hmC is almost entirely rightward (increase at P60). Top genes include Zbtb7a, Kcnc1, Foxo3, Rn45s.</div>
+</div>
+
+<h3>Mutant</h3>
+<div class="plot-wrap">
+  <img src="timecourse/plots/mut/visualizations/40_cpg_island_developmental/40c_volcano_combined/40c_volcano_combined.jpg" alt="40c mut">
+  <div class="plot-caption">Mutant CpG island volcanos. Same pattern, fewer significant points.</div>
+</div>
+
+<!-- ============================================================ -->
+<!-- COORDINATED CHANGES -->
+<!-- ============================================================ -->
+
+<h2 id="coordinated">Coordinated mC/hmC changes at CpG islands</h2>
+
+<div class="method"><span class="tag">Method</span> Islands significant in both 5mC and 5hmC (q &lt; 0.05) are classified by quadrant. <code>combined_effect = |mC change| + |hmC change|</code>. Top coordinated islands labeled with nearest TSS gene.</div>
+
+<div class="stats">
+  <div class="stat">
+    <div class="value">725</div>
+    <div class="label">Control: both marks significant</div>
+  </div>
+  <div class="stat highlight">
+    <div class="value">502</div>
+    <div class="label">Control: mC&#x2193;/hmC&#x2191; (69.2%)</div>
+  </div>
+  <div class="stat">
+    <div class="value">586</div>
+    <div class="label">Mutant: both marks significant</div>
+  </div>
+  <div class="stat highlight">
+    <div class="value">445</div>
+    <div class="label">Mutant: mC&#x2193;/hmC&#x2191; (75.9%)</div>
+  </div>
+</div>
+
+<div class="side-by-side">
+  <div>
+    <div class="genotype-label">Control</div>
+    <div class="plot-wrap">
+      <img src="timecourse/plots/ctrl/visualizations/40_cpg_island_developmental/40d_coordinated_scatter/40d_coordinated_scatter.jpg" alt="40d ctrl">
+      <div class="plot-caption">502 islands show mC&#x2193;/hmC&#x2191;. Top: Mtcl1, Snrk, Kcnc1, Grm4, Speg, Tiam1, Tet3, Zbtb7a, Kcnj12, Ppp5c.</div>
+    </div>
+  </div>
+  <div>
+    <div class="genotype-label">Mutant</div>
+    <div class="plot-wrap">
+      <img src="timecourse/plots/mut/visualizations/40_cpg_island_developmental/40d_coordinated_scatter/40d_coordinated_scatter.jpg" alt="40d mut">
+      <div class="plot-caption">445 islands show mC&#x2193;/hmC&#x2191;. Top: Kcnc1, Grm4, Mtcl1, Zbtb7a, Map1a, Wdfy3, Tiam1, Speg, Kcnj12.</div>
+    </div>
+  </div>
+</div>
+
+<!-- ============================================================ -->
+<!-- CONCORDANCE -->
+<!-- ============================================================ -->
+
+<h2 id="concordance">CpG island vs gene-body concordance</h2>
+
+<div class="method"><span class="tag">Method</span> Promoter CpG islands (within 2 kb of TSS, one per gene by lowest mC q-value) matched to gene-body DMRs by gene symbol. Spearman correlation of CpG island <code>mod_difference</code> vs gene-body <code>mod_difference</code> for mC and hmC separately. Control: 6,045 matched genes. Mutant: 6,165 matched genes.</div>
+
+<div class="table-wrap">
+<table>
+<thead>
+  <tr><th>Genotype</th><th>Mark</th><th>Spearman rho</th><th>p</th><th>n</th></tr>
+</thead>
+<tbody>
+  <tr><td>Control</td><td>5mC</td><td class="num">0.219</td><td class="num">&lt; 2.2e-16</td><td class="num">6,045</td></tr>
+  <tr><td>Control</td><td>5hmC</td><td class="num">0.019</td><td class="num">0.149</td><td class="num">6,045</td></tr>
+  <tr><td>Mutant</td><td>5mC</td><td class="num">0.171</td><td class="num">&lt; 2.2e-16</td><td class="num">6,165</td></tr>
+  <tr><td>Mutant</td><td>5hmC</td><td class="num">0.056</td><td class="num">1.26e-5</td><td class="num">6,165</td></tr>
+</tbody>
+</table>
+</div>
+
+<p>mC changes at CpG islands and gene bodies correlate modestly (rho = 0.22 control, 0.17 mutant). hmC changes do not correlate in control (rho = 0.019, NS) and barely in mutant (rho = 0.056). The developmental hmC gain at CpG islands and gene bodies are largely independent processes.</p>
+
+<div class="side-by-side">
+  <div>
+    <div class="genotype-label">Control</div>
+    <div class="plot-wrap">
+      <img src="timecourse/plots/ctrl/visualizations/40_cpg_island_developmental/40e_concordance/40e_concordance.jpg" alt="40e ctrl">
+      <div class="plot-caption">mC shows a weak positive correlation; hmC shows none.</div>
+    </div>
+  </div>
+  <div>
+    <div class="genotype-label">Mutant</div>
+    <div class="plot-wrap">
+      <img src="timecourse/plots/mut/visualizations/40_cpg_island_developmental/40e_concordance/40e_concordance.jpg" alt="40e mut">
+      <div class="plot-caption">Same pattern. mC weakly concordant, hmC uncorrelated.</div>
+    </div>
+  </div>
+</div>
+
+<!-- ============================================================ -->
+<!-- TOP ISLANDS -->
+<!-- ============================================================ -->
+
+<h2 id="top-islands">Top coordinated CpG islands</h2>
+
+<div class="method"><span class="tag">Method</span> Top 20 mC&#x2193;/hmC&#x2191; CpG islands ranked by <code>|mC change| + |hmC change|</code>. Labeled with nearest TSS gene and genomic coordinates.</div>
+
+<div class="table-wrap">
+<table>
+<thead>
+  <tr><th>Gene</th><th>Chr</th><th>mC change</th><th>hmC change</th><th>Combined</th><th>Genotype</th></tr>
+</thead>
+<tbody>
+  <tr><td>Kcnc1</td><td>chr7</td><td class="num">&minus;57.6%</td><td class="num">+34.1%</td><td class="num">0.917</td><td>Control</td></tr>
+  <tr><td>Mtcl1</td><td>chr17</td><td class="num">&minus;46.2%</td><td class="num">+41.7%</td><td class="num">0.879</td><td>Control</td></tr>
+  <tr><td>Tet3</td><td>chr6</td><td class="num">&minus;51.9%</td><td class="num">+32.1%</td><td class="num">0.840</td><td>Control</td></tr>
+  <tr><td>Speg</td><td>chr1</td><td class="num">&minus;48.4%</td><td class="num">+34.1%</td><td class="num">0.826</td><td>Control</td></tr>
+  <tr><td>Snrk</td><td>chr9</td><td class="num">&minus;41.0%</td><td class="num">+40.8%</td><td class="num">0.818</td><td>Control</td></tr>
+  <tr><td>Kcnc1</td><td>chr7</td><td class="num">&minus;53.8%</td><td class="num">+34.9%</td><td class="num">0.887</td><td>Mutant</td></tr>
+  <tr><td>Wdfy3</td><td>chr5</td><td class="num">&minus;46.5%</td><td class="num">+32.5%</td><td class="num">0.790</td><td>Mutant</td></tr>
+  <tr><td>Grm4</td><td>chr17</td><td class="num">&minus;39.5%</td><td class="num">+35.7%</td><td class="num">0.752</td><td>Mutant</td></tr>
+  <tr><td>Zbtb7a</td><td>chr10</td><td class="num">&minus;41.6%</td><td class="num">+33.1%</td><td class="num">0.747</td><td>Mutant</td></tr>
+  <tr><td>Mtcl1</td><td>chr17</td><td class="num">&minus;38.3%</td><td class="num">+34.8%</td><td class="num">0.731</td><td>Mutant</td></tr>
+</tbody>
+</table>
+</div>
+
+<p>Kcnc1 is the top coordinated island in both genotypes. Tet3's own promoter CpG island is #3 in control (mC: -51.9%, hmC: +32.1%).</p>
+
+<div class="side-by-side">
+  <div>
+    <div class="genotype-label">Control</div>
+    <div class="plot-wrap">
+      <img src="timecourse/plots/ctrl/visualizations/40_cpg_island_developmental/40f_top_coordinated_islands/40f_top_coordinated_islands.jpg" alt="40f ctrl">
+    </div>
+  </div>
+  <div>
+    <div class="genotype-label">Mutant</div>
+    <div class="plot-wrap">
+      <img src="timecourse/plots/mut/visualizations/40_cpg_island_developmental/40f_top_coordinated_islands/40f_top_coordinated_islands.jpg" alt="40f mut">
+    </div>
+  </div>
+</div>
+
+<!-- ============================================================ -->
+<!-- CROSS-GENOTYPE OVERLAP -->
+<!-- ============================================================ -->
+
+<h2 id="cross-overlap">Cross-genotype overlap</h2>
+
+<div class="method"><span class="tag">Method</span> Section 96. CpG island DMR tables from section 40 (ctrl and mut) joined by island coordinates. 7,356 islands present in both genotypes. Each island classified as Shared, Control-unique, Mutant-unique or Neither for each mark and for the coordinated pattern. <code>ggVennDiagram</code> for overlap visualization.</div>
+
+<div class="stats">
+  <div class="stat">
+    <div class="value">7,356</div>
+    <div class="label">Islands in both genotypes</div>
+  </div>
+  <div class="stat highlight">
+    <div class="value">367</div>
+    <div class="label">Shared coordinated</div>
+  </div>
+  <div class="stat">
+    <div class="value">133</div>
+    <div class="label">Control-unique coordinated</div>
+  </div>
+  <div class="stat">
+    <div class="value">77</div>
+    <div class="label">Mutant-unique coordinated</div>
+  </div>
+</div>
+
+<div class="table-wrap">
+<table>
+<thead>
+  <tr><th>Category</th><th>Shared</th><th>Ctrl-unique</th><th>Mut-unique</th><th>Neither</th></tr>
+</thead>
+<tbody>
+  <tr><td>5mC significant</td><td class="num">592</td><td class="num">349</td><td class="num">201</td><td class="num">6,214</td></tr>
+  <tr><td>5hmC significant</td><td class="num">772</td><td class="num">289</td><td class="num">132</td><td class="num">6,163</td></tr>
+  <tr><td>Coordinated mC&#x2193;/hmC&#x2191;</td><td class="num">367</td><td class="num">133</td><td class="num">77</td><td class="num">6,779</td></tr>
+</tbody>
+</table>
+</div>
+
+<p>Control has more unique significant islands than mutant in every category. The pattern matches what we see at gene bodies: the mutant shows less developmental change.</p>
+
+<div class="plot-wrap">
+  <img src="timecourse/plots/cross/visualizations/96_cpg_island_cross_genotype/96a_venn_overlap/96a_venn_overlap.jpg" alt="96a venn">
+  <div class="plot-caption">Venn diagrams of Control vs Mutant overlap for mC-significant, hmC-significant and coordinated islands.</div>
+</div>
+
+<div class="plot-wrap">
+  <img src="timecourse/plots/cross/visualizations/96_cpg_island_cross_genotype/96c_summary_bar/96c_summary_bar.jpg" alt="96c bar">
+  <div class="plot-caption">Shared, Control-unique and Mutant-unique counts per category.</div>
+</div>
+
+<!-- ============================================================ -->
+<!-- CROSS-GENOTYPE EFFECT SIZES -->
+<!-- ============================================================ -->
+
+<h2 id="cross-effect">Cross-genotype effect sizes</h2>
+
+<div class="method"><span class="tag">Method</span> Spearman correlation of Control mod_difference vs Mutant mod_difference per island. All 7,356 islands in both genotypes. Diagonal = equal change in both genotypes.</div>
+
+<div class="stats">
+  <div class="stat">
+    <div class="value">0.444</div>
+    <div class="label">mC rho (Ctrl vs Mut)</div>
+  </div>
+  <div class="stat">
+    <div class="value">0.528</div>
+    <div class="label">hmC rho (Ctrl vs Mut)</div>
+  </div>
+</div>
+
+<p>The two genotypes' CpG island changes are moderately correlated: the same islands tend to change in the same direction and by similar amounts. The hmC correlation is stronger than the mC correlation. Most points sit below the diagonal for hmC, consistent with the mutant having smaller developmental hmC gains.</p>
+
+<div class="plot-wrap">
+  <img src="timecourse/plots/cross/visualizations/96_cpg_island_cross_genotype/96b_effect_scatter/96b_effect_scatter.jpg" alt="96b scatter">
+  <div class="plot-caption">Control vs Mutant change per island. Blue = Control-unique significant. Red = Mutant-unique. Grey = Shared significant or Neither.</div>
+</div>
+
+</main>
+</div>
+
+<script>
+(function() {
+  var links = document.querySelectorAll('nav.sidebar a');
+  var sections = [];
+  links.forEach(function(a) {
+    var id = a.getAttribute('href');
+    if (id && id.startsWith('#')) {
+      var el = document.getElementById(id.slice(1));
+      if (el) sections.push({ el: el, link: a });
+    }
+  });
+  function update() {
+    var scrollY = window.scrollY + 80;
+    var current = null;
+    for (var i = sections.length - 1; i >= 0; i--) {
+      if (sections[i].el.offsetTop <= scrollY) { current = sections[i]; break; }
+    }
+    links.forEach(function(a) { a.classList.remove('active'); });
+    if (current) current.link.classList.add('active');
+  }
+  window.addEventListener('scroll', update, { passive: true });
+  update();
+})();
+</script>
+</body>
+</html>

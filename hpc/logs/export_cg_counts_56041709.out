@@ -1,0 +1,47 @@
+=========================================
+CG quant export (per-CpG counts)
+Job ID: 56041709  Node: exp-7-26  Start: Tue Nov 24 20:43:15 PST 2026
+Zarr: /expanse/lustre/projects/csd940/zalibhai/biomodal/evoC-run/output/early-output/sample_outputs/zarr_store/CG/evoC_Bap1_run.genome.GRCm38_primary_assembly.dedup.CG.zarrz
+Output: /expanse/lustre/projects/csd940/zalibhai/biomodal/evoC-run/exports/quant_CG
+=========================================
+Logged in using stored credentials
+[38;5;23m2026-11-24 20:43:20[39m  [1m[38;5;123mProvenance information:[39m
+[38;5;23m2026-11-24 20:43:20[39m  cmd='/home/zalibhai/miniforge3/envs/modality/bin/modality export quant --zarr-path /expanse/lustre/projects/csd940/zalibhai/biomodal/evoC-run/output/early-output/sample_outputs/zarr_store/CG/evoC_Bap1_run.genome.GRCm38_primary_assembly.dedup.CG.zarrz --tag genome --skip-rows-zero-counts --tabix --output-dir /expanse/lustre/projects/csd940/zalibhai/biomodal/evoC-run/exports/quant_CG'
+timestamp=2026-11-24T20:43:20.912984
+version=1.0.0
+user=zalibhai
+
+[39m
+[38;5;23m2026-11-24 20:43:20[39m  [1m[38;5;123mExporting quantification data:[39m
+[38;5;23m2026-11-24 20:43:20[39m  [38;5;248mZarr Path[39m: /expanse/lustre/projects/csd940/zalibhai/biomodal/evoC-run/output/early-output/sample_outputs/zarr_store/CG/evoC_Bap1_run.genome.GRCm38_primary_assembly.dedup.CG.zarrz[39m
+[38;5;23m2026-11-24 20:43:20[39m  [38;5;248mTag[39m: genome[39m
+[38;5;23m2026-11-24 20:43:20[39m  [38;5;248mSkip Rows Zero Counts[39m: True[39m
+[38;5;23m2026-11-24 20:43:20[39m  [38;5;248mTabix[39m: True[39m
+[38;5;23m2026-11-24 20:43:20[39m  [38;5;248mOutput Dir[39m: /expanse/lustre/projects/csd940/zalibhai/biomodal/evoC-run/exports/quant_CG[39m
+[38;5;23m2026-11-24 20:43:20[39m  [38;5;248mSample Ids[39m: None[39m
+[38;5;23m2026-11-24 20:43:20[39m  [38;5;248mMode[39m: infer[39m
+[38;5;23m2026-11-24 20:43:20[39m  [38;5;248mModc Degenerate In Evoc[39m: False[39m
+[38;5;23m2026-11-24 20:43:20[39m  [38;5;248mDisable Strand Merging[39m: False[39m
+[38;5;23m2026-11-24 20:43:20[39m  [38;5;248mMin Coverage[39m: 0[39m
+[38;5;23m2026-11-24 20:43:20[39m  [38;5;248mRegion[39m: None[39m
+[38;5;23m2026-11-24 21:01:53[39m  [1m[38;5;154mQuant export completed successfully! Outputs saved to: /expanse/lustre/projects/csd940/zalibhai/biomodal/evoC-run/exports/quant_CG[39m
+[38;5;23m2026-11-24 21:01:53[39m  Wrote provenance sidecar file to /expanse/lustre/projects/csd940/zalibhai/biomodal/evoC-run/exports/quant_CG/modality_metadata_20261124_210153.json[39m
+total 950M
+-rw-r--r-- 1 zalibhai csd940 119M Nov 24 20:57 evoC-Bap1-P12-ctrl-F-1.genome.modc_quant.tsv.gz
+-rw-r--r-- 1 zalibhai csd940 1.4M Nov 24 20:57 evoC-Bap1-P12-ctrl-F-1.genome.modc_quant.tsv.gz.tbi
+-rw-r--r-- 1 zalibhai csd940 124M Nov 24 20:48 evoC-Bap1-P12-ctrl-F-2.genome.modc_quant.tsv.gz
+-rw-r--r-- 1 zalibhai csd940 1.4M Nov 24 20:48 evoC-Bap1-P12-ctrl-F-2.genome.modc_quant.tsv.gz.tbi
+-rw-r--r-- 1 zalibhai csd940 135M Nov 24 21:01 evoC-Bap1-P12-ctrl-M-1.genome.modc_quant.tsv.gz
+-rw-r--r-- 1 zalibhai csd940 1.5M Nov 24 21:01 evoC-Bap1-P12-ctrl-M-1.genome.modc_quant.tsv.gz.tbi
+-rw-r--r-- 1 zalibhai csd940 119M Nov 24 20:50 evoC-Bap1-P12-ctrl-M-2.genome.modc_quant.tsv.gz
+-rw-r--r-- 1 zalibhai csd940 1.4M Nov 24 20:50 evoC-Bap1-P12-ctrl-M-2.genome.modc_quant.tsv.gz.tbi
+-rw-r--r-- 1 zalibhai csd940 124M Nov 24 20:59 evoC-Bap1-P12-mut-F-1.genome.modc_quant.tsv.gz
+-rw-r--r-- 1 zalibhai csd940 1.4M Nov 24 20:59 evoC-Bap1-P12-mut-F-1.genome.modc_quant.tsv.gz.tbi
+-rw-r--r-- 1 zalibhai csd940 125M Nov 24 20:55 evoC-Bap1-P12-mut-F-2.genome.modc_quant.tsv.gz
+-rw-r--r-- 1 zalibhai csd940 1.4M Nov 24 20:55 evoC-Bap1-P12-mut-F-2.genome.modc_quant.tsv.gz.tbi
+-rw-r--r-- 1 zalibhai csd940 123M Nov 24 20:52 evoC-Bap1-P12-mut-M-1.genome.modc_quant.tsv.gz
+-rw-r--r-- 1 zalibhai csd940 1.5M Nov 24 20:52 evoC-Bap1-P12-mut-M-1.genome.modc_quant.tsv.gz.tbi
+-rw-r--r-- 1 zalibhai csd940 121M Nov 24 20:46 evoC-Bap1-P12-mut-M-2.genome.modc_quant.tsv.gz
+-rw-r--r-- 1 zalibhai csd940 1.5M Nov 24 20:46 evoC-Bap1-P12-mut-M-2.genome.modc_quant.tsv.gz.tbi
+-rw-r--r-- 1 zalibhai csd940 1.9K Nov 24 21:01 modality_metadata_20261124_210153.json
+End: Tue Nov 24 21:01:54 PST 2026

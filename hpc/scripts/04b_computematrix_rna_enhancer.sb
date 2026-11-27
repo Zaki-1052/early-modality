@@ -1,0 +1,60 @@
+#!/bin/bash
+# hpc/scripts/04b_computematrix_rna_enhancer.sb
+#SBATCH --job-name=cm_item7_enhancer_tss
+#SBATCH --output=/expanse/lustre/projects/csd940/zalibhai/early-modality/hpc/logs/%x_%j.out
+#SBATCH --partition=shared
+#SBATCH --nodes=1
+#SBATCH --ntasks=1
+#SBATCH --cpus-per-task=32
+#SBATCH --mem=128G
+#SBATCH --time=24:00:00
+#SBATCH --account=csd940
+
+# Item 7: P12 RNA-seq (eRNA / TSS RNA) and CG 5mC/5hmC centered on active
+# enhancers and protein-coding TSS, +/- 2 kb, 10 bp bins. TSS rows are
+# stranded, so minus-strand TSS are flipped. Quartile splits happen in R.
+# Missing bigwig data stays NaN (no --missingDataAsZero).
+
+source ~/.bashrc
+conda activate calder2_env
+set -eo pipefail
+
+NAME="item7_rna_enhancer_tss"
+CG="/expanse/lustre/projects/csd940/zalibhai/biomodal/evoC-run/exports/bigwig/merged_percpg"
+P12="/expanse/lustre/projects/csd940/zalibhai/early-modality/hpc/outputs/p12_merged"
+BEDS="/expanse/lustre/projects/csd940/zalibhai/early-modality/hpc/outputs/regulatory_beds"
+BLACKLIST="/expanse/lustre/projects/csd940/zalibhai/mariner_hi-c/tads/mm10-blacklist.v2.bed"
+OUT_DIR="/expanse/lustre/projects/csd940/zalibhai/early-modality/hpc/outputs/computematrix"
+
+BIGWIGS=("${P12}/RNA_P12_ctrl.bw" "${P12}/RNA_P12_mut.bw" "${CG}/CG_mc_ctrl.bw" "${CG}/CG_mc_mut.bw" "${CG}/CG_hmc_ctrl.bw" "${CG}/CG_hmc_mut.bw")
+LABELS=(RNA_ctrl RNA_mut mC_ctrl mC_mut hmC_ctrl hmC_mut)
+REGIONS=("${BEDS}/active_enhancers.bed" "${BEDS}/tss_proteincoding.bed")
+
+for F in "${BIGWIGS[@]}" "${REGIONS[@]}" "$BLACKLIST"; do
+    if [[ ! -s "$F" ]]; then
+        echo "ERROR: missing or empty input: $F"
+        exit 1
+    fi
+done
+mkdir -p "$OUT_DIR"
+
+echo "computeMatrix ${NAME}  Job ID: $SLURM_JOB_ID  Node: $HOSTNAME  Start: $(date)"
+printf '  bigwig: %s\n' "${BIGWIGS[@]}"
+printf '  region: %s (%d rows)\n' "${REGIONS[0]}" "$(wc -l < "${REGIONS[0]}")" "${REGIONS[1]}" "$(wc -l < "${REGIONS[1]}")"
+
+computeMatrix reference-point \
+    --referencePoint center \
+    -S "${BIGWIGS[@]}" \
+    -R "${REGIONS[@]}" \
+    --samplesLabel "${LABELS[@]}" \
+    -b 2000 -a 2000 \
+    --binSize 10 \
+    --sortRegions keep \
+    -bl "$BLACKLIST" \
+    --numberOfProcessors 32 \
+    -o "${OUT_DIR}/${NAME}.gz" \
+    --outFileNameMatrix "${OUT_DIR}/${NAME}_values.tab" \
+    --outFileSortedRegions "${OUT_DIR}/${NAME}_regions.bed"
+
+ls -lh "${OUT_DIR}/${NAME}"*
+echo "End: $(date)"

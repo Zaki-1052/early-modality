@@ -1,0 +1,105 @@
+#!/bin/bash
+# hpc/scripts/05b_tile_1kb_bins.sb
+#SBATCH --job-name=tile_cg_1kb
+#SBATCH --output=/expanse/lustre/projects/csd940/zalibhai/early-modality/hpc/logs/%x_%j.out
+#SBATCH --partition=shared
+#SBATCH --nodes=1
+#SBATCH --ntasks=1
+#SBATCH --cpus-per-task=16
+#SBATCH --mem=128G
+#SBATCH --time=24:00:00
+#SBATCH --account=csd940
+
+# Item 5: sum per-CpG counts from the 05a quant files into 1 kb genome
+# windows, per sample. Per window and sample: modC, mC, hmC and total_c counts,
+# and the number of CpGs with data. modC - mC - hmC is the uncertain share.
+# No coverage filter here; the >= 20 reads filter and the composition plot
+# happen in R from these sums.
+#
+# Per sample: skip the "#" header, add the "chr" prefix, keep chr[0-9XYM]+,
+# convert the 1-based Start to a 1 bp BED interval, stop on a row that is not
+# 8 columns or where num_modC + num_C > num_total or num_mC + num_hmC > num_modC,
+# sort, then bedtools map onto the windows.
+# Coverage is total_c = num_modC + num_C (the bedgraph total_c); num_total
+# also counts n/other reads and is not used.
+# Output: hpc/outputs/tiled_bins/CG_1kb_bins.tsv.gz, one row per window:
+#   chr, start, end, then <sample>_modc, <sample>_mc, <sample>_hmc, <sample>_total_c, <sample>_n_cpg per sample
+# Per-sample window files and sorted BEDs stay in hpc/outputs/tiled_bins/work_<job id>/.
+
+source ~/.bashrc
+conda activate mariner_env
+set -eo pipefail
+export LC_ALL=C
+
+QUANT_DIR="/expanse/lustre/projects/csd940/zalibhai/biomodal/evoC-run/exports/quant_CG"
+CHROM_SIZES="/expanse/lustre/projects/csd940/zalibhai/biomodal/evoC-run/exports/mm10.chrom.sizes"
+OUT_DIR="/expanse/lustre/projects/csd940/zalibhai/early-modality/hpc/outputs/tiled_bins"
+WORK="${OUT_DIR}/work_${SLURM_JOB_ID}"
+OUT="${OUT_DIR}/CG_1kb_bins.tsv.gz"
+
+SAMPLES=(
+  evoC-Bap1-P12-ctrl-F-1 evoC-Bap1-P12-ctrl-F-2 evoC-Bap1-P12-ctrl-M-1 evoC-Bap1-P12-ctrl-M-2
+  evoC-Bap1-P12-mut-F-1  evoC-Bap1-P12-mut-F-2  evoC-Bap1-P12-mut-M-1  evoC-Bap1-P12-mut-M-2
+)
+
+for S in "${SAMPLES[@]}"; do
+    if [[ ! -s "${QUANT_DIR}/${S}.genome.modc_quant.tsv.gz" ]]; then
+        echo "ERROR: missing or empty input: ${QUANT_DIR}/${S}.genome.modc_quant.tsv.gz"
+        exit 1
+    fi
+done
+if [[ ! -s "$CHROM_SIZES" ]]; then
+    echo "ERROR: missing or empty chrom sizes: $CHROM_SIZES"
+    exit 1
+fi
+mkdir -p "$OUT_DIR"
+mkdir "$WORK"
+
+echo "========================================="
+echo "CG 1 kb window sums"
+echo "Job ID: $SLURM_JOB_ID  Node: $HOSTNAME  Start: $(date)"
+echo "Work dir: $WORK"
+echo "========================================="
+
+awk '$1 ~ /^chr[0-9XYM]+$/' "$CHROM_SIZES" > "${WORK}/chrom.sizes"
+bedtools makewindows -g "${WORK}/chrom.sizes" -w 1000 | sort -k1,1 -k2,2n > "${WORK}/windows_1kb.bed"
+echo "Windows: $(wc -l < "${WORK}/windows_1kb.bed")"
+
+HEADER="chr\tstart\tend"
+WINDOW_FILES=()
+for S in "${SAMPLES[@]}"; do
+    echo "Sample: $S  $(date)"
+    # quant columns: 1 Chrom, 2 Start (1-based), 3 num_modC, 4 num_mC, 5 num_hmC, 6 num_C, 7 num_total, 8 strand
+    zcat "${QUANT_DIR}/${S}.genome.modc_quant.tsv.gz" \
+      | awk 'BEGIN { OFS = "\t" }
+          /^#/ { next }
+          {
+            if ($1 !~ /^chr/) $1 = "chr" $1
+            if ($1 !~ /^chr[0-9XYM]+$/) { dropped++; next }
+            if (NF != 8) { print "ERROR: " NF " columns at line " NR ": " $0 > "/dev/stderr"; exit 1 }
+            if ($3 + $6 > $7 || $4 + $5 > $3) { print "ERROR: inconsistent counts at line " NR ": " $0 > "/dev/stderr"; exit 1 }
+            kept++
+            print $1, $2 - 1, $2, $3, $4, $5, $3 + $6
+          }
+          END { printf("    CpG rows kept: %d, dropped by the chromosome filter: %d\n", kept, dropped) > "/dev/stderr" }' \
+      | sort -k1,1 -k2,2n --parallel=8 -S 48G -T "$WORK" > "${WORK}/${S}.sorted.bed"
+
+    # sorted.bed columns: chr, start, end, modC, mC, hmC, total_c
+    bedtools map -a "${WORK}/windows_1kb.bed" -b "${WORK}/${S}.sorted.bed" \
+        -c 4,5,6,7,4 -o sum,sum,sum,sum,count -null 0 > "${WORK}/${S}.windows.tsv"
+    WINDOW_FILES+=("${WORK}/${S}.windows.tsv")
+    HEADER="${HEADER}\t${S}_modc\t${S}_mc\t${S}_hmc\t${S}_total_c\t${S}_n_cpg"
+done
+
+echo "Joining samples -> $OUT"
+COLS=("${WINDOW_FILES[0]}")
+for F in "${WINDOW_FILES[@]:1}"; do
+    cut -f4-8 "$F" > "${F%.tsv}.cols.tsv"
+    COLS+=("${F%.tsv}.cols.tsv")
+done
+{ printf "${HEADER}\n"; paste "${COLS[@]}"; } | gzip > "$OUT"
+
+echo "Rows (with header): $(zcat "$OUT" | wc -l)"
+echo "Windows with total_c >= 20 in the first sample: $(awk '$7 >= 20' "${WINDOW_FILES[0]}" | wc -l)"
+ls -lh "$OUT"
+echo "End: $(date)"
