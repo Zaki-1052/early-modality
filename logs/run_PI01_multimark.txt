@@ -1,0 +1,94 @@
+
+================================================================================
+BIOMODAL DUET evoC DIFFERENTIAL METHYLATION VISUALIZATION
+================================================================================
+Date: 2026-11-27 16:25:39 
+Base directory: /Users/zakiralibhai/early-modality 
+Output directory: /Users/zakiralibhai/early-modality/plots/visualizations 
+
+Loading required packages...
+Loaded multi_format_output.R - Functions available:
+  - save_multiformat_ggplot(plot, base_path, width, height, dpi)
+  - save_multiformat_base(plot_expr, base_path, width, height, dpi)
+  - save_multiformat_pheatmap(pheatmap_call, base_path, width, height, dpi)
+Packages loaded successfully.
+
+================================================================================
+LOADING DATA
+================================================================================
+
+Loading gene body mC DMRs...
+  Loaded 20994 rows, deduplicated to 20972 unique genes
+Loading gene body hmC DMRs...
+  Loaded 20994 rows, deduplicated to 20972 unique genes
+Loading Biological QC data...
+  Loaded QC data successfully
+Loading upstream sequencing metrics...
+  Loaded 8 samples
+
+Loading regional DMR data for comparison...
+  CpG islands: 7626 rows, 7626 after removing 0 duplicate-coordinate rows
+  CpG shores: 32416 rows, 31474 after removing 942 duplicate-coordinate rows
+  CpG shelves: 29064 rows, 28608 after removing 456 duplicate-coordinate rows
+  Promoters: 20286 rows, 20273 after removing 13 duplicate-coordinate rows
+  TSS regions: 12999 rows, 12987 after removing 12 duplicate-coordinate rows
+  Gene bodies: 5080 significant / 20972 total (24.2%)
+  CpG islands: 155 significant / 7626 total (2.0%)
+  CpG shores: 1993 significant / 31474 total (6.3%)
+  CpG shelves: 715 significant / 28608 total (2.5%)
+  Promoters: 240 significant / 20273 total (1.2%)
+  TSS regions: 36 significant / 12987 total (0.3%)
+
+Data loading complete.
+
+Dominant pattern: mC decreases (4549 vs 531), hmC increases (252 vs 2516)
+Coordinated pattern: mC decreases + hmC increases
+
+Direction gene sets:
+  mc_hypo         4549 genes
+  mc_hyper        531 genes
+  hmc_hyper       2516 genes
+  hmc_hypo        252 genes
+  coord_dominant  1404 genes
+  coord_opposite  96 genes
+KEY_GENES_P12 (top 10 mC↓/hmC↑ by -log10(mC q) + -log10(hmC q)): Tenm4, Sgcz, Galnt2l, Ntn1, Fgfr2, Zfhx3, Agap1, Pard3, Wwox, Shb
+
+================================================================================
+PI ITEM 1: MULTI-MARK P12 GENOME BROWSER LOCUS VIEWS
+================================================================================
+
+Verifying BigWig files...
+  All 13 BigWig files verified
+
+--- Syt1 ---
+'select()' returned 1:1 mapping between keys and columns
+  Region: chr10:108,447,650-109,060,982 (613 kb)
+  Importing methylation...
+  Importing ChIP/RNA...
+  Building tracks...
+  Rendering...
+  Saved: Syt1_p12_multimark.{pdf,svg,jpg}
+
+--- Tenm4 ---
+'select()' returned 1:1 mapping between keys and columns
+  Region: chr7:96,121,246-96,961,093 (840 kb)
+  Importing methylation...
+  Importing ChIP/RNA...
+  Building tracks...
+  Rendering...
+  Saved: Tenm4_p12_multimark.{pdf,svg,jpg}
+
+--- Pawr ---
+'select()' returned 1:1 mapping between keys and columns
+  Region: chr10:108,282,121-108,464,240 (182 kb)
+  Importing methylation...
+  Importing ChIP/RNA...
+  Building tracks...
+  Rendering...
+  Saved: Pawr_p12_multimark.{pdf,svg,jpg}
+There were 15 warnings (use warnings() to see them)
+
+================================================================================
+PI ITEM 1: COMPLETE
+Output: /Users/zakiralibhai/early-modality/plots/visualizations/PI01_multimark_p12/
+================================================================================

@@ -176,22 +176,21 @@ Cole's requests from `more_analysis.pdf`, transcribed and ordered from the most 
 
 **Data available:**
 
-- H3K27ac: P12 per-sample (8) at `~/early-tp/`; late merged at `peaks/bws/` and `~/bigwigs/`
-- H3K27me3: P12 per-sample (8) at `~/early-tp/`; late merged at `peaks/bws/` and `~/bigwigs/`
-- H3K4me3: P12 `~/early-tp/H3K4me3CerebellumEarly{1,2}.bw` (ctrl/mut not in the names); late merged at `peaks/bws/` and `~/bigwigs/`
+- H3K27ac: P12 merged at `hpc/outputs/p12_merged/H3K27ac_P12_{ctrl,mut}.bw`; late merged at `peaks/bws/` and `~/bigwigs/`
+- H3K27me3: P12 merged at `hpc/outputs/p12_merged/H3K27me3_P12_{ctrl,mut}.bw`; late merged at `peaks/bws/` and `~/bigwigs/`
+- H3K4me3: P12 ctrl only at `hpc/outputs/p12_merged/H3K4me3_P12_ctrl.bw` (2 replicates averaged, no P12 mutant); late merged at `peaks/bws/` and `~/bigwigs/`
 - H3K36me3: adult only, `~/bigwigs/H3K36me3{Ctrl,Mut}.bw`. No P12.
 - H2AK119ub: P12 merged at `hpc/outputs/k119ub/H2AK119ub_P12_{ctrl,mut}.bw`; adult merged at `~/bigwigs/H2AK119ub{Ctrl,Mut}.bw`
-- RNA-seq: P12 per-sample (11) at `~/early-tp/`; late merged at `peaks/bws/RNA{ctrl,mut}.bw` and `~/bigwigs/RNA{ctrl,mut}.bw`
+- RNA-seq: P12 merged at `hpc/outputs/p12_merged/RNA_P12_{ctrl,mut}.bw`; late merged at `peaks/bws/` and `~/bigwigs/`
 - 5mC/5hmC: CG bigwigs at `bw/merged_percpg/CG_{mc,hmc}_{ctrl,mut}.bw`
 - Genome browser locus scripts exist: `section_46_genome_browser_loci.R`
 
 **Missing / bottleneck:**
 
-- **P12 merged H3K27ac, H3K27me3, RNA-seq**: per-sample bigwigs exist; need to merge ctrl and mut.
-- **P12 H3K4me3**: ctrl/mut assignment of the two files not known.
-- **P12 H3K36me3**: none. Not resolved how to handle this track.
+- **P12 H3K4me3**: ctrl only (2 replicates averaged into `hpc/outputs/p12_merged/H3K4me3_P12_ctrl.bw`). No P12 mutant.
+- **P12 H3K36me3**: none. 7 tracks instead of 8.
 
-**Intensity:** Low-moderate. P12 merges and the H3K4me3 labels are the gaps. The locus plotting itself is straightforward; `section_46` already handles multi-track locus plots with Gviz.
+**Intensity:** Low. P12 merged bigwigs for H3K27ac, H3K27me3, RNA-seq and K119ub all exist at `hpc/outputs/p12_merged/` and `hpc/outputs/k119ub/`. The locus plotting itself is straightforward; `section_46` already handles multi-track locus plots with Gviz.
 
 ---
 

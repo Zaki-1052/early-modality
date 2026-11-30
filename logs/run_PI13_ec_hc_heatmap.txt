@@ -1,0 +1,115 @@
+
+================================================================================
+BIOMODAL DUET evoC DIFFERENTIAL METHYLATION VISUALIZATION
+================================================================================
+Date: 2026-11-27 18:02:18 
+Base directory: /Users/zakiralibhai/early-modality 
+Output directory: /Users/zakiralibhai/early-modality/plots/visualizations 
+
+Loading required packages...
+Loaded multi_format_output.R - Functions available:
+  - save_multiformat_ggplot(plot, base_path, width, height, dpi)
+  - save_multiformat_base(plot_expr, base_path, width, height, dpi)
+  - save_multiformat_pheatmap(pheatmap_call, base_path, width, height, dpi)
+Packages loaded successfully.
+
+================================================================================
+LOADING DATA
+================================================================================
+
+Loading gene body mC DMRs...
+  Loaded 20994 rows, deduplicated to 20972 unique genes
+Loading gene body hmC DMRs...
+  Loaded 20994 rows, deduplicated to 20972 unique genes
+Loading Biological QC data...
+  Loaded QC data successfully
+Loading upstream sequencing metrics...
+  Loaded 8 samples
+
+Loading regional DMR data for comparison...
+  CpG islands: 7626 rows, 7626 after removing 0 duplicate-coordinate rows
+  CpG shores: 32416 rows, 31474 after removing 942 duplicate-coordinate rows
+  CpG shelves: 29064 rows, 28608 after removing 456 duplicate-coordinate rows
+  Promoters: 20286 rows, 20273 after removing 13 duplicate-coordinate rows
+  TSS regions: 12999 rows, 12987 after removing 12 duplicate-coordinate rows
+  Gene bodies: 5080 significant / 20972 total (24.2%)
+  CpG islands: 155 significant / 7626 total (2.0%)
+  CpG shores: 1993 significant / 31474 total (6.3%)
+  CpG shelves: 715 significant / 28608 total (2.5%)
+  Promoters: 240 significant / 20273 total (1.2%)
+  TSS regions: 36 significant / 12987 total (0.3%)
+
+Data loading complete.
+
+Dominant pattern: mC decreases (4549 vs 531), hmC increases (252 vs 2516)
+Coordinated pattern: mC decreases + hmC increases
+
+Direction gene sets:
+  mc_hypo         4549 genes
+  mc_hyper        531 genes
+  hmc_hyper       2516 genes
+  hmc_hypo        252 genes
+  coord_dominant  1404 genes
+  coord_opposite  96 genes
+KEY_GENES_P12 (top 10 mC↓/hmC↑ by -log10(mC q) + -log10(hmC q)): Tenm4, Sgcz, Galnt2l, Ntn1, Fgfr2, Zfhx3, Agap1, Pard3, Wwox, Shb
+
+
+================================================================
+  Section PI13: EC/HC Ratio Heatmap with Methylation Marks
+================================================================
+
+Loading binned signal...
+  272564 bins x 23 columns
+Loading sample sheet...
+
+Computing EC/HC ratio per replicate...
+  230815_ctrl_1 (Control): median=-0.204, valid=254006/272564
+  230815_ctrl_2 (Control): median=-0.048, valid=253982/272564
+  241206_ctrl_1 (Control): median=0.338, valid=259919/272564
+  241206_ctrl_2 (Control): median=0.342, valid=253265/272564
+  230815_mut_1 (Mutant): median=-0.303, valid=253656/272564
+  230815_mut_2 (Mutant): median=0.056, valid=252791/272564
+  241206_mut_1 (Mutant): median=0.024, valid=259283/272564
+  241206_mut_2 (Mutant): median=0.089, valid=251601/272564
+
+--- Control: 4 replicates ---
+  Bins after signal filter: 212750 / 272564 (78.1%)
+  Spearman rho (5mCG  vs EC/HC): 0.0405 (p = 6.59e-78)
+  Spearman rho (5hmCG vs EC/HC): 0.2071 (p = 0.00e+00)
+  Subsampling: 212750 -> 4948 rows (every 43)
+  Saved: PI13a_control_ec_hc_heatmap/{pdf,svg,jpg}
+
+--- Mutant: 4 replicates ---
+  Bins after signal filter: 217264 / 272564 (79.7%)
+  Spearman rho (5mCG  vs EC/HC): 0.1443 (p = 0.00e+00)
+  Spearman rho (5hmCG vs EC/HC): 0.0364 (p = 9.06e-65)
+  Subsampling: 217264 -> 4938 rows (every 44)
+  Saved: PI13a_mutant_ec_hc_heatmap/{pdf,svg,jpg}
+Warning messages:
+1: In cor.test.default(mean_echc, mc_filt, method = "spearman") :
+  Cannot compute exact p-value with ties
+2: In cor.test.default(mean_echc, hmc_filt, method = "spearman") :
+  Cannot compute exact p-value with ties
+3: In cor.test.default(mean_echc, mc_filt, method = "spearman") :
+  Cannot compute exact p-value with ties
+4: In cor.test.default(mean_echc, hmc_filt, method = "spearman") :
+  Cannot compute exact p-value with ties
+
+Writing Spearman correlation table...
+  -> /Users/zakiralibhai/early-modality/plots/visualizations/tables/PI13_spearman_correlations.tsv
+
+Building profile plots...
+  Saved: PI13b_ec_hc_methylation_profile/{pdf,svg,jpg}
+
+Building replicate concordance matrices...
+  Saved: PI13c_control_replicate_concordance/{pdf,svg,jpg}
+  Saved: PI13c_mutant_replicate_concordance/{pdf,svg,jpg}
+
+Writing bin-level summary...
+  -> /Users/zakiralibhai/early-modality/plots/visualizations/tables/PI13_ec_hc_summary.tsv
+
+================================================================
+  Section PI13 complete.
+  Plots:  /Users/zakiralibhai/early-modality/plots/visualizations/PI13_ec_hc_heatmap
+  Tables: /Users/zakiralibhai/early-modality/plots/visualizations/tables/PI13_*.tsv
+================================================================

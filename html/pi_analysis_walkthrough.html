@@ -1,0 +1,1243 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>BAP1-KO P12: PI Analysis Requests</title>
+<style>
+/* --- Tokens --- */
+:root {
+  --surface: #F7F8FA;
+  --surface-raised: #FFFFFF;
+  --text: #1E2328;
+  --text-secondary: #4A5568;
+  --accent: #2E6B8A;
+  --accent-light: #E8F1F5;
+  --emphasis: #D4713B;
+  --emphasis-light: #FDF0E8;
+  --subtle: #8B95A2;
+  --border: #D8DCE2;
+  --loss: #3A7CA5;
+  --gain: #C24B3F;
+  --warn-bg: #FFF3CD;
+  --warn-border: #E6C85C;
+  --warn-text: #6B5900;
+  --sidebar-bg: #EEF0F3;
+  --sidebar-active: #2E6B8A;
+  --row-alt: #F2F4F7;
+  --code-bg: #ECEEF2;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --surface: #1A1D23;
+    --surface-raised: #22262E;
+    --text: #E1E4E8;
+    --text-secondary: #9CA3AF;
+    --accent: #5BA3C9;
+    --accent-light: #1E3040;
+    --emphasis: #E8935A;
+    --emphasis-light: #3A2A1A;
+    --subtle: #6B7585;
+    --border: #353A44;
+    --loss: #5BA3C9;
+    --gain: #E07060;
+    --warn-bg: #3A3520;
+    --warn-border: #8A7A30;
+    --warn-text: #E6D88A;
+    --sidebar-bg: #16191F;
+    --sidebar-active: #5BA3C9;
+    --row-alt: #1E222A;
+    --code-bg: #282C34;
+  }
+}
+:root[data-theme="dark"] {
+  --surface: #1A1D23;
+  --surface-raised: #22262E;
+  --text: #E1E4E8;
+  --text-secondary: #9CA3AF;
+  --accent: #5BA3C9;
+  --accent-light: #1E3040;
+  --emphasis: #E8935A;
+  --emphasis-light: #3A2A1A;
+  --subtle: #6B7585;
+  --border: #353A44;
+  --loss: #5BA3C9;
+  --gain: #E07060;
+  --warn-bg: #3A3520;
+  --warn-border: #8A7A30;
+  --warn-text: #E6D88A;
+  --sidebar-bg: #16191F;
+  --sidebar-active: #5BA3C9;
+  --row-alt: #1E222A;
+  --code-bg: #282C34;
+}
+
+/* --- Reset --- */
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+body {
+  font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  font-size: 15px;
+  line-height: 1.6;
+  color: var(--text);
+  background: var(--surface);
+}
+
+/* --- Layout --- */
+.page { display: flex; min-height: 100vh; }
+
+nav.sidebar {
+  position: sticky;
+  top: 0;
+  height: 100vh;
+  width: 220px;
+  min-width: 220px;
+  background: var(--sidebar-bg);
+  border-right: 1px solid var(--border);
+  overflow-y: auto;
+  padding: 1.5rem 0;
+  font-size: 13px;
+  z-index: 10;
+}
+nav.sidebar .nav-title {
+  font-weight: 600;
+  font-size: 14px;
+  color: var(--accent);
+  padding: 0 1rem 0.75rem;
+  letter-spacing: -0.01em;
+}
+nav.sidebar a {
+  display: block;
+  padding: 0.35rem 1rem;
+  color: var(--text-secondary);
+  text-decoration: none;
+  border-left: 3px solid transparent;
+  transition: background 0.15s, border-color 0.15s;
+}
+nav.sidebar a:hover { background: var(--accent-light); }
+nav.sidebar a.active {
+  color: var(--sidebar-active);
+  border-left-color: var(--sidebar-active);
+  font-weight: 600;
+  background: var(--accent-light);
+}
+nav.sidebar .nav-group { margin-top: 1rem; }
+nav.sidebar .nav-group-label {
+  font-size: 10px;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: var(--subtle);
+  padding: 0 1rem 0.25rem;
+}
+
+main {
+  flex: 1;
+  max-width: 860px;
+  margin: 0 auto;
+  padding: 2.5rem 2rem 4rem;
+}
+
+/* --- Typography --- */
+h1 {
+  font-size: 1.75rem;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  color: var(--text);
+  margin-bottom: 0.5rem;
+}
+h1 .subtitle {
+  display: block;
+  font-size: 0.9rem;
+  font-weight: 400;
+  color: var(--text-secondary);
+  margin-top: 0.25rem;
+}
+h2 {
+  font-size: 1.25rem;
+  font-weight: 600;
+  color: var(--accent);
+  margin: 3rem 0 1rem;
+  padding-bottom: 0.5rem;
+  border-bottom: 2px solid var(--accent);
+  letter-spacing: -0.01em;
+}
+h3 {
+  font-size: 1rem;
+  font-weight: 600;
+  color: var(--text);
+  margin: 1.5rem 0 0.75rem;
+}
+p { margin-bottom: 0.75rem; max-width: 65ch; }
+code {
+  font-family: ui-monospace, "SF Mono", "Cascadia Code", Menlo, monospace;
+  font-size: 0.85em;
+  background: var(--code-bg);
+  padding: 0.15em 0.35em;
+  border-radius: 3px;
+}
+
+/* --- Stat tiles --- */
+.stats {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1rem;
+  margin: 1rem 0 1.5rem;
+}
+.stat {
+  flex: 1;
+  min-width: 140px;
+  background: var(--surface-raised);
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  padding: 1rem 1.25rem;
+}
+.stat .value {
+  font-family: ui-monospace, "SF Mono", Menlo, monospace;
+  font-variant-numeric: tabular-nums;
+  font-size: 1.6rem;
+  font-weight: 700;
+  color: var(--emphasis);
+  line-height: 1.2;
+}
+.stat .label {
+  font-size: 0.8rem;
+  color: var(--text-secondary);
+  margin-top: 0.25rem;
+}
+.stat.highlight { border-color: var(--emphasis); background: var(--emphasis-light); }
+.stat.highlight .value { color: var(--emphasis); }
+
+/* --- Tables --- */
+.table-wrap { overflow-x: auto; margin: 1rem 0 1.5rem; }
+table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.875rem;
+  font-variant-numeric: tabular-nums;
+}
+thead th {
+  text-align: left;
+  padding: 0.6rem 0.75rem;
+  background: var(--accent);
+  color: #fff;
+  font-weight: 600;
+  font-size: 0.8rem;
+  position: sticky;
+  top: 0;
+}
+tbody td {
+  padding: 0.5rem 0.75rem;
+  border-bottom: 1px solid var(--border);
+}
+tbody tr:nth-child(even) { background: var(--row-alt); }
+td.num {
+  font-family: ui-monospace, "SF Mono", Menlo, monospace;
+  text-align: right;
+}
+
+/* --- Method/result boxes --- */
+.method {
+  background: var(--accent-light);
+  border-radius: 6px;
+  padding: 0.75rem 1rem;
+  margin: 0.75rem 0;
+  font-size: 0.875rem;
+}
+.method .tag {
+  display: inline-block;
+  background: var(--accent);
+  color: #fff;
+  font-size: 0.7rem;
+  font-weight: 700;
+  padding: 0.15em 0.5em;
+  border-radius: 3px;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  margin-right: 0.5rem;
+}
+
+/* --- Plots --- */
+.plot-wrap {
+  margin: 1.25rem 0;
+  background: var(--surface-raised);
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  overflow: hidden;
+}
+.plot-wrap img {
+  display: block;
+  width: 100%;
+  max-width: 100%;
+  height: auto;
+}
+.plot-caption {
+  padding: 0.5rem 1rem;
+  font-size: 0.8rem;
+  color: var(--text-secondary);
+  border-top: 1px solid var(--border);
+}
+
+/* --- Direction bar --- */
+.dir-bar {
+  display: flex;
+  height: 32px;
+  border-radius: 4px;
+  overflow: hidden;
+  margin: 0.75rem 0;
+  font-size: 0.8rem;
+  font-weight: 600;
+  color: #fff;
+}
+.dir-bar .loss { background: var(--loss); display: flex; align-items: center; justify-content: center; }
+.dir-bar .gain { background: var(--gain); display: flex; align-items: center; justify-content: center; }
+
+/* --- Warning banner --- */
+.warn {
+  background: var(--warn-bg);
+  border: 1px solid var(--warn-border);
+  color: var(--warn-text);
+  border-radius: 6px;
+  padding: 1rem 1.25rem;
+  margin: 1rem 0;
+  font-weight: 600;
+  font-size: 0.95rem;
+}
+
+/* --- Collapsible --- */
+details {
+  background: var(--surface-raised);
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  margin: 0.75rem 0;
+}
+details summary {
+  padding: 0.75rem 1rem;
+  font-weight: 600;
+  cursor: pointer;
+  color: var(--accent);
+  user-select: none;
+}
+details summary:hover { background: var(--accent-light); border-radius: 6px; }
+details[open] summary { border-bottom: 1px solid var(--border); border-radius: 6px 6px 0 0; }
+details .inner { padding: 1rem; }
+
+/* --- Responsive --- */
+@media (max-width: 900px) {
+  nav.sidebar { display: none; }
+  main { padding: 1.5rem 1rem; }
+}
+
+/* --- Focus --- */
+a:focus-visible, summary:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+</style>
+</head>
+<body>
+<div class="page">
+
+<nav class="sidebar">
+  <div class="nav-title">PI analysis requests</div>
+
+  <div class="nav-group">
+    <div class="nav-group-label">Locus browser views</div>
+    <a href="#locus-p12">Multi-mark P12 loci</a>
+    <a href="#locus-timepoint">P12 vs adult loci</a>
+  </div>
+
+  <div class="nav-group">
+    <div class="nav-group-label">Genome-wide timepoint</div>
+    <a href="#timepoint-quant">P12 vs adult signal</a>
+    <a href="#timepoint-k119ub">K119ub dev overlap</a>
+  </div>
+
+  <div class="nav-group">
+    <div class="nav-group-label">Regulatory metagene profiles</div>
+    <a href="#reg-metagene">Methylation at regulators</a>
+    <a href="#meth-quartile">Methylation quartiles</a>
+    <a href="#k4me3-quartile">H3K4me3 quartiles</a>
+  </div>
+
+  <div class="nav-group">
+    <div class="nav-group-label">Exon boundaries</div>
+    <a href="#exon-metagene">5mC/5hmC at exon starts</a>
+  </div>
+
+  <div class="nav-group">
+    <div class="nav-group-label">modC composition</div>
+    <a href="#modc-composition">Mellen-style composition</a>
+  </div>
+
+  <div class="nav-group">
+    <div class="nav-group-label">EC/HC ratio</div>
+    <a href="#ec-hc">Euchromatin/heterochromatin</a>
+  </div>
+
+  <div class="nav-group">
+    <div class="nav-group-label">GSEA</div>
+    <a href="#gsea">Gene set enrichment</a>
+  </div>
+
+  <div class="nav-group">
+    <div class="nav-group-label">Expression analyses</div>
+    <a href="#go-expression">GO-grouped heatmap</a>
+    <a href="#tet-slc">Tet and SLC expression</a>
+  </div>
+</nav>
+
+<main>
+
+<h1>BAP1-KO P12: PI analysis requests
+  <span class="subtitle">11 completed analyses from more_analysis.pdf | DUET evoC | P12 cerebellum</span>
+</h1>
+
+<div class="stats">
+  <div class="stat highlight">
+    <div class="value">11</div>
+    <div class="label">Items completed</div>
+  </div>
+  <div class="stat">
+    <div class="value">282</div>
+    <div class="label">Plot files generated</div>
+  </div>
+  <div class="stat">
+    <div class="value">44</div>
+    <div class="label">Result tables</div>
+  </div>
+  <div class="stat">
+    <div class="value">12</div>
+    <div class="label">Analysis scripts</div>
+  </div>
+</div>
+
+<!-- ========== SECTION: Multi-mark P12 loci ========== -->
+
+<h2 id="locus-p12">Multi-mark P12 loci (item 1)</h2>
+
+<div class="method">
+  <span class="tag">Method</span>
+  Gviz browser plots. 7 tracks at 3 loci (Syt1, Tenm4, Pawr). CpG-weighted bin averaging for methylation bigwigs; <code>viewMeans</code> for ChIP and RNA. TxDb gene lookup with 50 kb flanking. H3K4me3 is control only (no P12 mutant). Script: <code>section_PI01_multimark_p12_browser.R</code>.
+</div>
+
+<div class="stats">
+  <div class="stat">
+    <div class="value">7</div>
+    <div class="label">Marks (5mC, 5hmC, RNA, K27ac, K27me3, K4me3, K119ub)</div>
+  </div>
+  <div class="stat">
+    <div class="value">3</div>
+    <div class="label">Loci</div>
+  </div>
+</div>
+
+<div class="plot-wrap">
+  <img src="plots/visualizations/PI01_multimark_p12/Syt1_p12_multimark.jpg" alt="Syt1 P12 multimark">
+  <div class="plot-caption">Syt1 locus, P12. 7 tracks: 5mC, 5hmC, RNA, H3K27ac, H3K27me3, H3K4me3 (ctrl only), H2AK119ub.</div>
+</div>
+
+<div class="plot-wrap">
+  <img src="plots/visualizations/PI01_multimark_p12/Tenm4_p12_multimark.jpg" alt="Tenm4 P12 multimark">
+  <div class="plot-caption">Tenm4 locus, P12.</div>
+</div>
+
+<div class="plot-wrap">
+  <img src="plots/visualizations/PI01_multimark_p12/Pawr_p12_multimark.jpg" alt="Pawr P12 multimark">
+  <div class="plot-caption">Pawr locus, P12.</div>
+</div>
+
+<!-- ========== SECTION: P12 vs adult loci ========== -->
+
+<h2 id="locus-timepoint">P12 vs adult locus views (item 2, part B)</h2>
+
+<div class="method">
+  <span class="tag">Method</span>
+  Gviz browser with P12 and adult bigwig tracks per mark. Full views show all 7 marks; compact views show 4 core marks. 50 kb flanking. 23 genes total. Script: <code>section_100_timepoint_bigwig_profiles.R</code>.
+</div>
+
+<div class="stats">
+  <div class="stat">
+    <div class="value">23</div>
+    <div class="label">Genes with locus views</div>
+  </div>
+  <div class="stat">
+    <div class="value">7</div>
+    <div class="label">Marks per full view</div>
+  </div>
+</div>
+
+<div class="plot-wrap">
+  <img src="plots/visualizations/100_timepoint_profiles/locus_views/Syt1_full/Syt1_full.jpg" alt="Syt1 full">
+  <div class="plot-caption">Syt1, full view. P12 and adult tracks for all 7 marks.</div>
+</div>
+
+<div class="plot-wrap">
+  <img src="plots/visualizations/100_timepoint_profiles/locus_views/Tenm4_full/Tenm4_full.jpg" alt="Tenm4 full">
+  <div class="plot-caption">Tenm4, full view.</div>
+</div>
+
+<div class="plot-wrap">
+  <img src="plots/visualizations/100_timepoint_profiles/locus_views/Pawr_full/Pawr_full.jpg" alt="Pawr full">
+  <div class="plot-caption">Pawr, full view.</div>
+</div>
+
+<details>
+  <summary>Compact views (4 marks): Syt1, Tenm4, Pawr</summary>
+  <div class="inner">
+    <div class="plot-wrap"><img src="plots/visualizations/100_timepoint_profiles/locus_views/Syt1_compact/Syt1_compact.jpg" alt="Syt1 compact"><div class="plot-caption">Syt1, compact (4 core marks).</div></div>
+    <div class="plot-wrap"><img src="plots/visualizations/100_timepoint_profiles/locus_views/Tenm4_compact/Tenm4_compact.jpg" alt="Tenm4 compact"><div class="plot-caption">Tenm4, compact.</div></div>
+    <div class="plot-wrap"><img src="plots/visualizations/100_timepoint_profiles/locus_views/Pawr_compact/Pawr_compact.jpg" alt="Pawr compact"><div class="plot-caption">Pawr, compact.</div></div>
+  </div>
+</details>
+
+<details>
+  <summary>All 20 additional locus views</summary>
+  <div class="inner">
+    <div class="plot-wrap"><img src="plots/visualizations/100_timepoint_profiles/locus_views/Agap1_full/Agap1_full.jpg" alt="Agap1"><div class="plot-caption">Agap1</div></div>
+    <div class="plot-wrap"><img src="plots/visualizations/100_timepoint_profiles/locus_views/Arhgap26_full/Arhgap26_full.jpg" alt="Arhgap26"><div class="plot-caption">Arhgap26</div></div>
+    <div class="plot-wrap"><img src="plots/visualizations/100_timepoint_profiles/locus_views/Cdh8_full/Cdh8_full.jpg" alt="Cdh8"><div class="plot-caption">Cdh8</div></div>
+    <div class="plot-wrap"><img src="plots/visualizations/100_timepoint_profiles/locus_views/Cntnap2_full/Cntnap2_full.jpg" alt="Cntnap2"><div class="plot-caption">Cntnap2</div></div>
+    <div class="plot-wrap"><img src="plots/visualizations/100_timepoint_profiles/locus_views/Dlgap1_full/Dlgap1_full.jpg" alt="Dlgap1"><div class="plot-caption">Dlgap1</div></div>
+    <div class="plot-wrap"><img src="plots/visualizations/100_timepoint_profiles/locus_views/Epha3_full/Epha3_full.jpg" alt="Epha3"><div class="plot-caption">Epha3</div></div>
+    <div class="plot-wrap"><img src="plots/visualizations/100_timepoint_profiles/locus_views/Fgfr2_full/Fgfr2_full.jpg" alt="Fgfr2"><div class="plot-caption">Fgfr2</div></div>
+    <div class="plot-wrap"><img src="plots/visualizations/100_timepoint_profiles/locus_views/Lpp_full/Lpp_full.jpg" alt="Lpp"><div class="plot-caption">Lpp</div></div>
+    <div class="plot-wrap"><img src="plots/visualizations/100_timepoint_profiles/locus_views/Mcu_full/Mcu_full.jpg" alt="Mcu"><div class="plot-caption">Mcu</div></div>
+    <div class="plot-wrap"><img src="plots/visualizations/100_timepoint_profiles/locus_views/Ntn1_full/Ntn1_full.jpg" alt="Ntn1"><div class="plot-caption">Ntn1</div></div>
+    <div class="plot-wrap"><img src="plots/visualizations/100_timepoint_profiles/locus_views/Pard3_full/Pard3_full.jpg" alt="Pard3"><div class="plot-caption">Pard3</div></div>
+    <div class="plot-wrap"><img src="plots/visualizations/100_timepoint_profiles/locus_views/Sgcz_full/Sgcz_full.jpg" alt="Sgcz"><div class="plot-caption">Sgcz</div></div>
+    <div class="plot-wrap"><img src="plots/visualizations/100_timepoint_profiles/locus_views/Shb_full/Shb_full.jpg" alt="Shb"><div class="plot-caption">Shb</div></div>
+    <div class="plot-wrap"><img src="plots/visualizations/100_timepoint_profiles/locus_views/Trpm3_full/Trpm3_full.jpg" alt="Trpm3"><div class="plot-caption">Trpm3</div></div>
+    <div class="plot-wrap"><img src="plots/visualizations/100_timepoint_profiles/locus_views/Wwox_full/Wwox_full.jpg" alt="Wwox"><div class="plot-caption">Wwox</div></div>
+    <div class="plot-wrap"><img src="plots/visualizations/100_timepoint_profiles/locus_views/Zbtb20_full/Zbtb20_full.jpg" alt="Zbtb20"><div class="plot-caption">Zbtb20</div></div>
+    <div class="plot-wrap"><img src="plots/visualizations/100_timepoint_profiles/locus_views/Zfhx3_full/Zfhx3_full.jpg" alt="Zfhx3"><div class="plot-caption">Zfhx3</div></div>
+  </div>
+</details>
+
+<!-- ========== SECTION: P12 vs adult quantitative ========== -->
+
+<h2 id="timepoint-quant">P12 vs adult quantitative signal (item 2, part A)</h2>
+
+<div class="method">
+  <span class="tag">Method</span>
+  Signal extraction from P12 and adult merged bigwigs at gene bodies (histone, RNA, K119ub) or promoter regions (TSS +/- 2 kb, for methylation). Spearman correlation between timepoints. log2FC developmental change with pseudocount 0.01. 7 marks: H3K27ac, H3K27me3, H2AK119ub, H3K4me3 (ctrl only), RNA, CG 5mC, CG 5hmC. Script: <code>section_100_timepoint_bigwig_profiles.R</code>.
+</div>
+
+<div class="stats">
+  <div class="stat highlight">
+    <div class="value">0.059</div>
+    <div class="label">5mC P12 vs adult rho (ctrl)</div>
+  </div>
+  <div class="stat">
+    <div class="value">0.653</div>
+    <div class="label">5hmC rho (ctrl)</div>
+  </div>
+  <div class="stat">
+    <div class="value">0.948</div>
+    <div class="label">RNA rho (ctrl)</div>
+  </div>
+</div>
+
+<h3>Cross-mark P12 vs adult correlation</h3>
+
+<div class="table-wrap">
+<table>
+  <thead><tr><th>Mark</th><th>rho (ctrl)</th><th>rho (mut)</th></tr></thead>
+  <tbody>
+    <tr><td>RNA-seq</td><td class="num">0.948</td><td class="num">0.940</td></tr>
+    <tr><td>H3K4me3</td><td class="num">0.914</td><td class="num">NA</td></tr>
+    <tr><td>H3K27ac</td><td class="num">0.908</td><td class="num">0.919</td></tr>
+    <tr><td>H2AK119ub</td><td class="num">0.904</td><td class="num">0.830</td></tr>
+    <tr><td>H3K27me3</td><td class="num">0.746</td><td class="num">0.748</td></tr>
+    <tr><td>CG 5hmC</td><td class="num">0.653</td><td class="num">0.683</td></tr>
+    <tr><td>CG 5mC</td><td class="num">0.059</td><td class="num">0.043</td></tr>
+  </tbody>
+</table>
+</div>
+
+<div class="plot-wrap">
+  <img src="plots/visualizations/100_timepoint_profiles/100f_cross_mark_correlation/100f_cross_mark_correlation.jpg" alt="Cross-mark correlation">
+  <div class="plot-caption">Cross-mark Spearman correlations, P12 vs adult.</div>
+</div>
+
+<div class="plot-wrap">
+  <img src="plots/visualizations/100_timepoint_profiles/100a_CG_5mC_p12_vs_adult_ctrl/100a_CG_5mC_p12_vs_adult_ctrl.jpg" alt="5mC scatter">
+  <div class="plot-caption">5mC P12 vs adult (ctrl). Spearman rho = 0.059. Near-total remodeling.</div>
+</div>
+
+<div class="plot-wrap">
+  <img src="plots/visualizations/100_timepoint_profiles/100a_H3K27ac_p12_vs_adult_ctrl/100a_H3K27ac_p12_vs_adult_ctrl.jpg" alt="H3K27ac scatter">
+  <div class="plot-caption">H3K27ac P12 vs adult (ctrl). rho = 0.908.</div>
+</div>
+
+<div class="plot-wrap">
+  <img src="plots/visualizations/100_timepoint_profiles/100g_developmental_change_counts/100g_developmental_change_counts.jpg" alt="Dev change counts">
+  <div class="plot-caption">Genes with |log2FC| > 1 per mark, P12 to adult.</div>
+</div>
+
+<details>
+  <summary>All P12 vs adult scatter plots (13 panels)</summary>
+  <div class="inner">
+    <div class="plot-wrap"><img src="plots/visualizations/100_timepoint_profiles/100a_CG_5hmC_p12_vs_adult_ctrl/100a_CG_5hmC_p12_vs_adult_ctrl.jpg" alt="5hmC ctrl"><div class="plot-caption">5hmC ctrl</div></div>
+    <div class="plot-wrap"><img src="plots/visualizations/100_timepoint_profiles/100a_H2AK119ub_p12_vs_adult_ctrl/100a_H2AK119ub_p12_vs_adult_ctrl.jpg" alt="K119ub ctrl"><div class="plot-caption">H2AK119ub ctrl</div></div>
+    <div class="plot-wrap"><img src="plots/visualizations/100_timepoint_profiles/100a_H3K27me3_p12_vs_adult_ctrl/100a_H3K27me3_p12_vs_adult_ctrl.jpg" alt="K27me3 ctrl"><div class="plot-caption">H3K27me3 ctrl</div></div>
+    <div class="plot-wrap"><img src="plots/visualizations/100_timepoint_profiles/100a_H3K4me3_p12_vs_adult_ctrl/100a_H3K4me3_p12_vs_adult_ctrl.jpg" alt="K4me3 ctrl"><div class="plot-caption">H3K4me3 ctrl</div></div>
+    <div class="plot-wrap"><img src="plots/visualizations/100_timepoint_profiles/100a_RNA_p12_vs_adult_ctrl/100a_RNA_p12_vs_adult_ctrl.jpg" alt="RNA ctrl"><div class="plot-caption">RNA ctrl</div></div>
+    <div class="plot-wrap"><img src="plots/visualizations/100_timepoint_profiles/100b_CG_5mC_p12_vs_adult_mut/100b_CG_5mC_p12_vs_adult_mut.jpg" alt="5mC mut"><div class="plot-caption">5mC mut</div></div>
+    <div class="plot-wrap"><img src="plots/visualizations/100_timepoint_profiles/100b_CG_5hmC_p12_vs_adult_mut/100b_CG_5hmC_p12_vs_adult_mut.jpg" alt="5hmC mut"><div class="plot-caption">5hmC mut</div></div>
+    <div class="plot-wrap"><img src="plots/visualizations/100_timepoint_profiles/100b_H2AK119ub_p12_vs_adult_mut/100b_H2AK119ub_p12_vs_adult_mut.jpg" alt="K119ub mut"><div class="plot-caption">H2AK119ub mut</div></div>
+    <div class="plot-wrap"><img src="plots/visualizations/100_timepoint_profiles/100b_H3K27ac_p12_vs_adult_mut/100b_H3K27ac_p12_vs_adult_mut.jpg" alt="K27ac mut"><div class="plot-caption">H3K27ac mut</div></div>
+    <div class="plot-wrap"><img src="plots/visualizations/100_timepoint_profiles/100b_H3K27me3_p12_vs_adult_mut/100b_H3K27me3_p12_vs_adult_mut.jpg" alt="K27me3 mut"><div class="plot-caption">H3K27me3 mut</div></div>
+    <div class="plot-wrap"><img src="plots/visualizations/100_timepoint_profiles/100b_RNA_p12_vs_adult_mut/100b_RNA_p12_vs_adult_mut.jpg" alt="RNA mut"><div class="plot-caption">RNA mut</div></div>
+  </div>
+</details>
+
+<details>
+  <summary>Signal distributions (7 panels)</summary>
+  <div class="inner">
+    <div class="plot-wrap"><img src="plots/visualizations/100_timepoint_profiles/100c_CG_5mC_signal_distributions/100c_CG_5mC_signal_distributions.jpg" alt="5mC dist"><div class="plot-caption">5mC signal distributions</div></div>
+    <div class="plot-wrap"><img src="plots/visualizations/100_timepoint_profiles/100c_CG_5hmC_signal_distributions/100c_CG_5hmC_signal_distributions.jpg" alt="5hmC dist"><div class="plot-caption">5hmC signal distributions</div></div>
+    <div class="plot-wrap"><img src="plots/visualizations/100_timepoint_profiles/100c_H3K27ac_signal_distributions/100c_H3K27ac_signal_distributions.jpg" alt="K27ac dist"><div class="plot-caption">H3K27ac</div></div>
+    <div class="plot-wrap"><img src="plots/visualizations/100_timepoint_profiles/100c_H3K27me3_signal_distributions/100c_H3K27me3_signal_distributions.jpg" alt="K27me3 dist"><div class="plot-caption">H3K27me3</div></div>
+    <div class="plot-wrap"><img src="plots/visualizations/100_timepoint_profiles/100c_H2AK119ub_signal_distributions/100c_H2AK119ub_signal_distributions.jpg" alt="K119ub dist"><div class="plot-caption">H2AK119ub</div></div>
+    <div class="plot-wrap"><img src="plots/visualizations/100_timepoint_profiles/100c_H3K4me3_signal_distributions/100c_H3K4me3_signal_distributions.jpg" alt="K4me3 dist"><div class="plot-caption">H3K4me3</div></div>
+    <div class="plot-wrap"><img src="plots/visualizations/100_timepoint_profiles/100c_RNA_signal_distributions/100c_RNA_signal_distributions.jpg" alt="RNA dist"><div class="plot-caption">RNA</div></div>
+  </div>
+</details>
+
+<details>
+  <summary>Delta-delta and developmental change (13 panels)</summary>
+  <div class="inner">
+    <div class="plot-wrap"><img src="plots/visualizations/100_timepoint_profiles/100d_CG_5mC_delta_delta/100d_CG_5mC_delta_delta.jpg" alt="5mC dd"><div class="plot-caption">5mC delta-delta</div></div>
+    <div class="plot-wrap"><img src="plots/visualizations/100_timepoint_profiles/100d_CG_5hmC_delta_delta/100d_CG_5hmC_delta_delta.jpg" alt="5hmC dd"><div class="plot-caption">5hmC delta-delta</div></div>
+    <div class="plot-wrap"><img src="plots/visualizations/100_timepoint_profiles/100d_H3K27ac_delta_delta/100d_H3K27ac_delta_delta.jpg" alt="K27ac dd"><div class="plot-caption">H3K27ac</div></div>
+    <div class="plot-wrap"><img src="plots/visualizations/100_timepoint_profiles/100d_H3K27me3_delta_delta/100d_H3K27me3_delta_delta.jpg" alt="K27me3 dd"><div class="plot-caption">H3K27me3</div></div>
+    <div class="plot-wrap"><img src="plots/visualizations/100_timepoint_profiles/100d_H2AK119ub_delta_delta/100d_H2AK119ub_delta_delta.jpg" alt="K119ub dd"><div class="plot-caption">H2AK119ub</div></div>
+    <div class="plot-wrap"><img src="plots/visualizations/100_timepoint_profiles/100d_RNA_delta_delta/100d_RNA_delta_delta.jpg" alt="RNA dd"><div class="plot-caption">RNA</div></div>
+    <div class="plot-wrap"><img src="plots/visualizations/100_timepoint_profiles/100e_CG_5mC_developmental_change/100e_CG_5mC_developmental_change.jpg" alt="5mC dev"><div class="plot-caption">5mC developmental change</div></div>
+    <div class="plot-wrap"><img src="plots/visualizations/100_timepoint_profiles/100e_CG_5hmC_developmental_change/100e_CG_5hmC_developmental_change.jpg" alt="5hmC dev"><div class="plot-caption">5hmC developmental change</div></div>
+    <div class="plot-wrap"><img src="plots/visualizations/100_timepoint_profiles/100e_H3K27ac_developmental_change/100e_H3K27ac_developmental_change.jpg" alt="K27ac dev"><div class="plot-caption">H3K27ac</div></div>
+    <div class="plot-wrap"><img src="plots/visualizations/100_timepoint_profiles/100e_H3K27me3_developmental_change/100e_H3K27me3_developmental_change.jpg" alt="K27me3 dev"><div class="plot-caption">H3K27me3</div></div>
+    <div class="plot-wrap"><img src="plots/visualizations/100_timepoint_profiles/100e_H2AK119ub_developmental_change/100e_H2AK119ub_developmental_change.jpg" alt="K119ub dev"><div class="plot-caption">H2AK119ub</div></div>
+    <div class="plot-wrap"><img src="plots/visualizations/100_timepoint_profiles/100e_H3K4me3_developmental_change_ctrl_only/100e_H3K4me3_developmental_change_ctrl_only.jpg" alt="K4me3 dev"><div class="plot-caption">H3K4me3 (ctrl only)</div></div>
+    <div class="plot-wrap"><img src="plots/visualizations/100_timepoint_profiles/100e_RNA_developmental_change/100e_RNA_developmental_change.jpg" alt="RNA dev"><div class="plot-caption">RNA</div></div>
+  </div>
+</details>
+
+<!-- ========== SECTION: K119ub developmental overlap ========== -->
+
+<h2 id="timepoint-k119ub">H2AK119ub developmental overlap (item 2, K119ub)</h2>
+
+<div class="method">
+  <span class="tag">Method</span>
+  Fisher's exact test for enrichment of H2AK119ub developmental DiffBind peaks (from <code>data/PI/dev/</code>) with per-mark developmental changes (|log2FC| > 1). Tests whether genes changing in K119ub between P12 and adult are enriched for concurrent changes in other marks.
+</div>
+
+<div class="plot-wrap">
+  <img src="plots/visualizations/100_timepoint_profiles/100h_k119ub_dev_overlap/100h_k119ub_dev_overlap.jpg" alt="K119ub dev overlap">
+  <div class="plot-caption">K119ub developmental overlap with per-mark changes.</div>
+</div>
+
+<h3>Selected overlaps</h3>
+<div class="table-wrap">
+<table>
+  <thead><tr><th>Mark</th><th>Direction</th><th>n overlap</th><th>n total</th><th>%</th><th>Fisher p</th></tr></thead>
+  <tbody>
+    <tr><td>H3K27me3</td><td>Dev Up / Mark Up</td><td class="num">125</td><td class="num">232</td><td class="num">53.9</td><td class="num">6.2e-33</td></tr>
+    <tr><td>H3K27me3</td><td>Dev Down / Mark Down</td><td class="num">505</td><td class="num">12,747</td><td class="num">4.0</td><td class="num">1.8e-162</td></tr>
+    <tr><td>H3K4me3</td><td>Dev Up / Mark Up</td><td class="num">1,246</td><td class="num">4,494</td><td class="num">27.7</td><td class="num">3.0e-155</td></tr>
+    <tr><td>H3K4me3</td><td>Dev Up / Mark Down</td><td class="num">219</td><td class="num">5,086</td><td class="num">4.3</td><td class="num">1.9e-164</td></tr>
+    <tr><td>RNA-seq</td><td>Dev Up / Mark Down</td><td class="num">2,122</td><td class="num">8,855</td><td class="num">24.0</td><td class="num">2.5e-56</td></tr>
+    <tr><td>H2AK119ub</td><td>Dev Up / Mark Up</td><td class="num">17</td><td class="num">23</td><td class="num">73.9</td><td class="num">1.6e-8</td></tr>
+    <tr><td>CG 5mC</td><td>Dev Up / Mark Down</td><td class="num">3,896</td><td class="num">20,792</td><td class="num">18.7</td><td class="num">4.8e-12</td></tr>
+    <tr><td>CG 5hmC</td><td>Dev Up / Mark Down</td><td class="num">3,770</td><td class="num">19,609</td><td class="num">19.2</td><td class="num">2.4e-5</td></tr>
+  </tbody>
+</table>
+</div>
+
+<!-- ========== SECTION: Methylation at regulators ========== -->
+
+<h2 id="reg-metagene">Methylation at regulatory elements (item 6)</h2>
+
+<div class="method">
+  <span class="tag">Method</span>
+  deeptools <code>computeMatrix reference-point</code> (HPC script 04a). 400 bins x 50 bp = 20 kb window centered on regulatory element midpoints. 6 bigwigs: mC ctrl/mut, hmC ctrl/mut, RNA ctrl/mut. Three regulatory element classes from P12 ChIP peak intersections (HPC script 02): active promoters (H3K4me3 + H3K27ac), active enhancers (H3K4me1 + H3K27ac, not K4me3), primed enhancers (H3K4me1 only). Column-wise mean +/- SE. Script: <code>section_06_regulatory_metagene.R</code>.
+</div>
+
+<div class="stats">
+  <div class="stat">
+    <div class="value">6,328</div>
+    <div class="label">Active promoters</div>
+  </div>
+  <div class="stat">
+    <div class="value">9,908</div>
+    <div class="label">Active enhancers</div>
+  </div>
+  <div class="stat">
+    <div class="value">63,710</div>
+    <div class="label">Primed enhancers</div>
+  </div>
+</div>
+
+<div class="plot-wrap">
+  <img src="plots/visualizations/06_regulatory_metagene/06a_mc_regulatory_profiles/06a_mc_regulatory_profiles.jpg" alt="mC regulatory">
+  <div class="plot-caption">5mCG metagene at 3 regulatory element classes, ctrl and mut.</div>
+</div>
+
+<div class="plot-wrap">
+  <img src="plots/visualizations/06_regulatory_metagene/06b_hmc_regulatory_profiles/06b_hmc_regulatory_profiles.jpg" alt="hmC regulatory">
+  <div class="plot-caption">5hmCG metagene at regulatory elements.</div>
+</div>
+
+<div class="plot-wrap">
+  <img src="plots/visualizations/06_regulatory_metagene/06c_delta_regulatory_profiles/06c_delta_regulatory_profiles.jpg" alt="Delta regulatory">
+  <div class="plot-caption">Delta (mut - ctrl) at regulatory elements.</div>
+</div>
+
+<div class="plot-wrap">
+  <img src="plots/visualizations/06_regulatory_metagene/06d_rna_regulatory_profiles/06d_rna_regulatory_profiles.jpg" alt="RNA regulatory">
+  <div class="plot-caption">RNA-seq signal at regulatory elements.</div>
+</div>
+
+<h3>Summary by class and sample</h3>
+<div class="table-wrap">
+<table>
+  <thead><tr><th>Class</th><th>Sample</th><th>n regions</th><th>Mean</th><th>SD</th></tr></thead>
+  <tbody>
+    <tr><td>Active promoters</td><td>mC_ctrl</td><td class="num">6,328</td><td class="num">0.535</td><td class="num">0.367</td></tr>
+    <tr><td>Active enhancers</td><td>mC_ctrl</td><td class="num">9,908</td><td class="num">0.562</td><td class="num">0.324</td></tr>
+    <tr><td>Primed enhancers</td><td>mC_ctrl</td><td class="num">63,710</td><td class="num">0.652</td><td class="num">0.292</td></tr>
+    <tr><td>Active promoters</td><td>hmC_ctrl</td><td class="num">6,328</td><td class="num">0.051</td><td class="num">0.059</td></tr>
+    <tr><td>Active enhancers</td><td>hmC_ctrl</td><td class="num">9,908</td><td class="num">0.087</td><td class="num">0.077</td></tr>
+    <tr><td>Primed enhancers</td><td>hmC_ctrl</td><td class="num">63,710</td><td class="num">0.070</td><td class="num">0.064</td></tr>
+    <tr><td>Active promoters</td><td>mC_mut</td><td class="num">6,328</td><td class="num">0.532</td><td class="num">0.365</td></tr>
+    <tr><td>Active enhancers</td><td>mC_mut</td><td class="num">9,908</td><td class="num">0.562</td><td class="num">0.320</td></tr>
+    <tr><td>Primed enhancers</td><td>mC_mut</td><td class="num">63,710</td><td class="num">0.649</td><td class="num">0.290</td></tr>
+    <tr><td>Active promoters</td><td>hmC_mut</td><td class="num">6,328</td><td class="num">0.052</td><td class="num">0.060</td></tr>
+    <tr><td>Active enhancers</td><td>hmC_mut</td><td class="num">9,908</td><td class="num">0.089</td><td class="num">0.078</td></tr>
+    <tr><td>Primed enhancers</td><td>hmC_mut</td><td class="num">63,710</td><td class="num">0.073</td><td class="num">0.065</td></tr>
+  </tbody>
+</table>
+</div>
+
+<!-- ========== SECTION: Methylation quartiles ========== -->
+
+<h2 id="meth-quartile">Methylation quartiles vs RNA (item 7)</h2>
+
+<div class="method">
+  <span class="tag">Method</span>
+  deeptools <code>computeMatrix reference-point</code> (HPC script 04b). 400 bins x 10 bp = 4 kb window. 6 bigwigs: RNA ctrl/mut, mC ctrl/mut, hmC ctrl/mut over active enhancers and protein-coding TSSes. TSS quartiles from gene-body ctrl mC/hmC; enhancer quartiles from local ctrl row means. Spearman rank correlation per region/condition/modification (12 tests). Script: <code>section_100_methylation_quartile_metagene.R</code>.
+</div>
+
+<div class="stats">
+  <div class="stat highlight">
+    <div class="value">-0.652</div>
+    <div class="label">TSS mC vs RNA rho (ctrl)</div>
+  </div>
+  <div class="stat">
+    <div class="value">0.195</div>
+    <div class="label">Enhancer hmC vs RNA rho (ctrl)</div>
+  </div>
+</div>
+
+<h3>Spearman correlations</h3>
+<div class="table-wrap">
+<table>
+  <thead><tr><th>Region</th><th>Condition</th><th>Modification</th><th>rho</th><th>p-value</th><th>n</th></tr></thead>
+  <tbody>
+    <tr><td>tss</td><td>Control</td><td>mC</td><td class="num">-0.652</td><td class="num">0</td><td class="num">20,414</td></tr>
+    <tr><td>tss</td><td>Mutant</td><td>mC</td><td class="num">-0.650</td><td class="num">0</td><td class="num">20,405</td></tr>
+    <tr><td>tss</td><td>Control</td><td>hmC</td><td class="num">-0.217</td><td class="num">1.0e-216</td><td class="num">20,414</td></tr>
+    <tr><td>tss</td><td>Mutant</td><td>hmC</td><td class="num">-0.219</td><td class="num">2.8e-220</td><td class="num">20,405</td></tr>
+    <tr><td>enhancer</td><td>Control</td><td>mC</td><td class="num">0.047</td><td class="num">3.1e-6</td><td class="num">9,819</td></tr>
+    <tr><td>enhancer</td><td>Mutant</td><td>mC</td><td class="num">0.022</td><td class="num">0.027</td><td class="num">9,819</td></tr>
+    <tr><td>enhancer</td><td>Control</td><td>hmC</td><td class="num">0.195</td><td class="num">1.2e-84</td><td class="num">9,819</td></tr>
+    <tr><td>enhancer</td><td>Mutant</td><td>hmC</td><td class="num">0.152</td><td class="num">1.8e-51</td><td class="num">9,819</td></tr>
+  </tbody>
+</table>
+</div>
+
+<div class="plot-wrap">
+  <img src="plots/visualizations/100_methylation_quartile_metagene/100b_tss_rna_by_mc_quartile/100b_tss_rna_by_mc_quartile.jpg" alt="TSS RNA by mC">
+  <div class="plot-caption">TSS RNA by 5mCG quartile.</div>
+</div>
+
+<div class="plot-wrap">
+  <img src="plots/visualizations/100_methylation_quartile_metagene/100d_tss_rna_by_hmc_quartile/100d_tss_rna_by_hmc_quartile.jpg" alt="TSS RNA by hmC">
+  <div class="plot-caption">TSS RNA by 5hmCG quartile.</div>
+</div>
+
+<div class="plot-wrap">
+  <img src="plots/visualizations/100_methylation_quartile_metagene/100a_enh_rna_by_mc_quartile/100a_enh_rna_by_mc_quartile.jpg" alt="Enh RNA by mC">
+  <div class="plot-caption">Enhancer RNA by 5mCG quartile.</div>
+</div>
+
+<div class="plot-wrap">
+  <img src="plots/visualizations/100_methylation_quartile_metagene/100c_enh_rna_by_hmc_quartile/100c_enh_rna_by_hmc_quartile.jpg" alt="Enh RNA by hmC">
+  <div class="plot-caption">Enhancer RNA by 5hmCG quartile.</div>
+</div>
+
+<details>
+  <summary>Delta (mut - ctrl) profiles (4 panels)</summary>
+  <div class="inner">
+    <div class="plot-wrap"><img src="plots/visualizations/100_methylation_quartile_metagene/100e_enh_delta_rna_by_mc_quartile/100e_enh_delta_rna_by_mc_quartile.jpg" alt="Enh delta mC"><div class="plot-caption">Enhancer delta RNA by mC quartile</div></div>
+    <div class="plot-wrap"><img src="plots/visualizations/100_methylation_quartile_metagene/100f_tss_delta_rna_by_mc_quartile/100f_tss_delta_rna_by_mc_quartile.jpg" alt="TSS delta mC"><div class="plot-caption">TSS delta RNA by mC quartile</div></div>
+    <div class="plot-wrap"><img src="plots/visualizations/100_methylation_quartile_metagene/100g_enh_delta_rna_by_hmc_quartile/100g_enh_delta_rna_by_hmc_quartile.jpg" alt="Enh delta hmC"><div class="plot-caption">Enhancer delta RNA by hmC quartile</div></div>
+    <div class="plot-wrap"><img src="plots/visualizations/100_methylation_quartile_metagene/100h_tss_delta_rna_by_hmc_quartile/100h_tss_delta_rna_by_hmc_quartile.jpg" alt="TSS delta hmC"><div class="plot-caption">TSS delta RNA by hmC quartile</div></div>
+  </div>
+</details>
+
+<!-- ========== SECTION: H3K4me3 quartiles ========== -->
+
+<h2 id="k4me3-quartile">H3K4me3 quartiles at active promoters (item 8)</h2>
+
+<div class="method">
+  <span class="tag">Method</span>
+  deeptools <code>computeMatrix reference-point</code> (HPC script 04c). 400 bins x 25 bp = 10 kb window. 5 bigwigs: H3K4me3 ctrl only, mC ctrl/mut, hmC ctrl/mut over active promoters (H3K4me3 + H3K27ac). Quartile assignment by row-mean H3K4me3 signal. Spearman between K4me3 and center-region methylation (+/- 1 kb). Script: <code>section_100_h3k4me3_quartile_promoter.R</code>.
+</div>
+
+<div class="stats">
+  <div class="stat">
+    <div class="value">6,328</div>
+    <div class="label">Active promoters</div>
+  </div>
+  <div class="stat highlight">
+    <div class="value">10.4%</div>
+    <div class="label">Q1 mean mC (lowest K4me3)</div>
+  </div>
+  <div class="stat highlight">
+    <div class="value">2.3%</div>
+    <div class="label">Q4 mean mC (highest K4me3)</div>
+  </div>
+</div>
+
+<h3>Promoter summary by H3K4me3 quartile</h3>
+<div class="table-wrap">
+<table>
+  <thead><tr><th>Quartile</th><th>n</th><th>Mean K4me3</th><th>mC ctrl</th><th>hmC ctrl</th><th>mC mut</th><th>hmC mut</th></tr></thead>
+  <tbody>
+    <tr><td>Q1 (lowest)</td><td class="num">1,582</td><td class="num">7.14</td><td class="num">0.104</td><td class="num">0.020</td><td class="num">0.103</td><td class="num">0.021</td></tr>
+    <tr><td>Q2 (low)</td><td class="num">1,582</td><td class="num">11.84</td><td class="num">0.061</td><td class="num">0.014</td><td class="num">0.060</td><td class="num">0.015</td></tr>
+    <tr><td>Q3 (high)</td><td class="num">1,582</td><td class="num">17.33</td><td class="num">0.039</td><td class="num">0.010</td><td class="num">0.038</td><td class="num">0.010</td></tr>
+    <tr><td>Q4 (highest)</td><td class="num">1,582</td><td class="num">32.30</td><td class="num">0.023</td><td class="num">0.008</td><td class="num">0.023</td><td class="num">0.008</td></tr>
+  </tbody>
+</table>
+</div>
+
+<div class="plot-wrap">
+  <img src="plots/visualizations/100_h3k4me3_quartile_promoter/100a_k4me3_quartile_validation/100a_k4me3_quartile_validation.jpg" alt="K4me3 validation">
+  <div class="plot-caption">H3K4me3 signal distribution per quartile.</div>
+</div>
+
+<div class="plot-wrap">
+  <img src="plots/visualizations/100_h3k4me3_quartile_promoter/100b_mc_by_k4me3_quartile/100b_mc_by_k4me3_quartile.jpg" alt="mC by K4me3">
+  <div class="plot-caption">5mCG metagene by H3K4me3 quartile.</div>
+</div>
+
+<div class="plot-wrap">
+  <img src="plots/visualizations/100_h3k4me3_quartile_promoter/100c_hmc_by_k4me3_quartile/100c_hmc_by_k4me3_quartile.jpg" alt="hmC by K4me3">
+  <div class="plot-caption">5hmCG metagene by H3K4me3 quartile.</div>
+</div>
+
+<div class="plot-wrap">
+  <img src="plots/visualizations/100_h3k4me3_quartile_promoter/100d_delta_by_k4me3_quartile/100d_delta_by_k4me3_quartile.jpg" alt="Delta by K4me3">
+  <div class="plot-caption">Delta (mut - ctrl) by quartile.</div>
+</div>
+
+<div class="plot-wrap">
+  <img src="plots/visualizations/100_h3k4me3_quartile_promoter/100e_boxplot_spearman/100e_boxplot_spearman.jpg" alt="Boxplot Spearman">
+  <div class="plot-caption">Boxplot of center-region methylation per quartile with Spearman rho.</div>
+</div>
+
+<!-- ========== SECTION: Exon boundaries ========== -->
+
+<h2 id="exon-metagene">5mC/5hmC at exon boundaries (item 12)</h2>
+
+<div class="method">
+  <span class="tag">Method</span>
+  deeptools <code>computeMatrix reference-point</code> (HPC script 04d). 400 bins x 20 bp = 8 kb window centered on exon start sites. 4 bigwigs: mC ctrl/mut, hmC ctrl/mut. Exon start sites from gencode vM25 (HPC script 03). Gene-level mC quartiles via <code>ntile(4)</code> on gene-body ctrl mC. First exon vs internal exon distinction from column 5 of exon BED. Script: <code>section_99_exon_metagene.R</code>.
+</div>
+
+<div class="stats">
+  <div class="stat highlight">
+    <div class="value">294,779</div>
+    <div class="label">Exon start sites</div>
+  </div>
+  <div class="stat">
+    <div class="value">4</div>
+    <div class="label">mC quartiles</div>
+  </div>
+  <div class="stat">
+    <div class="value">20,749</div>
+    <div class="label">Genes</div>
+  </div>
+</div>
+
+<h3>Summary by quartile</h3>
+<div class="table-wrap">
+<table>
+  <thead><tr><th>Quartile</th><th>n genes</th><th>n exons</th><th>n first</th><th>n internal</th><th>mC ctrl</th><th>hmC ctrl</th></tr></thead>
+  <tbody>
+    <tr><td>Q1 (lowest)</td><td class="num">5,188</td><td class="num">53,784</td><td class="num">22,896</td><td class="num">30,888</td><td class="num">0.426</td><td class="num">0.050</td></tr>
+    <tr><td>Q2 (low)</td><td class="num">5,187</td><td class="num">77,324</td><td class="num">25,728</td><td class="num">51,596</td><td class="num">0.615</td><td class="num">0.053</td></tr>
+    <tr><td>Q3 (high)</td><td class="num">5,187</td><td class="num">82,551</td><td class="num">22,684</td><td class="num">59,867</td><td class="num">0.704</td><td class="num">0.047</td></tr>
+    <tr><td>Q4 (highest)</td><td class="num">5,187</td><td class="num">81,120</td><td class="num">18,707</td><td class="num">62,413</td><td class="num">0.786</td><td class="num">0.038</td></tr>
+  </tbody>
+</table>
+</div>
+
+<div class="plot-wrap">
+  <img src="plots/visualizations/99_exon_metagene/99a_mc_quartile_profiles/99a_mc_quartile_profiles.jpg" alt="mC exon profiles">
+  <div class="plot-caption">5mCG at exon starts by gene-level mC quartile.</div>
+</div>
+
+<div class="plot-wrap">
+  <img src="plots/visualizations/99_exon_metagene/99b_hmc_quartile_profiles/99b_hmc_quartile_profiles.jpg" alt="hmC exon profiles">
+  <div class="plot-caption">5hmCG at exon starts.</div>
+</div>
+
+<div class="plot-wrap">
+  <img src="plots/visualizations/99_exon_metagene/99c_delta_quartile_profiles/99c_delta_quartile_profiles.jpg" alt="Delta exon profiles">
+  <div class="plot-caption">Delta (mut - ctrl) at exon starts.</div>
+</div>
+
+<div class="plot-wrap">
+  <img src="plots/visualizations/99_exon_metagene/99d_first_vs_internal/99d_first_vs_internal.jpg" alt="First vs internal">
+  <div class="plot-caption">First exon vs internal exon profiles (ctrl only).</div>
+</div>
+
+<!-- ========== SECTION: modC composition ========== -->
+
+<h2 id="modc-composition">Mellen-style modC composition (item 5)</h2>
+
+<div class="method">
+  <span class="tag">Method</span>
+  HPC script 05a exports per-CpG CG counts from the evoC zarr store (<code>modality export quant</code>). HPC script 05b sums per-CpG counts into 1 kb genome windows per sample. R script pools samples by condition, filters windows with >= 20 total_c, bins into 100 1% increments. Per bin: mc_frac = total_mc / total_modc, hmc_frac = total_hmc / total_modc, uncertain_frac = 1 - mc_frac - hmc_frac. CG context only. Script: <code>section_PI05_modc_composition.R</code>.
+</div>
+
+<div class="stats">
+  <div class="stat">
+    <div class="value">200</div>
+    <div class="label">Bins (100 per condition)</div>
+  </div>
+  <div class="stat">
+    <div class="value">CG</div>
+    <div class="label">Context (no P12 non-CG data)</div>
+  </div>
+</div>
+
+<div class="plot-wrap">
+  <img src="plots/visualizations/PI05_modc_composition/PI05_modc_composition_combined/PI05_modc_composition_combined.jpg" alt="modC composition combined">
+  <div class="plot-caption">modC composition across the methylation spectrum, ctrl and mut. At the lowest bins (0.5% modC), mc_frac = 0.59, hmc_frac = 0.40. At high bins (99.5%), mc_frac = 0.97.</div>
+</div>
+
+<details>
+  <summary>Per-condition and histogram</summary>
+  <div class="inner">
+    <div class="plot-wrap"><img src="plots/visualizations/PI05_modc_composition/PI05a_modc_composition/PI05a_modc_composition.jpg" alt="Per-condition"><div class="plot-caption">Per-condition composition curves.</div></div>
+    <div class="plot-wrap"><img src="plots/visualizations/PI05_modc_composition/PI05b_modc_histogram/PI05b_modc_histogram.jpg" alt="Histogram"><div class="plot-caption">Distribution of 1 kb windows by modC level.</div></div>
+  </div>
+</details>
+
+<!-- ========== SECTION: EC/HC ratio ========== -->
+
+<h2 id="ec-hc">Euchromatin/heterochromatin ratio (item 13)</h2>
+
+<div class="method">
+  <span class="tag">Method</span>
+  Preprocessing script tiles mm10 canonical chromosomes into 10 kb windows; extracts mean signal per window from per-sample H3K27ac/H3K27me3 bigwigs (8 each, P12) and merged CG methylation bigwigs. EC/HC ratio = (H3K27ac - H3K27me3) / (H3K27ac + H3K27me3) per replicate. Signal filter: mean(ac + me3) >= 0.5. Z-scored per column, clipped at +/- 3. Rows sorted by mean EC/HC ratio. Spearman between EC/HC and methylation. Uses H3K27ac/H3K27me3 as EC/HC proxy. Scripts: <code>section_PI13_ec_hc_heatmap.R</code> + <code>scripts/preprocess_ec_hc_bins.R</code>.
+</div>
+
+<div class="stats">
+  <div class="stat">
+    <div class="value">212,750</div>
+    <div class="label">Ctrl bins (10 kb)</div>
+  </div>
+  <div class="stat">
+    <div class="value">217,264</div>
+    <div class="label">Mut bins</div>
+  </div>
+  <div class="stat highlight">
+    <div class="value">0.108</div>
+    <div class="label">Ctrl EC/HC median</div>
+  </div>
+  <div class="stat">
+    <div class="value">-0.037</div>
+    <div class="label">Mut EC/HC median</div>
+  </div>
+</div>
+
+<h3>Summary</h3>
+<div class="table-wrap">
+<table>
+  <thead><tr><th>Condition</th><th>n bins</th><th>EC/HC median</th><th>Q25</th><th>Q75</th><th>mC median</th><th>hmC median</th></tr></thead>
+  <tbody>
+    <tr><td>Control</td><td class="num">212,750</td><td class="num">0.108</td><td class="num">-0.197</td><td class="num">0.373</td><td class="num">0.756</td><td class="num">0.044</td></tr>
+    <tr><td>Mutant</td><td class="num">217,264</td><td class="num">-0.037</td><td class="num">-0.345</td><td class="num">0.281</td><td class="num">0.755</td><td class="num">0.045</td></tr>
+  </tbody>
+</table>
+</div>
+
+<h3>Spearman: EC/HC vs methylation</h3>
+<div class="table-wrap">
+<table>
+  <thead><tr><th>Condition</th><th>Mark</th><th>rho</th><th>p-value</th></tr></thead>
+  <tbody>
+    <tr><td>Control</td><td>5mCG</td><td class="num">0.040</td><td class="num">6.6e-78</td></tr>
+    <tr><td>Control</td><td>5hmCG</td><td class="num">0.207</td><td class="num">0</td></tr>
+    <tr><td>Mutant</td><td>5mCG</td><td class="num">0.144</td><td class="num">0</td></tr>
+    <tr><td>Mutant</td><td>5hmCG</td><td class="num">0.036</td><td class="num">9.1e-65</td></tr>
+  </tbody>
+</table>
+</div>
+
+<div class="plot-wrap">
+  <img src="plots/visualizations/PI13_ec_hc_heatmap/PI13a_control_ec_hc_heatmap/PI13a_control_ec_hc_heatmap.jpg" alt="Ctrl EC/HC heatmap">
+  <div class="plot-caption">Control EC/HC heatmap sorted by ratio.</div>
+</div>
+
+<div class="plot-wrap">
+  <img src="plots/visualizations/PI13_ec_hc_heatmap/PI13a_mutant_ec_hc_heatmap/PI13a_mutant_ec_hc_heatmap.jpg" alt="Mut EC/HC heatmap">
+  <div class="plot-caption">Mutant EC/HC heatmap.</div>
+</div>
+
+<div class="plot-wrap">
+  <img src="plots/visualizations/PI13_ec_hc_heatmap/PI13b_ec_hc_methylation_profile/PI13b_ec_hc_methylation_profile.jpg" alt="EC/HC methylation profile">
+  <div class="plot-caption">5mCG and 5hmCG across the EC/HC spectrum.</div>
+</div>
+
+<details>
+  <summary>Replicate concordance</summary>
+  <div class="inner">
+    <div class="plot-wrap"><img src="plots/visualizations/PI13_ec_hc_heatmap/PI13c_control_replicate_concordance/PI13c_control_replicate_concordance.jpg" alt="Ctrl concordance"><div class="plot-caption">Control replicate concordance.</div></div>
+    <div class="plot-wrap"><img src="plots/visualizations/PI13_ec_hc_heatmap/PI13c_mutant_replicate_concordance/PI13c_mutant_replicate_concordance.jpg" alt="Mut concordance"><div class="plot-caption">Mutant replicate concordance.</div></div>
+  </div>
+</details>
+
+<!-- ========== SECTION: GSEA ========== -->
+
+<h2 id="gsea">Gene set enrichment analysis (item 3)</h2>
+
+<div class="method">
+  <span class="tag">Method</span>
+  Two scripts. (A) <code>section_09_gsea_mc_hmc.R</code>: clusterProfiler <code>gseGO</code> (GO BP, BH-adjusted, minGSSize=15, maxGSSize=500) and <code>gseKEGG</code> (organism mmu). Two ranking metrics: signed -log10(p-value) and test_statistic. Three gene sets: mC, hmC, coordinated (hmC_metric - mC_metric). 12 GSEA runs. Custom <code>GSEA()</code> with 3 epigenetic gene sets against RNA-seq log2FC, 10,000 permutations. (B) <code>section_08g_gsea_mc_hmc.R</code>: same framework using raw mod_difference as ranking (6 runs; most returned no significant results).
+</div>
+
+<div class="stats">
+  <div class="stat highlight">
+    <div class="value">1.706</div>
+    <div class="label">Coord NES (custom sets vs RNA)</div>
+  </div>
+  <div class="stat">
+    <div class="value">4.7e-19</div>
+    <div class="label">Coord p-value</div>
+  </div>
+  <div class="stat">
+    <div class="value">146</div>
+    <div class="label">mC test-stat GO BP terms</div>
+  </div>
+  <div class="stat">
+    <div class="value">134</div>
+    <div class="label">hmC test-stat GO BP terms</div>
+  </div>
+</div>
+
+<h3>Custom epigenetic gene sets (vs RNA-seq log2FC)</h3>
+<div class="table-wrap">
+<table>
+  <thead><tr><th>Gene set</th><th>Size</th><th>NES</th><th>p-value</th><th>p.adjust</th></tr></thead>
+  <tbody>
+    <tr><td>Coordinated (mC dn / hmC up)</td><td class="num">1,218</td><td class="num">1.706</td><td class="num">4.7e-19</td><td class="num">9.5e-19</td></tr>
+    <tr><td>5hmC increased</td><td class="num">2,013</td><td class="num">1.342</td><td class="num">9.8e-10</td><td class="num">9.8e-10</td></tr>
+  </tbody>
+</table>
+</div>
+
+<div class="plot-wrap">
+  <img src="plots/visualizations/09_gsea_mc_hmc/09_gsea_custom_nes_bar/09_gsea_custom_nes_bar.jpg" alt="Custom NES bar">
+  <div class="plot-caption">NES for custom epigenetic gene sets against RNA-seq ranking.</div>
+</div>
+
+<div class="plot-wrap">
+  <img src="plots/visualizations/09_gsea_mc_hmc/09_gsea_mc_ts_go_dotplot/09_gsea_mc_ts_go_dotplot.jpg" alt="mC GO dotplot">
+  <div class="plot-caption">mC test-statistic GO BP (146 significant terms).</div>
+</div>
+
+<div class="plot-wrap">
+  <img src="plots/visualizations/09_gsea_mc_hmc/09_gsea_hmc_ts_go_dotplot/09_gsea_hmc_ts_go_dotplot.jpg" alt="hmC GO dotplot">
+  <div class="plot-caption">hmC test-statistic GO BP (134 terms).</div>
+</div>
+
+<div class="plot-wrap">
+  <img src="plots/visualizations/09_gsea_mc_hmc/09_gsea_coord_sp_go_dotplot/09_gsea_coord_sp_go_dotplot.jpg" alt="Coord GO dotplot">
+  <div class="plot-caption">Coordinated Spearman GO BP (102 terms). Top terms: axonogenesis, visual system development, eye development.</div>
+</div>
+
+<details>
+  <summary>Running score examples (6 panels)</summary>
+  <div class="inner">
+    <div class="plot-wrap"><img src="plots/visualizations/09_gsea_mc_hmc/09_gsea_custom_coord_mc_dn_hmc_up_running/09_gsea_custom_coord_mc_dn_hmc_up_running.jpg" alt="Coord running"><div class="plot-caption">Coordinated mC-dn/hmC-up custom set running score.</div></div>
+    <div class="plot-wrap"><img src="plots/visualizations/09_gsea_mc_hmc/09_gsea_custom_hmc_increased_running/09_gsea_custom_hmc_increased_running.jpg" alt="hmC inc running"><div class="plot-caption">5hmC increased running score.</div></div>
+    <div class="plot-wrap"><img src="plots/visualizations/09_gsea_mc_hmc/09_gsea_hmc_ts_go_running_motor_neuron_axon_guidance/09_gsea_hmc_ts_go_running_motor_neuron_axon_guidance.jpg" alt="Motor neuron"><div class="plot-caption">Motor neuron axon guidance (hmC test-stat).</div></div>
+    <div class="plot-wrap"><img src="plots/visualizations/09_gsea_mc_hmc/09_gsea_mc_ts_go_running_neuron_fate_specification/09_gsea_mc_ts_go_running_neuron_fate_specification.jpg" alt="Neuron fate"><div class="plot-caption">Neuron fate specification (mC test-stat).</div></div>
+    <div class="plot-wrap"><img src="plots/visualizations/09_gsea_mc_hmc/09_gsea_coord_sp_go_running_neuron_migration/09_gsea_coord_sp_go_running_neuron_migration.jpg" alt="Neuron migration"><div class="plot-caption">Neuron migration (coord Spearman).</div></div>
+    <div class="plot-wrap"><img src="plots/visualizations/09_gsea_mc_hmc/09_gsea_mc_sp_go_running_postsynaptic_membrane_organization/09_gsea_mc_sp_go_running_postsynaptic_membrane_organization.jpg" alt="Postsynaptic"><div class="plot-caption">Postsynaptic membrane organization (mC Spearman).</div></div>
+  </div>
+</details>
+
+<details>
+  <summary>Additional dotplots (Spearman GO/KEGG, test-stat KEGG)</summary>
+  <div class="inner">
+    <div class="plot-wrap"><img src="plots/visualizations/09_gsea_mc_hmc/09_gsea_mc_sp_go_dotplot/09_gsea_mc_sp_go_dotplot.jpg" alt="mC sp GO"><div class="plot-caption">mC Spearman GO BP (34 terms).</div></div>
+    <div class="plot-wrap"><img src="plots/visualizations/09_gsea_mc_hmc/09_gsea_hmc_sp_go_dotplot/09_gsea_hmc_sp_go_dotplot.jpg" alt="hmC sp GO"><div class="plot-caption">hmC Spearman GO BP (122 terms).</div></div>
+    <div class="plot-wrap"><img src="plots/visualizations/09_gsea_mc_hmc/09_gsea_mc_sp_kegg_dotplot/09_gsea_mc_sp_kegg_dotplot.jpg" alt="mC sp KEGG"><div class="plot-caption">mC Spearman KEGG.</div></div>
+    <div class="plot-wrap"><img src="plots/visualizations/09_gsea_mc_hmc/09_gsea_hmc_sp_kegg_dotplot/09_gsea_hmc_sp_kegg_dotplot.jpg" alt="hmC sp KEGG"><div class="plot-caption">hmC Spearman KEGG.</div></div>
+    <div class="plot-wrap"><img src="plots/visualizations/09_gsea_mc_hmc/09_gsea_coord_sp_kegg_dotplot/09_gsea_coord_sp_kegg_dotplot.jpg" alt="Coord sp KEGG"><div class="plot-caption">Coordinated Spearman KEGG.</div></div>
+    <div class="plot-wrap"><img src="plots/visualizations/09_gsea_mc_hmc/09_gsea_mc_ts_kegg_dotplot/09_gsea_mc_ts_kegg_dotplot.jpg" alt="mC ts KEGG"><div class="plot-caption">mC test-stat KEGG.</div></div>
+  </div>
+</details>
+
+<details>
+  <summary>08g results (mod_difference ranking)</summary>
+  <div class="inner">
+    <p>Most 08g GO/KEGG tables returned no significant results with the mod_difference ranking. Only the custom epigenetic sets had data.</p>
+    <div class="plot-wrap"><img src="plots/visualizations/08g_gsea_mc_hmc/08g_gsea_custom_nes_bar/08g_gsea_custom_nes_bar.jpg" alt="08g NES bar"><div class="plot-caption">08g custom set NES bar.</div></div>
+    <div class="plot-wrap"><img src="plots/visualizations/08g_gsea_mc_hmc/08g_gsea_custom_coord_mc_dn_hmc_up_running/08g_gsea_custom_coord_mc_dn_hmc_up_running.jpg" alt="08g coord running"><div class="plot-caption">08g coordinated running score.</div></div>
+  </div>
+</details>
+
+<!-- ========== SECTION: GO-grouped heatmap ========== -->
+
+<h2 id="go-expression">GO-grouped expression heatmap (item 4)</h2>
+
+<div class="method">
+  <span class="tag">Method</span>
+  6 GO categories: Transcription factor, Adult cerebellum (Allen Atlas), Ion channel, Ligand-gated ion channel, Synapse, Axon guidance. GO regex patterns against GO.db; annotated genes intersected with the coordinated-dominant set. Max 25 genes per category, ranked by combined_effect. Atoh1 (Math1) force-included in Transcription factor. log2FC from DESeq2; padj &lt; 0.05 marked with asterisk. 2 timepoints (P12 and adult). Script: <code>section_98_go_grouped_expression_heatmap.R</code>.
+</div>
+
+<div class="stats">
+  <div class="stat highlight">
+    <div class="value">148</div>
+    <div class="label">Genes across 6 categories</div>
+  </div>
+  <div class="stat">
+    <div class="value">0.878</div>
+    <div class="label">Atoh1 P12 log2FC (padj = 0.33)</div>
+  </div>
+  <div class="stat">
+    <div class="value">0</div>
+    <div class="label">Atoh1 adult baseMean</div>
+  </div>
+</div>
+
+<p>Category breakdown: Transcription factor 26, Synapse 25, Ligand-gated ion channel 25, Ion channel 25, Adult cerebellum 24, Axon guidance 23.</p>
+
+<div class="plot-wrap">
+  <img src="plots/visualizations/98_go_grouped_expression_heatmap/98a_go_expression_heatmap/98a_go_expression_heatmap.jpg" alt="GO expression heatmap">
+  <div class="plot-caption">log2FC heatmap at P12 and adult, 148 genes across 6 GO categories.</div>
+</div>
+
+<div class="plot-wrap">
+  <img src="plots/visualizations/98_go_grouped_expression_heatmap/98b_expression_direction_summary/98b_expression_direction_summary.jpg" alt="Direction summary">
+  <div class="plot-caption">Up vs down direction counts per category.</div>
+</div>
+
+<div class="plot-wrap">
+  <img src="plots/visualizations/98_go_grouped_expression_heatmap/98c_atoh1_detail/98c_atoh1_detail.jpg" alt="Atoh1 detail">
+  <div class="plot-caption">Atoh1 (Math1) expression at P12 and adult.</div>
+</div>
+
+<!-- ========== SECTION: Tet/SLC expression ========== -->
+
+<h2 id="tet-slc">Tet and SLC expression (item 10)</h2>
+
+<div class="method">
+  <span class="tag">Method</span>
+  7 target genes: Tet1, Tet2, Tet3 (TET enzymes), Slc2a1/GLUT1, Slc2a3/GLUT3 (glucose transporters), Slc23a1/SVCT1, Slc23a2/SVCT2 (vitamin-C transporters). Expression measured as log2(baseMean + 1) from DESeq2 output. 2 timepoints (P12 and adult). Script: <code>section_94_tet_slc_expression.R</code>.
+</div>
+
+<div class="stats">
+  <div class="stat">
+    <div class="value">7</div>
+    <div class="label">Target genes</div>
+  </div>
+  <div class="stat highlight">
+    <div class="value">6/7</div>
+    <div class="label">Higher in P12</div>
+  </div>
+</div>
+
+<h3>Expression summary</h3>
+<div class="table-wrap">
+<table>
+  <thead><tr><th>Gene</th><th>Family</th><th>P12 baseMean</th><th>P12 log2FC</th><th>P12 padj</th><th>Adult baseMean</th><th>log2 expr P12</th><th>log2 expr adult</th><th>Ratio</th><th>Direction</th></tr></thead>
+  <tbody>
+    <tr><td>Tet1</td><td>TET</td><td class="num">3,106</td><td class="num">0.310</td><td class="num">5.0e-4</td><td class="num">843</td><td class="num">11.60</td><td class="num">9.72</td><td class="num">-1.88</td><td>Higher in P12</td></tr>
+    <tr><td>Tet2</td><td>TET</td><td class="num">1,510</td><td class="num">-0.185</td><td class="num">0.062</td><td class="num">1,236</td><td class="num">10.56</td><td class="num">10.27</td><td class="num">-0.29</td><td>Higher in P12</td></tr>
+    <tr><td>Tet3</td><td>TET</td><td class="num">5,100</td><td class="num">0.081</td><td class="num">0.545</td><td class="num">2,328</td><td class="num">12.32</td><td class="num">11.19</td><td class="num">-1.13</td><td>Higher in P12</td></tr>
+    <tr><td>Slc2a1</td><td>GLUT</td><td class="num">123</td><td class="num">-0.226</td><td class="num">0.451</td><td class="num">197</td><td class="num">6.96</td><td class="num">7.63</td><td class="num">+0.68</td><td>Higher in Adult</td></tr>
+    <tr><td>Slc2a3</td><td>GLUT</td><td class="num">886</td><td class="num">-0.502</td><td class="num">0.004</td><td class="num">598</td><td class="num">9.79</td><td class="num">9.23</td><td class="num">-0.57</td><td>Higher in P12</td></tr>
+    <tr><td>Slc23a1</td><td>SVCT</td><td class="num">110</td><td class="num">0.135</td><td class="num">0.632</td><td class="num">65</td><td class="num">6.79</td><td class="num">6.05</td><td class="num">-0.75</td><td>Higher in P12</td></tr>
+    <tr><td>Slc23a2</td><td>SVCT</td><td class="num">2,561</td><td class="num">-0.095</td><td class="num">0.640</td><td class="num">1,685</td><td class="num">11.32</td><td class="num">10.72</td><td class="num">-0.60</td><td>Higher in P12</td></tr>
+  </tbody>
+</table>
+</div>
+
+<div class="plot-wrap">
+  <img src="plots/visualizations/94a_tet_slc_expression_heatmap/94a_tet_slc_expression_heatmap.jpg" alt="Tet SLC heatmap">
+  <div class="plot-caption">Expression level heatmap (log2 baseMean+1).</div>
+</div>
+
+<div class="plot-wrap">
+  <img src="plots/visualizations/94b_tet_slc_fold_change_heatmap/94b_tet_slc_fold_change_heatmap.jpg" alt="Tet SLC fold change">
+  <div class="plot-caption">Fold change heatmap (P12 ctrl vs mut).</div>
+</div>
+
+<div class="plot-wrap">
+  <img src="plots/visualizations/94c_tet_slc_trajectory/94c_tet_slc_trajectory.jpg" alt="Tet SLC trajectory">
+  <div class="plot-caption">Expression trajectory, all 7 genes.</div>
+</div>
+
+<div class="plot-wrap">
+  <img src="plots/visualizations/94d_tet_slc_trajectory_faceted/94d_tet_slc_trajectory_faceted.jpg" alt="Tet SLC faceted">
+  <div class="plot-caption">Faceted trajectory by gene family.</div>
+</div>
+
+<!-- ========== DATA LIMITATIONS ========== -->
+
+<h2 id="limitations">Data limitations</h2>
+
+<ul style="max-width: 65ch; margin-top: 0.75rem;">
+  <li><strong>No P12 H3K36me3:</strong> items 1 and 2 show 7 marks instead of the requested 8.</li>
+  <li><strong>No P12 non-CG methylation:</strong> items 5, 7, and 13 are CG only. EM-seq exists for adult only.</li>
+  <li><strong>H3K4me3 control only:</strong> no P12 mutant H3K4me3 (items 1, 2, 8).</li>
+  <li><strong>2 timepoints:</strong> items 4 and 10 have P12 and adult only, vs 6 in the reference figures.</li>
+</ul>
+
+</main>
+</div>
+
+<script>
+(function() {
+  var links = document.querySelectorAll('nav.sidebar a');
+  var sections = [];
+  links.forEach(function(a) {
+    var id = a.getAttribute('href');
+    if (id && id.startsWith('#')) {
+      var el = document.getElementById(id.slice(1));
+      if (el) sections.push({ el: el, link: a });
+    }
+  });
+  function update() {
+    var scrollY = window.scrollY + 80;
+    var current = null;
+    for (var i = sections.length - 1; i >= 0; i--) {
+      if (sections[i].el.offsetTop <= scrollY) { current = sections[i]; break; }
+    }
+    links.forEach(function(a) { a.classList.remove('active'); });
+    if (current) current.link.classList.add('active');
+  }
+  window.addEventListener('scroll', update, { passive: true });
+  update();
+})();
+</script>
+</body>
+</html>

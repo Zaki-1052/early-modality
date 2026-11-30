@@ -1,0 +1,17 @@
+region_type	modification	quartile	n_features	meth_min_pct	meth_max_pct	mean_rna_ctrl	mean_rna_mut
+tss	mC	1	5046	0	69.18	11.0265	13.1479
+tss	mC	2	5046	69.18	75.63	4.4428	5.2942
+tss	mC	3	5046	75.63	80.25	4.9536	5.4819
+tss	mC	4	5045	80.26	98.86	4.328	5.3891
+tss	hmC	1	5046	0	3.04	4.7492	5.5828
+tss	hmC	2	5046	3.04	4.32	5.4932	6.3212
+tss	hmC	3	5046	4.32	5.93	5.4691	6.563
+tss	hmC	4	5045	5.93	26.7	9.0365	10.8376
+enhancer	mC	1	2455	0	31.5	9.7752	12.1502
+enhancer	mC	2	2455	31.5	42.93	8.9049	10.6992
+enhancer	mC	3	2455	42.93	54.28	8.5968	10.2953
+enhancer	mC	4	2454	54.28	100	11.0223	13.1808
+enhancer	hmC	1	2455	0	7.66	7.5211	9.2797
+enhancer	hmC	2	2455	7.66	9.77	9.0062	10.8254
+enhancer	hmC	3	2455	9.77	11.86	9.5429	11.4595
+enhancer	hmC	4	2454	11.86	50	12.2294	14.7616

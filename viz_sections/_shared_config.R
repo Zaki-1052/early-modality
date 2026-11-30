@@ -111,7 +111,30 @@ HISTONE_BIGWIGS <- list(
   k36me3_ctrl = "/Users/zakiralibhai/bigwigs/H3K36me3Ctrl.bw",
   k36me3_mut  = "/Users/zakiralibhai/bigwigs/H3K36me3Mut.bw",
   k27me1_ctrl = "/Users/zakiralibhai/bigwigs/H3K27me1Ctrl.bw",
-  k27me1_mut  = "/Users/zakiralibhai/bigwigs/H3K27me1Mut.bw"
+  k27me1_mut  = "/Users/zakiralibhai/bigwigs/H3K27me1Mut.bw",
+  rna_ctrl    = "/Users/zakiralibhai/bigwigs/RNActrl.bw",
+  rna_mut     = "/Users/zakiralibhai/bigwigs/RNAmut.bw"
+)
+
+# P12 merged BigWigs (from HPC merge pipeline, jobs 01 and 06)
+P12_BIGWIGS <- list(
+  k27ac_ctrl  = file.path(BASE_DIR, "hpc/outputs/p12_merged/H3K27ac_P12_ctrl.bw"),
+  k27ac_mut   = file.path(BASE_DIR, "hpc/outputs/p12_merged/H3K27ac_P12_mut.bw"),
+  k27me3_ctrl = file.path(BASE_DIR, "hpc/outputs/p12_merged/H3K27me3_P12_ctrl.bw"),
+  k27me3_mut  = file.path(BASE_DIR, "hpc/outputs/p12_merged/H3K27me3_P12_mut.bw"),
+  k119ub_ctrl = file.path(BASE_DIR, "hpc/outputs/k119ub/H2AK119ub_P12_ctrl.bw"),
+  k119ub_mut  = file.path(BASE_DIR, "hpc/outputs/k119ub/H2AK119ub_P12_mut.bw"),
+  k4me3_ctrl  = file.path(BASE_DIR, "hpc/outputs/p12_merged/H3K4me3_P12_ctrl.bw"),
+  rna_ctrl    = file.path(BASE_DIR, "hpc/outputs/p12_merged/RNA_P12_ctrl.bw"),
+  rna_mut     = file.path(BASE_DIR, "hpc/outputs/p12_merged/RNA_P12_mut.bw")
+)
+
+# P12 merged CG methylation BigWigs (from DUET evoC pipeline)
+P12_METHYLATION_BIGWIGS <- list(
+  cg_mc_ctrl  = file.path(BASE_DIR, "bw/merged_percpg/CG_mc_ctrl.bw"),
+  cg_mc_mut   = file.path(BASE_DIR, "bw/merged_percpg/CG_mc_mut.bw"),
+  cg_hmc_ctrl = file.path(BASE_DIR, "bw/merged_percpg/CG_hmc_ctrl.bw"),
+  cg_hmc_mut  = file.path(BASE_DIR, "bw/merged_percpg/CG_hmc_mut.bw")
 )
 
 # ATAC-seq differential and consensus peak files (from peaks/atac_seq/)

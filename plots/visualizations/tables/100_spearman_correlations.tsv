@@ -1,0 +1,9 @@
+region_type	condition	modification	rho	pvalue	n
+enhancer	Control	mC	0.0471	3.06010225562208e-06	9819
+tss	Control	mC	-0.6521	0	20414
+enhancer	Mutant	mC	0.0224	0.0267482787273002	9819
+tss	Mutant	mC	-0.6498	0	20405
+enhancer	Control	hmC	0.1949	1.24530969482936e-84	9819
+tss	Control	hmC	-0.2173	1.00593908793072e-216	20414
+enhancer	Mutant	hmC	0.1515	1.78053516470819e-51	9819
+tss	Mutant	hmC	-0.2191	2.80778088893046e-220	20405

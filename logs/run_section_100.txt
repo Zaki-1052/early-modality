@@ -1,0 +1,271 @@
+
+================================================================================
+BIOMODAL DUET evoC DIFFERENTIAL METHYLATION VISUALIZATION
+================================================================================
+Date: 2026-11-27 17:36:02 
+Base directory: /Users/zakiralibhai/early-modality 
+Output directory: /Users/zakiralibhai/early-modality/plots/visualizations 
+
+Loading required packages...
+Loaded multi_format_output.R - Functions available:
+  - save_multiformat_ggplot(plot, base_path, width, height, dpi)
+  - save_multiformat_base(plot_expr, base_path, width, height, dpi)
+  - save_multiformat_pheatmap(pheatmap_call, base_path, width, height, dpi)
+Packages loaded successfully.
+
+================================================================================
+LOADING DATA
+================================================================================
+
+Loading gene body mC DMRs...
+  Loaded 20994 rows, deduplicated to 20972 unique genes
+Loading gene body hmC DMRs...
+  Loaded 20994 rows, deduplicated to 20972 unique genes
+Loading Biological QC data...
+  Loaded QC data successfully
+Loading upstream sequencing metrics...
+  Loaded 8 samples
+
+Loading regional DMR data for comparison...
+  CpG islands: 7626 rows, 7626 after removing 0 duplicate-coordinate rows
+  CpG shores: 32416 rows, 31474 after removing 942 duplicate-coordinate rows
+  CpG shelves: 29064 rows, 28608 after removing 456 duplicate-coordinate rows
+  Promoters: 20286 rows, 20273 after removing 13 duplicate-coordinate rows
+  TSS regions: 12999 rows, 12987 after removing 12 duplicate-coordinate rows
+  Gene bodies: 5080 significant / 20972 total (24.2%)
+  CpG islands: 155 significant / 7626 total (2.0%)
+  CpG shores: 1993 significant / 31474 total (6.3%)
+  CpG shelves: 715 significant / 28608 total (2.5%)
+  Promoters: 240 significant / 20273 total (1.2%)
+  TSS regions: 36 significant / 12987 total (0.3%)
+
+Data loading complete.
+
+Dominant pattern: mC decreases (4549 vs 531), hmC increases (252 vs 2516)
+Coordinated pattern: mC decreases + hmC increases
+
+Direction gene sets:
+  mc_hypo         4549 genes
+  mc_hyper        531 genes
+  hmc_hyper       2516 genes
+  hmc_hypo        252 genes
+  coord_dominant  1404 genes
+  coord_opposite  96 genes
+KEY_GENES_P12 (top 10 mC↓/hmC↑ by -log10(mC q) + -log10(hmC q)): Tenm4, Sgcz, Galnt2l, Ntn1, Fgfr2, Zfhx3, Agap1, Pard3, Wwox, Shb
+
+================================================================================
+SECTION 100: PAIRWISE TIMEPOINT COMPARISONS (P12 vs ADULT)
+================================================================================
+
+--- Validating bigwig paths ---
+  H3K27ac p12 ctrl: H3K27ac_P12_ctrl.bw [OK]
+  H3K27ac p12 mut: H3K27ac_P12_mut.bw [OK]
+  H3K27ac adult ctrl: H3K27acCtrl.bw [OK]
+  H3K27ac adult mut: H3K27acMut.bw [OK]
+  H3K27me3 p12 ctrl: H3K27me3_P12_ctrl.bw [OK]
+  H3K27me3 p12 mut: H3K27me3_P12_mut.bw [OK]
+  H3K27me3 adult ctrl: H3K27me3Ctrl.bw [OK]
+  H3K27me3 adult mut: H3K27me3Mut.bw [OK]
+  H2AK119ub p12 ctrl: H2AK119ub_P12_ctrl.bw [OK]
+  H2AK119ub p12 mut: H2AK119ub_P12_mut.bw [OK]
+  H2AK119ub adult ctrl: H2AK119ubCtrl.bw [OK]
+  H2AK119ub adult mut: H2AK119ubMut.bw [OK]
+  RNA p12 ctrl: RNA_P12_ctrl.bw [OK]
+  RNA p12 mut: RNA_P12_mut.bw [OK]
+  RNA adult ctrl: RNActrl.bw [OK]
+  RNA adult mut: RNAmut.bw [OK]
+  CG_5mC p12 ctrl: CG_mc_ctrl.bw [OK]
+  CG_5mC p12 mut: CG_mc_mut.bw [OK]
+  CG_5mC adult ctrl: CG_mc_ctrl.bw [OK]
+  CG_5mC adult mut: CG_mc_mut.bw [OK]
+  CG_5hmC p12 ctrl: CG_hmc_ctrl.bw [OK]
+  CG_5hmC p12 mut: CG_hmc_mut.bw [OK]
+  CG_5hmC adult ctrl: CG_hmc_ctrl.bw [OK]
+  CG_5hmC adult mut: CG_hmc_mut.bw [OK]
+  H3K4me3 p12 ctrl: H3K4me3_P12_ctrl.bw [OK]
+  H3K4me3 adult ctrl: H3K4me3Ctrl.bw [OK]
+  H3K4me3 adult mut: H3K4me3Mut.bw [OK]
+
+--- Building feature sets ---
+  Gene bodies: 20972 genes
+'select()' returned 1:1 mapping between keys and columns
+  Promoters (TSS +/- 2 kb): 18420 genes
+
+================================================================================
+PART A: GENOME-WIDE SIGNAL EXTRACTION AND COMPARISON
+================================================================================
+
+--- H3K27ac: loading cached signal from 100_signal_per_gene_H3K27ac.tsv ---
+  18420 genes loaded
+
+--- H3K27ac: generating plots ---
+  Saved: 100a_H3K27ac_p12_vs_adult_ctrl/{pdf,svg,jpg}
+  Saved: 100b_H3K27ac_p12_vs_adult_mut/{pdf,svg,jpg}
+  Saved: 100c_H3K27ac_signal_distributions/{pdf,svg,jpg}
+  Saved: 100d_H3K27ac_delta_delta/{pdf,svg,jpg}
+  Saved: 100e_H3K27ac_developmental_change/{pdf,svg,jpg}
+  H3K27ac plots done
+
+--- H3K27me3: loading cached signal from 100_signal_per_gene_H3K27me3.tsv ---
+  20972 genes loaded
+
+--- H3K27me3: generating plots ---
+  Saved: 100a_H3K27me3_p12_vs_adult_ctrl/{pdf,svg,jpg}
+  Saved: 100b_H3K27me3_p12_vs_adult_mut/{pdf,svg,jpg}
+  Saved: 100c_H3K27me3_signal_distributions/{pdf,svg,jpg}
+  Saved: 100d_H3K27me3_delta_delta/{pdf,svg,jpg}
+  Saved: 100e_H3K27me3_developmental_change/{pdf,svg,jpg}
+  H3K27me3 plots done
+
+--- H2AK119ub: loading cached signal from 100_signal_per_gene_H2AK119ub.tsv ---
+  20972 genes loaded
+
+--- H2AK119ub: generating plots ---
+  Saved: 100a_H2AK119ub_p12_vs_adult_ctrl/{pdf,svg,jpg}
+  Saved: 100b_H2AK119ub_p12_vs_adult_mut/{pdf,svg,jpg}
+  Saved: 100c_H2AK119ub_signal_distributions/{pdf,svg,jpg}
+  Saved: 100d_H2AK119ub_delta_delta/{pdf,svg,jpg}
+  Saved: 100e_H2AK119ub_developmental_change/{pdf,svg,jpg}
+  H2AK119ub plots done
+
+--- RNA: loading cached signal from 100_signal_per_gene_RNA.tsv ---
+  20972 genes loaded
+
+--- RNA: generating plots ---
+  Saved: 100a_RNA_p12_vs_adult_ctrl/{pdf,svg,jpg}
+  Saved: 100b_RNA_p12_vs_adult_mut/{pdf,svg,jpg}
+  Saved: 100c_RNA_signal_distributions/{pdf,svg,jpg}
+  Saved: 100d_RNA_delta_delta/{pdf,svg,jpg}
+  Saved: 100e_RNA_developmental_change/{pdf,svg,jpg}
+  RNA plots done
+
+--- CG_5mC: loading cached signal from 100_signal_per_gene_CG_5mC.tsv ---
+  20972 genes loaded
+
+--- CG_5mC: generating plots ---
+  Saved: 100a_CG_5mC_p12_vs_adult_ctrl/{pdf,svg,jpg}
+  Saved: 100b_CG_5mC_p12_vs_adult_mut/{pdf,svg,jpg}
+  Saved: 100c_CG_5mC_signal_distributions/{pdf,svg,jpg}
+  Saved: 100d_CG_5mC_delta_delta/{pdf,svg,jpg}
+  Saved: 100e_CG_5mC_developmental_change/{pdf,svg,jpg}
+  CG_5mC plots done
+
+--- CG_5hmC: loading cached signal from 100_signal_per_gene_CG_5hmC.tsv ---
+  20972 genes loaded
+
+--- CG_5hmC: generating plots ---
+  Saved: 100a_CG_5hmC_p12_vs_adult_ctrl/{pdf,svg,jpg}
+  Saved: 100b_CG_5hmC_p12_vs_adult_mut/{pdf,svg,jpg}
+  Saved: 100c_CG_5hmC_signal_distributions/{pdf,svg,jpg}
+  Saved: 100d_CG_5hmC_delta_delta/{pdf,svg,jpg}
+  Saved: 100e_CG_5hmC_developmental_change/{pdf,svg,jpg}
+  CG_5hmC plots done
+
+--- H3K4me3: loading cached signal from 100_signal_per_gene_H3K4me3.tsv ---
+  18420 genes loaded
+
+--- H3K4me3: generating plots ---
+  Saved: 100a_H3K4me3_p12_vs_adult_ctrl/{pdf,svg,jpg}
+  Saved: 100c_H3K4me3_signal_distributions/{pdf,svg,jpg}
+  Saved: 100e_H3K4me3_developmental_change_ctrl_only/{pdf,svg,jpg}
+  H3K4me3 plots done
+
+================================================================================
+CROSS-MARK SUMMARY PANELS
+================================================================================
+
+--- 100f: Cross-mark correlation matrix ---
+  Saved: 100f_cross_mark_correlation/{pdf,svg,jpg}
+--- 100g: Developmental change gene counts ---
+  Saved: 100g_developmental_change_counts/{pdf,svg,jpg}
+--- 100h: H2AK119ub developmental DiffBind integration ---
+  Saved: 100h_k119ub_dev_overlap/{pdf,svg,jpg}
+--- Writing developmental change summary table ---
+  20972 genes × 14 columns
+
+================================================================================
+PART B: LOCUS-LEVEL GVIZ BROWSER VIEWS
+================================================================================
+
+--- Compact locus views (4 core marks) ---
+  Locus: Syt1 (compact variant)...
+'select()' returned 1:1 mapping between keys and columns
+    Saved to /Users/zakiralibhai/early-modality/plots/visualizations/100_timepoint_profiles/locus_views/Syt1_compact/
+  Locus: Tenm4 (compact variant)...
+'select()' returned 1:1 mapping between keys and columns
+    Saved to /Users/zakiralibhai/early-modality/plots/visualizations/100_timepoint_profiles/locus_views/Tenm4_compact/
+  Locus: Pawr (compact variant)...
+'select()' returned 1:1 mapping between keys and columns
+    Saved to /Users/zakiralibhai/early-modality/plots/visualizations/100_timepoint_profiles/locus_views/Pawr_compact/
+
+--- Full locus views (all marks) ---
+  Locus: Syt1 (full variant)...
+'select()' returned 1:1 mapping between keys and columns
+    Saved to /Users/zakiralibhai/early-modality/plots/visualizations/100_timepoint_profiles/locus_views/Syt1_full/
+  Locus: Tenm4 (full variant)...
+'select()' returned 1:1 mapping between keys and columns
+    Saved to /Users/zakiralibhai/early-modality/plots/visualizations/100_timepoint_profiles/locus_views/Tenm4_full/
+  Locus: Pawr (full variant)...
+'select()' returned 1:1 mapping between keys and columns
+    Saved to /Users/zakiralibhai/early-modality/plots/visualizations/100_timepoint_profiles/locus_views/Pawr_full/
+  Locus: Sgcz (full variant)...
+'select()' returned 1:1 mapping between keys and columns
+    Saved to /Users/zakiralibhai/early-modality/plots/visualizations/100_timepoint_profiles/locus_views/Sgcz_full/
+  Locus: Galnt2l (full variant)...
+    SKIP Galnt2l: None of the keys entered are valid keys for 'SYMBOL'. Please use the keys method to see a listing of valid arguments.
+  Locus: Ntn1 (full variant)...
+'select()' returned 1:1 mapping between keys and columns
+    Saved to /Users/zakiralibhai/early-modality/plots/visualizations/100_timepoint_profiles/locus_views/Ntn1_full/
+  Locus: Fgfr2 (full variant)...
+'select()' returned 1:1 mapping between keys and columns
+    Saved to /Users/zakiralibhai/early-modality/plots/visualizations/100_timepoint_profiles/locus_views/Fgfr2_full/
+  Locus: Zfhx3 (full variant)...
+'select()' returned 1:1 mapping between keys and columns
+    Saved to /Users/zakiralibhai/early-modality/plots/visualizations/100_timepoint_profiles/locus_views/Zfhx3_full/
+  Locus: Agap1 (full variant)...
+'select()' returned 1:1 mapping between keys and columns
+    Saved to /Users/zakiralibhai/early-modality/plots/visualizations/100_timepoint_profiles/locus_views/Agap1_full/
+  Locus: Pard3 (full variant)...
+'select()' returned 1:1 mapping between keys and columns
+    Saved to /Users/zakiralibhai/early-modality/plots/visualizations/100_timepoint_profiles/locus_views/Pard3_full/
+  Locus: Wwox (full variant)...
+'select()' returned 1:1 mapping between keys and columns
+    Saved to /Users/zakiralibhai/early-modality/plots/visualizations/100_timepoint_profiles/locus_views/Wwox_full/
+  Locus: Shb (full variant)...
+'select()' returned 1:1 mapping between keys and columns
+    Saved to /Users/zakiralibhai/early-modality/plots/visualizations/100_timepoint_profiles/locus_views/Shb_full/
+  Locus: Zbtb20 (full variant)...
+'select()' returned 1:1 mapping between keys and columns
+    Saved to /Users/zakiralibhai/early-modality/plots/visualizations/100_timepoint_profiles/locus_views/Zbtb20_full/
+  Locus: Trpm3 (full variant)...
+'select()' returned 1:1 mapping between keys and columns
+    Saved to /Users/zakiralibhai/early-modality/plots/visualizations/100_timepoint_profiles/locus_views/Trpm3_full/
+  Locus: Epha3 (full variant)...
+'select()' returned 1:1 mapping between keys and columns
+    Saved to /Users/zakiralibhai/early-modality/plots/visualizations/100_timepoint_profiles/locus_views/Epha3_full/
+  Locus: Mcu (full variant)...
+'select()' returned 1:1 mapping between keys and columns
+    Saved to /Users/zakiralibhai/early-modality/plots/visualizations/100_timepoint_profiles/locus_views/Mcu_full/
+  Locus: Cntnap2 (full variant)...
+'select()' returned 1:1 mapping between keys and columns
+    Saved to /Users/zakiralibhai/early-modality/plots/visualizations/100_timepoint_profiles/locus_views/Cntnap2_full/
+  Locus: Lpp (full variant)...
+'select()' returned 1:1 mapping between keys and columns
+    Saved to /Users/zakiralibhai/early-modality/plots/visualizations/100_timepoint_profiles/locus_views/Lpp_full/
+  Locus: Dlgap1 (full variant)...
+'select()' returned 1:1 mapping between keys and columns
+    Saved to /Users/zakiralibhai/early-modality/plots/visualizations/100_timepoint_profiles/locus_views/Dlgap1_full/
+  Locus: Arhgap26 (full variant)...
+'select()' returned 1:1 mapping between keys and columns
+    Saved to /Users/zakiralibhai/early-modality/plots/visualizations/100_timepoint_profiles/locus_views/Arhgap26_full/
+  Locus: Cdh8 (full variant)...
+'select()' returned 1:1 mapping between keys and columns
+    Saved to /Users/zakiralibhai/early-modality/plots/visualizations/100_timepoint_profiles/locus_views/Cdh8_full/
+There were 50 or more warnings (use warnings() to see the first 50)
+
+================================================================================
+SECTION 100 COMPLETE
+================================================================================
+Output: /Users/zakiralibhai/early-modality/plots/visualizations/100_timepoint_profiles
+Tables: /Users/zakiralibhai/early-modality/plots/visualizations/tables/100_*.tsv
+Locus views: /Users/zakiralibhai/early-modality/plots/visualizations/100_timepoint_profiles/locus_views
