@@ -86,8 +86,8 @@ K119UB_SAMPLES <- data.frame(
 K119UB_CATEGORIES <- c("K119ub_Up", "K119ub_Down", "K119ub_Invariant")
 K119UB_LABELS <- c(K119ub_Up = "K119ub Gained", K119ub_Down = "K119ub Lost",
                    K119ub_Invariant = "Invariant")
-K119UB_COLORS <- c("K119ub Gained" = "#756BB1", "K119ub Lost" = "#74C476",
-                   "Invariant" = "grey60")
+K119UB_COLORS <- c("K119ub Gained" = "#756BB1", "K119ub Lost" = "#2CA02C",
+                   "Invariant" = "grey80")
 
 # =============================================================================
 # HELPER FUNCTIONS
@@ -485,6 +485,343 @@ print(as.data.frame(quadrant_analysis), row.names = FALSE)
 write.table(as.data.frame(quadrant_analysis),
             file.path(TABLES_DIR, "102_k119ub_quadrant_analysis.tsv"),
             sep = "\t", row.names = FALSE, quote = FALSE)
+
+# =============================================================================
+# 102g: VIOLIN PLOTS — ALL PEAKS (not just significant DMRs)
+# =============================================================================
+
+cat("\n--- 102g: Violin plots using all methylation values at K119ub peaks ---\n")
+
+# mc_long and hmc_long are already loaded from load_extract_long (102c).
+# Compute per-peak delta: mean(Mutant samples) - mean(Control samples).
+
+compute_peak_delta <- function(long_df, frac_col, samples_df) {
+  long_df %>%
+    dplyr::left_join(samples_df[, c("sample_id", "condition")], by = "sample_id") %>%
+    dplyr::filter(!is.na(.data[[frac_col]])) %>%
+    dplyr::group_by(Chromosome, Start, End, k119ub_category, condition) %>%
+    dplyr::summarise(mean_frac = mean(.data[[frac_col]], na.rm = TRUE),
+                     .groups = "drop") %>%
+    tidyr::pivot_wider(names_from = condition, values_from = mean_frac) %>%
+    dplyr::filter(!is.na(Control) & !is.na(Mutant)) %>%
+    dplyr::mutate(delta = Mutant - Control)
+}
+
+mc_peak_delta  <- compute_peak_delta(mc_long, "mc_frac", K119UB_SAMPLES) %>%
+  dplyr::mutate(modification = "5mC")
+hmc_peak_delta <- compute_peak_delta(hmc_long, "hmc_frac", K119UB_SAMPLES) %>%
+  dplyr::mutate(modification = "5hmC")
+
+all_peak_delta <- rbind(mc_peak_delta, hmc_peak_delta)
+all_peak_delta$k119ub_category <- factor(all_peak_delta$k119ub_category,
+  levels = c("K119ub Gained", "K119ub Lost", "Invariant"))
+
+cat(sprintf("  mC:  %d peaks with delta values\n", nrow(mc_peak_delta)))
+cat(sprintf("  hmC: %d peaks with delta values\n", nrow(hmc_peak_delta)))
+
+for (mod in c("5mC", "5hmC")) {
+  for (cat_label in levels(all_peak_delta$k119ub_category)) {
+    sub <- all_peak_delta[all_peak_delta$modification == mod &
+                            all_peak_delta$k119ub_category == cat_label, ]
+    cat(sprintf("    %s @ %s: median delta = %.4f, mean delta = %.4f (n = %d)\n",
+                mod, cat_label, median(sub$delta), mean(sub$delta), nrow(sub)))
+  }
+}
+
+p_102g <- ggplot(all_peak_delta, aes(x = k119ub_category, y = delta,
+                                     fill = k119ub_category)) +
+  geom_violin(alpha = 0.7, scale = "width", trim = TRUE) +
+  geom_boxplot(width = 0.12, fill = "white", outlier.size = 0.3, outlier.alpha = 0.3) +
+  facet_wrap(~modification, scales = "free_y") +
+  geom_hline(yintercept = 0, linetype = "dashed", color = "grey40") +
+  scale_fill_manual(values = K119UB_COLORS) +
+  labs(x = "K119ub Category",
+       y = "Methylation delta (Mutant - Control)",
+       title = "Methylation change at all H2AK119ub peaks") +
+  theme_biomodal(base_size = 11) +
+  theme(legend.position = "none",
+        axis.text.x = element_text(angle = 30, hjust = 1))
+
+save_multiformat_ggplot(p_102g, file.path(SECTION_DIR, "102g_violin_all_peaks"),
+                        width = 8, height = 5)
+
+# =============================================================================
+# 102h: BioModal ANNOTATION OVERLAY AT K119ub PEAKS
+# =============================================================================
+
+cat("\n--- 102h: BioModal annotation overlay at K119ub peaks ---\n")
+
+# Load K119ub peak BEDs as GRanges
+load_k119ub_peaks_gr <- function() {
+  k119ub_dir <- file.path(BASE_DIR, "data/PI/adult")
+  beds <- list(
+    K119ub_Up        = file.path(k119ub_dir, "K119ub_fullpeak_up.bed"),
+    K119ub_Down      = file.path(k119ub_dir, "K119ub_fullpeak_down.bed"),
+    K119ub_Invariant = file.path(k119ub_dir, "K119ub_fullpeak_invariant.bed")
+  )
+  gr_list <- lapply(names(beds), function(cat_name) {
+    df <- read.table(beds[[cat_name]], sep = "\t", header = FALSE,
+                     stringsAsFactors = FALSE)
+    gr <- GRanges(seqnames = df$V1, ranges = IRanges(start = df$V2, end = df$V3))
+    gr$k119ub_annotation <- cat_name
+    gr
+  })
+  do.call(c, gr_list)
+}
+
+k119ub_peaks_gr <- load_k119ub_peaks_gr()
+cat(sprintf("  Loaded %d K119ub peaks as GRanges\n", length(k119ub_peaks_gr)))
+
+# Load BioModal annotation BEDs
+BIOMODAL_ANNOTATION_DIR <- file.path(REPO_ROOT, "biomodal/downstream/modality/mm10")
+ANNOTATION_FILES <- list(
+  "Gene body"   = file.path(BIOMODAL_ANNOTATION_DIR, "gencode.vM25.mouse.genes.annotation.bed.gz"),
+  "CpG island"  = file.path(BIOMODAL_ANNOTATION_DIR, "gencode.vM25.mouse.cpg_islands.annotation.bed.gz"),
+  "CpG shore"   = file.path(BIOMODAL_ANNOTATION_DIR, "gencode.vM25.mouse.cpg_shores.annotation.bed.gz"),
+  "CpG shelf"   = file.path(BIOMODAL_ANNOTATION_DIR, "gencode.vM25.mouse.cpg_shelves.annotation.bed.gz"),
+  "Promoter"    = file.path(BIOMODAL_ANNOTATION_DIR, "gencode.vM25.mouse.promoters.annotation.bed.gz"),
+  "TSS region"  = file.path(BIOMODAL_ANNOTATION_DIR, "gencode.vM25.mouse.tss_region.annotation.bed.gz")
+)
+
+load_annotation_gr <- function(filepath) {
+  df <- read.table(gzfile(filepath), header = TRUE, sep = "\t",
+                   stringsAsFactors = FALSE, quote = "")
+  chr_col <- df$Chromosome
+  if (!grepl("^chr", chr_col[1])) chr_col <- paste0("chr", chr_col)
+  GRanges(seqnames = chr_col, ranges = IRanges(start = df$Start, end = df$End))
+}
+
+annotation_grs <- lapply(ANNOTATION_FILES, function(f) {
+  stopifnot(file.exists(f))
+  load_annotation_gr(f)
+})
+
+for (ann_name in names(annotation_grs)) {
+  cat(sprintf("  %s: %d regions\n", ann_name, length(annotation_grs[[ann_name]])))
+}
+
+# Count overlaps: for each annotation class, what fraction of each K119ub
+# category overlaps at least one region of that class
+overlap_rows <- list()
+for (ann_name in names(annotation_grs)) {
+  ann_gr <- annotation_grs[[ann_name]]
+  has_overlap <- overlapsAny(k119ub_peaks_gr, ann_gr)
+  for (cat_name in c("K119ub_Up", "K119ub_Down", "K119ub_Invariant")) {
+    in_cat <- k119ub_peaks_gr$k119ub_annotation == cat_name
+    n_total <- sum(in_cat)
+    n_overlap <- sum(in_cat & has_overlap)
+    overlap_rows[[length(overlap_rows) + 1]] <- data.frame(
+      annotation = ann_name,
+      k119ub_category = K119UB_LABELS[cat_name],
+      n_overlap = n_overlap,
+      n_total = n_total,
+      pct_overlap = round(100 * n_overlap / n_total, 1),
+      stringsAsFactors = FALSE
+    )
+  }
+}
+
+annotation_overlap_df <- do.call(rbind, overlap_rows)
+annotation_overlap_df$k119ub_category <- factor(annotation_overlap_df$k119ub_category,
+  levels = c("K119ub Gained", "K119ub Lost", "Invariant"))
+annotation_overlap_df$annotation <- factor(annotation_overlap_df$annotation,
+  levels = names(ANNOTATION_FILES))
+
+cat("\n  Annotation overlap summary:\n")
+print(annotation_overlap_df, row.names = FALSE)
+
+write.table(annotation_overlap_df,
+            file.path(TABLES_DIR, "102_k119ub_annotation_overlap.tsv"),
+            sep = "\t", row.names = FALSE, quote = FALSE)
+
+# Grouped bar chart: fraction of peaks overlapping each annotation, by K119ub category
+ANNOTATION_COLORS <- c(
+  "Gene body"  = "#E41A1C", "CpG island" = "#377EB8", "CpG shore" = "#4DAF4A",
+  "CpG shelf"  = "#984EA3", "Promoter"   = "#FF7F00", "TSS region" = "#A65628"
+)
+
+p_102h <- ggplot(annotation_overlap_df,
+                 aes(x = annotation, y = pct_overlap, fill = annotation)) +
+  geom_col(width = 0.7) +
+  facet_wrap(~k119ub_category) +
+  scale_fill_manual(values = ANNOTATION_COLORS) +
+  labs(x = NULL, y = "% of peaks overlapping annotation",
+       title = "K119ub peak locations by BioModal annotation") +
+  theme_biomodal(base_size = 11) +
+  theme(axis.text.x = element_text(angle = 45, hjust = 1),
+        legend.position = "none")
+
+save_multiformat_ggplot(p_102h, file.path(SECTION_DIR, "102h_annotation_overlay"),
+                        width = 10, height = 5)
+
+# =============================================================================
+# 102i: GENE-BODY-RESTRICTED K119ub ANALYSIS
+# =============================================================================
+
+cat("\n--- 102i: Gene-body-restricted K119ub methylation analysis ---\n")
+
+SECTION_DIR_102i <- file.path(SECTION_DIR, "102i_genebody_restricted")
+dir.create(SECTION_DIR_102i, recursive = TRUE, showWarnings = FALSE)
+
+# Filter K119ub peaks to those overlapping gene bodies
+gene_body_gr <- annotation_grs[["Gene body"]]
+gb_peaks <- subsetByOverlaps(k119ub_peaks_gr, gene_body_gr)
+cat(sprintf("  K119ub peaks overlapping gene bodies: %d / %d (%.1f%%)\n",
+            length(gb_peaks), length(k119ub_peaks_gr),
+            100 * length(gb_peaks) / length(k119ub_peaks_gr)))
+
+for (cat_name in c("K119ub_Up", "K119ub_Down", "K119ub_Invariant")) {
+  n_all <- sum(k119ub_peaks_gr$k119ub_annotation == cat_name)
+  n_gb  <- sum(gb_peaks$k119ub_annotation == cat_name)
+  cat(sprintf("    %s: %d / %d in gene bodies (%.1f%%)\n",
+              cat_name, n_gb, n_all, 100 * n_gb / n_all))
+}
+
+# Build a coordinate key for filtering the DMR data frames
+gb_peak_df <- data.frame(
+  chr   = as.character(seqnames(gb_peaks)),
+  start = start(gb_peaks),
+  end   = end(gb_peaks),
+  stringsAsFactors = FALSE
+)
+# Add chr prefix to DMR data if the peak coordinates have it
+# (K119ub BEDs already have chr prefix, DMR BEDs had it added by load_dmr_bed)
+
+gb_key <- paste0(gb_peak_df$chr, ":", gb_peak_df$start, "-", gb_peak_df$end)
+
+mc_peak_dmr$coord_key  <- paste0(mc_peak_dmr$chr, ":", mc_peak_dmr$start, "-", mc_peak_dmr$end)
+hmc_peak_dmr$coord_key <- paste0(hmc_peak_dmr$chr, ":", hmc_peak_dmr$start, "-", hmc_peak_dmr$end)
+
+mc_gb  <- mc_peak_dmr[mc_peak_dmr$coord_key %in% gb_key, ]
+hmc_gb <- hmc_peak_dmr[hmc_peak_dmr$coord_key %in% gb_key, ]
+
+cat(sprintf("  mC DMR rows in gene bodies: %d (of %d)\n", nrow(mc_gb), nrow(mc_peak_dmr)))
+cat(sprintf("  hmC DMR rows in gene bodies: %d (of %d)\n", nrow(hmc_gb), nrow(hmc_peak_dmr)))
+
+# --- 102i enrichment (Fisher's exact, gene-body-restricted) ---
+
+cat("\n  Gene-body-restricted enrichment:\n")
+gb_enrichment_rows <- list()
+for (target_ann in c("K119ub_Up", "K119ub_Down")) {
+  for (mod_data in list(list(mc_gb, "5mC"), list(hmc_gb, "5hmC"))) {
+    for (dir in c("Hypermethylated", "Hypomethylated")) {
+      gb_enrichment_rows[[length(gb_enrichment_rows) + 1]] <-
+        run_category_enrichment(mod_data[[1]], target_ann, mod_data[[2]], dir)
+    }
+  }
+}
+
+gb_enrichment_df <- do.call(rbind, gb_enrichment_rows)
+gb_enrichment_df$padj <- p.adjust(gb_enrichment_df$pvalue, method = "BH")
+
+for (i in seq_len(nrow(gb_enrichment_df))) {
+  r <- gb_enrichment_df[i, ]
+  cat(sprintf("    %s %s @ %s: OR=%.2f [%.2f-%.2f], %s (adj %s)\n",
+              r$modification, r$direction, r$target_category,
+              r$OR, r$ci_lo, r$ci_hi, fmt_p(r$pvalue), fmt_p(r$padj)))
+}
+
+write.table(gb_enrichment_df,
+            file.path(TABLES_DIR, "102_k119ub_genebody_enrichment_fisher.tsv"),
+            sep = "\t", row.names = FALSE, quote = FALSE)
+
+# Forest plot (gene-body-restricted)
+gb_enrichment_df$label <- paste0(gb_enrichment_df$modification, " ",
+                                 gb_enrichment_df$direction, "\n@ ",
+                                 gb_enrichment_df$target_category)
+gb_enrichment_df$sig_flag <- ifelse(gb_enrichment_df$padj < 0.05,
+                                    "Significant", "Not Significant")
+
+p_102i_forest <- ggplot(gb_enrichment_df, aes(x = OR, y = label, color = sig_flag)) +
+  geom_vline(xintercept = 1, linetype = "dashed", color = "grey40") +
+  geom_errorbarh(aes(xmin = ci_lo, xmax = ci_hi), height = 0.2) +
+  geom_point(size = 3) +
+  scale_color_manual(values = c("Significant" = "#E41A1C", "Not Significant" = "grey50"),
+                     name = "BH-adjusted") +
+  scale_x_log10() +
+  labs(x = "Odds Ratio (vs Invariant peaks, gene bodies only)", y = NULL,
+       title = "DMR enrichment at K119ub peaks (gene bodies only)") +
+  theme_biomodal(base_size = 11)
+
+save_multiformat_ggplot(p_102i_forest,
+                        file.path(SECTION_DIR_102i, "102i_enrichment_forest_genebody"),
+                        width = 8, height = 6)
+
+# --- 102i volcanos (gene-body-restricted) ---
+
+p_102i_vol_mc  <- plot_volcano(mc_gb, "5mC") +
+  ggtitle("5mC at K119ub peaks (gene bodies only)")
+p_102i_vol_hmc <- plot_volcano(hmc_gb, "5hmC") +
+  ggtitle("5hmC at K119ub peaks (gene bodies only)")
+
+save_multiformat_ggplot(p_102i_vol_mc,
+                        file.path(SECTION_DIR_102i, "102i_volcano_mc_genebody"),
+                        width = 7, height = 6)
+save_multiformat_ggplot(p_102i_vol_hmc,
+                        file.path(SECTION_DIR_102i, "102i_volcano_hmc_genebody"),
+                        width = 7, height = 6)
+
+# --- 102i concordance scatter (gene-body-restricted) ---
+
+mc_gb_join <- mc_gb %>%
+  dplyr::select(chr, start, end, annotation, k119ub_category,
+                mc_diff = mod_difference, mc_q = dmr_qvalue, mc_sig = significant)
+hmc_gb_join <- hmc_gb %>%
+  dplyr::select(chr, start, end,
+                hmc_diff = mod_difference, hmc_q = dmr_qvalue, hmc_sig = significant)
+
+concordance_gb <- dplyr::inner_join(mc_gb_join, hmc_gb_join,
+                                    by = c("chr", "start", "end"))
+cat(sprintf("  Gene-body concordance: %d peaks\n", nrow(concordance_gb)))
+
+concordance_gb$both_sig <- concordance_gb$mc_sig & concordance_gb$hmc_sig
+concordance_gb$k119ub_category <- factor(concordance_gb$k119ub_category,
+  levels = c("K119ub Gained", "K119ub Lost", "Invariant"))
+
+p_102i_conc <- ggplot(concordance_gb, aes(x = mc_diff, y = hmc_diff,
+                                          color = k119ub_category)) +
+  geom_point(data = concordance_gb[concordance_gb$k119ub_category == "Invariant", ],
+             alpha = 0.08, size = 0.3) +
+  geom_point(data = concordance_gb[concordance_gb$k119ub_category != "Invariant", ],
+             alpha = 0.4, size = 0.6) +
+  geom_hline(yintercept = 0, linetype = "dashed", color = "grey40") +
+  geom_vline(xintercept = 0, linetype = "dashed", color = "grey40") +
+  scale_color_manual(values = K119UB_COLORS, name = "K119ub Status") +
+  labs(x = "5mC Difference (Mut - Ctrl)",
+       y = "5hmC Difference (Mut - Ctrl)",
+       title = "mC vs hmC at K119ub peaks (gene bodies only)") +
+  theme_biomodal(base_size = 11) +
+  guides(color = guide_legend(override.aes = list(size = 2, alpha = 1)))
+
+save_multiformat_ggplot(p_102i_conc,
+                        file.path(SECTION_DIR_102i, "102i_concordance_genebody"),
+                        width = 7, height = 6)
+
+# Quadrant analysis (gene-body-restricted)
+quadrant_gb <- concordance_gb %>%
+  dplyr::filter(k119ub_category != "Invariant", both_sig) %>%
+  dplyr::mutate(
+    quadrant = dplyr::case_when(
+      mc_diff > 0 & hmc_diff > 0 ~ "mC_up_hmC_up",
+      mc_diff > 0 & hmc_diff < 0 ~ "mC_up_hmC_down",
+      mc_diff < 0 & hmc_diff > 0 ~ "mC_down_hmC_up",
+      mc_diff < 0 & hmc_diff < 0 ~ "mC_down_hmC_down",
+      TRUE ~ "zero"
+    )
+  ) %>%
+  dplyr::count(k119ub_category, quadrant) %>%
+  tidyr::pivot_wider(names_from = quadrant, values_from = n, values_fill = 0)
+
+cat("  Gene-body quadrant analysis (both significant, gained/lost):\n")
+print(as.data.frame(quadrant_gb), row.names = FALSE)
+
+write.table(as.data.frame(quadrant_gb),
+            file.path(TABLES_DIR, "102_k119ub_genebody_quadrant_analysis.tsv"),
+            sep = "\t", row.names = FALSE, quote = FALSE)
+
+# Clean up temporary coord_key columns
+mc_peak_dmr$coord_key  <- NULL
+hmc_peak_dmr$coord_key <- NULL
 
 # =============================================================================
 # DONE

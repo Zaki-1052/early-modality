@@ -326,6 +326,22 @@ details .inner { padding: 1rem; }
   main { padding: 1.5rem 1rem; }
 }
 
+/* --- New badge --- */
+.badge-new {
+  display: inline-block;
+  font-size: 0.6rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  background: var(--emphasis);
+  color: #fff;
+  padding: 0.1em 0.4em;
+  border-radius: 3px;
+  margin-left: 0.4em;
+  vertical-align: middle;
+  line-height: 1;
+}
+
 /* --- Focus --- */
 a:focus-visible, summary:focus-visible {
   outline: 2px solid var(--accent);
@@ -365,6 +381,9 @@ a:focus-visible, summary:focus-visible {
     <a href="#k119-enrichment">Enrichment</a>
     <a href="#k119-levels">Methylation levels</a>
     <a href="#k119-concordance">Concordance</a>
+    <a href="#k119-violins">All-peak violins <span class="badge-new">new</span></a>
+    <a href="#k119-annotations">Annotation overlay <span class="badge-new">new</span></a>
+    <a href="#k119-genebody">Gene body restricted <span class="badge-new">new</span></a>
   </div>
 </nav>
 
@@ -789,6 +808,175 @@ a:focus-visible, summary:focus-visible {
 <div class="plot-wrap">
   <img src="../plots/visualizations/102_k119ub_peak_methylation/102f_mc_vs_hmc_concordance/102f_mc_vs_hmc_concordance.jpg" alt="102f mC vs hmC concordance">
   <div class="plot-caption">Scatter of mC <code>mod_difference</code> vs hmC <code>mod_difference</code> at peaks significant for both marks, colored by K119ub category. Quadrant analysis.</div>
+</div>
+
+
+<!-- ============================================================ -->
+<!-- SECTION 102g: ALL-PEAK VIOLIN PLOTS -->
+<!-- ============================================================ -->
+
+<h2 id="k119-violins">Methylation at all K119ub peaks (102g) <span class="badge-new">new</span></h2>
+
+<p>Per-peak methylation delta (mean Mutant - mean Control) across all ~41K K119ub peaks, not filtered by DMR significance. The regional-frac extract provides per-sample methylation fractions at every peak; the delta is the difference of condition means. This avoids the hollow bimodal distribution produced by restricting to significant DMRs.</p>
+
+<div class="method"><span class="tag">Method</span> Per-sample mC and hmC fractions from modality regional-frac extract. For each peak, mean across 4 Control and 4 Mutant samples computed separately, then delta = Mutant mean - Control mean. All 40,987 peaks with both mC and hmC data included.</div>
+
+<div class="table-wrap">
+<table>
+<thead>
+  <tr><th>Category</th><th>Mark</th><th>Median delta</th><th>Mean delta</th><th>n peaks</th></tr>
+</thead>
+<tbody>
+  <tr><td>K119ub Gained</td><td>5mC</td><td class="num">0.0175</td><td class="num">0.0251</td><td class="num">16,619</td></tr>
+  <tr><td>K119ub Lost</td><td>5mC</td><td class="num">-0.0123</td><td class="num">-0.0116</td><td class="num">5,016</td></tr>
+  <tr><td>Invariant</td><td>5mC</td><td class="num">-0.0040</td><td class="num">-0.0016</td><td class="num">19,352</td></tr>
+  <tr><td>K119ub Gained</td><td>5hmC</td><td class="num">0.0045</td><td class="num">0.0058</td><td class="num">16,619</td></tr>
+  <tr><td>K119ub Lost</td><td>5hmC</td><td class="num">0.0010</td><td class="num">-0.0014</td><td class="num">5,016</td></tr>
+  <tr><td>Invariant</td><td>5hmC</td><td class="num">0.0012</td><td class="num">0.0007</td><td class="num">19,352</td></tr>
+</tbody>
+</table>
+</div>
+
+<p>5mC at K119ub Gained peaks shifts upward (median +1.75%), while K119ub Lost peaks shift downward (median -1.23%). Invariant peaks are near zero. The 5hmC deltas are smaller and less clearly separated by category.</p>
+
+<div class="plot-wrap">
+  <img src="../plots/visualizations/102_k119ub_peak_methylation/102g_violin_all_peaks/102g_violin_all_peaks.jpg" alt="102g violin all peaks">
+  <div class="plot-caption">Methylation delta (Mutant - Control) at all K119ub peaks, by category. Full distribution from regional-frac extract, not filtered by significance.</div>
+</div>
+
+
+<!-- ============================================================ -->
+<!-- SECTION 102h: BioModal ANNOTATION OVERLAY -->
+<!-- ============================================================ -->
+
+<h2 id="k119-annotations">K119ub peak annotation overlay (102h) <span class="badge-new">new</span></h2>
+
+<p>Distribution of K119ub peaks across BioModal genomic annotation classes. For each class, the percentage of peaks in each K119ub category that overlap at least one region of that annotation. Peaks can overlap multiple classes.</p>
+
+<div class="method"><span class="tag">Method</span> K119ub fullpeak BEDs (gained/lost/invariant) converted to GRanges. BioModal annotation BEDs (gencode vM25: genes, CpG islands, shores, shelves, promoters, TSS regions) loaded as GRanges. Overlap via <code>GenomicRanges::overlapsAny()</code>, minimum 1 bp.</div>
+
+<div class="stats">
+  <div class="stat">
+    <div class="value">62.5%</div>
+    <div class="label">All peaks in gene bodies</div>
+  </div>
+  <div class="stat">
+    <div class="value">53.4%</div>
+    <div class="label">Gained in gene bodies</div>
+  </div>
+  <div class="stat highlight">
+    <div class="value">74.8%</div>
+    <div class="label">Lost in gene bodies</div>
+  </div>
+</div>
+
+<div class="table-wrap">
+<table>
+<thead>
+  <tr><th>Annotation</th><th>Gained %</th><th>Lost %</th><th>Invariant %</th></tr>
+</thead>
+<tbody>
+  <tr><td>Gene body</td><td class="num">53.4</td><td class="num">74.8</td><td class="num">67.1</td></tr>
+  <tr><td>CpG island</td><td class="num">12.9</td><td class="num">22.5</td><td class="num">17.9</td></tr>
+  <tr><td>CpG shore</td><td class="num">15.4</td><td class="num">26.0</td><td class="num">21.2</td></tr>
+  <tr><td>CpG shelf</td><td class="num">9.2</td><td class="num">19.4</td><td class="num">12.9</td></tr>
+  <tr><td>Promoter</td><td class="num">12.9</td><td class="num">17.2</td><td class="num">15.2</td></tr>
+  <tr><td>TSS region</td><td class="num">12.5</td><td class="num">17.3</td><td class="num">15.2</td></tr>
+</tbody>
+</table>
+</div>
+
+<p>K119ub Lost peaks are the most concentrated in gene bodies (74.8%). Gained peaks are the least (53.4%), meaning nearly half of Gained peaks fall outside gene bodies. Lost peaks are also enriched for CpG islands and shores relative to Gained. This supports restricting the 5hmC analysis to gene bodies, where the signal is strongest.</p>
+
+<div class="plot-wrap">
+  <img src="../plots/visualizations/102_k119ub_peak_methylation/102h_annotation_overlay/102h_annotation_overlay.jpg" alt="102h annotation overlay">
+  <div class="plot-caption">Percentage of K119ub peaks overlapping each BioModal annotation class, faceted by K119ub category.</div>
+</div>
+
+
+<!-- ============================================================ -->
+<!-- SECTION 102i: GENE-BODY-RESTRICTED ANALYSIS -->
+<!-- ============================================================ -->
+
+<h2 id="k119-genebody">Gene-body-restricted K119ub analysis (102i) <span class="badge-new">new</span></h2>
+
+<p>The genome-wide K119ub analysis (102e) repeated on the subset of peaks overlapping gene body annotations. 25,846 of 41,354 peaks (62.5%) pass the filter. The gene-body restriction tests whether the mC-ubiquitin association holds in the region where 5hmC is expected to show the strongest signal.</p>
+
+<div class="method"><span class="tag">Method</span> K119ub peaks filtered by overlap with gencode vM25 gene body regions via <code>GenomicRanges::subsetByOverlaps()</code>. DMR results filtered to matching coordinates. Fisher's exact test, volcano plots, and concordance scatter re-run on the restricted set.</div>
+
+<div class="stats">
+  <div class="stat">
+    <div class="value">25,625</div>
+    <div class="label">Peaks in gene bodies (mC/hmC)</div>
+  </div>
+  <div class="stat">
+    <div class="value">8,926</div>
+    <div class="label">Gained in gene bodies</div>
+  </div>
+  <div class="stat">
+    <div class="value">3,806</div>
+    <div class="label">Lost in gene bodies</div>
+  </div>
+</div>
+
+<h3>Enrichment (gene bodies only)</h3>
+
+<div class="table-wrap">
+<table>
+<thead>
+  <tr><th>Test</th><th>OR</th><th>95% CI</th><th>adj p</th></tr>
+</thead>
+<tbody>
+  <tr><td>mC Hyper @ K119ub Gained</td><td class="num">3.11</td><td class="num">2.92 &ndash; 3.31</td><td class="num">&lt;2.2e-16</td></tr>
+  <tr><td>mC Hypo @ K119ub Gained</td><td class="num">0.52</td><td class="num">0.48 &ndash; 0.56</td><td class="num">&lt;2.2e-16</td></tr>
+  <tr><td>hmC Hyper @ K119ub Gained</td><td class="num">1.70</td><td class="num">1.57 &ndash; 1.85</td><td class="num">&lt;2.2e-16</td></tr>
+  <tr><td>hmC Hypo @ K119ub Gained</td><td class="num">1.21</td><td class="num">1.11 &ndash; 1.32</td><td class="num">6.7e-06</td></tr>
+  <tr><td>mC Hyper @ K119ub Lost</td><td class="num">0.45</td><td class="num">0.39 &ndash; 0.50</td><td class="num">&lt;2.2e-16</td></tr>
+  <tr><td>mC Hypo @ K119ub Lost</td><td class="num">1.45</td><td class="num">1.33 &ndash; 1.59</td><td class="num">&lt;2.2e-16</td></tr>
+  <tr><td>hmC Hyper @ K119ub Lost</td><td class="num">0.70</td><td class="num">0.61 &ndash; 0.80</td><td class="num">7.0e-08</td></tr>
+  <tr><td>hmC Hypo @ K119ub Lost</td><td class="num">0.98</td><td class="num">0.87 &ndash; 1.10</td><td class="num">0.745</td></tr>
+</tbody>
+</table>
+</div>
+
+<p>The mC enrichment pattern is preserved almost exactly in gene bodies (OR 3.11 vs 3.12 genome-wide for mC Hyper @ Gained). The hmC Hypo @ Gained OR improves from 1.12 to 1.21 within gene bodies, consistent with the expectation that gene bodies are where 5hmC-ubiquitin co-changes concentrate. The mC Hypo @ Lost OR also strengthens (1.37 to 1.45).</p>
+
+<div class="plot-wrap">
+  <img src="../plots/visualizations/102_k119ub_peak_methylation/102i_genebody_restricted/102i_enrichment_forest_genebody/102i_enrichment_forest_genebody.jpg" alt="102i enrichment forest genebody">
+  <div class="plot-caption">Forest plot of Fisher's exact test odds ratios, gene bodies only. Compare with genome-wide 102e.</div>
+</div>
+
+<h3>Volcano plots (gene bodies only)</h3>
+
+<div class="plot-wrap">
+  <img src="../plots/visualizations/102_k119ub_peak_methylation/102i_genebody_restricted/102i_volcano_mc_genebody/102i_volcano_mc_genebody.jpg" alt="102i volcano mC genebody">
+  <div class="plot-caption">5mC volcano at K119ub peaks within gene bodies. Gained peaks cluster to the right.</div>
+</div>
+
+<div class="plot-wrap">
+  <img src="../plots/visualizations/102_k119ub_peak_methylation/102i_genebody_restricted/102i_volcano_hmc_genebody/102i_volcano_hmc_genebody.jpg" alt="102i volcano hmC genebody">
+  <div class="plot-caption">5hmC volcano at K119ub peaks within gene bodies.</div>
+</div>
+
+<h3>mC/hmC concordance (gene bodies only)</h3>
+
+<div class="table-wrap">
+<table>
+<thead>
+  <tr><th>Category</th><th>mC&#x2191;/hmC&#x2193;</th><th>mC&#x2191;/hmC&#x2191;</th><th>mC&#x2193;/hmC&#x2191;</th><th>mC&#x2193;/hmC&#x2193;</th></tr>
+</thead>
+<tbody>
+  <tr><td>K119ub Gained</td><td class="num">828</td><td class="num">575</td><td class="num">367</td><td class="num">101</td></tr>
+  <tr><td>K119ub Lost</td><td class="num">121</td><td class="num">29</td><td class="num">133</td><td class="num">99</td></tr>
+</tbody>
+</table>
+</div>
+
+<p>Within gene bodies, the dominant pattern at Gained peaks remains mC up / hmC down (828), followed by mC up / hmC up (575). The mC-down quadrants are smaller (367 + 101), confirming the mC-ubiquitin co-directionality. At Lost peaks, mC down / hmC up (133) and mC up / hmC down (121) are roughly balanced.</p>
+
+<div class="plot-wrap">
+  <img src="../plots/visualizations/102_k119ub_peak_methylation/102i_genebody_restricted/102i_concordance_genebody/102i_concordance_genebody.jpg" alt="102i concordance genebody">
+  <div class="plot-caption">mC vs hmC scatter at K119ub peaks within gene bodies, colored by K119ub category.</div>
 </div>
 
 </main>

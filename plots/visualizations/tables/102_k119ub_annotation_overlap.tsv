@@ -1,0 +1,19 @@
+annotation	k119ub_category	n_overlap	n_total	pct_overlap
+Gene body	K119ub Gained	8926	16710	53.4
+Gene body	K119ub Lost	3806	5086	74.8
+Gene body	Invariant	13114	19558	67.1
+CpG island	K119ub Gained	2163	16710	12.9
+CpG island	K119ub Lost	1143	5086	22.5
+CpG island	Invariant	3499	19558	17.9
+CpG shore	K119ub Gained	2576	16710	15.4
+CpG shore	K119ub Lost	1323	5086	26
+CpG shore	Invariant	4141	19558	21.2
+CpG shelf	K119ub Gained	1531	16710	9.2
+CpG shelf	K119ub Lost	985	5086	19.4
+CpG shelf	Invariant	2531	19558	12.9
+Promoter	K119ub Gained	2154	16710	12.9
+Promoter	K119ub Lost	877	5086	17.2
+Promoter	Invariant	2974	19558	15.2
+TSS region	K119ub Gained	2084	16710	12.5
+TSS region	K119ub Lost	879	5086	17.3
+TSS region	Invariant	2981	19558	15.2

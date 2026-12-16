@@ -19,7 +19,7 @@
     </marker>
   </defs>
   <style>
-    text { font-family: -apple-system, 'Helvetica Neue', Arial, sans-serif; fill: #1D2939; }
+    text { font-family: -apple-system, 'Helvetica Neue', Arial, sans-serif; }
   </style>
 
   <rect width="1200" height="490" fill="white"/>
@@ -47,27 +47,27 @@
     <!-- Input -->
     <rect width="310" height="38" rx="5" fill="#DBEAFE" stroke="#93C5FD"/>
     <text x="155" y="18" text-anchor="middle" font-size="13" font-weight="600" fill="#1E40AF">Raw FASTQs</text>
-    <text x="155" y="31" text-anchor="middle" font-size="10" fill="#3B82F6">8 samples, evoC, NovaSeq X</text>
+    <text x="155" y="31" text-anchor="middle" font-size="10" fill="#475467">8 samples, evoC, NovaSeq X</text>
 
     <line x1="155" y1="38" x2="155" y2="56" stroke="#0071BC" stroke-width="1.2" marker-end="url(#ab)"/>
 
     <!-- Resolution -->
     <rect y="60" width="310" height="42" rx="5" fill="white" stroke="#D0D5DD"/>
-    <text x="155" y="78" text-anchor="middle" font-size="13" font-weight="600">Resolution</text>
+    <text x="155" y="78" text-anchor="middle" font-size="13" font-weight="600" fill="#1D2939">Resolution</text>
     <text x="155" y="93" text-anchor="middle" font-size="10" fill="#475467">R1 + R2 → single-end reads + 5mC/5hmC</text>
 
     <line x1="155" y1="102" x2="155" y2="118" stroke="#0071BC" stroke-width="1.2" marker-end="url(#ab)"/>
 
     <!-- Align -->
     <rect y="122" width="310" height="42" rx="5" fill="white" stroke="#D0D5DD"/>
-    <text x="155" y="140" text-anchor="middle" font-size="13" font-weight="600">Alignment + dedup</text>
+    <text x="155" y="140" text-anchor="middle" font-size="13" font-weight="600" fill="#1D2939">Alignment + dedup</text>
     <text x="155" y="155" text-anchor="middle" font-size="10" fill="#475467">BWA-MEM2, mm10, fragment-length dedup</text>
 
     <line x1="155" y1="164" x2="155" y2="180" stroke="#0071BC" stroke-width="1.2" marker-end="url(#ab)"/>
 
     <!-- Quantify -->
     <rect y="184" width="310" height="42" rx="5" fill="white" stroke="#D0D5DD"/>
-    <text x="155" y="202" text-anchor="middle" font-size="13" font-weight="600">Quantification + QC</text>
+    <text x="155" y="202" text-anchor="middle" font-size="13" font-weight="600" fill="#1D2939">Quantification + QC</text>
     <text x="155" y="217" text-anchor="middle" font-size="10" fill="#475467">per-CpG counts, spike-in controls, variants</text>
 
     <line x1="155" y1="226" x2="155" y2="242" stroke="#0071BC" stroke-width="1.2" marker-end="url(#ab)"/>
@@ -94,25 +94,25 @@
     <!-- Inputs row -->
     <rect width="150" height="34" rx="5" fill="#D1FAE5" stroke="#6EE7B7"/>
     <text x="75" y="16" text-anchor="middle" font-size="12" font-weight="600" fill="#065F46">Zarr stores</text>
-    <text x="75" y="29" text-anchor="middle" font-size="9" fill="#34D399">6bp resolution</text>
+    <text x="75" y="29" text-anchor="middle" font-size="9" fill="#475467">6-base</text>
 
     <rect x="166" y="0" width="136" height="34" rx="5" fill="#ECFDF5" stroke="#A7F3D0"/>
     <text x="234" y="16" text-anchor="middle" font-size="11" font-weight="600" fill="#047857">Region BEDs</text>
-    <text x="234" y="29" text-anchor="middle" font-size="9" fill="#34D399">GENCODE vM25</text>
+    <text x="234" y="29" text-anchor="middle" font-size="9" fill="#475467">GENCODE vM25</text>
 
     <line x1="120" y1="34" x2="150" y2="52" stroke="#008B73" stroke-width="1.2" marker-end="url(#at)"/>
     <line x1="210" y1="34" x2="180" y2="54" stroke="#34D399" stroke-width="1" marker-end="url(#at)"/>
 
     <!-- BioQC -->
     <rect y="56" width="302" height="42" rx="5" fill="white" stroke="#D0D5DD"/>
-    <text x="151" y="74" text-anchor="middle" font-size="13" font-weight="600">Biological QC</text>
+    <text x="151" y="74" text-anchor="middle" font-size="13" font-weight="600" fill="#1D2939">Biological QC</text>
     <text x="151" y="89" text-anchor="middle" font-size="10" fill="#475467">genome-wide PCA, sample correlations</text>
 
     <line x1="151" y1="98" x2="151" y2="114" stroke="#008B73" stroke-width="1.2" marker-end="url(#at)"/>
 
     <!-- DMR calling -->
     <rect y="118" width="302" height="52" rx="5" fill="white" stroke="#D0D5DD"/>
-    <text x="151" y="137" text-anchor="middle" font-size="13" font-weight="600">DMR calling</text>
+    <text x="151" y="137" text-anchor="middle" font-size="13" font-weight="600" fill="#1D2939">DMR calling</text>
     <text x="151" y="152" text-anchor="middle" font-size="10" fill="#475467">logistic regression, Wald test, BH FDR</text>
     <text x="151" y="164" text-anchor="middle" font-size="10" fill="#475467">5mC + 5hmC tested separately, sex covariate</text>
 
@@ -120,7 +120,7 @@
 
     <!-- Feature extraction -->
     <rect y="190" width="302" height="42" rx="5" fill="white" stroke="#D0D5DD"/>
-    <text x="151" y="208" text-anchor="middle" font-size="13" font-weight="600">Feature extraction</text>
+    <text x="151" y="208" text-anchor="middle" font-size="13" font-weight="600" fill="#1D2939">Feature extraction</text>
     <text x="151" y="223" text-anchor="middle" font-size="10" fill="#475467">regional methylation fractions, coverage</text>
 
     <line x1="151" y1="232" x2="151" y2="248" stroke="#008B73" stroke-width="1.2" marker-end="url(#at)"/>
@@ -147,15 +147,15 @@
     <!-- External data row -->
     <rect width="108" height="38" rx="5" fill="#F3E8FF" stroke="#C4B5FD"/>
     <text x="54" y="17" text-anchor="middle" font-size="11" font-weight="600" fill="#5B21B6">CUT&amp;RUN</text>
-    <text x="54" y="31" text-anchor="middle" font-size="9" fill="#8B5CF6">6 marks + MeCP2</text>
+    <text x="54" y="31" text-anchor="middle" font-size="9" fill="#475467">6 marks + MeCP2</text>
 
     <rect x="120" y="0" width="108" height="38" rx="5" fill="#F3E8FF" stroke="#C4B5FD"/>
     <text x="174" y="17" text-anchor="middle" font-size="11" font-weight="600" fill="#5B21B6">RNA-seq</text>
-    <text x="174" y="31" text-anchor="middle" font-size="9" fill="#8B5CF6">DESeq2</text>
+    <text x="174" y="31" text-anchor="middle" font-size="9" fill="#475467">DESeq2</text>
 
     <rect x="240" y="0" width="108" height="38" rx="5" fill="#F3E8FF" stroke="#C4B5FD"/>
     <text x="294" y="17" text-anchor="middle" font-size="11" font-weight="600" fill="#5B21B6">Hi-C</text>
-    <text x="294" y="31" text-anchor="middle" font-size="9" fill="#8B5CF6">loops, compartments</text>
+    <text x="294" y="31" text-anchor="middle" font-size="9" fill="#475467">loops, compartments</text>
 
     <line x1="54"  y1="38" x2="120" y2="56" stroke="#8B5CF6" stroke-width="1" marker-end="url(#ap)"/>
     <line x1="174" y1="38" x2="174" y2="56" stroke="#8B5CF6" stroke-width="1" marker-end="url(#ap)"/>
@@ -163,31 +163,31 @@
 
     <!-- Analysis 1 -->
     <rect y="60" width="348" height="42" rx="5" fill="white" stroke="#D0D5DD"/>
-    <text x="174" y="78" text-anchor="middle" font-size="13" font-weight="600">Coordinated 5mC / 5hmC patterns</text>
+    <text x="174" y="78" text-anchor="middle" font-size="13" font-weight="600" fill="#1D2939">Coordinated 5mC / 5hmC patterns</text>
     <text x="174" y="93" text-anchor="middle" font-size="10" fill="#475467">genes with mC↑ + hmC↓ (or inverse)</text>
 
-    <line x1="174" y1="102" x2="174" y2="116" stroke="#6B4F8A" stroke-width="1.2" marker-end="url(#ap)"/>
+    <line x1="174" y1="102" x2="174" y2="116" stroke="#7C3AED" stroke-width="1.2" marker-end="url(#ap)"/>
 
     <!-- Analysis 2 -->
     <rect y="120" width="348" height="42" rx="5" fill="white" stroke="#D0D5DD"/>
-    <text x="174" y="138" text-anchor="middle" font-size="13" font-weight="600">Chromatin state overlay</text>
+    <text x="174" y="138" text-anchor="middle" font-size="13" font-weight="600" fill="#1D2939">Chromatin state overlay</text>
     <text x="174" y="153" text-anchor="middle" font-size="10" fill="#475467">histone marks at DMR loci, two-window classification</text>
 
-    <line x1="174" y1="162" x2="174" y2="176" stroke="#6B4F8A" stroke-width="1.2" marker-end="url(#ap)"/>
+    <line x1="174" y1="162" x2="174" y2="176" stroke="#7C3AED" stroke-width="1.2" marker-end="url(#ap)"/>
 
     <!-- Analysis 3 -->
     <rect y="180" width="348" height="42" rx="5" fill="white" stroke="#D0D5DD"/>
-    <text x="174" y="198" text-anchor="middle" font-size="13" font-weight="600">GO / KEGG + locus plots</text>
+    <text x="174" y="198" text-anchor="middle" font-size="13" font-weight="600" fill="#1D2939">GO / KEGG + locus plots</text>
     <text x="174" y="213" text-anchor="middle" font-size="10" fill="#475467">enrichment on DMR gene sets, per-gene browser tracks</text>
 
-    <line x1="174" y1="222" x2="174" y2="236" stroke="#6B4F8A" stroke-width="1.2" marker-end="url(#ap)"/>
+    <line x1="174" y1="222" x2="174" y2="236" stroke="#7C3AED" stroke-width="1.2" marker-end="url(#ap)"/>
 
     <!-- Analysis 4 -->
     <rect y="240" width="348" height="42" rx="5" fill="white" stroke="#D0D5DD"/>
-    <text x="174" y="258" text-anchor="middle" font-size="13" font-weight="600">Compartment methylation</text>
+    <text x="174" y="258" text-anchor="middle" font-size="13" font-weight="600" fill="#1D2939">Compartment methylation</text>
     <text x="174" y="273" text-anchor="middle" font-size="10" fill="#475467">A/B compartments, subcompartment gradients</text>
 
-    <line x1="174" y1="282" x2="174" y2="296" stroke="#6B4F8A" stroke-width="1.2" marker-end="url(#ap)"/>
+    <line x1="174" y1="282" x2="174" y2="296" stroke="#7C3AED" stroke-width="1.2" marker-end="url(#ap)"/>
 
     <!-- Output -->
     <rect y="300" width="348" height="34" rx="5" fill="#F3E8FF" stroke="#C4B5FD"/>
@@ -199,6 +199,6 @@
   <!-- ===== BOTTOM: TOOL LABELS ===== -->
   <text x="195" y="460" text-anchor="middle" font-size="10" fill="#6B7280">Nextflow on SDSC</text>
   <text x="589" y="460" text-anchor="middle" font-size="10" fill="#6B7280">Python CLI</text>
-  <text x="996" y="460" text-anchor="middle" font-size="10" fill="#6B7280">R Pipeline</text>
+  <text x="996" y="460" text-anchor="middle" font-size="10" fill="#6B7280">R pipeline</text>
 
 </svg>
