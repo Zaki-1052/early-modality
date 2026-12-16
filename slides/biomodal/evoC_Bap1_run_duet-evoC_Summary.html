@@ -1,0 +1,3849 @@
+<!--
+  Copyright (C) 2024-2026 biomodal Ltd. All rights reserved.
+-->
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Chart Renderer</title>
+    <link
+      href="https://cdn.jsdelivr.net/npm/bootstrap@5.1.3/dist/css/bootstrap.min.css"
+      rel="stylesheet"
+    />
+    <script src="https://cdn.jsdelivr.net/npm/@popperjs/core@2.9.3/dist/umd/popper.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.1.3/dist/js/bootstrap.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/apexcharts"></script>
+    <link
+      href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,wght@0,400;0,500;0,700;1,400&display=swap"
+      rel="stylesheet"
+    />
+
+    <style>
+      body {
+        font-family: "DM Sans", sans-serif;
+        color: #262a2c; /* Dark grey */
+      }
+      .card-header {
+        background-color: #05868e; /* Main teal */
+        color: white;
+      }
+      .card {
+        margin-bottom: 1rem;
+        border-color: #dbdee7; /* Light grey */
+      }
+      .bg-light-teal {
+        background-color: #9cdbd9; /* Pale teal */
+      }
+
+      .multiselect {
+        width: 100%;
+        max-height: 250px;
+        overflow-y: auto;
+        border: 1px solid #ced4da;
+        border-radius: 0.25rem;
+        background-color: #9cdbd9; /* Pale teal */
+      }
+      .multiselect-group {
+        padding: 0.375rem 0.75rem;
+        font-weight: bold;
+        background-color: #f8f9fa;
+        color: #003b49; /* Deep teal */
+      }
+
+      .multiselect-item {
+        padding: 0.375rem 0.75rem;
+        cursor: pointer;
+        color: #262a2c; /* Dark grey */
+      }
+      .multiselect-item:hover {
+        background-color: #e9ecef;
+      }
+      .multiselect-item.selected {
+        background-color: #dce1e6;
+      }
+      .dropdown-toggle {
+        background-color: #05868e; /* Main teal */
+        color: white;
+      }
+      .btn-secondary:focus,
+      .btn-secondary.focus {
+        box-shadow: 0 0 0 0.2rem rgba(5, 134, 142, 0.25);
+      }
+      .form-control:focus {
+        border-color: #05868e;
+        box-shadow: 0 0 0 0.2rem rgba(5, 134, 142, 0.25);
+      }
+      .card-header .fas {
+        color: #eeeff2; /* Lightest grey */
+      }
+    </style>
+  </head>
+  <body>
+    <div class="container mt-5">
+      <div class="row">
+        <div class="col-md-12">
+          <h1>biomodal duet multiomics solution</h1>
+          <p>Accurate genetic and epigenetic data from a single sample in a single run</p>
+          <h1>sequencing run metrics report</h1>
+          <p>Use this report to select metrics to compare across samples in your run. Selected metrics will be plotted for all samples on the run. Plots can be downloaded as image files.</p>
+        </div>
+      </div>
+      <div class="row g-3 mb-4">
+        <div class="col-md-12">
+          <div class="card h-100">
+            <div class="card-header text-center text-light">
+              Key Quality Metrics
+            </div>
+            <div class="card-body">
+              <div class="dropdown">
+                <button
+                  class="btn btn-secondary dropdown-toggle w-100"
+                  type="button"
+                  id="metricsDropdownButton"
+                  data-bs-toggle="dropdown"
+                  aria-expanded="false"
+                >
+                  Select Metrics
+                </button>
+                <ul
+                  class="dropdown-menu w-100"
+                  aria-labelledby="metricsDropdownButton"
+                  id="metricsDropdown"
+                  style="max-height: 300px; overflow-y: auto"
+                >
+                  <!-- The content will be populated by JavaScript -->
+                </ul>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="row" id="metrics-container"></div>
+    </div>
+
+    <script>
+      const data = {
+    "sections": [
+        {
+            "section_name": "Modified Cytosine Accuracy: Control DNA (Methylated Lambda Phage & Unmethylated pUC19)",
+            "description": "",
+            "doc_link": null,
+            "fields": [
+                {
+                    "field_name": "dqs_lambda_modc_sensitivity",
+                    "friendly_name": "Methylated lambda modC sensitivity ",
+                    "description": "Sensitivity for measuring modC at mC sites calculated from a fully methylated lambda control. modC refers to a call of mC, hmC or undifferentiated modC. The value should be >= 95%",
+                    "num_format": "percent",
+                    "data": [
+                        {
+                            "sample_id": "evoC-Bap1-ctrl-F",
+                            "value": 0.989882
+                        },
+                        {
+                            "sample_id": "evoC-Bap1-ctrl-F-B2",
+                            "value": 0.987182
+                        },
+                        {
+                            "sample_id": "evoC-Bap1-ctrl-M",
+                            "value": 0.989364
+                        },
+                        {
+                            "sample_id": "evoC-Bap1-ctrl-M-B2",
+                            "value": 0.986566
+                        },
+                        {
+                            "sample_id": "evoC-Bap1-mut-F",
+                            "value": 0.989852
+                        },
+                        {
+                            "sample_id": "evoC-Bap1-mut-F-B2",
+                            "value": 0.987353
+                        },
+                        {
+                            "sample_id": "evoC-Bap1-mut-M",
+                            "value": 0.989306
+                        },
+                        {
+                            "sample_id": "evoC-Bap1-mut-M-B2",
+                            "value": 0.987007
+                        }
+                    ]
+                },
+                {
+                    "field_name": "dqs_puc19_modc_specificity",
+                    "friendly_name": "Non-methylated pUC19 control modC specificity",
+                    "description": "Specificity for measuring modC at C sites calculated from an unmethylated pUC19 control. modC refers to a call of mC, hmC or undifferentiated modC. The value should be >= 99%",
+                    "num_format": "percent",
+                    "data": [
+                        {
+                            "sample_id": "evoC-Bap1-ctrl-F",
+                            "value": 0.99902
+                        },
+                        {
+                            "sample_id": "evoC-Bap1-ctrl-F-B2",
+                            "value": 0.999034
+                        },
+                        {
+                            "sample_id": "evoC-Bap1-ctrl-M",
+                            "value": 0.999345
+                        },
+                        {
+                            "sample_id": "evoC-Bap1-ctrl-M-B2",
+                            "value": 0.999092
+                        },
+                        {
+                            "sample_id": "evoC-Bap1-mut-F",
+                            "value": 0.998197
+                        },
+                        {
+                            "sample_id": "evoC-Bap1-mut-F-B2",
+                            "value": 0.998023
+                        },
+                        {
+                            "sample_id": "evoC-Bap1-mut-M",
+                            "value": 0.998364
+                        },
+                        {
+                            "sample_id": "evoC-Bap1-mut-M-B2",
+                            "value": 0.998206
+                        }
+                    ]
+                },
+                {
+                    "field_name": "dqs_lambda_mc_sensitivity",
+                    "friendly_name": "Methylated lambda control mC sensitivity",
+                    "description": "Sensitivity for measuring mC calculated from a fully methylated lambda control. The value should be >= 93%",
+                    "num_format": "percent",
+                    "data": [
+                        {
+                            "sample_id": "evoC-Bap1-ctrl-F",
+                            "value": 0.987172
+                        },
+                        {
+                            "sample_id": "evoC-Bap1-ctrl-F-B2",
+                            "value": 0.982432
+                        },
+                        {
+                            "sample_id": "evoC-Bap1-ctrl-M",
+                            "value": 0.986564
+                        },
+                        {
+                            "sample_id": "evoC-Bap1-ctrl-M-B2",
+                            "value": 0.982736
+                        },
+                        {
+                            "sample_id": "evoC-Bap1-mut-F",
+                            "value": 0.987022
+                        },
+                        {
+                            "sample_id": "evoC-Bap1-mut-F-B2",
+                            "value": 0.982721
+                        },
+                        {
+                            "sample_id": "evoC-Bap1-mut-M",
+                            "value": 0.986588
+                        },
+                        {
+                            "sample_id": "evoC-Bap1-mut-M-B2",
+                            "value": 0.982386
+                        }
+                    ]
+                },
+                {
+                    "field_name": "dqs_lambda_hmc_specificity",
+                    "friendly_name": "Methylated lambda control hmC specificity",
+                    "description": "Specificity for measuring hmC calculated from a fully methylated lambda control",
+                    "num_format": "percent",
+                    "data": [
+                        {
+                            "sample_id": "evoC-Bap1-ctrl-F",
+                            "value": 0.997301
+                        },
+                        {
+                            "sample_id": "evoC-Bap1-ctrl-F-B2",
+                            "value": 0.995266
+                        },
+                        {
+                            "sample_id": "evoC-Bap1-ctrl-M",
+                            "value": 0.997211
+                        },
+                        {
+                            "sample_id": "evoC-Bap1-ctrl-M-B2",
+                            "value": 0.996187
+                        },
+                        {
+                            "sample_id": "evoC-Bap1-mut-F",
+                            "value": 0.997183
+                        },
+                        {
+                            "sample_id": "evoC-Bap1-mut-F-B2",
+                            "value": 0.995381
+                        },
+                        {
+                            "sample_id": "evoC-Bap1-mut-M",
+                            "value": 0.997293
+                        },
+                        {
+                            "sample_id": "evoC-Bap1-mut-M-B2",
+                            "value": 0.995393
+                        }
+                    ]
+                },
+                {
+                    "field_name": "dqs_puc19_mc_specificity",
+                    "friendly_name": "Non-methylated pUC19 mC specificity",
+                    "description": "Specificity for measuring mC calculated from an unmethylated pUC19 control",
+                    "num_format": "percent",
+                    "data": [
+                        {
+                            "sample_id": "evoC-Bap1-ctrl-F",
+                            "value": 0.999314
+                        },
+                        {
+                            "sample_id": "evoC-Bap1-ctrl-F-B2",
+                            "value": 0.999491
+                        },
+                        {
+                            "sample_id": "evoC-Bap1-ctrl-M",
+                            "value": 0.99995
+                        },
+                        {
+                            "sample_id": "evoC-Bap1-ctrl-M-B2",
+                            "value": 0.999798
+                        },
+                        {
+                            "sample_id": "evoC-Bap1-mut-F",
+                            "value": 0.998598
+                        },
+                        {
+                            "sample_id": "evoC-Bap1-mut-F-B2",
+                            "value": 0.99848
+                        },
+                        {
+                            "sample_id": "evoC-Bap1-mut-M",
+                            "value": 0.99881
+                        },
+                        {
+                            "sample_id": "evoC-Bap1-mut-M-B2",
+                            "value": 0.998769
+                        }
+                    ]
+                },
+                {
+                    "field_name": "dqs_puc19_hmc_specificity",
+                    "friendly_name": "Non-methylated pUC19 hmC specificity",
+                    "description": "Specificity for measuring hmC calculated from an unmethylated pUC19 control",
+                    "num_format": "percent",
+                    "data": [
+                        {
+                            "sample_id": "evoC-Bap1-ctrl-F",
+                            "value": 0.999755
+                        },
+                        {
+                            "sample_id": "evoC-Bap1-ctrl-F-B2",
+                            "value": 0.999542
+                        },
+                        {
+                            "sample_id": "evoC-Bap1-ctrl-M",
+                            "value": 0.999446
+                        },
+                        {
+                            "sample_id": "evoC-Bap1-ctrl-M-B2",
+                            "value": 0.999294
+                        },
+                        {
+                            "sample_id": "evoC-Bap1-mut-F",
+                            "value": 0.999599
+                        },
+                        {
+                            "sample_id": "evoC-Bap1-mut-F-B2",
+                            "value": 0.999544
+                        },
+                        {
+                            "sample_id": "evoC-Bap1-mut-M",
+                            "value": 0.999554
+                        },
+                        {
+                            "sample_id": "evoC-Bap1-mut-M-B2",
+                            "value": 0.999487
+                        }
+                    ]
+                },
+                {
+                    "field_name": "dqs_lambda_other_perc",
+                    "friendly_name": "Non-C calls at CpG sites on fully methylated lambda control",
+                    "description": "Non-C calls at CpG sites on fully methylated lambda control",
+                    "num_format": null,
+                    "data": [
+                        {
+                            "sample_id": "evoC-Bap1-ctrl-F",
+                            "value": 0.08196307878543327
+                        },
+                        {
+                            "sample_id": "evoC-Bap1-ctrl-F-B2",
+                            "value": 0.04244663403215395
+                        },
+                        {
+                            "sample_id": "evoC-Bap1-ctrl-M",
+                            "value": 0.08860272000281917
+                        },
+                        {
+                            "sample_id": "evoC-Bap1-ctrl-M-B2",
+                            "value": 0.039356173368989354
+                        },
+                        {
+                            "sample_id": "evoC-Bap1-mut-F",
+                            "value": 0.09831304891452311
+                        },
+                        {
+                            "sample_id": "evoC-Bap1-mut-F-B2",
+                            "value": 0.04042301048487527
+                        },
+                        {
+                            "sample_id": "evoC-Bap1-mut-M",
+                            "value": 0.09413997484579872
+                        },
+                        {
+                            "sample_id": "evoC-Bap1-mut-M-B2",
+                            "value": 0.04670573117190991
+                        }
+                    ]
+                },
+                {
+                    "field_name": "dqs_puc19_other_perc",
+                    "friendly_name": "Non-C calls at CpG sites on fully unmethylated pUC19 control",
+                    "description": "Non-C calls at CpG sites on fully unmethylated pUC19 control",
+                    "num_format": null,
+                    "data": [
+                        {
+                            "sample_id": "evoC-Bap1-ctrl-F",
+                            "value": 0.08807985907222549
+                        },
+                        {
+                            "sample_id": "evoC-Bap1-ctrl-F-B2",
+                            "value": 0.06098490623570667
+                        },
+                        {
+                            "sample_id": "evoC-Bap1-ctrl-M",
+                            "value": 0.050355002769525155
+                        },
+                        {
+                            "sample_id": "evoC-Bap1-ctrl-M-B2",
+                            "value": 0.07561627262186824
+                        },
+                        {
+                            "sample_id": "evoC-Bap1-mut-F",
+                            "value": 0.055046789771305615
+                        },
+                        {
+                            "sample_id": "evoC-Bap1-mut-F-B2",
+                            "value": 0.0911438553850828
+                        },
+                        {
+                            "sample_id": "evoC-Bap1-mut-M",
+                            "value": 0.09905403397553365
+                        },
+                        {
+                            "sample_id": "evoC-Bap1-mut-M-B2",
+                            "value": 0.05636400901824144
+                        }
+                    ]
+                }
+            ]
+        },
+        {
+            "section_name": "SQ2hmC (Hydroxymethylated Oligo) Control Accuracy",
+            "description": "",
+            "doc_link": null,
+            "fields": [
+                {
+                    "field_name": "dqs_ss_sq2hmc_percent_hmc_at_hmc",
+                    "friendly_name": "Percent hmC called as hmC on 80bp SQ2hmC mixed C/hmC short control",
+                    "description": "The percentage of hmC sites correctly called as hmC on an 80bp synthetic oligo with a variety of different C and hmC states at CpGs. The value should be >= 95%",
+                    "num_format": "percent",
+                    "data": [
+                        {
+                            "sample_id": "evoC-Bap1-ctrl-F",
+                            "value": 0.9865196474555817
+                        },
+                        {
+                            "sample_id": "evoC-Bap1-ctrl-F-B2",
+                            "value": 0.97942419483309
+                        },
+                        {
+                            "sample_id": "evoC-Bap1-ctrl-M",
+                            "value": 0.9863949146403906
+                        },
+                        {
+                            "sample_id": "evoC-Bap1-ctrl-M-B2",
+                            "value": 0.9749572079739749
+                        },
+                        {
+                            "sample_id": "evoC-Bap1-mut-F",
+                            "value": 0.9867213894115029
+                        },
+                        {
+                            "sample_id": "evoC-Bap1-mut-F-B2",
+                            "value": 0.9788044929811297
+                        },
+                        {
+                            "sample_id": "evoC-Bap1-mut-M",
+                            "value": 0.9868201864401743
+                        },
+                        {
+                            "sample_id": "evoC-Bap1-mut-M-B2",
+                            "value": 0.9799718019179232
+                        }
+                    ]
+                }
+            ]
+        },
+        {
+            "section_name": "Genetic Accuracy: Control DNA (Lambda Phage)",
+            "description": "",
+            "doc_link": null,
+            "fields": [
+                {
+                    "field_name": "gen_acc_long_ctrl_overall_accuracy",
+                    "friendly_name": "Genetic accuracy lambda control",
+                    "description": "The overall genetic accuracy from the lambda-aligned reads as a percentage calculated relative to a lambda truth set. The value should be >= 99.9%",
+                    "num_format": "percent",
+                    "data": [
+                        {
+                            "sample_id": "evoC-Bap1-ctrl-F",
+                            "value": 0.9997476395555621
+                        },
+                        {
+                            "sample_id": "evoC-Bap1-ctrl-F-B2",
+                            "value": 0.9997190029552596
+                        },
+                        {
+                            "sample_id": "evoC-Bap1-ctrl-M",
+                            "value": 0.9997386782716912
+                        },
+                        {
+                            "sample_id": "evoC-Bap1-ctrl-M-B2",
+                            "value": 0.9997091623481323
+                        },
+                        {
+                            "sample_id": "evoC-Bap1-mut-F",
+                            "value": 0.9997436430882305
+                        },
+                        {
+                            "sample_id": "evoC-Bap1-mut-F-B2",
+                            "value": 0.9997123634868602
+                        },
+                        {
+                            "sample_id": "evoC-Bap1-mut-M",
+                            "value": 0.9997453933986709
+                        },
+                        {
+                            "sample_id": "evoC-Bap1-mut-M-B2",
+                            "value": 0.9997175484913223
+                        }
+                    ]
+                },
+                {
+                    "field_name": "gen_acc_long_ctrl_overall_qscore",
+                    "friendly_name": "Genetic accuracy lambda control Q-score",
+                    "description": "The overall genetic accuracy from the lambda-aligned reads as a q-score calculated relative to a lambda truth set.",
+                    "num_format": null,
+                    "data": [
+                        {
+                            "sample_id": "evoC-Bap1-ctrl-F",
+                            "value": 35.97978716419209
+                        },
+                        {
+                            "sample_id": "evoC-Bap1-ctrl-F-B2",
+                            "value": 35.51298247567138
+                        },
+                        {
+                            "sample_id": "evoC-Bap1-ctrl-M",
+                            "value": 35.82824478170463
+                        },
+                        {
+                            "sample_id": "evoC-Bap1-ctrl-M-B2",
+                            "value": 35.36349370371987
+                        },
+                        {
+                            "sample_id": "evoC-Bap1-mut-F",
+                            "value": 35.91154968830601
+                        },
+                        {
+                            "sample_id": "evoC-Bap1-mut-F-B2",
+                            "value": 35.41155984601407
+                        },
+                        {
+                            "sample_id": "evoC-Bap1-mut-M",
+                            "value": 35.94130340338082
+                        },
+                        {
+                            "sample_id": "evoC-Bap1-mut-M-B2",
+                            "value": 35.490561011944685
+                        }
+                    ]
+                },
+                {
+                    "field_name": "gen_acc_long_ctrl_a_accuracy",
+                    "friendly_name": "Genetic accuracy lambda control A",
+                    "description": "The overall genetic accuracy from the lambda-aligned reads  of A bases as a percentage calculated relative to a lambda truth set.",
+                    "num_format": "percent",
+                    "data": [
+                        {
+                            "sample_id": "evoC-Bap1-ctrl-F",
+                            "value": 0.9998765062586384
+                        },
+                        {
+                            "sample_id": "evoC-Bap1-ctrl-F-B2",
+                            "value": 0.9998960186005796
+                        },
+                        {
+                            "sample_id": "evoC-Bap1-ctrl-M",
+                            "value": 0.9998761368108585
+                        },
+                        {
+                            "sample_id": "evoC-Bap1-ctrl-M-B2",
+                            "value": 0.9999029329418295
+                        },
+                        {
+                            "sample_id": "evoC-Bap1-mut-F",
+                            "value": 0.9998687340247485
+                        },
+                        {
+                            "sample_id": "evoC-Bap1-mut-F-B2",
+                            "value": 0.9999003357591042
+                        },
+                        {
+                            "sample_id": "evoC-Bap1-mut-M",
+                            "value": 0.9998767402844931
+                        },
+                        {
+                            "sample_id": "evoC-Bap1-mut-M-B2",
+                            "value": 0.9998967211391779
+                        }
+                    ]
+                },
+                {
+                    "field_name": "gen_acc_long_ctrl_c_accuracy",
+                    "friendly_name": "Genetic accuracy lambda control C",
+                    "description": "The overall genetic accuracy from the lambda-aligned reads  of C bases as a percentage calculated relative to a lambda truth set.",
+                    "num_format": "percent",
+                    "data": [
+                        {
+                            "sample_id": "evoC-Bap1-ctrl-F",
+                            "value": 0.9996335938057639
+                        },
+                        {
+                            "sample_id": "evoC-Bap1-ctrl-F-B2",
+                            "value": 0.9995581931049576
+                        },
+                        {
+                            "sample_id": "evoC-Bap1-ctrl-M",
+                            "value": 0.9996152087543767
+                        },
+                        {
+                            "sample_id": "evoC-Bap1-ctrl-M-B2",
+                            "value": 0.9995236347556629
+                        },
+                        {
+                            "sample_id": "evoC-Bap1-mut-F",
+                            "value": 0.9996357790048341
+                        },
+                        {
+                            "sample_id": "evoC-Bap1-mut-F-B2",
+                            "value": 0.9995210063221722
+                        },
+                        {
+                            "sample_id": "evoC-Bap1-mut-M",
+                            "value": 0.9996363623982376
+                        },
+                        {
+                            "sample_id": "evoC-Bap1-mut-M-B2",
+                            "value": 0.9995525653715654
+                        }
+                    ]
+                },
+                {
+                    "field_name": "gen_acc_long_ctrl_g_accuracy",
+                    "friendly_name": "Genetic accuracy lambda control G",
+                    "description": "The overall genetic accuracy from the lambda-aligned reads  of G bases as a percentage calculated relative to a lambda truth set.",
+                    "num_format": "percent",
+                    "data": [
+                        {
+                            "sample_id": "evoC-Bap1-ctrl-F",
+                            "value": 0.9998671365748683
+                        },
+                        {
+                            "sample_id": "evoC-Bap1-ctrl-F-B2",
+                            "value": 0.9998612426285146
+                        },
+                        {
+                            "sample_id": "evoC-Bap1-ctrl-M",
+                            "value": 0.999856006044006
+                        },
+                        {
+                            "sample_id": "evoC-Bap1-ctrl-M-B2",
+                            "value": 0.999860787379059
+                        },
+                        {
+                            "sample_id": "evoC-Bap1-mut-F",
+                            "value": 0.9998722406313432
+                        },
+                        {
+                            "sample_id": "evoC-Bap1-mut-F-B2",
+                            "value": 0.9998654895648056
+                        },
+                        {
+                            "sample_id": "evoC-Bap1-mut-M",
+                            "value": 0.9998696837161736
+                        },
+                        {
+                            "sample_id": "evoC-Bap1-mut-M-B2",
+                            "value": 0.9998594212548787
+                        }
+                    ]
+                },
+                {
+                    "field_name": "gen_acc_long_ctrl_t_accuracy",
+                    "friendly_name": "Genetic accuracy lambda control T",
+                    "description": "The overall genetic accuracy from the lambda-aligned reads  of T bases as a percentage calculated relative to a lambda truth set.",
+                    "num_format": "percent",
+                    "data": [
+                        {
+                            "sample_id": "evoC-Bap1-ctrl-F",
+                            "value": 0.9996030820951376
+                        },
+                        {
+                            "sample_id": "evoC-Bap1-ctrl-F-B2",
+                            "value": 0.9995460989796671
+                        },
+                        {
+                            "sample_id": "evoC-Bap1-ctrl-M",
+                            "value": 0.999594878173197
+                        },
+                        {
+                            "sample_id": "evoC-Bap1-ctrl-M-B2",
+                            "value": 0.9995318569795535
+                        },
+                        {
+                            "sample_id": "evoC-Bap1-mut-F",
+                            "value": 0.9995884105727034
+                        },
+                        {
+                            "sample_id": "evoC-Bap1-mut-F-B2",
+                            "value": 0.9995454623314907
+                        },
+                        {
+                            "sample_id": "evoC-Bap1-mut-M",
+                            "value": 0.9995878413821995
+                        },
+                        {
+                            "sample_id": "evoC-Bap1-mut-M-B2",
+                            "value": 0.9995465193986884
+                        }
+                    ]
+                },
+                {
+                    "field_name": "gen_acc_long_ctrl_a_qscore",
+                    "friendly_name": "Genetic accuracy lambda control Q-score A",
+                    "description": "The overall genetic accuracy from the lambda-aligned reads  of A bases as a q-score calculated relative to a lambda truth set.",
+                    "num_format": null,
+                    "data": [
+                        {
+                            "sample_id": "evoC-Bap1-ctrl-F",
+                            "value": 39.08355051805244
+                        },
+                        {
+                            "sample_id": "evoC-Bap1-ctrl-F-B2",
+                            "value": 39.83044341966386
+                        },
+                        {
+                            "sample_id": "evoC-Bap1-ctrl-M",
+                            "value": 39.07057742276414
+                        },
+                        {
+                            "sample_id": "evoC-Bap1-ctrl-M-B2",
+                            "value": 40.1292813242069
+                        },
+                        {
+                            "sample_id": "evoC-Bap1-mut-F",
+                            "value": 38.818478304639584
+                        },
+                        {
+                            "sample_id": "evoC-Bap1-mut-F-B2",
+                            "value": 40.01460636746952
+                        },
+                        {
+                            "sample_id": "evoC-Bap1-mut-M",
+                            "value": 39.09178838990077
+                        },
+                        {
+                            "sample_id": "evoC-Bap1-mut-M-B2",
+                            "value": 39.85988561034236
+                        }
+                    ]
+                },
+                {
+                    "field_name": "gen_acc_long_ctrl_c_qscore",
+                    "friendly_name": "Genetic accuracy lambda control Q-score C",
+                    "description": "The overall genetic accuracy from the lambda-aligned reads  of C bases as a q-score calculated relative to a lambda truth set.",
+                    "num_format": null,
+                    "data": [
+                        {
+                            "sample_id": "evoC-Bap1-ctrl-F",
+                            "value": 34.36037193028683
+                        },
+                        {
+                            "sample_id": "evoC-Bap1-ctrl-F-B2",
+                            "value": 33.54767510611519
+                        },
+                        {
+                            "sample_id": "evoC-Bap1-ctrl-M",
+                            "value": 34.14774817145515
+                        },
+                        {
+                            "sample_id": "evoC-Bap1-ctrl-M-B2",
+                            "value": 33.22059932208611
+                        },
+                        {
+                            "sample_id": "evoC-Bap1-mut-F",
+                            "value": 34.38635023335511
+                        },
+                        {
+                            "sample_id": "evoC-Bap1-mut-F-B2",
+                            "value": 33.196702187412406
+                        },
+                        {
+                            "sample_id": "evoC-Bap1-mut-M",
+                            "value": 34.39331215126702
+                        },
+                        {
+                            "sample_id": "evoC-Bap1-mut-M-B2",
+                            "value": 33.49270407463191
+                        }
+                    ]
+                },
+                {
+                    "field_name": "gen_acc_long_ctrl_g_qscore",
+                    "friendly_name": "Genetic accuracy lambda control Q-score G",
+                    "description": "The overall genetic accuracy from the lambda-aligned reads  of G bases as a q-score calculated relative to a lambda truth set.",
+                    "num_format": null,
+                    "data": [
+                        {
+                            "sample_id": "evoC-Bap1-ctrl-F",
+                            "value": 38.76594555923948
+                        },
+                        {
+                            "sample_id": "evoC-Bap1-ctrl-F-B2",
+                            "value": 38.57743935697981
+                        },
+                        {
+                            "sample_id": "evoC-Bap1-ctrl-M",
+                            "value": 38.41655736610025
+                        },
+                        {
+                            "sample_id": "evoC-Bap1-ctrl-M-B2",
+                            "value": 38.563213900376084
+                        },
+                        {
+                            "sample_id": "evoC-Bap1-mut-F",
+                            "value": 38.936072429992805
+                        },
+                        {
+                            "sample_id": "evoC-Bap1-mut-F-B2",
+                            "value": 38.71244022192768
+                        },
+                        {
+                            "sample_id": "evoC-Bap1-mut-M",
+                            "value": 38.85001313112441
+                        },
+                        {
+                            "sample_id": "evoC-Bap1-mut-M-B2",
+                            "value": 38.520803377396035
+                        }
+                    ]
+                },
+                {
+                    "field_name": "gen_acc_long_ctrl_t_qscore",
+                    "friendly_name": "Genetic accuracy lambda control Q-score T",
+                    "description": "The overall genetic accuracy from the lambda-aligned reads  of T bases as a q-score calculated relative to a lambda truth set.",
+                    "num_format": null,
+                    "data": [
+                        {
+                            "sample_id": "evoC-Bap1-ctrl-F",
+                            "value": 34.01299309740979
+                        },
+                        {
+                            "sample_id": "evoC-Bap1-ctrl-F-B2",
+                            "value": 33.43038840997036
+                        },
+                        {
+                            "sample_id": "evoC-Bap1-ctrl-M",
+                            "value": 33.92414357644049
+                        },
+                        {
+                            "sample_id": "evoC-Bap1-ctrl-M-B2",
+                            "value": 33.29621447135683
+                        },
+                        {
+                            "sample_id": "evoC-Bap1-mut-F",
+                            "value": 33.85535789705837
+                        },
+                        {
+                            "sample_id": "evoC-Bap1-mut-F-B2",
+                            "value": 33.42430120037469
+                        },
+                        {
+                            "sample_id": "evoC-Bap1-mut-M",
+                            "value": 33.84935615087322
+                        },
+                        {
+                            "sample_id": "evoC-Bap1-mut-M-B2",
+                            "value": 33.43441286164054
+                        }
+                    ]
+                }
+            ]
+        },
+        {
+            "section_name": "Quantification of Modified Cytosines",
+            "description": "",
+            "doc_link": null,
+            "fields": [
+                {
+                    "field_name": "modality_summary_cg_MT_c",
+                    "friendly_name": "Mitochondrial genome rate of C at CpG",
+                    "description": "The rate of observing an unmethylated C for C calls at CpG sites in the mitochondrial genome",
+                    "num_format": null,
+                    "data": [
+                        {
+                            "sample_id": "evoC-Bap1-ctrl-F",
+                            "value": 99.86154205451574
+                        },
+                        {
+                            "sample_id": "evoC-Bap1-ctrl-F-B2",
+                            "value": 99.879419202492
+                        },
+                        {
+                            "sample_id": "evoC-Bap1-ctrl-M",
+                            "value": 99.85685275808116
+                        },
+                        {
+                            "sample_id": "evoC-Bap1-ctrl-M-B2",
+                            "value": 99.8760676603584
+                        },
+                        {
+                            "sample_id": "evoC-Bap1-mut-F",
+                            "value": 99.74800153535489
+                        },
+                        {
+                            "sample_id": "evoC-Bap1-mut-F-B2",
+                            "value": 99.90922996755812
+                        },
+                        {
+                            "sample_id": "evoC-Bap1-mut-M",
+                            "value": 99.86854366347178
+                        },
+                        {
+                            "sample_id": "evoC-Bap1-mut-M-B2",
+                            "value": 99.86347895578051
+                        }
+                    ]
+                },
+                {
+                    "field_name": "modality_summary_cg_autosomes_c",
+                    "friendly_name": "Autosomal chromosomes rate of C at CpG",
+                    "description": "The rate of observing an unmethylated C for C calls at autosomal CpG sites",
+                    "num_format": null,
+                    "data": [
+                        {
+                            "sample_id": "evoC-Bap1-ctrl-F",
+                            "value": 17.48671794202896
+                        },
+                        {
+                            "sample_id": "evoC-Bap1-ctrl-F-B2",
+                            "value": 17.398352414856486
+                        },
+                        {
+                            "sample_id": "evoC-Bap1-ctrl-M",
+                            "value": 17.221876247774947
+                        },
+                        {
+                            "sample_id": "evoC-Bap1-ctrl-M-B2",
+                            "value": 17.6328448866374
+                        },
+                        {
+                            "sample_id": "evoC-Bap1-mut-F",
+                            "value": 17.53262373822254
+                        },
+                        {
+                            "sample_id": "evoC-Bap1-mut-F-B2",
+                            "value": 17.597898369821095
+                        },
+                        {
+                            "sample_id": "evoC-Bap1-mut-M",
+                            "value": 17.481648786937473
+                        },
+                        {
+                            "sample_id": "evoC-Bap1-mut-M-B2",
+                            "value": 17.441728864119824
+                        }
+                    ]
+                },
+                {
+                    "field_name": "modality_summary_cg_autosomes_modc",
+                    "friendly_name": "Autosomal chromosomes rate of modC at CpG",
+                    "description": "The rate of observing a modified C (mC or hmC) for C calls at autosomal CpG sites",
+                    "num_format": null,
+                    "data": [
+                        {
+                            "sample_id": "evoC-Bap1-ctrl-F",
+                            "value": 82.513282
+                        },
+                        {
+                            "sample_id": "evoC-Bap1-ctrl-F-B2",
+                            "value": 82.601648
+                        },
+                        {
+                            "sample_id": "evoC-Bap1-ctrl-M",
+                            "value": 82.778124
+                        },
+                        {
+                            "sample_id": "evoC-Bap1-ctrl-M-B2",
+                            "value": 82.367155
+                        },
+                        {
+                            "sample_id": "evoC-Bap1-mut-F",
+                            "value": 82.467376
+                        },
+                        {
+                            "sample_id": "evoC-Bap1-mut-F-B2",
+                            "value": 82.402102
+                        },
+                        {
+                            "sample_id": "evoC-Bap1-mut-M",
+                            "value": 82.518351
+                        },
+                        {
+                            "sample_id": "evoC-Bap1-mut-M-B2",
+                            "value": 82.558271
+                        }
+                    ]
+                },
+                {
+                    "field_name": "modality_summary_cg_autosomes_mc",
+                    "friendly_name": "Autosomal chromosomes rate of mC at CpG",
+                    "description": "The rate of observing an mC for C calls at autosomal CpG sites",
+                    "num_format": null,
+                    "data": [
+                        {
+                            "sample_id": "evoC-Bap1-ctrl-F",
+                            "value": 72.09390617824066
+                        },
+                        {
+                            "sample_id": "evoC-Bap1-ctrl-F-B2",
+                            "value": 72.20956420492651
+                        },
+                        {
+                            "sample_id": "evoC-Bap1-ctrl-M",
+                            "value": 72.4278520881858
+                        },
+                        {
+                            "sample_id": "evoC-Bap1-ctrl-M-B2",
+                            "value": 72.13383066560024
+                        },
+                        {
+                            "sample_id": "evoC-Bap1-mut-F",
+                            "value": 72.62286267778428
+                        },
+                        {
+                            "sample_id": "evoC-Bap1-mut-F-B2",
+                            "value": 72.48680847023898
+                        },
+                        {
+                            "sample_id": "evoC-Bap1-mut-M",
+                            "value": 72.51617312559995
+                        },
+                        {
+                            "sample_id": "evoC-Bap1-mut-M-B2",
+                            "value": 72.50832426349186
+                        }
+                    ]
+                },
+                {
+                    "field_name": "modality_summary_cg_autosomes_hmc",
+                    "friendly_name": "Autosomal chromosomes rate of hmC at CpG",
+                    "description": "The rate of observing a hmC for C calls at autosomal CpG sites",
+                    "num_format": null,
+                    "data": [
+                        {
+                            "sample_id": "evoC-Bap1-ctrl-F",
+                            "value": 10.251551355950461
+                        },
+                        {
+                            "sample_id": "evoC-Bap1-ctrl-F-B2",
+                            "value": 10.243043296417838
+                        },
+                        {
+                            "sample_id": "evoC-Bap1-ctrl-M",
+                            "value": 10.188832798381165
+                        },
+                        {
+                            "sample_id": "evoC-Bap1-ctrl-M-B2",
+                            "value": 10.082796838735094
+                        },
+                        {
+                            "sample_id": "evoC-Bap1-mut-F",
+                            "value": 9.679484839689444
+                        },
+                        {
+                            "sample_id": "evoC-Bap1-mut-F-B2",
+                            "value": 9.771169949077876
+                        },
+                        {
+                            "sample_id": "evoC-Bap1-mut-M",
+                            "value": 9.834237907525289
+                        },
+                        {
+                            "sample_id": "evoC-Bap1-mut-M-B2",
+                            "value": 9.903161185056742
+                        }
+                    ]
+                },
+                {
+                    "field_name": "modality_summary_chg_MT_c",
+                    "friendly_name": "Mitochondrial genome rate of C at CHG",
+                    "description": "The rate of observing an unmethylated C for C calls at CHG sites in the mitochondrial genome",
+                    "num_format": null,
+                    "data": [
+                        {
+                            "sample_id": "evoC-Bap1-ctrl-F",
+                            "value": 99.94661039571866
+                        },
+                        {
+                            "sample_id": "evoC-Bap1-ctrl-F-B2",
+                            "value": 99.95535543451918
+                        },
+                        {
+                            "sample_id": "evoC-Bap1-ctrl-M",
+                            "value": 99.9277703858582
+                        },
+                        {
+                            "sample_id": "evoC-Bap1-ctrl-M-B2",
+                            "value": 99.93609733653699
+                        },
+                        {
+                            "sample_id": "evoC-Bap1-mut-F",
+                            "value": 99.93127235239464
+                        },
+                        {
+                            "sample_id": "evoC-Bap1-mut-F-B2",
+                            "value": 99.9385261648011
+                        },
+                        {
+                            "sample_id": "evoC-Bap1-mut-M",
+                            "value": 99.93146512336278
+                        },
+                        {
+                            "sample_id": "evoC-Bap1-mut-M-B2",
+                            "value": 99.95179561340082
+                        }
+                    ]
+                },
+                {
+                    "field_name": "modality_summary_chg_autosomes_c",
+                    "friendly_name": "Autosomal chromosomes rate of C at CHG",
+                    "description": "The rate of observing an unmethylated C for C calls at autosomal CHG sites",
+                    "num_format": null,
+                    "data": [
+                        {
+                            "sample_id": "evoC-Bap1-ctrl-F",
+                            "value": 99.3786571558052
+                        },
+                        {
+                            "sample_id": "evoC-Bap1-ctrl-F-B2",
+                            "value": 99.37096532750117
+                        },
+                        {
+                            "sample_id": "evoC-Bap1-ctrl-M",
+                            "value": 99.37456518568906
+                        },
+                        {
+                            "sample_id": "evoC-Bap1-ctrl-M-B2",
+                            "value": 99.35138688954846
+                        },
+                        {
+                            "sample_id": "evoC-Bap1-mut-F",
+                            "value": 99.35564207044598
+                        },
+                        {
+                            "sample_id": "evoC-Bap1-mut-F-B2",
+                            "value": 99.33509163503179
+                        },
+                        {
+                            "sample_id": "evoC-Bap1-mut-M",
+                            "value": 99.34529487547194
+                        },
+                        {
+                            "sample_id": "evoC-Bap1-mut-M-B2",
+                            "value": 99.3110248000059
+                        }
+                    ]
+                },
+                {
+                    "field_name": "modality_summary_chg_autosomes_modc",
+                    "friendly_name": "Autosomal chromosomes rate of modC at CHG",
+                    "description": "The rate of observing a modified C (mC or hmC) for C calls at autosomal CHG sites",
+                    "num_format": null,
+                    "data": [
+                        {
+                            "sample_id": "evoC-Bap1-ctrl-F",
+                            "value": 0.6180967586823639
+                        },
+                        {
+                            "sample_id": "evoC-Bap1-ctrl-F-B2",
+                            "value": 0.6262364891440949
+                        },
+                        {
+                            "sample_id": "evoC-Bap1-ctrl-M",
+                            "value": 0.622428562362791
+                        },
+                        {
+                            "sample_id": "evoC-Bap1-ctrl-M-B2",
+                            "value": 0.645285494899592
+                        },
+                        {
+                            "sample_id": "evoC-Bap1-mut-F",
+                            "value": 0.6410692051378171
+                        },
+                        {
+                            "sample_id": "evoC-Bap1-mut-F-B2",
+                            "value": 0.66136330387613
+                        },
+                        {
+                            "sample_id": "evoC-Bap1-mut-M",
+                            "value": 0.6511117947703866
+                        },
+                        {
+                            "sample_id": "evoC-Bap1-mut-M-B2",
+                            "value": 0.6845756282509069
+                        }
+                    ]
+                },
+                {
+                    "field_name": "modality_summary_chh_MT_c",
+                    "friendly_name": "Mitochondrial genome rate of C at CHH",
+                    "description": "The rate of observing an unmethylated C for C calls at CHH sites in the mitochondrial genome",
+                    "num_format": null,
+                    "data": [
+                        {
+                            "sample_id": "evoC-Bap1-ctrl-F",
+                            "value": 99.92954319446501
+                        },
+                        {
+                            "sample_id": "evoC-Bap1-ctrl-F-B2",
+                            "value": 99.9359155273282
+                        },
+                        {
+                            "sample_id": "evoC-Bap1-ctrl-M",
+                            "value": 99.93364677333737
+                        },
+                        {
+                            "sample_id": "evoC-Bap1-ctrl-M-B2",
+                            "value": 99.93089869961983
+                        },
+                        {
+                            "sample_id": "evoC-Bap1-mut-F",
+                            "value": 99.94620046047322
+                        },
+                        {
+                            "sample_id": "evoC-Bap1-mut-F-B2",
+                            "value": 99.95400781441302
+                        },
+                        {
+                            "sample_id": "evoC-Bap1-mut-M",
+                            "value": 99.93059042443217
+                        },
+                        {
+                            "sample_id": "evoC-Bap1-mut-M-B2",
+                            "value": 99.93927407213734
+                        }
+                    ]
+                },
+                {
+                    "field_name": "modality_summary_chh_autosomes_c",
+                    "friendly_name": "Autosomal chromosomes rate of C at CHH",
+                    "description": "The rate of observing an unmethylated C for C calls at autosomal CHH sites",
+                    "num_format": null,
+                    "data": [
+                        {
+                            "sample_id": "evoC-Bap1-ctrl-F",
+                            "value": 99.14555980759177
+                        },
+                        {
+                            "sample_id": "evoC-Bap1-ctrl-F-B2",
+                            "value": 99.1423280542323
+                        },
+                        {
+                            "sample_id": "evoC-Bap1-ctrl-M",
+                            "value": 99.14057210067683
+                        },
+                        {
+                            "sample_id": "evoC-Bap1-ctrl-M-B2",
+                            "value": 99.11430030552683
+                        },
+                        {
+                            "sample_id": "evoC-Bap1-mut-F",
+                            "value": 99.1292175199056
+                        },
+                        {
+                            "sample_id": "evoC-Bap1-mut-F-B2",
+                            "value": 99.11566321200723
+                        },
+                        {
+                            "sample_id": "evoC-Bap1-mut-M",
+                            "value": 99.11510039808387
+                        },
+                        {
+                            "sample_id": "evoC-Bap1-mut-M-B2",
+                            "value": 99.08215030377755
+                        }
+                    ]
+                },
+                {
+                    "field_name": "modality_summary_chh_autosomes_modc",
+                    "friendly_name": "Autosomal chromosomes rate of modC at CHH",
+                    "description": "The rate of observing a modified C (mC or hmC) for C calls at autosomal CHH sites",
+                    "num_format": null,
+                    "data": [
+                        {
+                            "sample_id": "evoC-Bap1-ctrl-F",
+                            "value": 0.8519528120835919
+                        },
+                        {
+                            "sample_id": "evoC-Bap1-ctrl-F-B2",
+                            "value": 0.8555749942922946
+                        },
+                        {
+                            "sample_id": "evoC-Bap1-ctrl-M",
+                            "value": 0.8572184306817124
+                        },
+                        {
+                            "sample_id": "evoC-Bap1-ctrl-M-B2",
+                            "value": 0.8831968428376502
+                        },
+                        {
+                            "sample_id": "evoC-Bap1-mut-F",
+                            "value": 0.8682436127392478
+                        },
+                        {
+                            "sample_id": "evoC-Bap1-mut-F-B2",
+                            "value": 0.8816031147598505
+                        },
+                        {
+                            "sample_id": "evoC-Bap1-mut-M",
+                            "value": 0.8821677481065116
+                        },
+                        {
+                            "sample_id": "evoC-Bap1-mut-M-B2",
+                            "value": 0.914456079304306
+                        }
+                    ]
+                }
+            ]
+        },
+        {
+            "section_name": "Allele-specific methylation",
+            "description": "",
+            "doc_link": null,
+            "fields": [
+                {
+                    "field_name": "asm_pass_modc_count",
+                    "friendly_name": "modC sites passing filters",
+                    "description": "Number of ASM sites passing all filters (modC)",
+                    "num_format": null,
+                    "data": [
+                        {
+                            "sample_id": "evoC-Bap1-ctrl-F",
+                            "value": 12717.0
+                        },
+                        {
+                            "sample_id": "evoC-Bap1-ctrl-F-B2",
+                            "value": 16989.0
+                        },
+                        {
+                            "sample_id": "evoC-Bap1-ctrl-M",
+                            "value": 13087.0
+                        },
+                        {
+                            "sample_id": "evoC-Bap1-ctrl-M-B2",
+                            "value": 22469.0
+                        },
+                        {
+                            "sample_id": "evoC-Bap1-mut-F",
+                            "value": 34389.0
+                        },
+                        {
+                            "sample_id": "evoC-Bap1-mut-F-B2",
+                            "value": 26969.0
+                        },
+                        {
+                            "sample_id": "evoC-Bap1-mut-M",
+                            "value": 32110.0
+                        },
+                        {
+                            "sample_id": "evoC-Bap1-mut-M-B2",
+                            "value": 30977.0
+                        }
+                    ]
+                },
+                {
+                    "field_name": "asm_low_meth_diff_modc_count",
+                    "friendly_name": "modC sites with low methylation difference",
+                    "description": "Number of ASM sites that had low difference in methylation status of the 2 alleles (modC)",
+                    "num_format": null,
+                    "data": [
+                        {
+                            "sample_id": "evoC-Bap1-ctrl-F",
+                            "value": 23992.0
+                        },
+                        {
+                            "sample_id": "evoC-Bap1-ctrl-F-B2",
+                            "value": 33578.0
+                        },
+                        {
+                            "sample_id": "evoC-Bap1-ctrl-M",
+                            "value": 22983.0
+                        },
+                        {
+                            "sample_id": "evoC-Bap1-ctrl-M-B2",
+                            "value": 45615.0
+                        },
+                        {
+                            "sample_id": "evoC-Bap1-mut-F",
+                            "value": 69795.0
+                        },
+                        {
+                            "sample_id": "evoC-Bap1-mut-F-B2",
+                            "value": 52994.0
+                        },
+                        {
+                            "sample_id": "evoC-Bap1-mut-M",
+                            "value": 65872.0
+                        },
+                        {
+                            "sample_id": "evoC-Bap1-mut-M-B2",
+                            "value": 66143.0
+                        }
+                    ]
+                },
+                {
+                    "field_name": "asm_pass_mc_count",
+                    "friendly_name": "mC sites passing filters",
+                    "description": "Number of ASM sites passing all filters (mC)",
+                    "num_format": null,
+                    "data": [
+                        {
+                            "sample_id": "evoC-Bap1-ctrl-F",
+                            "value": 12328.0
+                        },
+                        {
+                            "sample_id": "evoC-Bap1-ctrl-F-B2",
+                            "value": 16439.0
+                        },
+                        {
+                            "sample_id": "evoC-Bap1-ctrl-M",
+                            "value": 12731.0
+                        },
+                        {
+                            "sample_id": "evoC-Bap1-ctrl-M-B2",
+                            "value": 21639.0
+                        },
+                        {
+                            "sample_id": "evoC-Bap1-mut-F",
+                            "value": 33309.0
+                        },
+                        {
+                            "sample_id": "evoC-Bap1-mut-F-B2",
+                            "value": 26234.0
+                        },
+                        {
+                            "sample_id": "evoC-Bap1-mut-M",
+                            "value": 31189.0
+                        },
+                        {
+                            "sample_id": "evoC-Bap1-mut-M-B2",
+                            "value": 30068.0
+                        }
+                    ]
+                },
+                {
+                    "field_name": "asm_low_meth_diff_mc_count",
+                    "friendly_name": "mC sites with low methylation difference",
+                    "description": "Number of ASM sites that had low difference in methylation status of the 2 alleles (mC)",
+                    "num_format": null,
+                    "data": [
+                        {
+                            "sample_id": "evoC-Bap1-ctrl-F",
+                            "value": 24381.0
+                        },
+                        {
+                            "sample_id": "evoC-Bap1-ctrl-F-B2",
+                            "value": 34128.0
+                        },
+                        {
+                            "sample_id": "evoC-Bap1-ctrl-M",
+                            "value": 23339.0
+                        },
+                        {
+                            "sample_id": "evoC-Bap1-ctrl-M-B2",
+                            "value": 46445.0
+                        },
+                        {
+                            "sample_id": "evoC-Bap1-mut-F",
+                            "value": 70875.0
+                        },
+                        {
+                            "sample_id": "evoC-Bap1-mut-F-B2",
+                            "value": 53729.0
+                        },
+                        {
+                            "sample_id": "evoC-Bap1-mut-M",
+                            "value": 66793.0
+                        },
+                        {
+                            "sample_id": "evoC-Bap1-mut-M-B2",
+                            "value": 67052.0
+                        }
+                    ]
+                },
+                {
+                    "field_name": "asm_pass_hmc_count",
+                    "friendly_name": "hmC sites passing filters",
+                    "description": "Number of ASM sites passing all filters (hmC)",
+                    "num_format": null,
+                    "data": [
+                        {
+                            "sample_id": "evoC-Bap1-ctrl-F",
+                            "value": 745.0
+                        },
+                        {
+                            "sample_id": "evoC-Bap1-ctrl-F-B2",
+                            "value": 1172.0
+                        },
+                        {
+                            "sample_id": "evoC-Bap1-ctrl-M",
+                            "value": 643.0
+                        },
+                        {
+                            "sample_id": "evoC-Bap1-ctrl-M-B2",
+                            "value": 1598.0
+                        },
+                        {
+                            "sample_id": "evoC-Bap1-mut-F",
+                            "value": 1755.0
+                        },
+                        {
+                            "sample_id": "evoC-Bap1-mut-F-B2",
+                            "value": 1382.0
+                        },
+                        {
+                            "sample_id": "evoC-Bap1-mut-M",
+                            "value": 1622.0
+                        },
+                        {
+                            "sample_id": "evoC-Bap1-mut-M-B2",
+                            "value": 1951.0
+                        }
+                    ]
+                },
+                {
+                    "field_name": "asm_low_meth_diff_hmc_count",
+                    "friendly_name": "hmC sites with low methylation difference",
+                    "description": "Number of ASM sites that had low difference in methylation status of the 2 alleles (hmC)",
+                    "num_format": null,
+                    "data": [
+                        {
+                            "sample_id": "evoC-Bap1-ctrl-F",
+                            "value": 35964.0
+                        },
+                        {
+                            "sample_id": "evoC-Bap1-ctrl-F-B2",
+                            "value": 49395.0
+                        },
+                        {
+                            "sample_id": "evoC-Bap1-ctrl-M",
+                            "value": 35427.0
+                        },
+                        {
+                            "sample_id": "evoC-Bap1-ctrl-M-B2",
+                            "value": 66486.0
+                        },
+                        {
+                            "sample_id": "evoC-Bap1-mut-F",
+                            "value": 102429.0
+                        },
+                        {
+                            "sample_id": "evoC-Bap1-mut-F-B2",
+                            "value": 78581.0
+                        },
+                        {
+                            "sample_id": "evoC-Bap1-mut-M",
+                            "value": 96360.0
+                        },
+                        {
+                            "sample_id": "evoC-Bap1-mut-M-B2",
+                            "value": 95169.0
+                        }
+                    ]
+                },
+                {
+                    "field_name": "asm_low_cpg_coverage_al1_al2_count",
+                    "friendly_name": "Sites with low CpG coverage at both alleles",
+                    "description": "Number of ASM sites that had low CpG coverage",
+                    "num_format": null,
+                    "data": [
+                        {
+                            "sample_id": "evoC-Bap1-ctrl-F",
+                            "value": 56183.0
+                        },
+                        {
+                            "sample_id": "evoC-Bap1-ctrl-F-B2",
+                            "value": 38223.0
+                        },
+                        {
+                            "sample_id": "evoC-Bap1-ctrl-M",
+                            "value": 57747.0
+                        },
+                        {
+                            "sample_id": "evoC-Bap1-ctrl-M-B2",
+                            "value": 44650.0
+                        },
+                        {
+                            "sample_id": "evoC-Bap1-mut-F",
+                            "value": 50759.0
+                        },
+                        {
+                            "sample_id": "evoC-Bap1-mut-F-B2",
+                            "value": 56955.0
+                        },
+                        {
+                            "sample_id": "evoC-Bap1-mut-M",
+                            "value": 59743.0
+                        },
+                        {
+                            "sample_id": "evoC-Bap1-mut-M-B2",
+                            "value": 52731.0
+                        }
+                    ]
+                },
+                {
+                    "field_name": "asm_low_cpg_coverage_al1_count",
+                    "friendly_name": "Sites with low CpG coverage at allele 1",
+                    "description": "Number of ASM sites that had low CpG coverage at allele 1",
+                    "num_format": null,
+                    "data": [
+                        {
+                            "sample_id": "evoC-Bap1-ctrl-F",
+                            "value": 29321.0
+                        },
+                        {
+                            "sample_id": "evoC-Bap1-ctrl-F-B2",
+                            "value": 3508.0
+                        },
+                        {
+                            "sample_id": "evoC-Bap1-ctrl-M",
+                            "value": 4709.0
+                        },
+                        {
+                            "sample_id": "evoC-Bap1-ctrl-M-B2",
+                            "value": 11813.0
+                        },
+                        {
+                            "sample_id": "evoC-Bap1-mut-F",
+                            "value": 10542.0
+                        },
+                        {
+                            "sample_id": "evoC-Bap1-mut-F-B2",
+                            "value": 11080.0
+                        },
+                        {
+                            "sample_id": "evoC-Bap1-mut-M",
+                            "value": 12324.0
+                        },
+                        {
+                            "sample_id": "evoC-Bap1-mut-M-B2",
+                            "value": 43806.0
+                        }
+                    ]
+                },
+                {
+                    "field_name": "asm_low_cpg_coverage_al2_count",
+                    "friendly_name": "Sites with low CpG coverage at allele 2",
+                    "description": "Number of ASM sites that had low CpG coverage at allele 2",
+                    "num_format": null,
+                    "data": [
+                        {
+                            "sample_id": "evoC-Bap1-ctrl-F",
+                            "value": 70215.0
+                        },
+                        {
+                            "sample_id": "evoC-Bap1-ctrl-F-B2",
+                            "value": 46681.0
+                        },
+                        {
+                            "sample_id": "evoC-Bap1-ctrl-M",
+                            "value": 106629.0
+                        },
+                        {
+                            "sample_id": "evoC-Bap1-ctrl-M-B2",
+                            "value": 60498.0
+                        },
+                        {
+                            "sample_id": "evoC-Bap1-mut-F",
+                            "value": 49442.0
+                        },
+                        {
+                            "sample_id": "evoC-Bap1-mut-F-B2",
+                            "value": 57967.0
+                        },
+                        {
+                            "sample_id": "evoC-Bap1-mut-M",
+                            "value": 63725.0
+                        },
+                        {
+                            "sample_id": "evoC-Bap1-mut-M-B2",
+                            "value": 29834.0
+                        }
+                    ]
+                },
+                {
+                    "field_name": "asm_no_cpg_reads_count",
+                    "friendly_name": "Sites with no CpG coverage at both alleles",
+                    "description": "Number of ASM sites that had no CpG coverage at both allele",
+                    "num_format": null,
+                    "data": [
+                        {
+                            "sample_id": "evoC-Bap1-ctrl-F",
+                            "value": 49924.0
+                        },
+                        {
+                            "sample_id": "evoC-Bap1-ctrl-F-B2",
+                            "value": 39556.0
+                        },
+                        {
+                            "sample_id": "evoC-Bap1-ctrl-M",
+                            "value": 56446.0
+                        },
+                        {
+                            "sample_id": "evoC-Bap1-ctrl-M-B2",
+                            "value": 47957.0
+                        },
+                        {
+                            "sample_id": "evoC-Bap1-mut-F",
+                            "value": 59759.0
+                        },
+                        {
+                            "sample_id": "evoC-Bap1-mut-F-B2",
+                            "value": 59995.0
+                        },
+                        {
+                            "sample_id": "evoC-Bap1-mut-M",
+                            "value": 58349.0
+                        },
+                        {
+                            "sample_id": "evoC-Bap1-mut-M-B2",
+                            "value": 59343.0
+                        }
+                    ]
+                },
+                {
+                    "field_name": "asm_no_cpg_coverage_al1_count",
+                    "friendly_name": "Sites with no CpG coverage at allele 1",
+                    "description": "Number of ASM sites that had no CpG coverage at allele 1",
+                    "num_format": null,
+                    "data": [
+                        {
+                            "sample_id": "evoC-Bap1-ctrl-F",
+                            "value": 490.0
+                        },
+                        {
+                            "sample_id": "evoC-Bap1-ctrl-F-B2",
+                            "value": 63.0
+                        },
+                        {
+                            "sample_id": "evoC-Bap1-ctrl-M",
+                            "value": 95.0
+                        },
+                        {
+                            "sample_id": "evoC-Bap1-ctrl-M-B2",
+                            "value": 126.0
+                        },
+                        {
+                            "sample_id": "evoC-Bap1-mut-F",
+                            "value": 126.0
+                        },
+                        {
+                            "sample_id": "evoC-Bap1-mut-F-B2",
+                            "value": 120.0
+                        },
+                        {
+                            "sample_id": "evoC-Bap1-mut-M",
+                            "value": 144.0
+                        },
+                        {
+                            "sample_id": "evoC-Bap1-mut-M-B2",
+                            "value": 1070.0
+                        }
+                    ]
+                },
+                {
+                    "field_name": "asm_no_cpg_coverage_al2_count",
+                    "friendly_name": "Sites with no CpG coverage at allele 2",
+                    "description": "Number of ASM sites that had no CpG coverage at allele 2",
+                    "num_format": null,
+                    "data": [
+                        {
+                            "sample_id": "evoC-Bap1-ctrl-F",
+                            "value": 3844.0
+                        },
+                        {
+                            "sample_id": "evoC-Bap1-ctrl-F-B2",
+                            "value": 3287.0
+                        },
+                        {
+                            "sample_id": "evoC-Bap1-ctrl-M",
+                            "value": 4911.0
+                        },
+                        {
+                            "sample_id": "evoC-Bap1-ctrl-M-B2",
+                            "value": 4187.0
+                        },
+                        {
+                            "sample_id": "evoC-Bap1-mut-F",
+                            "value": 3735.0
+                        },
+                        {
+                            "sample_id": "evoC-Bap1-mut-F-B2",
+                            "value": 3668.0
+                        },
+                        {
+                            "sample_id": "evoC-Bap1-mut-M",
+                            "value": 3551.0
+                        },
+                        {
+                            "sample_id": "evoC-Bap1-mut-M-B2",
+                            "value": 3194.0
+                        }
+                    ]
+                },
+                {
+                    "field_name": "asm_no_reads_count",
+                    "friendly_name": "Sites with no reads",
+                    "description": "Number of ASM sites that had no reads",
+                    "num_format": null,
+                    "data": [
+                        {
+                            "sample_id": "evoC-Bap1-ctrl-F",
+                            "value": 1081.0
+                        },
+                        {
+                            "sample_id": "evoC-Bap1-ctrl-F-B2",
+                            "value": 1034.0
+                        },
+                        {
+                            "sample_id": "evoC-Bap1-ctrl-M",
+                            "value": 1028.0
+                        },
+                        {
+                            "sample_id": "evoC-Bap1-ctrl-M-B2",
+                            "value": 1088.0
+                        },
+                        {
+                            "sample_id": "evoC-Bap1-mut-F",
+                            "value": 1101.0
+                        },
+                        {
+                            "sample_id": "evoC-Bap1-mut-F-B2",
+                            "value": 1125.0
+                        },
+                        {
+                            "sample_id": "evoC-Bap1-mut-M",
+                            "value": 1073.0
+                        },
+                        {
+                            "sample_id": "evoC-Bap1-mut-M-B2",
+                            "value": 1151.0
+                        }
+                    ]
+                }
+            ]
+        },
+        {
+            "section_name": "Genome Deduplication & Coverage",
+            "description": "",
+            "doc_link": null,
+            "fields": [
+                {
+                    "field_name": "bamlet_inc_duplicates_reads_genome",
+                    "friendly_name": "Genome-mapped reads (including duplicates)",
+                    "description": "The total number of genome-aligned reads including duplicates",
+                    "num_format": null,
+                    "data": [
+                        {
+                            "sample_id": "evoC-Bap1-ctrl-F",
+                            "value": 524620166.0
+                        },
+                        {
+                            "sample_id": "evoC-Bap1-ctrl-F-B2",
+                            "value": 628312746.0
+                        },
+                        {
+                            "sample_id": "evoC-Bap1-ctrl-M",
+                            "value": 465236592.0
+                        },
+                        {
+                            "sample_id": "evoC-Bap1-ctrl-M-B2",
+                            "value": 666259619.0
+                        },
+                        {
+                            "sample_id": "evoC-Bap1-mut-F",
+                            "value": 681119254.0
+                        },
+                        {
+                            "sample_id": "evoC-Bap1-mut-F-B2",
+                            "value": 589200757.0
+                        },
+                        {
+                            "sample_id": "evoC-Bap1-mut-M",
+                            "value": 573792379.0
+                        },
+                        {
+                            "sample_id": "evoC-Bap1-mut-M-B2",
+                            "value": 715075361.0
+                        }
+                    ]
+                },
+                {
+                    "field_name": "bamlet_duplicate_reads_genome",
+                    "friendly_name": "Genome-mapped read duplicates",
+                    "description": "The number of resolved genome-aligned reads identified and removed as potential duplicates",
+                    "num_format": null,
+                    "data": [
+                        {
+                            "sample_id": "evoC-Bap1-ctrl-F",
+                            "value": 157246268.0
+                        },
+                        {
+                            "sample_id": "evoC-Bap1-ctrl-F-B2",
+                            "value": 196145540.0
+                        },
+                        {
+                            "sample_id": "evoC-Bap1-ctrl-M",
+                            "value": 129151034.0
+                        },
+                        {
+                            "sample_id": "evoC-Bap1-ctrl-M-B2",
+                            "value": 196424525.0
+                        },
+                        {
+                            "sample_id": "evoC-Bap1-mut-F",
+                            "value": 205536267.0
+                        },
+                        {
+                            "sample_id": "evoC-Bap1-mut-F-B2",
+                            "value": 170626519.0
+                        },
+                        {
+                            "sample_id": "evoC-Bap1-mut-M",
+                            "value": 168159083.0
+                        },
+                        {
+                            "sample_id": "evoC-Bap1-mut-M-B2",
+                            "value": 225667090.0
+                        }
+                    ]
+                },
+                {
+                    "field_name": "bamlet_prop_duplicated_reads_genome",
+                    "friendly_name": "Genome-mapped duplication rate",
+                    "description": "The duplication rate in the genome-aligned reads",
+                    "num_format": "percent",
+                    "data": [
+                        {
+                            "sample_id": "evoC-Bap1-ctrl-F",
+                            "value": 0.29973355618205494
+                        },
+                        {
+                            "sample_id": "evoC-Bap1-ctrl-F-B2",
+                            "value": 0.31217819668423535
+                        },
+                        {
+                            "sample_id": "evoC-Bap1-ctrl-M",
+                            "value": 0.27760291477674653
+                        },
+                        {
+                            "sample_id": "evoC-Bap1-ctrl-M-B2",
+                            "value": 0.2948167942322796
+                        },
+                        {
+                            "sample_id": "evoC-Bap1-mut-F",
+                            "value": 0.30176252659567304
+                        },
+                        {
+                            "sample_id": "evoC-Bap1-mut-F-B2",
+                            "value": 0.2895897823837996
+                        },
+                        {
+                            "sample_id": "evoC-Bap1-mut-M",
+                            "value": 0.2930660795688261
+                        },
+                        {
+                            "sample_id": "evoC-Bap1-mut-M-B2",
+                            "value": 0.31558504502856166
+                        }
+                    ]
+                },
+                {
+                    "field_name": "bamlet_mapped_reads_genome",
+                    "friendly_name": "Genome deduplicated reads",
+                    "description": "The total number of reads in the deduplicated genome primary assembly-aligned BAM file",
+                    "num_format": null,
+                    "data": [
+                        {
+                            "sample_id": "evoC-Bap1-ctrl-F",
+                            "value": 367373898.0
+                        },
+                        {
+                            "sample_id": "evoC-Bap1-ctrl-F-B2",
+                            "value": 432167206.0
+                        },
+                        {
+                            "sample_id": "evoC-Bap1-ctrl-M",
+                            "value": 336085558.0
+                        },
+                        {
+                            "sample_id": "evoC-Bap1-ctrl-M-B2",
+                            "value": 469835094.0
+                        },
+                        {
+                            "sample_id": "evoC-Bap1-mut-F",
+                            "value": 475582987.0
+                        },
+                        {
+                            "sample_id": "evoC-Bap1-mut-F-B2",
+                            "value": 418574238.0
+                        },
+                        {
+                            "sample_id": "evoC-Bap1-mut-M",
+                            "value": 405633296.0
+                        },
+                        {
+                            "sample_id": "evoC-Bap1-mut-M-B2",
+                            "value": 489408271.0
+                        }
+                    ]
+                },
+                {
+                    "field_name": "bamlet_mapped_bases_cigar_genome",
+                    "friendly_name": "Genome deduplicated bases",
+                    "description": "The total number of bases in the deduplicated genome primary assembly-aligned BAM file",
+                    "num_format": null,
+                    "data": [
+                        {
+                            "sample_id": "evoC-Bap1-ctrl-F",
+                            "value": 47734101266.0
+                        },
+                        {
+                            "sample_id": "evoC-Bap1-ctrl-F-B2",
+                            "value": 54631232883.0
+                        },
+                        {
+                            "sample_id": "evoC-Bap1-ctrl-M",
+                            "value": 44399217486.0
+                        },
+                        {
+                            "sample_id": "evoC-Bap1-ctrl-M-B2",
+                            "value": 59036807621.0
+                        },
+                        {
+                            "sample_id": "evoC-Bap1-mut-F",
+                            "value": 61469636516.0
+                        },
+                        {
+                            "sample_id": "evoC-Bap1-mut-F-B2",
+                            "value": 52779890827.0
+                        },
+                        {
+                            "sample_id": "evoC-Bap1-mut-M",
+                            "value": 53226168662.0
+                        },
+                        {
+                            "sample_id": "evoC-Bap1-mut-M-B2",
+                            "value": 62334485356.0
+                        }
+                    ]
+                },
+                {
+                    "field_name": "fraction_of_pipeline_input_bamlet_mapped_bases_cigar_genome",
+                    "friendly_name": "Percent of input bases aligned to genome primary assembly",
+                    "description": "The percentage of deduplicated primary genome assembly aligned bases, not including soft-clipped bases",
+                    "num_format": "percent",
+                    "data": [
+                        {
+                            "sample_id": "evoC-Bap1-ctrl-F",
+                            "value": 0.492412
+                        },
+                        {
+                            "sample_id": "evoC-Bap1-ctrl-F-B2",
+                            "value": 0.469575
+                        },
+                        {
+                            "sample_id": "evoC-Bap1-ctrl-M",
+                            "value": 0.507964
+                        },
+                        {
+                            "sample_id": "evoC-Bap1-ctrl-M-B2",
+                            "value": 0.472318
+                        },
+                        {
+                            "sample_id": "evoC-Bap1-mut-F",
+                            "value": 0.488198
+                        },
+                        {
+                            "sample_id": "evoC-Bap1-mut-F-B2",
+                            "value": 0.4843
+                        },
+                        {
+                            "sample_id": "evoC-Bap1-mut-M",
+                            "value": 0.493674
+                        },
+                        {
+                            "sample_id": "evoC-Bap1-mut-M-B2",
+                            "value": 0.466583
+                        }
+                    ]
+                },
+                {
+                    "field_name": "bamlet_mean_mapped_length_genome",
+                    "friendly_name": "Genome mean mapped bases per read",
+                    "description": "The average number of bases in trimmed, resolved, genome aligned and deduplicated reads, excluding soft-clipped bases",
+                    "num_format": null,
+                    "data": [
+                        {
+                            "sample_id": "evoC-Bap1-ctrl-F",
+                            "value": 129.93329554948403
+                        },
+                        {
+                            "sample_id": "evoC-Bap1-ctrl-F-B2",
+                            "value": 126.41225924717666
+                        },
+                        {
+                            "sample_id": "evoC-Bap1-ctrl-M",
+                            "value": 132.10688894284473
+                        },
+                        {
+                            "sample_id": "evoC-Bap1-ctrl-M-B2",
+                            "value": 125.65431653558004
+                        },
+                        {
+                            "sample_id": "evoC-Bap1-mut-F",
+                            "value": 129.25112587343247
+                        },
+                        {
+                            "sample_id": "evoC-Bap1-mut-F-B2",
+                            "value": 126.09445597796203
+                        },
+                        {
+                            "sample_id": "evoC-Bap1-mut-M",
+                            "value": 131.2174547476004
+                        },
+                        {
+                            "sample_id": "evoC-Bap1-mut-M-B2",
+                            "value": 127.36704516381171
+                        }
+                    ]
+                },
+                {
+                    "field_name": "bamlet_mean_phred_genome",
+                    "friendly_name": "Genome reads mean quality",
+                    "description": "The average quality of trimmed, resolved, genome-aligned, deduplicated reads (excluding soft-clipped bases)",
+                    "num_format": null,
+                    "data": [
+                        {
+                            "sample_id": "evoC-Bap1-ctrl-F",
+                            "value": 34.367921501886734
+                        },
+                        {
+                            "sample_id": "evoC-Bap1-ctrl-F-B2",
+                            "value": 34.39448532221769
+                        },
+                        {
+                            "sample_id": "evoC-Bap1-ctrl-M",
+                            "value": 34.297752038899525
+                        },
+                        {
+                            "sample_id": "evoC-Bap1-ctrl-M-B2",
+                            "value": 34.362696486765714
+                        },
+                        {
+                            "sample_id": "evoC-Bap1-mut-F",
+                            "value": 34.36040864092686
+                        },
+                        {
+                            "sample_id": "evoC-Bap1-mut-F-B2",
+                            "value": 34.395621183443566
+                        },
+                        {
+                            "sample_id": "evoC-Bap1-mut-M",
+                            "value": 34.337413617802284
+                        },
+                        {
+                            "sample_id": "evoC-Bap1-mut-M-B2",
+                            "value": 34.37393604363425
+                        }
+                    ]
+                },
+                {
+                    "field_name": "qlmap_mean_cov_incl_ns",
+                    "friendly_name": "Mean coverage including Ns",
+                    "description": "The mean genome-wide coverage (including Ns)",
+                    "num_format": null,
+                    "data": [
+                        {
+                            "sample_id": "evoC-Bap1-ctrl-F",
+                            "value": 17.475802584131145
+                        },
+                        {
+                            "sample_id": "evoC-Bap1-ctrl-F-B2",
+                            "value": 20.0011069688547
+                        },
+                        {
+                            "sample_id": "evoC-Bap1-ctrl-M",
+                            "value": 16.25498435174789
+                        },
+                        {
+                            "sample_id": "evoC-Bap1-ctrl-M-B2",
+                            "value": 21.614016471576743
+                        },
+                        {
+                            "sample_id": "evoC-Bap1-mut-F",
+                            "value": 22.504638239744757
+                        },
+                        {
+                            "sample_id": "evoC-Bap1-mut-F-B2",
+                            "value": 19.32371429021918
+                        },
+                        {
+                            "sample_id": "evoC-Bap1-mut-M",
+                            "value": 19.486590184369454
+                        },
+                        {
+                            "sample_id": "evoC-Bap1-mut-M-B2",
+                            "value": 22.821544912639315
+                        }
+                    ]
+                },
+                {
+                    "field_name": "qlmap_mean_cov_excl_ns",
+                    "friendly_name": "Mean coverage excluding Ns",
+                    "description": "The mean genome-wide coverage (excluding Ns)",
+                    "num_format": null,
+                    "data": [
+                        {
+                            "sample_id": "evoC-Bap1-ctrl-F",
+                            "value": 17.358131017469002
+                        },
+                        {
+                            "sample_id": "evoC-Bap1-ctrl-F-B2",
+                            "value": 19.87754183620633
+                        },
+                        {
+                            "sample_id": "evoC-Bap1-ctrl-M",
+                            "value": 16.14320275258739
+                        },
+                        {
+                            "sample_id": "evoC-Bap1-ctrl-M-B2",
+                            "value": 21.477167445724238
+                        },
+                        {
+                            "sample_id": "evoC-Bap1-mut-F",
+                            "value": 22.353012437705175
+                        },
+                        {
+                            "sample_id": "evoC-Bap1-mut-F-B2",
+                            "value": 19.20502048808389
+                        },
+                        {
+                            "sample_id": "evoC-Bap1-mut-M",
+                            "value": 19.35319351101836
+                        },
+                        {
+                            "sample_id": "evoC-Bap1-mut-M-B2",
+                            "value": 22.680446783950686
+                        }
+                    ]
+                },
+                {
+                    "field_name": "qlmap_perc_cov_0000",
+                    "friendly_name": "Genome percentage no coverage",
+                    "description": "Percentage of the genome with no coverage (including Ns)",
+                    "num_format": null,
+                    "data": [
+                        {
+                            "sample_id": "evoC-Bap1-ctrl-F",
+                            "value": 10.689999999999998
+                        },
+                        {
+                            "sample_id": "evoC-Bap1-ctrl-F-B2",
+                            "value": 10.659999999999997
+                        },
+                        {
+                            "sample_id": "evoC-Bap1-ctrl-M",
+                            "value": 10.219999999999999
+                        },
+                        {
+                            "sample_id": "evoC-Bap1-ctrl-M-B2",
+                            "value": 10.079999999999998
+                        },
+                        {
+                            "sample_id": "evoC-Bap1-mut-F",
+                            "value": 10.61
+                        },
+                        {
+                            "sample_id": "evoC-Bap1-mut-F-B2",
+                            "value": 10.680000000000007
+                        },
+                        {
+                            "sample_id": "evoC-Bap1-mut-M",
+                            "value": 10.11
+                        },
+                        {
+                            "sample_id": "evoC-Bap1-mut-M-B2",
+                            "value": 10.049999999999997
+                        }
+                    ]
+                },
+                {
+                    "field_name": "qlmap_perc_cov_0001",
+                    "friendly_name": "Genome percentage 1x",
+                    "description": "Percentage of the genome covered at 1X or above (including Ns)",
+                    "num_format": null,
+                    "data": [
+                        {
+                            "sample_id": "evoC-Bap1-ctrl-F",
+                            "value": 89.31
+                        },
+                        {
+                            "sample_id": "evoC-Bap1-ctrl-F-B2",
+                            "value": 89.34
+                        },
+                        {
+                            "sample_id": "evoC-Bap1-ctrl-M",
+                            "value": 89.78
+                        },
+                        {
+                            "sample_id": "evoC-Bap1-ctrl-M-B2",
+                            "value": 89.92
+                        },
+                        {
+                            "sample_id": "evoC-Bap1-mut-F",
+                            "value": 89.39
+                        },
+                        {
+                            "sample_id": "evoC-Bap1-mut-F-B2",
+                            "value": 89.32
+                        },
+                        {
+                            "sample_id": "evoC-Bap1-mut-M",
+                            "value": 89.89
+                        },
+                        {
+                            "sample_id": "evoC-Bap1-mut-M-B2",
+                            "value": 89.95
+                        }
+                    ]
+                },
+                {
+                    "field_name": "qlmap_perc_cov_0002",
+                    "friendly_name": "Genome percentage 2x",
+                    "description": "Percentage of the genome covered at 2X or above (including Ns)",
+                    "num_format": null,
+                    "data": [
+                        {
+                            "sample_id": "evoC-Bap1-ctrl-F",
+                            "value": 88.86
+                        },
+                        {
+                            "sample_id": "evoC-Bap1-ctrl-F-B2",
+                            "value": 88.92
+                        },
+                        {
+                            "sample_id": "evoC-Bap1-ctrl-M",
+                            "value": 89.13
+                        },
+                        {
+                            "sample_id": "evoC-Bap1-ctrl-M-B2",
+                            "value": 89.47
+                        },
+                        {
+                            "sample_id": "evoC-Bap1-mut-F",
+                            "value": 89.03
+                        },
+                        {
+                            "sample_id": "evoC-Bap1-mut-F-B2",
+                            "value": 88.88
+                        },
+                        {
+                            "sample_id": "evoC-Bap1-mut-M",
+                            "value": 89.37
+                        },
+                        {
+                            "sample_id": "evoC-Bap1-mut-M-B2",
+                            "value": 89.51
+                        }
+                    ]
+                },
+                {
+                    "field_name": "qlmap_perc_cov_0005",
+                    "friendly_name": "Genome percentage 5x",
+                    "description": "Percentage of the genome covered at 5X or above (including Ns)",
+                    "num_format": null,
+                    "data": [
+                        {
+                            "sample_id": "evoC-Bap1-ctrl-F",
+                            "value": 87.02
+                        },
+                        {
+                            "sample_id": "evoC-Bap1-ctrl-F-B2",
+                            "value": 87.39
+                        },
+                        {
+                            "sample_id": "evoC-Bap1-ctrl-M",
+                            "value": 86.39
+                        },
+                        {
+                            "sample_id": "evoC-Bap1-ctrl-M-B2",
+                            "value": 87.95
+                        },
+                        {
+                            "sample_id": "evoC-Bap1-mut-F",
+                            "value": 87.77
+                        },
+                        {
+                            "sample_id": "evoC-Bap1-mut-F-B2",
+                            "value": 87.24
+                        },
+                        {
+                            "sample_id": "evoC-Bap1-mut-M",
+                            "value": 87.51
+                        },
+                        {
+                            "sample_id": "evoC-Bap1-mut-M-B2",
+                            "value": 88.11
+                        }
+                    ]
+                },
+                {
+                    "field_name": "qlmap_perc_cov_0010",
+                    "friendly_name": "Genome percentage 10x",
+                    "description": "Percentage of the genome covered at 10X or above (including Ns)",
+                    "num_format": null,
+                    "data": [
+                        {
+                            "sample_id": "evoC-Bap1-ctrl-F",
+                            "value": 79.97
+                        },
+                        {
+                            "sample_id": "evoC-Bap1-ctrl-F-B2",
+                            "value": 82.11
+                        },
+                        {
+                            "sample_id": "evoC-Bap1-ctrl-M",
+                            "value": 76.53
+                        },
+                        {
+                            "sample_id": "evoC-Bap1-ctrl-M-B2",
+                            "value": 83.19
+                        },
+                        {
+                            "sample_id": "evoC-Bap1-mut-F",
+                            "value": 83.81
+                        },
+                        {
+                            "sample_id": "evoC-Bap1-mut-F-B2",
+                            "value": 81.51
+                        },
+                        {
+                            "sample_id": "evoC-Bap1-mut-M",
+                            "value": 81.1
+                        },
+                        {
+                            "sample_id": "evoC-Bap1-mut-M-B2",
+                            "value": 83.91
+                        }
+                    ]
+                },
+                {
+                    "field_name": "qlmap_perc_cov_0025",
+                    "friendly_name": "Genome percentage 25x",
+                    "description": "Percentage of the genome covered at 25X or above",
+                    "num_format": null,
+                    "data": [
+                        {
+                            "sample_id": "evoC-Bap1-ctrl-F",
+                            "value": 23.89
+                        },
+                        {
+                            "sample_id": "evoC-Bap1-ctrl-F-B2",
+                            "value": 37.78
+                        },
+                        {
+                            "sample_id": "evoC-Bap1-ctrl-M",
+                            "value": 19.09
+                        },
+                        {
+                            "sample_id": "evoC-Bap1-ctrl-M-B2",
+                            "value": 44.51
+                        },
+                        {
+                            "sample_id": "evoC-Bap1-mut-F",
+                            "value": 48.79
+                        },
+                        {
+                            "sample_id": "evoC-Bap1-mut-F-B2",
+                            "value": 34.34
+                        },
+                        {
+                            "sample_id": "evoC-Bap1-mut-M",
+                            "value": 35.4
+                        },
+                        {
+                            "sample_id": "evoC-Bap1-mut-M-B2",
+                            "value": 48.96
+                        }
+                    ]
+                },
+                {
+                    "field_name": "qlmap_perc_cov_0030",
+                    "friendly_name": "Genome percentage 30x",
+                    "description": "Percentage of the genome covered at 30X or above (including Ns)",
+                    "num_format": null,
+                    "data": [
+                        {
+                            "sample_id": "evoC-Bap1-ctrl-F",
+                            "value": 8.28
+                        },
+                        {
+                            "sample_id": "evoC-Bap1-ctrl-F-B2",
+                            "value": 19.31
+                        },
+                        {
+                            "sample_id": "evoC-Bap1-ctrl-M",
+                            "value": 6.02
+                        },
+                        {
+                            "sample_id": "evoC-Bap1-ctrl-M-B2",
+                            "value": 27.44
+                        },
+                        {
+                            "sample_id": "evoC-Bap1-mut-F",
+                            "value": 31.08
+                        },
+                        {
+                            "sample_id": "evoC-Bap1-mut-F-B2",
+                            "value": 16.29
+                        },
+                        {
+                            "sample_id": "evoC-Bap1-mut-M",
+                            "value": 18.09
+                        },
+                        {
+                            "sample_id": "evoC-Bap1-mut-M-B2",
+                            "value": 32.88
+                        }
+                    ]
+                },
+                {
+                    "field_name": "cpg_cov_to_gw_cov_incl_ns",
+                    "friendly_name": "CpG to genome-wide coverage ratio (including Ns)",
+                    "description": "Ratio of mean coverage at CpGs to mean coverage genome-wide (including Ns). Because CpGs are stranded, a 'perfect' value for the metric would be 0.5. Values > 0.5 indicate bias towards CpG; values < 0.5 indicate bias away from CpGs",
+                    "num_format": null,
+                    "data": [
+                        {
+                            "sample_id": "evoC-Bap1-ctrl-F",
+                            "value": 0.45096
+                        },
+                        {
+                            "sample_id": "evoC-Bap1-ctrl-F-B2",
+                            "value": 0.447948
+                        },
+                        {
+                            "sample_id": "evoC-Bap1-ctrl-M",
+                            "value": 0.451708
+                        },
+                        {
+                            "sample_id": "evoC-Bap1-ctrl-M-B2",
+                            "value": 0.452289
+                        },
+                        {
+                            "sample_id": "evoC-Bap1-mut-F",
+                            "value": 0.448684
+                        },
+                        {
+                            "sample_id": "evoC-Bap1-mut-F-B2",
+                            "value": 0.448064
+                        },
+                        {
+                            "sample_id": "evoC-Bap1-mut-M",
+                            "value": 0.45364
+                        },
+                        {
+                            "sample_id": "evoC-Bap1-mut-M-B2",
+                            "value": 0.452228
+                        }
+                    ]
+                },
+                {
+                    "field_name": "tss_coverage_bias_ratio",
+                    "friendly_name": "TSS to non-TSS coverage ratio",
+                    "description": "Ratio of mean coverage near transcription start sites (TSS regions) to mean coverage at regions not near transcription start sites. A 'perfect' value for the metric would be 1.0. Values > 1.0 indicate bias towards TSS regions; values < 1.0 indicate bias away from TSS regions",
+                    "num_format": null,
+                    "data": [
+                        {
+                            "sample_id": "evoC-Bap1-ctrl-F",
+                            "value": 0.916077
+                        },
+                        {
+                            "sample_id": "evoC-Bap1-ctrl-F-B2",
+                            "value": 0.90406
+                        },
+                        {
+                            "sample_id": "evoC-Bap1-ctrl-M",
+                            "value": 0.900718
+                        },
+                        {
+                            "sample_id": "evoC-Bap1-ctrl-M-B2",
+                            "value": 0.905552
+                        },
+                        {
+                            "sample_id": "evoC-Bap1-mut-F",
+                            "value": 0.91312
+                        },
+                        {
+                            "sample_id": "evoC-Bap1-mut-F-B2",
+                            "value": 0.905449
+                        },
+                        {
+                            "sample_id": "evoC-Bap1-mut-M",
+                            "value": 0.918575
+                        },
+                        {
+                            "sample_id": "evoC-Bap1-mut-M-B2",
+                            "value": 0.904463
+                        }
+                    ]
+                }
+            ]
+        },
+        {
+            "section_name": "Read Pair Resolution (Prelude)",
+            "description": "",
+            "doc_link": null,
+            "fields": [
+                {
+                    "field_name": "prelude_naive_resolve_attempted_resolve_reads",
+                    "friendly_name": "Reads after trimming and quality filtering",
+                    "description": "The total number of read-pairs (R1/R2 read-pairs) remaining after trimming and quality filtering",
+                    "num_format": null,
+                    "data": [
+                        {
+                            "sample_id": "evoC-Bap1-ctrl-F",
+                            "value": 631556756.0
+                        },
+                        {
+                            "sample_id": "evoC-Bap1-ctrl-F-B2",
+                            "value": 764249459.0
+                        },
+                        {
+                            "sample_id": "evoC-Bap1-ctrl-M",
+                            "value": 568035847.0
+                        },
+                        {
+                            "sample_id": "evoC-Bap1-ctrl-M-B2",
+                            "value": 822441819.0
+                        },
+                        {
+                            "sample_id": "evoC-Bap1-mut-F",
+                            "value": 821386803.0
+                        },
+                        {
+                            "sample_id": "evoC-Bap1-mut-F-B2",
+                            "value": 716510178.0
+                        },
+                        {
+                            "sample_id": "evoC-Bap1-mut-M",
+                            "value": 702597941.0
+                        },
+                        {
+                            "sample_id": "evoC-Bap1-mut-M-B2",
+                            "value": 878231637.0
+                        }
+                    ]
+                },
+                {
+                    "field_name": "prelude_naive_resolve_attempted_resolve_bases",
+                    "friendly_name": "Bases after trimming and quality filtering",
+                    "description": "The total number of base-pairs (R1/R2 base-pairs) remaining after trimming and quality filtering",
+                    "num_format": null,
+                    "data": [
+                        {
+                            "sample_id": "evoC-Bap1-ctrl-F",
+                            "value": 85908429066.0
+                        },
+                        {
+                            "sample_id": "evoC-Bap1-ctrl-F-B2",
+                            "value": 102246216321.0
+                        },
+                        {
+                            "sample_id": "evoC-Bap1-ctrl-M",
+                            "value": 78284529530.0
+                        },
+                        {
+                            "sample_id": "evoC-Bap1-ctrl-M-B2",
+                            "value": 109685009920.0
+                        },
+                        {
+                            "sample_id": "evoC-Bap1-mut-F",
+                            "value": 110844458895.0
+                        },
+                        {
+                            "sample_id": "evoC-Bap1-mut-F-B2",
+                            "value": 95460670276.0
+                        },
+                        {
+                            "sample_id": "evoC-Bap1-mut-M",
+                            "value": 96333319065.0
+                        },
+                        {
+                            "sample_id": "evoC-Bap1-mut-M-B2",
+                            "value": 118151689028.0
+                        }
+                    ]
+                },
+                {
+                    "field_name": "prelude_naive_resolve_resolved_reads",
+                    "friendly_name": "Reads that resolve naively",
+                    "description": "The total number of reads that can be resolved into genetic and epigenetic sequences without prior pairwise alignment",
+                    "num_format": null,
+                    "data": [
+                        {
+                            "sample_id": "evoC-Bap1-ctrl-F",
+                            "value": 545857554.0
+                        },
+                        {
+                            "sample_id": "evoC-Bap1-ctrl-F-B2",
+                            "value": 657585375.0
+                        },
+                        {
+                            "sample_id": "evoC-Bap1-ctrl-M",
+                            "value": 491101113.0
+                        },
+                        {
+                            "sample_id": "evoC-Bap1-ctrl-M-B2",
+                            "value": 701418679.0
+                        },
+                        {
+                            "sample_id": "evoC-Bap1-mut-F",
+                            "value": 713083003.0
+                        },
+                        {
+                            "sample_id": "evoC-Bap1-mut-F-B2",
+                            "value": 619823015.0
+                        },
+                        {
+                            "sample_id": "evoC-Bap1-mut-M",
+                            "value": 606738916.0
+                        },
+                        {
+                            "sample_id": "evoC-Bap1-mut-M-B2",
+                            "value": 755498426.0
+                        }
+                    ]
+                },
+                {
+                    "field_name": "prelude_naive_resolve_resolved_reads_percentage",
+                    "friendly_name": "Percentage of reads that resolve naively",
+                    "description": "The percentage of trimmed reads that can be resolved into genetic and epigenetic sequences without prior pairwise alignment",
+                    "num_format": "percent",
+                    "data": [
+                        {
+                            "sample_id": "evoC-Bap1-ctrl-F",
+                            "value": 0.8643048290025734
+                        },
+                        {
+                            "sample_id": "evoC-Bap1-ctrl-F-B2",
+                            "value": 0.8604328956417358
+                        },
+                        {
+                            "sample_id": "evoC-Bap1-ctrl-M",
+                            "value": 0.8645600723857133
+                        },
+                        {
+                            "sample_id": "evoC-Bap1-ctrl-M-B2",
+                            "value": 0.8528489952673479
+                        },
+                        {
+                            "sample_id": "evoC-Bap1-mut-F",
+                            "value": 0.8681451910300536
+                        },
+                        {
+                            "sample_id": "evoC-Bap1-mut-F-B2",
+                            "value": 0.8650582141486342
+                        },
+                        {
+                            "sample_id": "evoC-Bap1-mut-M",
+                            "value": 0.8635648933676565
+                        },
+                        {
+                            "sample_id": "evoC-Bap1-mut-M-B2",
+                            "value": 0.8602496131666912
+                        }
+                    ]
+                },
+                {
+                    "field_name": "prelude_biopython_resolve_attempted_resolve_reads",
+                    "friendly_name": "Reads to rescue via pairwise alignment",
+                    "description": "The total number of reads for which a pairwise alignment will be attempted in order to resolve into genetic and epigenetic sequences",
+                    "num_format": null,
+                    "data": [
+                        {
+                            "sample_id": "evoC-Bap1-ctrl-F",
+                            "value": 85699202.0
+                        },
+                        {
+                            "sample_id": "evoC-Bap1-ctrl-F-B2",
+                            "value": 106664084.0
+                        },
+                        {
+                            "sample_id": "evoC-Bap1-ctrl-M",
+                            "value": 76934734.0
+                        },
+                        {
+                            "sample_id": "evoC-Bap1-ctrl-M-B2",
+                            "value": 121023140.0
+                        },
+                        {
+                            "sample_id": "evoC-Bap1-mut-F",
+                            "value": 108303800.0
+                        },
+                        {
+                            "sample_id": "evoC-Bap1-mut-F-B2",
+                            "value": 96687163.0
+                        },
+                        {
+                            "sample_id": "evoC-Bap1-mut-M",
+                            "value": 95859025.0
+                        },
+                        {
+                            "sample_id": "evoC-Bap1-mut-M-B2",
+                            "value": 122733211.0
+                        }
+                    ]
+                },
+                {
+                    "field_name": "prelude_biopython_resolve_attempted_resolve_reads_percentage",
+                    "friendly_name": "Percentage of reads to rescue via pairwise alignment",
+                    "description": "The percentage of trimmed reads for which a pairwise alignment will be attempted in order to resolve into genetic and epigenetic sequences",
+                    "num_format": "percent",
+                    "data": [
+                        {
+                            "sample_id": "evoC-Bap1-ctrl-F",
+                            "value": 0.13569517099742656
+                        },
+                        {
+                            "sample_id": "evoC-Bap1-ctrl-F-B2",
+                            "value": 0.13956710435826425
+                        },
+                        {
+                            "sample_id": "evoC-Bap1-ctrl-M",
+                            "value": 0.13543992761428664
+                        },
+                        {
+                            "sample_id": "evoC-Bap1-ctrl-M-B2",
+                            "value": 0.1471510047326521
+                        },
+                        {
+                            "sample_id": "evoC-Bap1-mut-F",
+                            "value": 0.1318548089699464
+                        },
+                        {
+                            "sample_id": "evoC-Bap1-mut-F-B2",
+                            "value": 0.13494178585136582
+                        },
+                        {
+                            "sample_id": "evoC-Bap1-mut-M",
+                            "value": 0.1364351066323435
+                        },
+                        {
+                            "sample_id": "evoC-Bap1-mut-M-B2",
+                            "value": 0.13975038683330876
+                        }
+                    ]
+                },
+                {
+                    "field_name": "prelude_biopython_resolve_resolved_reads",
+                    "friendly_name": "Reads rescued via pairwise alignment",
+                    "description": "The number of reads that were able to be resolved into genetic and epigenetic sequences after a pairwise alignment",
+                    "num_format": null,
+                    "data": [
+                        {
+                            "sample_id": "evoC-Bap1-ctrl-F",
+                            "value": 71284690.0
+                        },
+                        {
+                            "sample_id": "evoC-Bap1-ctrl-F-B2",
+                            "value": 88882892.0
+                        },
+                        {
+                            "sample_id": "evoC-Bap1-ctrl-M",
+                            "value": 63391473.0
+                        },
+                        {
+                            "sample_id": "evoC-Bap1-ctrl-M-B2",
+                            "value": 100068114.0
+                        },
+                        {
+                            "sample_id": "evoC-Bap1-mut-F",
+                            "value": 89691566.0
+                        },
+                        {
+                            "sample_id": "evoC-Bap1-mut-F-B2",
+                            "value": 80865384.0
+                        },
+                        {
+                            "sample_id": "evoC-Bap1-mut-M",
+                            "value": 79763351.0
+                        },
+                        {
+                            "sample_id": "evoC-Bap1-mut-M-B2",
+                            "value": 102407503.0
+                        }
+                    ]
+                },
+                {
+                    "field_name": "prelude_biopython_resolve_resolved_reads_percentage",
+                    "friendly_name": "Percentage of reads rescued via pairwise alignment",
+                    "description": "The percentage of reads for which a pairwise alignment was attempted that were able to be resolved into genetic and epigenetic sequences after a pairwise alignment",
+                    "num_format": "percent",
+                    "data": [
+                        {
+                            "sample_id": "evoC-Bap1-ctrl-F",
+                            "value": 0.8318010942505626
+                        },
+                        {
+                            "sample_id": "evoC-Bap1-ctrl-F-B2",
+                            "value": 0.8332972887106029
+                        },
+                        {
+                            "sample_id": "evoC-Bap1-ctrl-M",
+                            "value": 0.8239642838045037
+                        },
+                        {
+                            "sample_id": "evoC-Bap1-ctrl-M-B2",
+                            "value": 0.8268510798843923
+                        },
+                        {
+                            "sample_id": "evoC-Bap1-mut-F",
+                            "value": 0.8281479135542797
+                        },
+                        {
+                            "sample_id": "evoC-Bap1-mut-F-B2",
+                            "value": 0.8363611206587993
+                        },
+                        {
+                            "sample_id": "evoC-Bap1-mut-M",
+                            "value": 0.8320901553087985
+                        },
+                        {
+                            "sample_id": "evoC-Bap1-mut-M-B2",
+                            "value": 0.8343911331383647
+                        }
+                    ]
+                },
+                {
+                    "field_name": "prelude_general_stats_total_reads_retained",
+                    "friendly_name": "Total resolved reads",
+                    "description": "The total number of resolved reads usable for downstream analysis (made up of those that resolved naively and those that were rescued)",
+                    "num_format": null,
+                    "data": [
+                        {
+                            "sample_id": "evoC-Bap1-ctrl-F",
+                            "value": 617142244.0
+                        },
+                        {
+                            "sample_id": "evoC-Bap1-ctrl-F-B2",
+                            "value": 746468267.0
+                        },
+                        {
+                            "sample_id": "evoC-Bap1-ctrl-M",
+                            "value": 554492586.0
+                        },
+                        {
+                            "sample_id": "evoC-Bap1-ctrl-M-B2",
+                            "value": 801486793.0
+                        },
+                        {
+                            "sample_id": "evoC-Bap1-mut-F",
+                            "value": 802774569.0
+                        },
+                        {
+                            "sample_id": "evoC-Bap1-mut-F-B2",
+                            "value": 700688399.0
+                        },
+                        {
+                            "sample_id": "evoC-Bap1-mut-M",
+                            "value": 686502267.0
+                        },
+                        {
+                            "sample_id": "evoC-Bap1-mut-M-B2",
+                            "value": 857905929.0
+                        }
+                    ]
+                },
+                {
+                    "field_name": "prelude_general_stats_reads_remaining_before_compute_mm_tag_percentage",
+                    "friendly_name": "Percentage of trimmed reads that resolve",
+                    "description": "The percentage of trimmed, quality-filtered reads usable for downstream analysis (made up of those that resolved naively and those that were rescued)",
+                    "num_format": "percent",
+                    "data": [
+                        {
+                            "sample_id": "evoC-Bap1-ctrl-F",
+                            "value": 0.97717622072275
+                        },
+                        {
+                            "sample_id": "evoC-Bap1-ctrl-F-B2",
+                            "value": 0.9767337852966671
+                        },
+                        {
+                            "sample_id": "evoC-Bap1-ctrl-M",
+                            "value": 0.9761577353409528
+                        },
+                        {
+                            "sample_id": "evoC-Bap1-ctrl-M-B2",
+                            "value": 0.9745209624366146
+                        },
+                        {
+                            "sample_id": "evoC-Bap1-mut-F",
+                            "value": 0.9773404759706128
+                        },
+                        {
+                            "sample_id": "evoC-Bap1-mut-F-B2",
+                            "value": 0.9779182773869822
+                        },
+                        {
+                            "sample_id": "evoC-Bap1-mut-M",
+                            "value": 0.9770912024349356
+                        },
+                        {
+                            "sample_id": "evoC-Bap1-mut-M-B2",
+                            "value": 0.9768560967930605
+                        }
+                    ]
+                },
+                {
+                    "field_name": "prelude_general_stats_total_reads_retained_percentage",
+                    "friendly_name": "Percentage of input reads that resolve",
+                    "description": "The percentage of the total input read pairs in the initial input FASTQ files that remains as resolved reads after processing through the resolution algorithm",
+                    "num_format": "percent",
+                    "data": [
+                        {
+                            "sample_id": "evoC-Bap1-ctrl-F",
+                            "value": 0.9613070880183131
+                        },
+                        {
+                            "sample_id": "evoC-Bap1-ctrl-F-B2",
+                            "value": 0.968841003176284
+                        },
+                        {
+                            "sample_id": "evoC-Bap1-ctrl-M",
+                            "value": 0.957921767554551
+                        },
+                        {
+                            "sample_id": "evoC-Bap1-ctrl-M-B2",
+                            "value": 0.9682436040636309
+                        },
+                        {
+                            "sample_id": "evoC-Bap1-mut-F",
+                            "value": 0.9627340283376307
+                        },
+                        {
+                            "sample_id": "evoC-Bap1-mut-F-B2",
+                            "value": 0.9708405922950584
+                        },
+                        {
+                            "sample_id": "evoC-Bap1-mut-M",
+                            "value": 0.9614665950970009
+                        },
+                        {
+                            "sample_id": "evoC-Bap1-mut-M-B2",
+                            "value": 0.9696556362392232
+                        }
+                    ]
+                },
+                {
+                    "field_name": "prelude_general_stats_create_resolved_read_discarded",
+                    "friendly_name": "Total discarded reads in resolution",
+                    "description": "The total number of trimmed, quality-filtered reads discarded as not representing the expected construct / format to resolve into genetic / epigenetic sequences",
+                    "num_format": null,
+                    "data": [
+                        {
+                            "sample_id": "evoC-Bap1-ctrl-F",
+                            "value": 14414512.0
+                        },
+                        {
+                            "sample_id": "evoC-Bap1-ctrl-F-B2",
+                            "value": 17781192.0
+                        },
+                        {
+                            "sample_id": "evoC-Bap1-ctrl-M",
+                            "value": 13543261.0
+                        },
+                        {
+                            "sample_id": "evoC-Bap1-ctrl-M-B2",
+                            "value": 20955026.0
+                        },
+                        {
+                            "sample_id": "evoC-Bap1-mut-F",
+                            "value": 18612234.0
+                        },
+                        {
+                            "sample_id": "evoC-Bap1-mut-F-B2",
+                            "value": 15821779.0
+                        },
+                        {
+                            "sample_id": "evoC-Bap1-mut-M",
+                            "value": 16095674.0
+                        },
+                        {
+                            "sample_id": "evoC-Bap1-mut-M-B2",
+                            "value": 20325708.0
+                        }
+                    ]
+                },
+                {
+                    "field_name": "prelude_general_stats_create_resolved_read_discarded_percentage",
+                    "friendly_name": "Percentage of trimmed reads that are discarded",
+                    "description": "The percentage of trimmed, quality-filtered reads discarded as not representing the expected construct / format to resolve into genetic / epigenetic sequences",
+                    "num_format": "percent",
+                    "data": [
+                        {
+                            "sample_id": "evoC-Bap1-ctrl-F",
+                            "value": 0.022823779277249944
+                        },
+                        {
+                            "sample_id": "evoC-Bap1-ctrl-F-B2",
+                            "value": 0.023266214703332882
+                        },
+                        {
+                            "sample_id": "evoC-Bap1-ctrl-M",
+                            "value": 0.023842264659047124
+                        },
+                        {
+                            "sample_id": "evoC-Bap1-ctrl-M-B2",
+                            "value": 0.02547903756338538
+                        },
+                        {
+                            "sample_id": "evoC-Bap1-mut-F",
+                            "value": 0.022659524029387163
+                        },
+                        {
+                            "sample_id": "evoC-Bap1-mut-F-B2",
+                            "value": 0.022081722613017787
+                        },
+                        {
+                            "sample_id": "evoC-Bap1-mut-M",
+                            "value": 0.022908797565064313
+                        },
+                        {
+                            "sample_id": "evoC-Bap1-mut-M-B2",
+                            "value": 0.02314390320693947
+                        }
+                    ]
+                },
+                {
+                    "field_name": "prelude_general_stats_rr_total_bases_retained_percentage",
+                    "friendly_name": "Percentage of trimmed bases that resolve",
+                    "description": "The percentage of trimmed, quality-filtered bases available for downstream analysis after resolution and further trimming",
+                    "num_format": "percent",
+                    "data": [
+                        {
+                            "sample_id": "evoC-Bap1-ctrl-F",
+                            "value": 0.9485702927519994
+                        },
+                        {
+                            "sample_id": "evoC-Bap1-ctrl-F-B2",
+                            "value": 0.9429681069596476
+                        },
+                        {
+                            "sample_id": "evoC-Bap1-ctrl-M",
+                            "value": 0.9483884566304808
+                        },
+                        {
+                            "sample_id": "evoC-Bap1-ctrl-M-B2",
+                            "value": 0.937473112816399
+                        },
+                        {
+                            "sample_id": "evoC-Bap1-mut-F",
+                            "value": 0.9492618777062415
+                        },
+                        {
+                            "sample_id": "evoC-Bap1-mut-F-B2",
+                            "value": 0.9441907202453467
+                        },
+                        {
+                            "sample_id": "evoC-Bap1-mut-M",
+                            "value": 0.9484375390652902
+                        },
+                        {
+                            "sample_id": "evoC-Bap1-mut-M-B2",
+                            "value": 0.9430292803397434
+                        }
+                    ]
+                },
+                {
+                    "field_name": "fraction_of_pipeline_input_prelude_general_stats_rr_total_bases_retained",
+                    "friendly_name": "Percentage of input bases that resolve",
+                    "description": "The percentage of the total input base-pairs in the initial input FASTQ files that remains as resolved bases after processing through the resolution algorithm",
+                    "num_format": "percent",
+                    "data": [
+                        {
+                            "sample_id": "evoC-Bap1-ctrl-F",
+                            "value": 0.840631
+                        },
+                        {
+                            "sample_id": "evoC-Bap1-ctrl-F-B2",
+                            "value": 0.828721
+                        },
+                        {
+                            "sample_id": "evoC-Bap1-ctrl-M",
+                            "value": 0.849414
+                        },
+                        {
+                            "sample_id": "evoC-Bap1-ctrl-M-B2",
+                            "value": 0.822654
+                        },
+                        {
+                            "sample_id": "evoC-Bap1-mut-F",
+                            "value": 0.835672
+                        },
+                        {
+                            "sample_id": "evoC-Bap1-mut-F-B2",
+                            "value": 0.827047
+                        },
+                        {
+                            "sample_id": "evoC-Bap1-mut-M",
+                            "value": 0.847424
+                        },
+                        {
+                            "sample_id": "evoC-Bap1-mut-M-B2",
+                            "value": 0.834
+                        }
+                    ]
+                }
+            ]
+        },
+        {
+            "section_name": "Trimming (Prelude)",
+            "description": "",
+            "doc_link": null,
+            "fields": [
+                {
+                    "field_name": "prelude_general_stats_total_reads_processed",
+                    "friendly_name": "Total input read pairs",
+                    "description": "The total number of read-pairs (R1/R2 read-pairs) provided as input to the pipeline ",
+                    "num_format": null,
+                    "data": [
+                        {
+                            "sample_id": "evoC-Bap1-ctrl-F",
+                            "value": 641982413.0
+                        },
+                        {
+                            "sample_id": "evoC-Bap1-ctrl-F-B2",
+                            "value": 770475511.0
+                        },
+                        {
+                            "sample_id": "evoC-Bap1-ctrl-M",
+                            "value": 578849552.0
+                        },
+                        {
+                            "sample_id": "evoC-Bap1-ctrl-M-B2",
+                            "value": 827773909.0
+                        },
+                        {
+                            "sample_id": "evoC-Bap1-mut-F",
+                            "value": 833848753.0
+                        },
+                        {
+                            "sample_id": "evoC-Bap1-mut-F-B2",
+                            "value": 721733727.0
+                        },
+                        {
+                            "sample_id": "evoC-Bap1-mut-M",
+                            "value": 714015724.0
+                        },
+                        {
+                            "sample_id": "evoC-Bap1-mut-M-B2",
+                            "value": 884753202.0
+                        }
+                    ]
+                },
+                {
+                    "field_name": "prelude_trimming_reads_discarded",
+                    "friendly_name": "Reads discarded during trimming",
+                    "description": "Number of read-pairs filtered out after trimming as too short or having too many N",
+                    "num_format": null,
+                    "data": [
+                        {
+                            "sample_id": "evoC-Bap1-ctrl-F",
+                            "value": 10425657.0
+                        },
+                        {
+                            "sample_id": "evoC-Bap1-ctrl-F-B2",
+                            "value": 6226052.0
+                        },
+                        {
+                            "sample_id": "evoC-Bap1-ctrl-M",
+                            "value": 10813705.0
+                        },
+                        {
+                            "sample_id": "evoC-Bap1-ctrl-M-B2",
+                            "value": 5332090.0
+                        },
+                        {
+                            "sample_id": "evoC-Bap1-mut-F",
+                            "value": 12461950.0
+                        },
+                        {
+                            "sample_id": "evoC-Bap1-mut-F-B2",
+                            "value": 5223549.0
+                        },
+                        {
+                            "sample_id": "evoC-Bap1-mut-M",
+                            "value": 11417783.0
+                        },
+                        {
+                            "sample_id": "evoC-Bap1-mut-M-B2",
+                            "value": 6521565.0
+                        }
+                    ]
+                },
+                {
+                    "field_name": "prelude_general_stats_r1_total_bases_processed",
+                    "friendly_name": "R1 processed bases",
+                    "description": "Total number of R1 bases provided as input to the pipeline",
+                    "num_format": null,
+                    "data": [
+                        {
+                            "sample_id": "evoC-Bap1-ctrl-F",
+                            "value": 96939344363.0
+                        },
+                        {
+                            "sample_id": "evoC-Bap1-ctrl-F-B2",
+                            "value": 116341802161.0
+                        },
+                        {
+                            "sample_id": "evoC-Bap1-ctrl-M",
+                            "value": 87406282352.0
+                        },
+                        {
+                            "sample_id": "evoC-Bap1-ctrl-M-B2",
+                            "value": 124993860259.0
+                        },
+                        {
+                            "sample_id": "evoC-Bap1-mut-F",
+                            "value": 125911161703.0
+                        },
+                        {
+                            "sample_id": "evoC-Bap1-mut-F-B2",
+                            "value": 108981792777.0
+                        },
+                        {
+                            "sample_id": "evoC-Bap1-mut-M",
+                            "value": 107816374324.0
+                        },
+                        {
+                            "sample_id": "evoC-Bap1-mut-M-B2",
+                            "value": 133597733502.0
+                        }
+                    ]
+                },
+                {
+                    "field_name": "prelude_general_stats_r2_total_bases_processed",
+                    "friendly_name": "R2 processed bases",
+                    "description": "Total number of R2 bases provided as input to the pipeline",
+                    "num_format": null,
+                    "data": [
+                        {
+                            "sample_id": "evoC-Bap1-ctrl-F",
+                            "value": 96939344363.0
+                        },
+                        {
+                            "sample_id": "evoC-Bap1-ctrl-F-B2",
+                            "value": 116341802161.0
+                        },
+                        {
+                            "sample_id": "evoC-Bap1-ctrl-M",
+                            "value": 87406282352.0
+                        },
+                        {
+                            "sample_id": "evoC-Bap1-ctrl-M-B2",
+                            "value": 124993860259.0
+                        },
+                        {
+                            "sample_id": "evoC-Bap1-mut-F",
+                            "value": 125911161703.0
+                        },
+                        {
+                            "sample_id": "evoC-Bap1-mut-F-B2",
+                            "value": 108981792777.0
+                        },
+                        {
+                            "sample_id": "evoC-Bap1-mut-M",
+                            "value": 107816374324.0
+                        },
+                        {
+                            "sample_id": "evoC-Bap1-mut-M-B2",
+                            "value": 133597733502.0
+                        }
+                    ]
+                },
+                {
+                    "field_name": "prelude_hp_trim_r1_adapters_found",
+                    "friendly_name": "R1 hairpins trimmed",
+                    "description": "Total number of hairpins trimmed from R1",
+                    "num_format": null,
+                    "data": [
+                        {
+                            "sample_id": "evoC-Bap1-ctrl-F",
+                            "value": 249580987.0
+                        },
+                        {
+                            "sample_id": "evoC-Bap1-ctrl-F-B2",
+                            "value": 319608830.0
+                        },
+                        {
+                            "sample_id": "evoC-Bap1-ctrl-M",
+                            "value": 206848195.0
+                        },
+                        {
+                            "sample_id": "evoC-Bap1-ctrl-M-B2",
+                            "value": 345034518.0
+                        },
+                        {
+                            "sample_id": "evoC-Bap1-mut-F",
+                            "value": 342276939.0
+                        },
+                        {
+                            "sample_id": "evoC-Bap1-mut-F-B2",
+                            "value": 307744169.0
+                        },
+                        {
+                            "sample_id": "evoC-Bap1-mut-M",
+                            "value": 270131642.0
+                        },
+                        {
+                            "sample_id": "evoC-Bap1-mut-M-B2",
+                            "value": 362403905.0
+                        }
+                    ]
+                },
+                {
+                    "field_name": "prelude_hp_trim_r2_adapters_found",
+                    "friendly_name": "R2 hairpins trimmed",
+                    "description": "Total number of hairpins trimmed from R2",
+                    "num_format": null,
+                    "data": [
+                        {
+                            "sample_id": "evoC-Bap1-ctrl-F",
+                            "value": 265436971.0
+                        },
+                        {
+                            "sample_id": "evoC-Bap1-ctrl-F-B2",
+                            "value": 334564589.0
+                        },
+                        {
+                            "sample_id": "evoC-Bap1-ctrl-M",
+                            "value": 222801274.0
+                        },
+                        {
+                            "sample_id": "evoC-Bap1-ctrl-M-B2",
+                            "value": 361826564.0
+                        },
+                        {
+                            "sample_id": "evoC-Bap1-mut-F",
+                            "value": 361286223.0
+                        },
+                        {
+                            "sample_id": "evoC-Bap1-mut-F-B2",
+                            "value": 322084454.0
+                        },
+                        {
+                            "sample_id": "evoC-Bap1-mut-M",
+                            "value": 288240203.0
+                        },
+                        {
+                            "sample_id": "evoC-Bap1-mut-M-B2",
+                            "value": 380673162.0
+                        }
+                    ]
+                },
+                {
+                    "field_name": "prelude_polyg_trim_r1_adapters_found",
+                    "friendly_name": "R1 poly-G tails trimmed",
+                    "description": "Total number of R1 poly-G tails trimmed. If 9 or more consecutive G's are observed at the end of a read, then these as inferred to be an artefact of sequencing and are trimmed off.",
+                    "num_format": null,
+                    "data": [
+                        {
+                            "sample_id": "evoC-Bap1-ctrl-F",
+                            "value": 390413.0
+                        },
+                        {
+                            "sample_id": "evoC-Bap1-ctrl-F-B2",
+                            "value": 752648.0
+                        },
+                        {
+                            "sample_id": "evoC-Bap1-ctrl-M",
+                            "value": 588188.0
+                        },
+                        {
+                            "sample_id": "evoC-Bap1-ctrl-M-B2",
+                            "value": 638150.0
+                        },
+                        {
+                            "sample_id": "evoC-Bap1-mut-F",
+                            "value": 461771.0
+                        },
+                        {
+                            "sample_id": "evoC-Bap1-mut-F-B2",
+                            "value": 536920.0
+                        },
+                        {
+                            "sample_id": "evoC-Bap1-mut-M",
+                            "value": 439907.0
+                        },
+                        {
+                            "sample_id": "evoC-Bap1-mut-M-B2",
+                            "value": 771328.0
+                        }
+                    ]
+                },
+                {
+                    "field_name": "prelude_polyg_trim_r2_adapters_found",
+                    "friendly_name": "R2 poly-G tails trimmed",
+                    "description": "Total number of R2 poly-G tails trimmed. If 9 or more consecutive G's are observed at the end of a read, then these as inferred to be an artefact of sequencing and are trimmed off.",
+                    "num_format": null,
+                    "data": [
+                        {
+                            "sample_id": "evoC-Bap1-ctrl-F",
+                            "value": 10434797.0
+                        },
+                        {
+                            "sample_id": "evoC-Bap1-ctrl-F-B2",
+                            "value": 6300432.0
+                        },
+                        {
+                            "sample_id": "evoC-Bap1-ctrl-M",
+                            "value": 10958162.0
+                        },
+                        {
+                            "sample_id": "evoC-Bap1-ctrl-M-B2",
+                            "value": 5435471.0
+                        },
+                        {
+                            "sample_id": "evoC-Bap1-mut-F",
+                            "value": 12463412.0
+                        },
+                        {
+                            "sample_id": "evoC-Bap1-mut-F-B2",
+                            "value": 5222222.0
+                        },
+                        {
+                            "sample_id": "evoC-Bap1-mut-M",
+                            "value": 11392974.0
+                        },
+                        {
+                            "sample_id": "evoC-Bap1-mut-M-B2",
+                            "value": 6552875.0
+                        }
+                    ]
+                },
+                {
+                    "field_name": "fraction_of_pipeline_input_prelude_naive_resolve_attempted_resolve_reads",
+                    "friendly_name": "Percentage of input reads remaining after trimming and quality filtering",
+                    "description": "The percentage of the total input reads in the initial input FASTQ files that is remaining after initial trimming and quality filtering in the prelude module",
+                    "num_format": "percent",
+                    "data": [
+                        {
+                            "sample_id": "evoC-Bap1-ctrl-F",
+                            "value": 0.98376
+                        },
+                        {
+                            "sample_id": "evoC-Bap1-ctrl-F-B2",
+                            "value": 0.991919
+                        },
+                        {
+                            "sample_id": "evoC-Bap1-ctrl-M",
+                            "value": 0.981319
+                        },
+                        {
+                            "sample_id": "evoC-Bap1-ctrl-M-B2",
+                            "value": 0.993559
+                        },
+                        {
+                            "sample_id": "evoC-Bap1-mut-F",
+                            "value": 0.985055
+                        },
+                        {
+                            "sample_id": "evoC-Bap1-mut-F-B2",
+                            "value": 0.992762
+                        },
+                        {
+                            "sample_id": "evoC-Bap1-mut-M",
+                            "value": 0.984009
+                        },
+                        {
+                            "sample_id": "evoC-Bap1-mut-M-B2",
+                            "value": 0.992629
+                        }
+                    ]
+                },
+                {
+                    "field_name": "fraction_of_pipeline_input_prelude_naive_resolve_attempted_resolve_bases",
+                    "friendly_name": "Percentage of input bases remaining after trimming and quality filtering",
+                    "description": "The percentage of the total input bases in the initial input FASTQ files that is remaining after initial trimming and quality filtering in the prelude module",
+                    "num_format": "percent",
+                    "data": [
+                        {
+                            "sample_id": "evoC-Bap1-ctrl-F",
+                            "value": 0.886208
+                        },
+                        {
+                            "sample_id": "evoC-Bap1-ctrl-F-B2",
+                            "value": 0.878843
+                        },
+                        {
+                            "sample_id": "evoC-Bap1-ctrl-M",
+                            "value": 0.89564
+                        },
+                        {
+                            "sample_id": "evoC-Bap1-ctrl-M-B2",
+                            "value": 0.877523
+                        },
+                        {
+                            "sample_id": "evoC-Bap1-mut-F",
+                            "value": 0.880339
+                        },
+                        {
+                            "sample_id": "evoC-Bap1-mut-F-B2",
+                            "value": 0.875932
+                        },
+                        {
+                            "sample_id": "evoC-Bap1-mut-M",
+                            "value": 0.893494
+                        },
+                        {
+                            "sample_id": "evoC-Bap1-mut-M-B2",
+                            "value": 0.884384
+                        }
+                    ]
+                }
+            ]
+        }
+    ]
+};
+      document.addEventListener("DOMContentLoaded", function () {
+        const metricsDropdown = document.getElementById("metricsDropdown");
+        const metricsContainer = document.getElementById("metrics-container");
+        const dropdownButton = document.getElementById("metricsDropdownButton");
+
+        // Function to toggle the selection of a metric
+        function toggleMetricSelection(item) {
+          const checkboxState = item.classList.contains('selected'); // Check if the item is selected
+          if (checkboxState) {
+              // Your logic for showing the graph
+              updateCharts();
+          } else {
+              // Logic for removing the graph or handling deselection
+              updateCharts();
+          }
+      }
+
+        // Initialize the dropdown
+        const dropdownToggle = new bootstrap.Dropdown(dropdownButton, {
+          autoClose: false,
+        });
+
+        // Close dropdown when clicking outside
+        document.addEventListener("click", function (event) {
+          if (
+            !dropdownButton.contains(event.target) &&
+            !metricsDropdown.contains(event.target)
+          ) {
+            dropdownToggle.hide();
+          }
+        });
+
+        // Populate the dropdown with metrics
+        data.sections.forEach((section) => {
+          const group = document.createElement("li");
+          group.className =
+            "dropdown-item-text font-weight-bold text-center bg-light-teal";
+          group.textContent = section.section_name || "Section";
+
+          metricsDropdown.appendChild(group);
+
+          section.fields.forEach(field => {
+            const item = document.createElement('li');
+            item.className = 'dropdown-item multiselect-item d-flex align-items-center';
+            item.dataset.section = JSON.stringify(section);
+            item.dataset.field = JSON.stringify(field);
+            item.title = field.description; //tooltip
+
+            // Create a span to hold the text
+            const labelText = document.createElement('span');
+            labelText.textContent = field.friendly_name || field.field_name;
+            labelText.className = 'flex-grow-1'; // Make the span take up available space
+
+            // Append text to item
+            item.appendChild(labelText);
+
+            // Handle click on the entire item
+            item.onclick = () => {
+                item.classList.toggle('selected'); // Toggle selected class
+                toggleMetricSelection(item); // Call the custom event
+            };
+
+            metricsDropdown.appendChild(item);
+        });
+
+        });
+
+        // Filter functionality
+        document
+          .getElementById("metricsSearch")
+          .addEventListener("input", function () {
+            const filter = this.value.toLowerCase();
+            const items = metricsDropdown.querySelectorAll(".multiselect-item");
+
+            items.forEach((item) => {
+              const label = item
+                .querySelector("label")
+                .textContent.toLowerCase();
+              if (label.includes(filter)) {
+                item.style.display = "";
+              } else {
+                item.style.display = "none";
+              }
+            });
+          });
+
+        // Function to update charts based on selected metrics
+        function updateCharts() {
+          // Clear existing charts
+          metricsContainer.innerHTML = "";
+
+          // Get selected metrics
+          const selectedItems = metricsDropdown.querySelectorAll(
+            ".multiselect-item.selected"
+          );
+
+          selectedItems.forEach((item) => {
+            const section = JSON.parse(item.dataset.section);
+            const field = JSON.parse(item.dataset.field);
+
+            const card = document.createElement("div");
+            card.className = "col-md-6";
+
+            card.innerHTML = `
+                  <div class="card">
+                      <div class="card-header">
+                          ${field.friendly_name}
+                          <a href="${section.doc_link}" target="_blank" class="float-right">
+                              <i class="fas fa-info-circle" style="color: var(--lightest-grey);"></i>
+                          </a>
+                      </div>
+                      <div class="card-body">
+                          <div id="${field.field_name}" class="chart"></div>
+                          <p>${field.description}</p>
+                      </div>
+                  </div>
+              `;
+
+            metricsContainer.appendChild(card);
+
+            const chartData = field.data.map((item) => {
+              let value = parseFloat(item.value);
+              if (field.num_format === "percent") {
+                value = value * 100;
+              }
+              return {
+                x: item.sample_id,
+                y: value.toFixed(3),
+              };
+            });
+
+            const options = {
+              series: [
+                {
+                  name: field.friendly_name,
+                  data: chartData,
+                },
+              ],
+              chart: {
+                height: 350,
+                type: "scatter",
+                zoom: {
+                  enabled: true,
+                  type: "xy",
+                },
+              },
+              xaxis: {
+                type: "category",
+                title: {
+                  text: "Sample ID",
+                },
+              },
+              yaxis: {
+                title: {
+                  text: field.num_format === "percent" ? "Percentage" : "Value",
+                },
+              },
+              markers: {
+                size: 5,
+                colors: ["#f87c56"],
+              },
+              tooltip: {
+                y: {
+                  formatter: function (value) {
+                    return field.num_format === "percent"
+                      ? `${value.toFixed(3)}%`
+                      : value.toFixed(3);
+                  },
+                },
+              },
+            };
+
+            const chart = new ApexCharts(
+              document.getElementById(field.field_name),
+              options
+            );
+            chart.render();
+          });
+        }
+      });
+    </script>
+  </body>
+</html>

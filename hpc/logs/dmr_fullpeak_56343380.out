@@ -1,0 +1,8 @@
+=========================================
+modality dmr call — fullpeak BEDs
+Job ID: 56343380  Node: exp-2-47  Start: Wed Dec  9 05:15:37 PST 2026
+Logged in using stored credentials
+modality XPLR CLI version 1.0.0
+Licensed under the biomodal License Version 1.0
+=========================================
+ERROR: missing input: /expanse/lustre/projects/csd940/zalibhai/biomodal/evoC-run/output/duet-1.6.0_evoC_Bap1_run_6bp/sample_outputs/zarr_store/CG/evoC_Bap1_run.genome.GRCm38_primary_assembly.dedup.CG.zarrz

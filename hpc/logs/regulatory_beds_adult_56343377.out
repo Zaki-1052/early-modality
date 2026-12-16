@@ -1,0 +1,24 @@
+=========================================
+Regulatory element BEDs — adult (Late) timepoint
+Job ID: 56343377  Node: exp-1-01  Start: Wed Dec  9 05:14:43 PST 2026
+bedtools v2.31.1
+=========================================
+Input peaks:
+  K4ME1.bed                                                      113781
+  K4ME3.bed                                                        6581
+  K27AC.bed                                                       15105
+  K27ME3.bed                                                      15809
+TSS:
+  tss_proteincoding.bed                                           21833
+Active promoters:
+  ap_1_k4me3_k27ac.bed                                             4922
+  active_promoters.bed                                             4098
+Active enhancers (K27ac only, no K4me1 requirement):
+  ae_1_not_k4me3.bed                                              10158
+  active_enhancers.bed                                             9102
+Primed enhancers:
+  pe_1_not_k27ac.bed                                              96865
+  pe_2_not_k27me3.bed                                             90241
+  pe_3_not_k4me3.bed                                              88244
+  primed_enhancers.bed                                            82230
+End: Wed Dec  9 05:14:44 PST 2026

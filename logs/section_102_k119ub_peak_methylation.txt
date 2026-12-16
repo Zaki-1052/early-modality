@@ -1,0 +1,136 @@
+
+================================================================================
+BIOMODAL DUET evoC DIFFERENTIAL METHYLATION VISUALIZATION
+================================================================================
+Date: 2026-12-09 19:02:23 
+Base directory: /Users/zakiralibhai/early-modality 
+Output directory: /Users/zakiralibhai/early-modality/plots/visualizations 
+
+Loading required packages...
+Loaded multi_format_output.R - Functions available:
+  - save_multiformat_ggplot(plot, base_path, width, height, dpi)
+  - save_multiformat_base(plot_expr, base_path, width, height, dpi)
+  - save_multiformat_pheatmap(pheatmap_call, base_path, width, height, dpi)
+Packages loaded successfully.
+
+================================================================================
+LOADING DATA
+================================================================================
+
+Loading gene body mC DMRs...
+  Loaded 20994 rows, deduplicated to 20972 unique genes
+Loading gene body hmC DMRs...
+  Loaded 20994 rows, deduplicated to 20972 unique genes
+Loading Biological QC data...
+  Loaded QC data successfully
+Loading upstream sequencing metrics...
+  Loaded 8 samples
+
+Loading regional DMR data for comparison...
+  CpG islands: 7626 rows, 7626 after removing 0 duplicate-coordinate rows
+  CpG shores: 32416 rows, 31474 after removing 942 duplicate-coordinate rows
+  CpG shelves: 29064 rows, 28608 after removing 456 duplicate-coordinate rows
+  Promoters: 20286 rows, 20273 after removing 13 duplicate-coordinate rows
+  TSS regions: 12999 rows, 12987 after removing 12 duplicate-coordinate rows
+  Gene bodies: 5080 significant / 20972 total (24.2%)
+  CpG islands: 155 significant / 7626 total (2.0%)
+  CpG shores: 1993 significant / 31474 total (6.3%)
+  CpG shelves: 715 significant / 28608 total (2.5%)
+  Promoters: 240 significant / 20273 total (1.2%)
+  TSS regions: 36 significant / 12987 total (0.3%)
+
+Data loading complete.
+
+Dominant pattern: mC decreases (4549 vs 531), hmC increases (252 vs 2516)
+Coordinated pattern: mC decreases + hmC increases
+
+Direction gene sets:
+  mc_hypo         4549 genes
+  mc_hyper        531 genes
+  hmc_hyper       2516 genes
+  hmc_hypo        252 genes
+  coord_dominant  1404 genes
+  coord_opposite  96 genes
+KEY_GENES_P12 (top 10 mC↓/hmC↑ by -log10(mC q) + -log10(hmC q)): Tenm4, Sgcz, Galnt2l, Ntn1, Fgfr2, Zfhx3, Agap1, Pard3, Wwox, Shb
+
+
+================================================================================
+SECTION 102: DIFFERENTIAL CG METHYLATION AT H2AK119ub PEAK REGIONS
+================================================================================
+
+  mC DMR:     DMR_mc_control__mutant_20261209_173211.bed
+  hmC DMR:    DMR_hmc_control__mutant_20261209_173211.bed
+  mC extract: Extract_mc_regional-frac_20261209_173002.tsv.gz
+  hmC extract:Extract_hmc_regional-frac_20261209_173002.tsv.gz
+
+--- Loading K119ub peak-level DMR data ---
+  mC DMR:  40987 peaks (15935 significant at q < 0.05)
+  hmC DMR: 40987 peaks (9173 significant at q < 0.05)
+    K119ub_Up: 16619 mC peaks, 16619 hmC peaks
+    K119ub_Down: 5016 mC peaks, 5016 hmC peaks
+    K119ub_Invariant: 19352 mC peaks, 19352 hmC peaks
+
+--- 102a: DMR summary statistics by K119ub category ---
+  Summary table:
+# A tibble: 6 × 7
+  k119ub_category total n_sig n_hyper n_hypo pct_sig modification
+  <chr>           <int> <int>   <int>  <int>   <dbl> <chr>       
+1 Invariant       19352  6548    2929   3619    33.8 5mC         
+2 K119ub Gained   16619  7797    5936   1861    46.9 5mC         
+3 K119ub Lost      5016  1590     390   1200    31.7 5mC         
+4 Invariant       19352  3831    2032   1799    19.8 5hmC        
+5 K119ub Gained   16619  4494    2786   1708    27   5hmC        
+6 K119ub Lost      5016   848     395    453    16.9 5hmC        
+  Saved: 102a_dmr_summary_by_k119ub/{pdf,svg,jpg}
+
+--- 102b: Volcano plots by K119ub category ---
+  Saved: 102b_volcano_mc_k119ub/{pdf,svg,jpg}
+  Saved: 102b_volcano_hmc_k119ub/{pdf,svg,jpg}
+
+--- 102c: Per-sample methylation levels by K119ub category ---
+  mC extract:  330832 rows (peaks x samples)
+  hmC extract: 330832 rows (peaks x samples)
+
+  Condition comparisons (Wilcoxon):
+    5mC @ K119ub Gained: ctrl=0.4818, mut=0.5069, p = 2.86e-02
+    5mC @ K119ub Lost: ctrl=0.5173, mut=0.5057, p = 2.86e-02
+    5mC @ Invariant: ctrl=0.4943, mut=0.4926, p = 2.00e-01
+    5hmC @ K119ub Gained: ctrl=0.1941, mut=0.1999, p = 2.86e-02
+    5hmC @ K119ub Lost: ctrl=0.1408, mut=0.1394, p = 2.00e-01
+    5hmC @ Invariant: ctrl=0.1733, mut=0.1740, p = 3.43e-01
+  Saved: 102c_methylation_levels_by_category/{pdf,svg,jpg}
+
+--- 102d: Effect size distribution for significant peaks ---
+  Saved: 102d_effect_size_distribution/{pdf,svg,jpg}
+
+--- 102e: DMR enrichment in K119ub categories ---
+  Enrichment results:
+    5mC Hypermethylated @ K119ub Gained: OR=3.12 [2.96-3.28], p < 2.2e-16 (adj p < 2.2e-16)
+    5mC Hypomethylated @ K119ub Gained: OR=0.55 [0.52-0.58], p < 2.2e-16 (adj p < 2.2e-16)
+    5hmC Hypermethylated @ K119ub Gained: OR=1.72 [1.61-1.83], p < 2.2e-16 (adj p < 2.2e-16)
+    5hmC Hypomethylated @ K119ub Gained: OR=1.12 [1.04-1.20], p = 1.81e-03 (adj p = 2.07e-03)
+    5mC Hypermethylated @ K119ub Lost: OR=0.47 [0.42-0.53], p < 2.2e-16 (adj p < 2.2e-16)
+    5mC Hypomethylated @ K119ub Lost: OR=1.37 [1.27-1.47], p = 4.44e-16 (adj p = 7.10e-16)
+    5hmC Hypermethylated @ K119ub Lost: OR=0.73 [0.65-0.82], p = 1.68e-08 (adj p = 2.23e-08)
+    5hmC Hypomethylated @ K119ub Lost: OR=0.97 [0.87-1.08], p = 5.84e-01 (adj p = 5.84e-01)
+Warning message:
+`geom_errorbarh()` was deprecated in ggplot2 4.0.0.
+ℹ Please use the `orientation` argument of `geom_errorbar()` instead. 
+`height` was translated to `width`.
+`height` was translated to `width`.
+`height` was translated to `width`.
+  Saved: 102e_enrichment_forest_plot/{pdf,svg,jpg}
+
+--- 102f: mC vs hmC direction concordance ---
+  Peaks with both mC and hmC results: 40987
+  Saved: 102f_mc_vs_hmc_concordance/{pdf,svg,jpg}
+  Quadrant analysis (both mC and hmC significant, gained/lost peaks only):
+ k119ub_category mC_down_hmC_down mC_down_hmC_up mC_up_hmC_down mC_up_hmC_up
+   K119ub Gained              186            728           1164          945
+     K119ub Lost              115            176            129           37
+
+================================================================================
+Section 102 complete.
+Plots: /Users/zakiralibhai/early-modality/plots/visualizations/102_k119ub_peak_methylation
+Tables: /Users/zakiralibhai/early-modality/plots/visualizations/tables/102_k119ub_*.tsv
+================================================================================

@@ -1,0 +1,822 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Downstream analyses walkthrough</title>
+<style>
+/* --- Tokens --- */
+:root {
+  --surface: #F7F8FA;
+  --surface-raised: #FFFFFF;
+  --text: #1E2328;
+  --text-secondary: #4A5568;
+  --accent: #2E6B8A;
+  --accent-light: #E8F1F5;
+  --emphasis: #D4713B;
+  --emphasis-light: #FDF0E8;
+  --subtle: #8B95A2;
+  --border: #D8DCE2;
+  --loss: #2C7BB6;
+  --gain: #D7191C;
+  --warn-bg: #FFF3CD;
+  --warn-border: #E6C85C;
+  --warn-text: #6B5900;
+  --sidebar-bg: #EEF0F3;
+  --sidebar-active: #2E6B8A;
+  --row-alt: #F2F4F7;
+  --code-bg: #ECEEF2;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --surface: #1A1D23;
+    --surface-raised: #22262E;
+    --text: #E1E4E8;
+    --text-secondary: #9CA3AF;
+    --accent: #5BA3C9;
+    --accent-light: #1E3040;
+    --emphasis: #E8935A;
+    --emphasis-light: #3A2A1A;
+    --subtle: #6B7585;
+    --border: #353A44;
+    --loss: #5BA3C9;
+    --gain: #E07060;
+    --warn-bg: #3A3520;
+    --warn-border: #8A7A30;
+    --warn-text: #E6D88A;
+    --sidebar-bg: #16191F;
+    --sidebar-active: #5BA3C9;
+    --row-alt: #1E222A;
+    --code-bg: #282C34;
+  }
+}
+:root[data-theme="dark"] {
+  --surface: #1A1D23;
+  --surface-raised: #22262E;
+  --text: #E1E4E8;
+  --text-secondary: #9CA3AF;
+  --accent: #5BA3C9;
+  --accent-light: #1E3040;
+  --emphasis: #E8935A;
+  --emphasis-light: #3A2A1A;
+  --subtle: #6B7585;
+  --border: #353A44;
+  --loss: #5BA3C9;
+  --gain: #E07060;
+  --warn-bg: #3A3520;
+  --warn-border: #8A7A30;
+  --warn-text: #E6D88A;
+  --sidebar-bg: #16191F;
+  --sidebar-active: #5BA3C9;
+  --row-alt: #1E222A;
+  --code-bg: #282C34;
+}
+
+/* --- Reset --- */
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+body {
+  font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  font-size: 15px;
+  line-height: 1.6;
+  color: var(--text);
+  background: var(--surface);
+}
+
+/* --- Layout --- */
+.page { display: flex; min-height: 100vh; }
+
+nav.sidebar {
+  position: sticky;
+  top: 0;
+  height: 100vh;
+  width: 220px;
+  min-width: 220px;
+  background: var(--sidebar-bg);
+  border-right: 1px solid var(--border);
+  overflow-y: auto;
+  padding: 1.5rem 0;
+  font-size: 13px;
+  z-index: 10;
+}
+nav.sidebar .nav-title {
+  font-weight: 600;
+  font-size: 14px;
+  color: var(--accent);
+  padding: 0 1rem 0.75rem;
+  letter-spacing: -0.01em;
+}
+nav.sidebar a {
+  display: block;
+  padding: 0.35rem 1rem;
+  color: var(--text-secondary);
+  text-decoration: none;
+  border-left: 3px solid transparent;
+  transition: background 0.15s, border-color 0.15s;
+}
+nav.sidebar a:hover { background: var(--accent-light); }
+nav.sidebar a.active {
+  color: var(--sidebar-active);
+  border-left-color: var(--sidebar-active);
+  font-weight: 600;
+  background: var(--accent-light);
+}
+nav.sidebar .nav-group { margin-top: 1rem; }
+nav.sidebar .nav-group-label {
+  font-size: 10px;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: var(--subtle);
+  padding: 0 1rem 0.25rem;
+}
+
+main {
+  flex: 1;
+  max-width: 1100px;
+  margin: 0 auto;
+  padding: 2.5rem 2rem 4rem;
+}
+
+/* --- Typography --- */
+h1 {
+  font-size: 1.75rem;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  color: var(--text);
+  margin-bottom: 0.5rem;
+}
+h1 .subtitle {
+  display: block;
+  font-size: 0.9rem;
+  font-weight: 400;
+  color: var(--text-secondary);
+  margin-top: 0.25rem;
+}
+h2 {
+  font-size: 1.25rem;
+  font-weight: 600;
+  color: var(--accent);
+  margin: 3rem 0 1rem;
+  padding-bottom: 0.5rem;
+  border-bottom: 2px solid var(--accent);
+  letter-spacing: -0.01em;
+}
+h3 {
+  font-size: 1rem;
+  font-weight: 600;
+  color: var(--text);
+  margin: 1.5rem 0 0.75rem;
+}
+p { margin-bottom: 0.75rem; max-width: 65ch; }
+code {
+  font-family: ui-monospace, "SF Mono", "Cascadia Code", Menlo, monospace;
+  font-size: 0.85em;
+  background: var(--code-bg);
+  padding: 0.15em 0.35em;
+  border-radius: 3px;
+}
+
+/* --- Stat tiles --- */
+.stats {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1rem;
+  margin: 1rem 0 1.5rem;
+}
+.stat {
+  flex: 1;
+  min-width: 140px;
+  background: var(--surface-raised);
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  padding: 1rem 1.25rem;
+}
+.stat .value {
+  font-family: ui-monospace, "SF Mono", Menlo, monospace;
+  font-variant-numeric: tabular-nums;
+  font-size: 1.6rem;
+  font-weight: 700;
+  color: var(--emphasis);
+  line-height: 1.2;
+}
+.stat .label {
+  font-size: 0.8rem;
+  color: var(--text-secondary);
+  margin-top: 0.25rem;
+}
+.stat.highlight { border-color: var(--emphasis); background: var(--emphasis-light); }
+.stat.highlight .value { color: var(--emphasis); }
+
+/* --- Tables --- */
+.table-wrap { overflow-x: auto; margin: 1rem 0 1.5rem; }
+table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.875rem;
+  font-variant-numeric: tabular-nums;
+}
+thead th {
+  text-align: left;
+  padding: 0.6rem 0.75rem;
+  background: var(--accent);
+  color: #fff;
+  font-weight: 600;
+  font-size: 0.8rem;
+  position: sticky;
+  top: 0;
+}
+tbody td {
+  padding: 0.5rem 0.75rem;
+  border-bottom: 1px solid var(--border);
+}
+tbody tr:nth-child(even) { background: var(--row-alt); }
+td.num {
+  font-family: ui-monospace, "SF Mono", Menlo, monospace;
+  text-align: right;
+}
+
+/* --- Method/result boxes --- */
+.method {
+  background: var(--accent-light);
+  border-radius: 6px;
+  padding: 0.75rem 1rem;
+  margin: 0.75rem 0;
+  font-size: 0.875rem;
+}
+.method .tag {
+  display: inline-block;
+  background: var(--accent);
+  color: #fff;
+  font-size: 0.7rem;
+  font-weight: 700;
+  padding: 0.15em 0.5em;
+  border-radius: 3px;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  margin-right: 0.5rem;
+}
+
+/* --- Plots --- */
+.plot-wrap {
+  margin: 1.25rem 0;
+  background: var(--surface-raised);
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  overflow: hidden;
+}
+.plot-wrap img {
+  display: block;
+  width: 100%;
+  max-width: 100%;
+  height: auto;
+}
+.plot-caption {
+  padding: 0.5rem 1rem;
+  font-size: 0.8rem;
+  color: var(--text-secondary);
+  border-top: 1px solid var(--border);
+}
+
+/* --- Direction bar --- */
+.dir-bar {
+  display: flex;
+  height: 32px;
+  border-radius: 4px;
+  overflow: hidden;
+  margin: 0.75rem 0;
+  font-size: 0.8rem;
+  font-weight: 600;
+  color: #fff;
+}
+.dir-bar .loss { background: var(--loss); display: flex; align-items: center; justify-content: center; }
+.dir-bar .gain { background: var(--gain); display: flex; align-items: center; justify-content: center; }
+
+/* --- Warning banner --- */
+.warn {
+  background: var(--warn-bg);
+  border: 1px solid var(--warn-border);
+  color: var(--warn-text);
+  border-radius: 6px;
+  padding: 1rem 1.25rem;
+  margin: 1rem 0;
+  font-weight: 600;
+  font-size: 0.95rem;
+}
+
+/* --- Collapsible --- */
+details {
+  background: var(--surface-raised);
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  margin: 0.75rem 0;
+}
+details summary {
+  padding: 0.75rem 1rem;
+  font-weight: 600;
+  cursor: pointer;
+  color: var(--accent);
+  user-select: none;
+}
+details summary:hover { background: var(--accent-light); border-radius: 6px; }
+details[open] summary { border-bottom: 1px solid var(--border); border-radius: 6px 6px 0 0; }
+details .inner { padding: 1rem; }
+
+/* --- Responsive --- */
+@media (max-width: 1000px) {
+  nav.sidebar { display: none; }
+  main { padding: 1.5rem 1rem; }
+}
+
+/* --- Focus --- */
+a:focus-visible, summary:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+</style>
+</head>
+<body>
+<div class="page">
+
+<nav class="sidebar">
+  <div class="nav-title">Downstream analyses</div>
+
+  <div class="nav-group">
+    <div class="nav-group-label">Regulatory elements</div>
+    <a href="#reg-intro">Adult regulatory elements</a>
+    <a href="#reg-profiles">Metagene profiles</a>
+    <a href="#reg-comparison">Adult vs P12</a>
+  </div>
+  <div class="nav-group">
+    <div class="nav-group-label">Exon boundaries</div>
+    <a href="#exon-intro">Exon delta methylation</a>
+    <a href="#exon-profiles">Quartile profiles</a>
+    <a href="#exon-delta">Delta plots</a>
+  </div>
+  <div class="nav-group">
+    <div class="nav-group-label">CpG islands</div>
+    <a href="#cpg-intro">Adult CpG islands</a>
+    <a href="#cpg-direction">Direction</a>
+    <a href="#cpg-volcanos">Volcanos</a>
+    <a href="#cpg-coordinated">Coordinated</a>
+  </div>
+  <div class="nav-group">
+    <div class="nav-group-label">K119ub peaks</div>
+    <a href="#k119-intro">K119ub peak methylation</a>
+    <a href="#k119-summary">DMR summary</a>
+    <a href="#k119-enrichment">Enrichment</a>
+    <a href="#k119-levels">Methylation levels</a>
+    <a href="#k119-concordance">Concordance</a>
+  </div>
+</nav>
+
+<main>
+
+<!-- ============================================================ -->
+<!-- SECTION 06b: ADULT REGULATORY ELEMENT METAGENE PROFILES -->
+<!-- ============================================================ -->
+
+<h1 id="reg-intro">Adult regulatory element metagene profiles
+  <span class="subtitle">Section 06b | Adult timepoint | CG methylation + RNA-seq at regulatory elements</span>
+</h1>
+
+<p>Metagene profiles of 5mC, 5hmC, and RNA-seq signal centered on three classes of adult regulatory elements: active promoters, active enhancers, and primed enhancers. Regulatory BEDs generated from Late-timepoint ChIP-seq peaks using bedtools intersection logic.</p>
+
+<div class="method"><span class="tag">Method</span> Regulatory BEDs from <code>02b_generate_regulatory_beds_adult.sb</code>. Active promoters: H3K4me3 overlapping H3K27ac, within 2 kb of protein-coding TSS. Active enhancers: H3K27ac, not H3K4me3, not within 2 kb of TSS (revised definition: K4me1 requirement dropped). Primed enhancers: H3K4me1, not H3K27ac, not H3K27me3, not K4me3, not within 2 kb of TSS. computeMatrix via deeptools <code>reference-point</code> mode, center, +/- 10 kb, 50 bp bins. BigWigs: per-CpG fraction adult methylation from <code>merged_percpg_adult/</code> + adult RNA-seq. R visualization via <code>section_06b_regulatory_metagene_adult.R</code> using ggplot2.</div>
+
+<div class="stats">
+  <div class="stat">
+    <div class="value">4,023</div>
+    <div class="label">Active promoters</div>
+  </div>
+  <div class="stat">
+    <div class="value">8,967</div>
+    <div class="label">Active enhancers</div>
+  </div>
+  <div class="stat highlight">
+    <div class="value">81,216</div>
+    <div class="label">Primed enhancers</div>
+  </div>
+</div>
+
+<!-- Regulatory profiles -->
+
+<h2 id="reg-profiles">Metagene profiles</h2>
+
+<h3>5mC at adult regulatory elements</h3>
+<div class="plot-wrap">
+  <img src="../plots/visualizations/06b_regulatory_metagene_adult/06b_a_mc_regulatory_profiles_adult/06b_a_mc_regulatory_profiles_adult.jpg" alt="06b-a 5mC regulatory profiles adult">
+  <div class="plot-caption">5mC metagene profiles centered on adult regulatory element midpoints (+/- 10 kb). Control and Mutant.</div>
+</div>
+
+<h3>5hmC at adult regulatory elements</h3>
+<div class="plot-wrap">
+  <img src="../plots/visualizations/06b_regulatory_metagene_adult/06b_b_hmc_regulatory_profiles_adult/06b_b_hmc_regulatory_profiles_adult.jpg" alt="06b-b 5hmC regulatory profiles adult">
+  <div class="plot-caption">5hmC metagene profiles at adult regulatory elements. Active enhancers show the highest hydroxymethylation.</div>
+</div>
+
+<h3>Delta (Mutant - Control) at adult regulatory elements</h3>
+<div class="plot-wrap">
+  <img src="../plots/visualizations/06b_regulatory_metagene_adult/06b_c_delta_regulatory_profiles_adult/06b_c_delta_regulatory_profiles_adult.jpg" alt="06b-c delta regulatory profiles adult">
+  <div class="plot-caption">Delta (Mutant - Control) metagene profiles. Positive = higher in Mutant.</div>
+</div>
+
+<h3>RNA-seq signal at adult regulatory elements</h3>
+<div class="plot-wrap">
+  <img src="../plots/visualizations/06b_regulatory_metagene_adult/06b_d_rna_regulatory_profiles_adult/06b_d_rna_regulatory_profiles_adult.jpg" alt="06b-d RNA regulatory profiles adult">
+  <div class="plot-caption">RNA-seq signal at adult regulatory elements, Control vs Mutant.</div>
+</div>
+
+<!-- Adult vs P12 comparison -->
+
+<h2 id="reg-comparison">Adult vs P12 comparison</h2>
+
+<div class="table-wrap">
+<table>
+<thead>
+  <tr><th>Class</th><th>Adult regions</th><th>P12 regions</th><th>Adult 5mC ctrl</th><th>P12 5mC ctrl</th><th>Adult 5hmC ctrl</th><th>P12 5hmC ctrl</th></tr>
+</thead>
+<tbody>
+  <tr><td>Active promoters</td><td class="num">4,023</td><td class="num">6,328</td><td class="num">0.450</td><td class="num">0.535</td><td class="num">0.145</td><td class="num">0.051</td></tr>
+  <tr><td>Active enhancers</td><td class="num">8,967</td><td class="num">9,908</td><td class="num">0.460</td><td class="num">0.562</td><td class="num">0.244</td><td class="num">0.087</td></tr>
+  <tr><td>Primed enhancers</td><td class="num">81,216</td><td class="num">63,710</td><td class="num">0.586</td><td class="num">0.652</td><td class="num">0.199</td><td class="num">0.070</td></tr>
+</tbody>
+</table>
+</div>
+
+<p>5mC is lower at all three regulatory classes in adult vs P12. 5hmC at active enhancers is about 3x higher in adult (0.244) than P12 (0.087). The revised enhancer definition (K27ac only, no K4me1 requirement) produced fewer active enhancers in adult (8,967 vs 9,908 in P12), and far more primed enhancers (81,216 vs 63,710) since the adult K4me1 file has 113K peaks.</p>
+
+
+<!-- ============================================================ -->
+<!-- SECTION 99b: ADULT EXON BOUNDARY DELTA METHYLATION -->
+<!-- ============================================================ -->
+
+<h2 id="exon-intro">Adult exon boundary delta methylation</h2>
+
+<h1 id="exon-intro-title" style="margin-top:0">Exon boundary methylation profiles (adult)
+  <span class="subtitle">Section 99b | Adult timepoint | 5mC and 5hmC at exon starts, stratified by gene-level methylation quartile</span>
+</h1>
+
+<p>Metagene profiles of 5mC and 5hmC centered on protein-coding exon start sites, using adult CG methylation bigWigs. Genes are assigned to quartiles by their mean 5mC level in the Control condition. The delta (Mutant - Control) profiles show the genotype effect stratified by baseline methylation.</p>
+
+<div class="method"><span class="tag">Method</span> Exon start BEDs from gencode vM25 annotation (timepoint-agnostic, same as P12 analysis). computeMatrix via deeptools <code>reference-point</code> mode, center, +/- 4 kb, 20 bp bins. BigWigs: per-CpG fraction adult methylation from <code>merged_percpg_adult/</code>. Gene-level 5mC quartiles computed from Control condition mean. R visualization via <code>section_99b_exon_metagene_adult.R</code> using ggplot2.</div>
+
+<div class="stats">
+  <div class="stat">
+    <div class="value">20,732</div>
+    <div class="label">Genes (4 quartiles)</div>
+  </div>
+  <div class="stat">
+    <div class="value">294,724</div>
+    <div class="label">Total exon starts</div>
+  </div>
+</div>
+
+<h2 id="exon-profiles">Exon boundary profiles by methylation quartile</h2>
+
+<div class="table-wrap">
+<table>
+<thead>
+  <tr><th>Quartile</th><th>Genes</th><th>Exons</th><th>5mC ctrl</th><th>5mC mut</th><th>5hmC ctrl</th><th>5hmC mut</th></tr>
+</thead>
+<tbody>
+  <tr><td>Q1 (lowest)</td><td class="num">5,183</td><td class="num">58,667</td><td class="num">0.375</td><td class="num">0.392</td><td class="num">0.144</td><td class="num">0.131</td></tr>
+  <tr><td>Q2</td><td class="num">5,183</td><td class="num">82,388</td><td class="num">0.575</td><td class="num">0.586</td><td class="num">0.137</td><td class="num">0.123</td></tr>
+  <tr><td>Q3</td><td class="num">5,183</td><td class="num">86,917</td><td class="num">0.685</td><td class="num">0.688</td><td class="num">0.104</td><td class="num">0.095</td></tr>
+  <tr><td>Q4 (highest)</td><td class="num">5,183</td><td class="num">66,752</td><td class="num">0.776</td><td class="num">0.775</td><td class="num">0.066</td><td class="num">0.062</td></tr>
+</tbody>
+</table>
+</div>
+
+<p>Mutant 5hmC is consistently lower than Control across all quartiles. The difference is largest in Q1 (0.144 vs 0.131) and smallest in Q4 (0.066 vs 0.062). 5mC shows a slight upward shift in Mutant at Q1 and Q2, with no difference at Q3-Q4.</p>
+
+<h3>5mC profiles by quartile</h3>
+<div class="plot-wrap">
+  <img src="../plots/visualizations/99b_exon_metagene_adult/99b_a_mc_quartile_profiles_adult/99b_a_mc_quartile_profiles_adult.jpg" alt="99b-a 5mC quartile profiles adult">
+  <div class="plot-caption">5mC metagene profiles at exon starts, stratified by gene-level 5mC quartile. Adult timepoint.</div>
+</div>
+
+<h3>5hmC profiles by quartile</h3>
+<div class="plot-wrap">
+  <img src="../plots/visualizations/99b_exon_metagene_adult/99b_b_hmc_quartile_profiles_adult/99b_b_hmc_quartile_profiles_adult.jpg" alt="99b-b 5hmC quartile profiles adult">
+  <div class="plot-caption">5hmC metagene profiles at exon starts. Mutant is consistently lower at all quartiles.</div>
+</div>
+
+<h2 id="exon-delta">Delta (Mutant - Control) profiles</h2>
+
+<div class="plot-wrap">
+  <img src="../plots/visualizations/99b_exon_metagene_adult/99b_c_delta_quartile_profiles_adult/99b_c_delta_quartile_profiles_adult.jpg" alt="99b-c delta quartile profiles adult">
+  <div class="plot-caption">Delta (Mutant - Control) profiles at exon starts by quartile. YlOrRd color scale.</div>
+</div>
+
+<h3>First exon vs internal exons</h3>
+<div class="plot-wrap">
+  <img src="../plots/visualizations/99b_exon_metagene_adult/99b_d_first_vs_internal_adult/99b_d_first_vs_internal_adult.jpg" alt="99b-d first vs internal exons adult">
+  <div class="plot-caption">First exon vs internal exon methylation profiles, Control condition, adult timepoint.</div>
+</div>
+
+
+<!-- ============================================================ -->
+<!-- SECTION 101: CpG ISLAND GENOTYPE COMPARISON (ADULT) -->
+<!-- ============================================================ -->
+
+<h2 id="cpg-intro">CpG island genotype comparison (adult)</h2>
+
+<h1 id="cpg-intro-title" style="margin-top:0">CpG island mC and hmC DMRs (adult)
+  <span class="subtitle">Section 101 | Adult timepoint | Control vs Mutant at CpG islands | CG context</span>
+</h1>
+
+<p>CpG island DMRs from the adult genotype comparison. Each island annotated with its nearest TSS gene. CpG islands are resistant to genotype effects: 5.0% significant for mC vs 51.4% of gene bodies. Both mC and hmC predominantly decrease in the mutant at significant islands.</p>
+
+<div class="method"><span class="tag">Method</span> Section 101. Adult CpG island DMR BEDs (13-column) loaded via <code>load_dmr_bed()</code> + <code>dedup_by_coordinates()</code>. Nearest gene via <code>GenomicRanges::nearest()</code> against <code>GenomicFeatures::genes(TxDb.Mmusculus.UCSC.mm10.knownGene)</code>, Entrez-to-symbol via <code>AnnotationDbi::select(org.Mm.eg.db)</code>. mC and hmC tables joined by island coordinates. Direction computed from significant islands. Volcano plot colored by <code>-log10(q)</code> vs <code>mod_difference</code>. Coordinated islands: significant in both mC and hmC.</div>
+
+<div class="stats">
+  <div class="stat">
+    <div class="value">8,910</div>
+    <div class="label">Islands tested</div>
+  </div>
+  <div class="stat">
+    <div class="value">442</div>
+    <div class="label">mC significant (5.0%)</div>
+  </div>
+  <div class="stat">
+    <div class="value">172</div>
+    <div class="label">hmC significant (1.9%)</div>
+  </div>
+  <div class="stat highlight">
+    <div class="value">45</div>
+    <div class="label">Coordinated (both marks)</div>
+  </div>
+</div>
+
+<div class="table-wrap">
+<table>
+<thead>
+  <tr><th>Region</th><th>5mC sig</th><th>5mC total</th><th>5mC %</th><th>5hmC sig</th><th>5hmC total</th><th>5hmC %</th></tr>
+</thead>
+<tbody>
+  <tr><td>Gene body</td><td class="num">10,775</td><td class="num">20,969</td><td class="num">51.4%</td><td class="num">11,484</td><td class="num">20,969</td><td class="num">54.8%</td></tr>
+  <tr><td>CpG island</td><td class="num">442</td><td class="num">8,910</td><td class="num">5.0%</td><td class="num">172</td><td class="num">8,910</td><td class="num">1.9%</td></tr>
+</tbody>
+</table>
+</div>
+
+<h2 id="cpg-direction">Direction of CpG island changes</h2>
+
+<p>Both marks predominantly decrease in the mutant at significant islands. mC decreases in 72.4%, hmC in 84.9%.</p>
+
+<div class="table-wrap">
+<table>
+<thead>
+  <tr><th>Mark</th><th>Decreased</th><th>Increased</th><th>% decreased</th></tr>
+</thead>
+<tbody>
+  <tr><td>5mC</td><td class="num">320</td><td class="num">122</td><td class="num">72.4%</td></tr>
+  <tr><td>5hmC</td><td class="num">146</td><td class="num">26</td><td class="num">84.9%</td></tr>
+</tbody>
+</table>
+</div>
+
+<h3>CpG island 5mC direction</h3>
+<div class="dir-bar">
+  <div class="loss" style="flex:72.4">320 decreased (72.4%)</div>
+  <div class="gain" style="flex:27.6">122 increased (27.6%)</div>
+</div>
+
+<h3>CpG island 5hmC direction</h3>
+<div class="dir-bar">
+  <div class="loss" style="flex:84.9">146 decreased (84.9%)</div>
+  <div class="gain" style="flex:15.1">26 increased (15.1%)</div>
+</div>
+
+<div class="plot-wrap">
+  <img src="../plots/visualizations/101_cpg_island_genotype_late/101a_significance_overview/101a_significance_overview.jpg" alt="101a significance overview">
+  <div class="plot-caption">Significance rates at gene bodies vs CpG islands, adult genotype comparison.</div>
+</div>
+
+<div class="plot-wrap">
+  <img src="../plots/visualizations/101_cpg_island_genotype_late/101b_direction_bars/101b_direction_bars.jpg" alt="101b direction bars">
+  <div class="plot-caption">Direction of significant changes at CpG islands: decreased vs increased, by mark.</div>
+</div>
+
+<h2 id="cpg-volcanos">Volcano plots</h2>
+
+<div class="plot-wrap">
+  <img src="../plots/visualizations/101_cpg_island_genotype_late/101c_volcano_mc/101c_volcano_mc.jpg" alt="101c volcano mC">
+  <div class="plot-caption">5mC volcano: <code>mod_difference</code> (Mutant - Control) vs <code>-log10(q)</code>. 442 significant islands.</div>
+</div>
+
+<div class="plot-wrap">
+  <img src="../plots/visualizations/101_cpg_island_genotype_late/101c_volcano_hmc/101c_volcano_hmc.jpg" alt="101c volcano hmC">
+  <div class="plot-caption">5hmC volcano: 172 significant islands. Smaller effect sizes than mC.</div>
+</div>
+
+<div class="plot-wrap">
+  <img src="../plots/visualizations/101_cpg_island_genotype_late/101c_volcano_combined/101c_volcano_combined.jpg" alt="101c volcano combined">
+  <div class="plot-caption">Combined mC + hmC volcano, points colored by mark.</div>
+</div>
+
+<h2 id="cpg-coordinated">Coordinated changes</h2>
+
+<p>45 islands are significant in both mC and hmC. The dominant coordinated pattern is mC down / hmC down (40.2% of both-significant islands).</p>
+
+<div class="plot-wrap">
+  <img src="../plots/visualizations/101_cpg_island_genotype_late/101d_coordinated_scatter/101d_coordinated_scatter.jpg" alt="101d coordinated scatter">
+  <div class="plot-caption">Scatter of mC <code>mod_difference</code> vs hmC <code>mod_difference</code> for all tested CpG islands. Points colored by significance status.</div>
+</div>
+
+<div class="plot-wrap">
+  <img src="../plots/visualizations/101_cpg_island_genotype_late/101e_top_coordinated_islands/101e_top_coordinated_islands.jpg" alt="101e top coordinated islands">
+  <div class="plot-caption">Top coordinated CpG islands ranked by combined effect size.</div>
+</div>
+
+
+<!-- ============================================================ -->
+<!-- SECTION 102: K119ub PEAK-LEVEL METHYLATION -->
+<!-- ============================================================ -->
+
+<h2 id="k119-intro">H2AK119ub peak-level methylation</h2>
+
+<h1 id="k119-intro-title" style="margin-top:0">Differential CG methylation at K119ub peaks (adult)
+  <span class="subtitle">Section 102 | Adult timepoint | Peak-level mC and hmC DMRs at ~41K H2AK119ub DiffBind regions</span>
+</h1>
+
+<p>Peak-level differential methylation at adult H2AK119ub DiffBind peaks, classified as K119ub Gained (up in mutant), K119ub Lost (down in mutant), or Invariant. Modality XPLR DMR calling with binomial logistic regression, testing mC and hmC separately at each peak region.</p>
+
+<div class="method"><span class="tag">Method</span> Section 102. 41,354 adult K119ub DiffBind peaks (variable-width, full enriched regions) from <code>data/PI/adult/</code>. Modality pipeline on HPC: <code>modality dmr call</code> with <code>--methylation-contexts num_mc num_hmc</code>, <code>--covariates sex</code>, <code>--min-coverage 10</code>, <code>--condition-order control mutant</code>. CG zarr store (late-output). Regional-frac extracts for per-sample methylation levels. R analysis via <code>section_102_k119ub_peak_methylation.R</code>: DMRs loaded via <code>load_dmr_bed()</code>, stratified by K119ub Annotation column. Fisher's exact test for enrichment vs Invariant (BH-adjusted). Wilcoxon rank-sum for condition comparisons within each category (n=8 samples). Concordance: peaks significant in both mC and hmC, classified by direction quadrant.</div>
+
+<div class="stats">
+  <div class="stat">
+    <div class="value">40,987</div>
+    <div class="label">Peaks tested</div>
+  </div>
+  <div class="stat">
+    <div class="value">15,935</div>
+    <div class="label">mC significant (38.9%)</div>
+  </div>
+  <div class="stat">
+    <div class="value">9,173</div>
+    <div class="label">hmC significant (22.4%)</div>
+  </div>
+  <div class="stat highlight">
+    <div class="value">OR 3.12</div>
+    <div class="label">mC hyper @ K119ub Gained</div>
+  </div>
+</div>
+
+<h2 id="k119-summary">DMR summary by K119ub category</h2>
+
+<div class="table-wrap">
+<table>
+<thead>
+  <tr><th>Category</th><th>Total</th><th>mC sig</th><th>mC hyper</th><th>mC hypo</th><th>mC % sig</th><th>hmC sig</th><th>hmC hyper</th><th>hmC hypo</th><th>hmC % sig</th></tr>
+</thead>
+<tbody>
+  <tr><td>K119ub Gained</td><td class="num">16,619</td><td class="num">7,797</td><td class="num">5,936</td><td class="num">1,861</td><td class="num">46.9%</td><td class="num">4,494</td><td class="num">2,786</td><td class="num">1,708</td><td class="num">27.0%</td></tr>
+  <tr><td>K119ub Lost</td><td class="num">5,016</td><td class="num">1,590</td><td class="num">390</td><td class="num">1,200</td><td class="num">31.7%</td><td class="num">848</td><td class="num">395</td><td class="num">453</td><td class="num">16.9%</td></tr>
+  <tr><td>Invariant</td><td class="num">19,352</td><td class="num">6,548</td><td class="num">2,929</td><td class="num">3,619</td><td class="num">33.8%</td><td class="num">3,831</td><td class="num">2,032</td><td class="num">1,799</td><td class="num">19.8%</td></tr>
+</tbody>
+</table>
+</div>
+
+<p>K119ub Gained peaks have the highest rate of mC significance (46.9%) and a strong bias toward hypermethylation (5,936 hyper vs 1,861 hypo). K119ub Lost peaks show the opposite: more hypomethylation (1,200 hypo vs 390 hyper). Invariant peaks are closer to balanced.</p>
+
+<h3>K119ub Gained peaks: 5mC direction</h3>
+<div class="dir-bar">
+  <div class="gain" style="flex:76.1">5,936 hyper (76.1%)</div>
+  <div class="loss" style="flex:23.9">1,861 hypo (23.9%)</div>
+</div>
+
+<h3>K119ub Lost peaks: 5mC direction</h3>
+<div class="dir-bar">
+  <div class="loss" style="flex:75.5">1,200 hypo (75.5%)</div>
+  <div class="gain" style="flex:24.5">390 hyper (24.5%)</div>
+</div>
+
+<div class="plot-wrap">
+  <img src="../plots/visualizations/102_k119ub_peak_methylation/102a_dmr_summary_by_k119ub/102a_dmr_summary_by_k119ub.jpg" alt="102a DMR summary by K119ub">
+  <div class="plot-caption">DMR counts by K119ub category, faceted by mC/hmC. Bars show hypermethylated vs hypomethylated.</div>
+</div>
+
+<h3>Volcano plots</h3>
+
+<div class="plot-wrap">
+  <img src="../plots/visualizations/102_k119ub_peak_methylation/102b_volcano_mc_k119ub/102b_volcano_mc_k119ub.jpg" alt="102b volcano mC K119ub">
+  <div class="plot-caption">5mC volcano at K119ub peaks, colored by K119ub category. Gained peaks cluster to the right (hypermethylated).</div>
+</div>
+
+<div class="plot-wrap">
+  <img src="../plots/visualizations/102_k119ub_peak_methylation/102b_volcano_hmc_k119ub/102b_volcano_hmc_k119ub.jpg" alt="102b volcano hmC K119ub">
+  <div class="plot-caption">5hmC volcano at K119ub peaks, colored by K119ub category.</div>
+</div>
+
+<h2 id="k119-enrichment">Fisher enrichment: DMRs at K119ub peaks</h2>
+
+<p>Fisher's exact test for enrichment of each DMR direction within each K119ub category, relative to Invariant peaks. BH correction for multiple testing.</p>
+
+<div class="table-wrap">
+<table>
+<thead>
+  <tr><th>Test</th><th>OR</th><th>95% CI</th><th>adj p</th></tr>
+</thead>
+<tbody>
+  <tr><td>mC Hyper @ K119ub Gained</td><td class="num">3.12</td><td class="num">2.96 &ndash; 3.28</td><td class="num">&lt;2.2e-16</td></tr>
+  <tr><td>mC Hypo @ K119ub Gained</td><td class="num">0.55</td><td class="num">0.52 &ndash; 0.58</td><td class="num">&lt;2.2e-16</td></tr>
+  <tr><td>hmC Hyper @ K119ub Gained</td><td class="num">1.72</td><td class="num">1.61 &ndash; 1.83</td><td class="num">&lt;2.2e-16</td></tr>
+  <tr><td>hmC Hypo @ K119ub Gained</td><td class="num">1.12</td><td class="num">1.04 &ndash; 1.20</td><td class="num">2.1e-03</td></tr>
+  <tr><td>mC Hyper @ K119ub Lost</td><td class="num">0.47</td><td class="num">0.42 &ndash; 0.53</td><td class="num">&lt;2.2e-16</td></tr>
+  <tr><td>mC Hypo @ K119ub Lost</td><td class="num">1.37</td><td class="num">1.27 &ndash; 1.47</td><td class="num">7.1e-16</td></tr>
+  <tr><td>hmC Hyper @ K119ub Lost</td><td class="num">0.73</td><td class="num">0.65 &ndash; 0.82</td><td class="num">2.2e-08</td></tr>
+  <tr><td>hmC Hypo @ K119ub Lost</td><td class="num">0.97</td><td class="num">0.87 &ndash; 1.08</td><td class="num">0.584</td></tr>
+</tbody>
+</table>
+</div>
+
+<p>K119ub Gained peaks are strongly enriched for mC hypermethylation (OR = 3.12) and depleted for mC hypomethylation (OR = 0.55). K119ub Lost peaks show the mirror image: enriched for mC hypomethylation (OR = 1.37), depleted for mC hypermethylation (OR = 0.47).</p>
+
+<div class="plot-wrap">
+  <img src="../plots/visualizations/102_k119ub_peak_methylation/102e_enrichment_forest_plot/102e_enrichment_forest_plot.jpg" alt="102e enrichment forest plot">
+  <div class="plot-caption">Forest plot of Fisher's exact test odds ratios. Dashed line at OR = 1. The mirror-image pattern between Gained and Lost is immediately visible.</div>
+</div>
+
+<h2 id="k119-levels">Per-sample methylation levels</h2>
+
+<div class="method"><span class="tag">Method</span> Per-sample mC and hmC fractions from modality regional-frac extract. Per-sample mean computed across all peaks in each K119ub category. Wilcoxon rank-sum test (n = 4 ctrl, n = 4 mut) within each category, BH-adjusted.</div>
+
+<div class="table-wrap">
+<table>
+<thead>
+  <tr><th>Category</th><th>Mark</th><th>Ctrl mean</th><th>Mut mean</th><th>p</th></tr>
+</thead>
+<tbody>
+  <tr><td>K119ub Gained</td><td>5mC</td><td class="num">0.482</td><td class="num">0.507</td><td class="num">0.029</td></tr>
+  <tr><td>K119ub Lost</td><td>5mC</td><td class="num">0.517</td><td class="num">0.506</td><td class="num">0.029</td></tr>
+  <tr><td>Invariant</td><td>5mC</td><td class="num">0.494</td><td class="num">0.493</td><td class="num">0.200</td></tr>
+  <tr><td>K119ub Gained</td><td>5hmC</td><td class="num">0.194</td><td class="num">0.200</td><td class="num">0.029</td></tr>
+  <tr><td>K119ub Lost</td><td>5hmC</td><td class="num">0.141</td><td class="num">0.139</td><td class="num">0.200</td></tr>
+  <tr><td>Invariant</td><td>5hmC</td><td class="num">0.173</td><td class="num">0.174</td><td class="num">0.343</td></tr>
+</tbody>
+</table>
+</div>
+
+<div class="plot-wrap">
+  <img src="../plots/visualizations/102_k119ub_peak_methylation/102c_methylation_levels_by_category/102c_methylation_levels_by_category.jpg" alt="102c methylation levels by K119ub category">
+  <div class="plot-caption">Per-sample mC and hmC fractions by K119ub category, Control vs Mutant. Boxplot of 8 biological replicates (4 ctrl, 4 mut).</div>
+</div>
+
+<h3>Effect size distribution</h3>
+<div class="plot-wrap">
+  <img src="../plots/visualizations/102_k119ub_peak_methylation/102d_effect_size_distribution/102d_effect_size_distribution.jpg" alt="102d effect size distribution">
+  <div class="plot-caption">Distribution of <code>mod_difference</code> for significant peaks, by K119ub category. Separate panels for mC and hmC.</div>
+</div>
+
+<h2 id="k119-concordance">mC/hmC concordance at K119ub peaks</h2>
+
+<p>At peaks significant for both mC and hmC, the direction quadrants reveal distinct patterns by K119ub category.</p>
+
+<div class="table-wrap">
+<table>
+<thead>
+  <tr><th>Category</th><th>mC&#x2191;/hmC&#x2193;</th><th>mC&#x2191;/hmC&#x2191;</th><th>mC&#x2193;/hmC&#x2191;</th><th>mC&#x2193;/hmC&#x2193;</th></tr>
+</thead>
+<tbody>
+  <tr><td>K119ub Gained</td><td class="num">1,164</td><td class="num">945</td><td class="num">728</td><td class="num">186</td></tr>
+  <tr><td>K119ub Lost</td><td class="num">129</td><td class="num">37</td><td class="num">176</td><td class="num">115</td></tr>
+</tbody>
+</table>
+</div>
+
+<p>At K119ub Gained peaks, the most common pattern is mC up / hmC down (1,164 peaks), followed by mC up / hmC up (945). At K119ub Lost peaks, mC down / hmC up dominates (176).</p>
+
+<div class="plot-wrap">
+  <img src="../plots/visualizations/102_k119ub_peak_methylation/102f_mc_vs_hmc_concordance/102f_mc_vs_hmc_concordance.jpg" alt="102f mC vs hmC concordance">
+  <div class="plot-caption">Scatter of mC <code>mod_difference</code> vs hmC <code>mod_difference</code> at peaks significant for both marks, colored by K119ub category. Quadrant analysis.</div>
+</div>
+
+</main>
+</div>
+
+<script>
+(function() {
+  var links = document.querySelectorAll('nav.sidebar a');
+  var sections = [];
+  links.forEach(function(a) {
+    var id = a.getAttribute('href');
+    if (id && id.startsWith('#')) {
+      var el = document.getElementById(id.slice(1));
+      if (el) sections.push({ el: el, link: a });
+    }
+  });
+  function update() {
+    var scrollY = window.scrollY + 80;
+    var current = null;
+    for (var i = sections.length - 1; i >= 0; i--) {
+      if (sections[i].el.offsetTop <= scrollY) { current = sections[i]; break; }
+    }
+    links.forEach(function(a) { a.classList.remove('active'); });
+    if (current) current.link.classList.add('active');
+  }
+  window.addEventListener('scroll', update, { passive: true });
+  update();
+})();
+</script>
+</body>
+</html>

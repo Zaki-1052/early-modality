@@ -1,0 +1,1348 @@
+ ▐▛███▛█   Claude Code v2.1.340
+▝▜██████▀  Opus 4.6 · Claude Max
+ ▝▝   ▝▝   ~/early-modality
+
+
+❯ @docs/12-2-summary.md @docs/12-2.md                                           
+                                                                                
+  1. Regulatory element analysis on adult timepoint — the main one. Cole wants  
+  adult prioritized over P12. Specifically:                                     
+     - Redefine active enhancers as K27 acetyl only (drop K4 trimethyl from the 
+  definition)                                                                   
+     - Use adult BED files and bigWigs throughout                               
+     - Same framework as your P12 regulatory element analysis (active           
+  promoters, active enhancers, primed enhancers), just on adult data            
+       lets plan this out based on the existing scripts                         
+  ⎿  Read docs/12-2-summary.md (61 lines)
+  ⎿  Read docs/12-2.md (226 lines)
+
+⏺ Chat
+
+  Planning the adult regulatory element analysis. Let me explore the existing
+  P12 scripts and data layout first.
+
+⏺ 2 background agents launched (↓ to manage)
+   ├ explore-reg-elements: Find P12 regulatory element scripts
+   └ explore-data-layout: Find BED/bigWig data paths
+
+⏺ Both agents are exploring the codebase now — one looking for the existing
+  regulatory element scripts, the other mapping out the BED/bigWig data layout.
+  I'll draft the plan once they return.
+
+✻ Baked for 25s · done Tuesday 10:08 PM
+
+⏺ Agent "Find P12 regulatory element scripts" finished · 1m 50s
+
+✻ Crunched for 2s · done Tuesday 10:10 PM
+
+❯ also these pls:                                                               
+                                                                                
+  2. Regulatory element analysis on adult timepoint (Dec 2) — redefine active   
+  enhancers as K27 acetyl only (drop K4 trimethyl), use adult BED files and     
+  bigWigs throughout.                                                           
+  3. Late timepoint exon boundary delta methylation plots (Nov 25) — Cole asked 
+  directly: "do you have that type of plot for the late time point?" You said   
+  no. The yellow/red delta-methylation-by-quartile plots, remade with late      
+  data.                                                                         
+     and Rerun with full peaks from BED files                                   
+
+⏺ Expanding the plan to cover all three tasks. Let me explore the existing
+  scripts for the other two as well.
+
+⏺ 2 background agents launched (↓ to manage)
+   ├ explore-exon-delta: Find exon boundary delta methylation scripts
+   └ explore-full-peaks: Find BED peak rerun context
+
+⏺ Agent "Find BED/bigWig data paths" finished · 2m 25s
+
+⏺ Two more agents still running — exploring the exon boundary delta plots and
+  the "full peaks from BED files" context. I'll wait for all results before
+  drafting the plan.
+
+✻ Worked for 26s · done Tuesday 10:11 PM
+
+⏺ Agent "Find exon boundary delta methylation scripts" finished · 1m 33s
+
+✻ Worked for 1s · done Tuesday 10:12 PM
+
+⏺ Agent "Find BED peak rerun context" finished · 1m 55s
+
+⏺ All four exploration agents are back. I have a clear picture of all three
+  tasks. Let me read the critical scripts before designing the plan.
+
+  Read 6 files (ctrl+o to expand)
+
+⏺ Now let me check what adult ChIP peak BED files exist — the regulatory element
+  script uses P12 "Early" peaks, and we need to know whether equivalent adult
+  peak BEDs are available.
+
+  Read 1 file, listed 1 directory (ctrl+o to expand)
+
+⏺ Good — the adult (Late) peak BED files exist in mariner_hi-c/peaks/beds/:
+  K27ac Late, K27me3 Late, K4me1 Late, K4me3 Late. That's everything needed for
+  the adult regulatory element definitions. Let me check one more thing —
+  whether K4me1 Late is available for the revised enhancer definition.
+
+  Read 1 file (ctrl+o to expand)
+
+⏺ I have all the context I need. Let me write the plan.
+
+⏺ Updated plan
+  ⎿  /plan to preview
+
+⏺ Chat
+
+  Plan is drafted. Two things need your input before I finalize:
+
+⏺ Answered Claude's questions:
+  ⎿  · For Task 3 (rerun with full peaks): which analyses should use the 
+     fullpeak BEDs from data/fullpeak/? → Both
+     · What is the Expanse HPC path for the adult merged CG methylation bigWigs?
+     Locally they are at 
+     ~/sdsc/bigwigs/methylation/merged/CG_{mc,hmc}_{ctrl,mut}.bw. The P12 
+     equivalents on HPC are at /expanse/lustre/projects/csd940/zalibhai/biomodal
+     /evoC-run/exports/bigwig/merged_percpg/. → 
+     /expanse/lustre/projects/csd940/zalibhai/sdsc/bigwigs/methylation/merged
+
+⏺ Good — both for the fullpeak rerun, and the adult methylation bigWigs are at
+  /expanse/lustre/projects/csd940/zalibhai/sdsc/bigwigs/methylation/merged. Let
+  me also check where the adult RNA bigWigs live on Expanse, since the
+  computeMatrix for regulatory elements needs them too.
+
+⏺ Answered Claude's questions:
+  ⎿  · The adult regulatory element computeMatrix (Task 1B) also needs the adult
+     RNA-seq bigWigs (RNActrl.bw, RNAmut.bw). Locally these are at ~/bigwigs/. 
+     What is their Expanse path? And are the adult histone bigWigs (K27ac, 
+     K27me3, etc.) at the same Expanse location, in case we want them in the 
+     matrix too? → (base) [zalibhai@login01 bigwigs]$ ls�ATACctrl.bw  
+     DNAmethylationCtrl.bw  H2AK119ubMut.bw  H3K27me1Ctrl.bw  H3K27me3Mut.bw   
+     H3K36me3Mut.bw  histone_mods  MeCP2Mut.bw  old�ATACmut.bw   
+     DNAmethylationMut.bw   H3K27acCtrl.bw   H3K27me1Mut.bw   h3k36me3         
+     H3K4me3Ctrl.bw  k119ub        methylation  RNActrl.bw�CTCF.bw      
+     H2AK119ubCtrl.bw       H3K27acMut.bw    H3K27me3Ctrl.bw  H3K36me3Ctrl.bw  
+     H3K4me3Mut.bw   MeCP2Ctrl.bw  noncg        RNAmut.bw�(base) 
+     [zalibhai@login01 bigwigs]$ 
+     pwd�/expanse/lustre/projects/csd940/zalibhai/sdsc/bigwigs�(base) 
+     [zalibhai@login01 bigwigs]$
+     · For Task 3 modality exports: which fullpeak sets should be exported? All 
+     12 files (P12 + adult, K27ac + K27me3, up/down/invariant), or a subset? → 
+     All 12 fullpeak files
+
+⏺ Got it — adult bigWigs are at
+  /expanse/lustre/projects/csd940/zalibhai/sdsc/bigwigs/. All 12 fullpeak files
+  for modality exports. Let me check how the modality export pipeline is invoked
+  so I can write that into the plan.
+
+  Searched for 2 patterns, read 2 files, ran 2 shell commands (ctrl+o to expand)
+
+⏺ Good — I now have the full picture of the pipeline structure. Let me finalize
+  the plan with all the resolved details.
+
+  Searched for 2 patterns, read 1 file (ctrl+o to expand)
+
+⏺ I now have the complete picture. Let me update the plan with all resolved
+  details.
+⏺ Updated plan
+  ⎿  /plan to preview
+
+⏺ Chat
+
+  Plan is updated with all three tasks, resolved HPC paths, and the execution
+  order. One open item remains:
+
+  NEEDS YOU: For Task 3C (modality exports with fullpeak BEDs), I need the
+  specific modality command for DMR calling with a custom annotation BED. The
+  existing scripts in the repo only show modality export bedgraph and modality 
+  export quant — neither takes an annotation file. What's the command you use to
+  run DMR analysis with custom regions?
+
+  Everything else is ready to go. Tasks 1 and 2 have no blockers — I can start
+  writing those HPC scripts and R scripts as soon as the plan is approved.
+
+⏺ Approved Claude's plan
+  ⎿  Plan saved to: ~/.claude/plans/docs-12-2-summary-md-docs-12-snazzy-sundae-o
+     f-5e02ef87-f8ca-424a-bd3a-9737123885aa.md · /plan to edit
+     Plan: Three Downstream Analyses
+
+     Context
+
+     Three action items from recent lab meetings (Dec 2 and Nov 25) need new HPC
+     scripts, R visualization code, and config updates. All three follow the
+     project's established pattern: write a SLURM batch script, run it on
+     Expanse, rsync the output back, then run an R viz_sections script locally.
+
+     HPC path reference (confirmed):
+     - Adult methylation bigWigs: /expanse/lustre/projects/csd940/zalibhai/sdsc/
+       bigwigs/methylation/merged/CG_{mc,hmc}_{ctrl,mut}.bw
+     - Adult RNA/histone bigWigs:
+       /expanse/lustre/projects/csd940/zalibhai/sdsc/bigwigs/ (RNActrl.bw,
+       RNAmut.bw, H3K27acCtrl.bw, etc.)
+     - Late ChIP peaks:
+       /expanse/lustre/projects/csd940/zalibhai/mariner_hi-c/peaks/beds/
+       (confirm Late files are there; Early files already present)
+     - P12 methylation bigWigs: /expanse/lustre/projects/csd940/zalibhai/biomoda
+       l/evoC-run/exports/bigwig/merged_percpg/
+     - Zarr store (for modality exports): /expanse/lustre/projects/csd940/zalibh
+       ai/biomodal/evoC-run/output/duet-1.6.0_evoC_Bap1_run_6bp/sample_outputs/z
+       arr_store/CG/evoC_Bap1_run.genome.GRCm38_primary_assembly.dedup.CG.zarrz
+
+     ---
+
+     Task 1: Adult Regulatory Element Analysis
+
+     Cole wants adult timepoint prioritized over P12 (Dec 2 meeting). The
+     existing P12 pipeline runs in three stages: generate regulatory BEDs from
+     ChIP peaks → computeMatrix with methylation bigWigs → R metagene plots.
+
+     1A. Generate adult regulatory BEDs
+
+     New script: hpc/scripts/02b_generate_regulatory_beds_adult.sb
+
+     Modeled on hpc/scripts/02_generate_regulatory_beds.sb. Same bedtools
+     intersection logic with two changes: Late peak files and a revised enhancer
+     definition.
+
+     Input peaks (Late timepoint, from mariner_hi-c/peaks/beds/):
+     - H3K27acCerebellumLate2.bed (15,105 peaks)
+     - H3K27me3CerebellumLate1.bed (15,809 peaks)
+     - H3K4me1CerebellumLate1.bed (113,781 peaks)
+     - H3K4me3CerebellumLate2.bed (6,581 peaks)
+     - TSS reference: same mm10_tss.bed
+
+     Updated definitions (Cole, Dec 2):
+     - Active promoters: K4me3 overlapping K27ac, within 2 kb of protein-coding
+       TSS (unchanged)
+     - Active enhancers: K27ac, NOT K4me3, NOT within 2 kb of TSS (changed — 
+       drops the K4me1 requirement entirely; K27ac alone defines enhancers now)
+     - Primed enhancers: K4me1, NOT K27ac, NOT K27me3, NOT K4me3, NOT within 2
+       kb of TSS (unchanged)
+
+     Output to hpc/outputs/regulatory_beds_adult/.
+
+     Resources: shared partition, 4 CPU, 16 GB, 2 hr (same as P12 version — fast
+     job).
+
+     1B. computeMatrix on adult regulatory BEDs
+
+     New script: hpc/scripts/04e_computematrix_meth_reg_adult.sb
+
+     Modeled on hpc/scripts/04a_computematrix_meth_reg.sb. Same parameters:
+     reference-point center, +/- 10 kb, 50 bp bins, 32 CPUs, 128 GB RAM.
+
+     BigWigs (6 total, all adult):
+     - {SDSC_METH}/CG_mc_ctrl.bw, CG_mc_mut.bw, CG_hmc_ctrl.bw, CG_hmc_mut.bw
+     - {SDSC_BW}/RNActrl.bw, RNAmut.bw
+
+     Where SDSC_METH=/expanse/.../sdsc/bigwigs/methylation/merged and
+     SDSC_BW=/expanse/.../sdsc/bigwigs.
+
+     Regions: the three adult regulatory BEDs from step 1A.
+
+     Depends on: Job 1A (via --dependency=afterok).
+
+     Output: hpc/outputs/computematrix/item6_meth_regulatory_adult_{values.tab,r
+     egions.bed,.gz}
+
+     1C. R visualization
+
+     New script: viz_sections/section_06b_regulatory_metagene_adult.R
+
+     Modeled on viz_sections/section_06_regulatory_metagene.R. Reads the adult
+     computeMatrix output from 1B. Same four panels:
+     - 06b-a: 5mCG profiles by regulatory class (ctrl | mut)
+     - 06b-b: 5hmCG profiles by regulatory class (ctrl | mut)
+     - 06b-c: Delta (mut - ctrl) by regulatory class
+     - 06b-d: RNA-seq signal by regulatory class (ctrl | mut)
+
+     Output to plots/visualizations/06b_regulatory_metagene_adult/.
+
+     ---
+
+     Task 2: Late Exon Boundary Delta Methylation Plots
+
+     Cole asked directly on Nov 25: "do you have that type of plot for the late
+     time point?" The yellow/red YlOrRd delta-methylation-by-quartile plots from
+     section 99, remade with adult methylation data.
+
+     2A. computeMatrix on adult methylation at exon starts
+
+     New script: hpc/scripts/04f_computematrix_meth_exon_adult.sb
+
+     Modeled on hpc/scripts/04d_computematrix_meth_exon.sb. Same parameters:
+     reference-point center, +/- 4 kb, 20 bp bins, 32 CPUs, 128 GB RAM.
+
+     BigWigs (4 total, adult CG methylation):
+     - {SDSC_METH}/CG_mc_ctrl.bw, CG_mc_mut.bw, CG_hmc_ctrl.bw, CG_hmc_mut.bw
+
+     Regions: same hpc/outputs/exon_beds/exon_starts.bed (gencode annotation,
+     timepoint-agnostic, already generated by job 03).
+
+     No dependency on other jobs — the exon BED already exists on Expanse.
+
+     Output: hpc/outputs/computematrix/item12_meth_exon_adult_{values.tab,region
+     s.bed,.gz}
+
+     2B. R visualization
+
+     New script: viz_sections/section_99b_exon_metagene_adult.R
+
+     Modeled on viz_sections/section_99_exon_metagene.R. Reads the adult
+     computeMatrix output from 2A. Same four panels:
+     - 99b-a: 5mC profiles by gene-level methylation quartile (ctrl | mut)
+     - 99b-b: 5hmC profiles by gene-level methylation quartile (ctrl | mut)
+     - 99b-c: Delta (mut - ctrl) by quartile — the yellow/red YlOrRd plot Cole
+       asked about
+     - 99b-d: First exon vs internal exon comparison (ctrl)
+
+     Output to plots/visualizations/99b_exon_metagene_adult/.
+
+     ---
+
+     Task 3: Rerun with Full Peaks from BED Files
+
+     From Nov 25: Cole gave fullpeak BED files (variable-width, full enriched
+     regions). The fullpeak files replace the 400bp summit-centered DiffBind
+     peaks used in some existing analyses. This task has two parts: updating the
+     R overlap analyses AND running modality exports on HPC.
+
+     Available fullpeak files (data/fullpeak/):
+
+     P12:
+     - P12_H3K27ac_fullpeak_{up,down,invariant}.bed (1,703 / 5,013 / 22,566
+       peaks)
+     - P12_H3K27me3_fullpeak_{up,down,invariant}.bed (3,192 / 7,144 / 15,537
+       peaks)
+
+     Adult:
+     - K27ac_fullpeak_{up,down,invariant}.bed (5,076 / 6,706 / 13,865 peaks)
+     - K27me3_fullpeak_{up,down,invariant}.bed (2,293 / 4,810 / 11,217 peaks)
+
+     3A. Add fullpeak paths to _shared_config.R
+
+     Add a new FULLPEAK_FILES list (or two: FULLPEAK_P12 and FULLPEAK_ADULT)
+     pointing to data/fullpeak/. These provide full-width peak coordinates for
+     K27ac and K27me3 differential peaks (up/down/invariant), replacing the
+     400bp summit windows from the DIFFBIND_FILES for overlap analysis.
+
+     3B. Update R viz_sections that use peak overlaps
+
+     The scripts that currently use DIFFBIND_FILES for K27ac and K27me3 overlap
+     analysis, or the condition-specific peak files, and would benefit from
+     full-width peaks:
+
+     - section_33_multi_mark_diffbind_integration.R — loads DIFFBIND_FILES for
+       all marks; for K27ac and K27me3, the full-width peak coordinates give
+       more accurate overlap with DMRs
+     - section_34_permutation_dmr_chromatin_marks.R — permutation tests for DMR
+       enrichment at peak regions
+     - section_21_discordant_mc_hmc_analysis.R — uses H3K27AC_FILES for overlap
+     - section_28_coordinated_mc_hmc_analysis.R — uses H3K27AC_FILES for overlap
+
+     For each: add an option or swap to load fullpeak BEDs alongside or instead
+     of the summit-appended DiffBind results for K27ac/K27me3 regions. The
+     DiffBind TXT files still carry the fold-change and p-value columns (which
+     the fullpeak BEDs do not), so section_33 needs both: quantitative stats
+     from DiffBind, region coordinates from fullpeak.
+
+     3C. Modality exports with fullpeak BEDs as custom annotations
+
+     Run the DUET modality pipeline (DMR calling) with all 12 fullpeak BED files
+     as custom region annotations. This produces new Results/ directories with
+     methylation quantification within each peak region.
+
+     New script: hpc/scripts/07_modality_export_fullpeak.sb (or a set of scripts
+     if each annotation runs separately)
+
+     This needs the modality conda environment and the zarr store. The command
+     pattern follows the existing modality export usage, but with a custom
+     annotation BED instead of gencode vM25 annotations.
+
+     NEEDS YOU: I haven't found an existing script that runs modality DMR
+     calling with custom annotation BEDs (the existing scripts export bedgraphs
+     and quant, not DMRs by annotation). Two questions:
+     1. What is the exact modality command for DMR calling with a custom
+        annotation BED? Is it modality dmr with an --annotation flag, or
+        something else?
+     2. Does each of the 12 fullpeak files run as a separate export, or can they
+        be batched?
+
+     Once I have that command, I can write the SLURM script following the
+     existing patterns (resource allocation, zarr path, conda env).
+
+     3D. R visualization of fullpeak modality exports
+
+     After the modality exports produce Results/ directories for the fullpeak
+     regions, new viz_sections scripts can analyze methylation patterns within
+     peak regions. This is the "peak-region level" lens Cole described. The
+     specific analysis depends on what the modality export output looks like for
+     these custom regions.
+
+     ---
+
+     Execution Order
+
+     Phase 1 — HPC scripts (I write, you review):
+       1A: 02b_generate_regulatory_beds_adult.sb
+       1B: 04e_computematrix_meth_reg_adult.sb
+       2A: 04f_computematrix_meth_exon_adult.sb
+       3C: 07_modality_export_fullpeak.sb (after you provide the modality DMR 
+     command)
+
+     Phase 2 — HPC runs (you run on Expanse):
+       - Confirm Late ChIP peak BEDs are on Expanse (rsync if needed)
+       - Run 1A (regulatory BEDs, ~minutes)
+       - Run 1B (depends on 1A) and 2A (independent) in parallel (~hours each)
+       - Run 3C (independent, ~hours, uses credits)
+       - Rsync all results back
+
+     Phase 3 — R scripts (I write, you review and run):
+       1C: section_06b_regulatory_metagene_adult.R
+       2B: section_99b_exon_metagene_adult.R
+       3A: _shared_config.R fullpeak additions
+       3B: Update sections 33, 34, 21, 28 for fullpeak overlaps
+       3D: Fullpeak modality export visualization (after results are back)
+
+     Tasks 1 and 2 are independent. Task 3A/3B (R-side fullpeak updates) can
+     proceed in parallel with the HPC work. Task 3C/3D waits for the modality
+     command clarification.
+
+     Verification
+
+     - 1A: Check SLURM log peak counts. Active enhancers should be more numerous
+       than P12 (the K4me1 filter is removed, so any K27ac peak distal from TSS
+       and not K4me3 qualifies).
+     - 1B, 2A: Check that _values.tab files are non-empty and _regions.bed row
+       counts match.
+     - 1C, 2B: Visually inspect plots. Compare adult regulatory metagene
+       profiles to P12 (section 06 vs 06b). Confirm exon delta plots (99b-c)
+       show YlOrRd color scheme.
+     - 3B: Rerun affected sections and compare output to previous runs — peak
+       overlap counts should change (likely increase, since full-width peaks
+       cover larger genomic regions than 400bp summits).
+     - 3C: Check that modality export produces non-empty Results/ directories
+       for each fullpeak annotation.
+
+⏺ Working
+
+  Starting with the three HPC scripts — these are the bottleneck since they need
+  to run on Expanse before the R visualization scripts can be written.
+
+⏺ Write(hpc/scripts/02b_generate_regulatory_beds_adult.sb)
+  ⎿  Wrote 85 lines to hpc/scripts/02b_generate_regulatory_beds_adult.sb
+       1 #!/bin/bash
+       2 # hpc/scripts/02b_generate_regulatory_beds_adult.sb
+       3 #SBATCH --job-name=regulatory_beds_adult
+       4 #SBATCH --output=/expanse/lustre/projects/csd940/zalibhai/early-
+         modality/hpc/logs/%x_%j.out
+       5 #SBATCH --partition=shared
+       6 #SBATCH --nodes=1
+       7 #SBATCH --ntasks=1
+       8 #SBATCH --cpus-per-task=4
+       9 #SBATCH --mem=16G
+     … +76 lines (ctrl+o to expand)
+
+⏺ Write(hpc/scripts/04e_computematrix_meth_reg_adult.sb)
+  ⎿  Wrote 60 lines to hpc/scripts/04e_computematrix_meth_reg_adult.sb
+       1 #!/bin/bash
+       2 # hpc/scripts/04e_computematrix_meth_reg_adult.sb
+       3 #SBATCH --job-name=cm_item6_regulatory_adult
+       4 #SBATCH --output=/expanse/lustre/projects/csd940/zalibhai/early-
+         modality/hpc/logs/%x_%j.out
+       5 #SBATCH --partition=shared
+       6 #SBATCH --nodes=1
+       7 #SBATCH --ntasks=1
+       8 #SBATCH --cpus-per-task=32
+       9 #SBATCH --mem=128G
+     … +51 lines (ctrl+o to expand)
+
+⏺ Write(hpc/scripts/04f_computematrix_meth_exon_adult.sb)
+  ⎿  Wrote 60 lines to hpc/scripts/04f_computematrix_meth_exon_adult.sb
+       1 #!/bin/bash
+       2 # hpc/scripts/04f_computematrix_meth_exon_adult.sb
+       3 #SBATCH --job-name=cm_item12_exon_adult
+       4 #SBATCH --output=/expanse/lustre/projects/csd940/zalibhai/early-
+         modality/hpc/logs/%x_%j.out
+       5 #SBATCH --partition=shared
+       6 #SBATCH --nodes=1
+       7 #SBATCH --ntasks=1
+       8 #SBATCH --cpus-per-task=32
+       9 #SBATCH --mem=128G
+     … +51 lines (ctrl+o to expand)
+
+⏺ Now let me update submit_all.sh to include the new jobs, and add the fullpeak
+  config to _shared_config.R. First let me read submit_all.sh.
+
+  Read 1 file (ctrl+o to expand)
+
+⏺ Three HPC scripts written. Now let me write the R visualization scripts so
+  they're ready when the HPC results come back. I need to read the full source
+  of the P12 versions first.
+
+  Read 2 files (ctrl+o to expand)
+
+⏺ Good, I have both full R scripts. Now I'll create the adult versions — these
+  are straightforward adaptations that point to the adult computeMatrix output
+  files and change the section/panel identifiers.
+
+⏺ Write(viz_sections/section_06b_regulatory_metagene_adult.R)
+  ⎿  Wrote 342 lines to
+     viz_sections/section_06b_regulatory_metagene_adult.R
+       1 # viz_sections/section_06b_regulatory_metagene_adult.R
+       2 # Section 06b: 5mCG/5hmCG Metagene Profiles at Adult Regulatory 
+         Elements
+       3 #
+       4 # Adult version of section_06. Reads deeptools computeMatrix out
+         put for three
+       5 # adult regulatory element classes (active promoters, active enh
+         ancers, primed
+       6 # enhancers) and plots metagene profiles of CG methylation and R
+         NA-seq signal
+     … +336 lines (ctrl+o to expand)
+
+⏺ Write(viz_sections/section_99b_exon_metagene_adult.R)
+  ⎿  Wrote 372 lines to viz_sections/section_99b_exon_metagene_adult.R
+       1 # viz_sections/section_99b_exon_metagene_adult.R
+       2 # Section 99b: 5mC/5hmC Metagene Profiles at Exon Boundaries — A
+         dult Timepoint
+       3 #
+       4 # Adult version of section_99. Reads deeptools computeMatrix out
+         put for
+       5 # protein-coding exon start sites using adult CG methylation big
+         Wigs, assigns
+       6 # gene-level 5mC quartiles (ctrl condition), and plots metagene 
+         profiles.
+     … +366 lines (ctrl+o to expand)
+
+⏺ Now let me add the fullpeak file paths to _shared_config.R (Task 3A).
+
+⏺ Update(viz_sections/_shared_config.R)
+  ⎿  Added 20 lines
+      157    mut  = file.path(REPO_ROOT, "peaks/intersect/P60_K27ac_mut_i
+           ntersect.bed")
+      158  )
+      159 
+      160 +# Full-width DiffBind peak BEDs (variable-width, from data/ful
+          +lpeak/)                                                       
+      161 +# Replace 400bp summit-centered peaks for overlap analysis    
+      162 +FULLPEAK_P12 <- list(                                         
+      163 +  k27ac_up        = file.path(BASE_DIR, "data/fullpeak/P12_H3K
+          +27ac_fullpeak_up.bed"),                                       
+      164 +  k27ac_down      = file.path(BASE_DIR, "data/fullpeak/P12_H3K
+          +27ac_fullpeak_down.bed"),                                     
+      165 +  k27ac_invariant = file.path(BASE_DIR, "data/fullpeak/P12_H3K
+          +27ac_fullpeak_invariant.bed"),                                
+      166 +  k27me3_up        = file.path(BASE_DIR, "data/fullpeak/P12_H3
+          +K27me3_fullpeak_up.bed"),                                     
+      167 +  k27me3_down      = file.path(BASE_DIR, "data/fullpeak/P12_H3
+          +K27me3_fullpeak_down.bed"),                                   
+      168 +  k27me3_invariant = file.path(BASE_DIR, "data/fullpeak/P12_H3
+          +K27me3_fullpeak_invariant.bed")                               
+      169 +)                                                             
+      170 +                                                              
+      171 +FULLPEAK_ADULT <- list(                                       
+      172 +  k27ac_up        = file.path(BASE_DIR, "data/fullpeak/K27ac_f
+          +ullpeak_up.bed"),                                             
+      173 +  k27ac_down      = file.path(BASE_DIR, "data/fullpeak/K27ac_f
+          +ullpeak_down.bed"),                                           
+      174 +  k27ac_invariant = file.path(BASE_DIR, "data/fullpeak/K27ac_f
+          +ullpeak_invariant.bed"),                                      
+      175 +  k27me3_up        = file.path(BASE_DIR, "data/fullpeak/K27me3
+          +_fullpeak_up.bed"),                                           
+      176 +  k27me3_down      = file.path(BASE_DIR, "data/fullpeak/K27me3
+          +_fullpeak_down.bed"),                                         
+      177 +  k27me3_invariant = file.path(BASE_DIR, "data/fullpeak/K27me3
+          +_fullpeak_invariant.bed")                                     
+      178 +)                                                             
+      179 +                                                              
+      180  # DiffBind quantitative differential binding results (4 marks)
+      181  DIFFBIND_FILES <- list(
+      182    atac   = file.path(REPO_ROOT, "peaks/diffbind/ATAC_allATAC_d
+           iffbind_results_summit_appended_ap.txt"),
+
+⏺ Chat
+
+  All files for Phase 1 and Phase 3 are written. Here is what was created:
+
+  HPC scripts (3 new files):
+  - hpc/scripts/02b_generate_regulatory_beds_adult.sb — generates adult
+    regulatory BEDs with the revised enhancer definition (K27ac only, no K4me1)
+  - hpc/scripts/04e_computematrix_meth_reg_adult.sb — computeMatrix for adult
+    methylation + RNA at adult regulatory elements
+  - hpc/scripts/04f_computematrix_meth_exon_adult.sb — computeMatrix for adult
+    methylation at exon starts
+
+  R scripts (2 new files):
+  - viz_sections/section_06b_regulatory_metagene_adult.R — adult regulatory
+    element metagene plots
+  - viz_sections/section_99b_exon_metagene_adult.R — adult exon boundary delta
+    methylation plots (YlOrRd)
+
+  Config update (1 edit):
+  - viz_sections/_shared_config.R — added FULLPEAK_P12 and FULLPEAK_ADULT path
+    lists (12 BED files total)
+
+  To run on Expanse, here are the commands in order:
+
+  # 1. Rsync scripts to HPC
+  rsync -avP ~/early-modality/hpc/
+  expanse:/expanse/lustre/projects/csd940/zalibhai/early-modality/hpc/
+
+  # 2. Confirm Late ChIP peaks exist on Expanse
+  ssh expanse "ls 
+  /expanse/lustre/projects/csd940/zalibhai/mariner_hi-c/peaks/beds/H3K*Late*"
+
+  # 3. Submit jobs (02b has no deps; 04e depends on 02b; 04f has no deps)
+  sbatch /expanse/lustre/projects/csd940/zalibhai/early-modality/hpc/scripts/02b
+  _generate_regulatory_beds_adult.sb
+  # note the job ID, then:
+  sbatch --dependency=afterok:<JOB_ID_02b> /expanse/lustre/projects/csd940/zalib
+  hai/early-modality/hpc/scripts/04e_computematrix_meth_reg_adult.sb
+  sbatch /expanse/lustre/projects/csd940/zalibhai/early-modality/hpc/scripts/04f
+  _computematrix_meth_exon_adult.sb
+
+  # 4. After completion, rsync results back
+  rsync -avP
+  expanse:/expanse/lustre/projects/csd940/zalibhai/early-modality/hpc/
+  ~/early-modality/hpc/
+
+  Still blocked on Task 3C: the modality export script needs the specific
+  modality command for DMR calling with custom annotation BEDs. What command do
+  you use for that?
+
+✻ Cogitated for 28m 11s · done Tuesday 10:36 PM
+
+※ recap: Three HPC scripts and two R viz scripts written for adult regulatory elements, adult exon delta methylation, and fullpeak config. Next step: rsync the HPC scripts to Expanse and submit the jobs. Modality export command still needed from you for Task 3C. (turn off recaps in /config)
+
+❯ does this answer your question? @docs/modality.md                             
+  ⎿  Read docs/modality.md (702 lines)
+
+⏺ Chat
+
+  Yes, this answers the question. The key command is modality dmr call with
+  --bedfile pointing to each fullpeak BED. The core workflow processes each
+  region file independently.
+
+  I need one more thing to write the script: where is your sample sheet
+  (metadata CSV/TSV) on Expanse, and what is the group column name? The existing
+  Results directories used control__mutant as the group pair, so I assume
+  there's a metadata file with a column that has those two levels.
+
+  Let me check what's already in the project.
+
+  Searched for 2 patterns (ctrl+o to expand)
+
+∷ Interrupted · What should Claude do instead?
+
+❯ local version is probably outdateed. just tell me what you want specifically  
+
+⏺ Chat
+
+  For the modality dmr call SLURM script, I need:
+
+  1. Sample sheet path on Expanse — the metadata CSV/TSV with sample IDs and
+     group labels (the one used for your existing Results/ runs)
+  2. Group column name — the column in that file that holds "control" / "mutant"
+     (or whatever the two levels are called)
+  3. Depth filter value — the --min-coverage you used for existing runs (5? 10?
+     20?)
+  4. Condition order — which name is control, which is mutant (so the direction
+     of the DMR comparison is correct)
+
+  That's it. Once I have those four values I can write the script — everything
+  else (zarr path, fullpeak BED paths, overdispersion setting, conda env) I
+  already know.
+
+✻ Churned for 7s · done Tuesday 11:10 PM
+
+❯ (base) [zalibhai@login01 modality]$ cat metadata1.tsv                         
+  sample_id       condition       sex     batch                                 
+  evoC-Bap1-ctrl-M        control male    1                                     
+  evoC-Bap1-mut-M mutant  male    1                                             
+  evoC-Bap1-ctrl-F        control female  1                                     
+  evoC-Bap1-mut-F mutant  female  1                                             
+  evoC-Bap1-ctrl-M-B2     control male    2                                     
+  evoC-Bap1-mut-M-B2      mutant  male    2                                     
+  evoC-Bap1-ctrl-F-B2     control female  2                                     
+  evoC-Bap1-mut-F-B2      mutant  female  2                                     
+  (base) [zalibhai@login01 modality]$ cat metadata.tsv                          
+  sample_id       condition       sex     batch                                 
+  evoC-Bap1-P12-ctrl-M-1  control male    3                                     
+  evoC-Bap1-P12-ctrl-M-2  control male    3                                     
+  evoC-Bap1-P12-ctrl-F-1  control female  3                                     
+  evoC-Bap1-P12-ctrl-F-2  control female  3                                     
+  evoC-Bap1-P12-mut-M-1   mutant  male    3                                     
+  evoC-Bap1-P12-mut-M-2   mutant  male    3                                     
+  evoC-Bap1-P12-mut-F-1   mutant  female  3                                     
+  evoC-Bap1-P12-mut-F-2   mutant  female  3                                     
+  (base) [zalibhai@login01 modality]$                                           
+  (this config used the old paths before i renamed for organizational purposes) 
+  (base) [zalibhai@login01 modality]$ cat config_CG.txt                         
+  Zarr=/expanse/lustre/projects/csd940/zalibhai/biomodal/evoC-run/output/duet-1 
+  .6.0_evoC_Bap1_run_6bp/sample_outputs/zarr_store/CG/evoC_Bap1_run.genome.GRCm 
+  38_primary_assembly.dedup.CG.zarrz                                            
+  Metadata=/expanse/lustre/projects/csd940/zalibhai/biomodal/modality/metadata. 
+  tsv                                                                           
+  Group_Column=condition                                                        
+  Condition_Order=control mutant                                                
+  Covariates=sex                                                                
+  QC_Region=                                                                    
+  Regions_Directory=/expanse/lustre/projects/csd940/zalibhai/biomodal/modality/ 
+  mm10                                                                          
+  Main_Output=/expanse/lustre/projects/csd940/zalibhai/biomodal/modality/output 
+  s_CG                                                                          
+  Depth_Filter=10                                                               
+  Overdispersion=False                                                          
+  (base) [zalibhai@login01 modality]$                                           
+
+⏺ Working
+
+  Got everything I need. Writing the script now.
+
+⏺ Write(hpc/scripts/07_modality_dmr_fullpeak.sb)
+  ⎿  Wrote 113 lines to hpc/scripts/07_modality_dmr_fullpeak.sb
+       1 #!/bin/bash
+       2 # hpc/scripts/07_modality_dmr_fullpeak.sb
+       3 #SBATCH --job-name=dmr_fullpeak
+       4 #SBATCH --output=/expanse/lustre/projects/csd940/zalibhai/early-
+         modality/hpc/logs/%x_%j.out
+       5 #SBATCH --partition=shared
+       6 #SBATCH --nodes=1
+       7 #SBATCH --ntasks=1
+       8 #SBATCH --cpus-per-task=120
+       9 #SBATCH --mem=200G
+     … +104 lines (ctrl+o to expand)
+⏺ All scripts are written. Here is the full inventory of new files and what to
+  run:
+
+  New files (7 total):
+
+  ┌──────────────────────────────────────────────────────┬───────────────────┐
+  │                         File                         │       Task        │
+  ├──────────────────────────────────────────────────────┼───────────────────┤
+  │ hpc/scripts/02b_generate_regulatory_beds_adult.sb    │ 1A: adult         │
+  │                                                      │ regulatory BEDs   │
+  ├──────────────────────────────────────────────────────┼───────────────────┤
+  │ hpc/scripts/04e_computematrix_meth_reg_adult.sb      │ 1B: computeMatrix │
+  │                                                      │  regulatory adult │
+  ├──────────────────────────────────────────────────────┼───────────────────┤
+  │ hpc/scripts/04f_computematrix_meth_exon_adult.sb     │ 2A: computeMatrix │
+  │                                                      │  exon adult       │
+  ├──────────────────────────────────────────────────────┼───────────────────┤
+  │                                                      │ 3C: modality DMR  │
+  │ hpc/scripts/07_modality_dmr_fullpeak.sb              │ on 12 fullpeak    │
+  │                                                      │ BEDs              │
+  ├──────────────────────────────────────────────────────┼───────────────────┤
+  │ viz_sections/section_06b_regulatory_metagene_adult.R │ 1C: adult         │
+  │                                                      │ regulatory plots  │
+  ├──────────────────────────────────────────────────────┼───────────────────┤
+  │ viz_sections/section_99b_exon_metagene_adult.R       │ 2B: adult exon    │
+  │                                                      │ delta plots       │
+  ├──────────────────────────────────────────────────────┼───────────────────┤
+  │                                                      │ 3A: added         │
+  │ viz_sections/_shared_config.R (edited)               │ FULLPEAK_P12 +    │
+  │                                                      │ FULLPEAK_ADULT    │
+  └──────────────────────────────────────────────────────┴───────────────────┘
+
+  Two things to check before submitting:
+
+  1. The metadata paths in 07_modality_dmr_fullpeak.sb — you said the paths are
+     old. Update METADATA_P12 and METADATA_ADULT if they moved.
+  2. Whether the adult samples are in the same zarr store as P12. If they're in
+     a separate zarr, the ZARR variable in 07_modality_dmr_fullpeak.sb needs a
+     second path for the adult loop.
+
+  Submission commands (after rsync):
+
+  # Rsync everything up
+  rsync -avP ~/early-modality/hpc/
+  expanse:/expanse/lustre/projects/csd940/zalibhai/early-modality/hpc/
+  rsync -avP ~/early-modality/data/fullpeak/
+  expanse:/expanse/lustre/projects/csd940/zalibhai/early-modality/data/fullpeak/
+
+  # Task 1: regulatory elements (02b → 04e chained)
+  J02B=$(sbatch --parsable /expanse/lustre/projects/csd940/zalibhai/early-modali
+  ty/hpc/scripts/02b_generate_regulatory_beds_adult.sb)
+  sbatch --dependency=afterok:${J02B} /expanse/lustre/projects/csd940/zalibhai/e
+  arly-modality/hpc/scripts/04e_computematrix_meth_reg_adult.sb
+
+  # Task 2: exon delta (no deps)
+  sbatch /expanse/lustre/projects/csd940/zalibhai/early-modality/hpc/scripts/04f
+  _computematrix_meth_exon_adult.sb
+
+  # Task 3: fullpeak DMR (no deps, uses credits)
+  sbatch /expanse/lustre/projects/csd940/zalibhai/early-modality/hpc/scripts/07_
+  modality_dmr_fullpeak.sb
+
+  The R scripts (section_06b, section_99b) run locally after you rsync the
+  computeMatrix results back.
+
+✻ Sautéed for 1m 22s · done Tuesday 11:13 PM
+
+❯ those tasks in chat are stupid. make a .sh script for me to run               
+
+⏺ Write(hpc/scripts/submit_adult_fullpeak.sh)
+  ⎿  Wrote 28 lines to hpc/scripts/submit_adult_fullpeak.sh
+       1 #!/bin/bash
+       2 # hpc/scripts/submit_adult_fullpeak.sh
+       3 # Submit the adult regulatory, adult exon, and fullpeak DMR jobs
+         .
+       4 #   No dependency:  02b, 04f, 07
+       5 #   After 02b:      04e
+       6 #
+       7 # Run from Expanse after rsync:
+       8 #   rsync -avP ~/early-modality/hpc/ expanse:/expanse/lustre/pro
+         jects/csd940/zalibhai/early-modality/hpc/
+     … +20 lines (ctrl+o to expand)
+
+⏺ Done. Rsync up, then run it:
+
+  rsync -avP ~/early-modality/hpc/ 
+  expanse:/expanse/lustre/projects/csd940/zalibhai/early-modality/hpc/
+  rsync -avP ~/early-modality/data/fullpeak/ 
+  expanse:/expanse/lustre/projects/csd940/zalibhai/early-modality/data/fullpeak/
+  ssh expanse "bash /expanse/lustre/projects/csd940/zalibhai/early-modality/hpc/
+  scripts/submit_adult_fullpeak.sh"
+
+✻ Churned for 18s · done Tuesday 11:17 PM
+
+※ recap: Wrote HPC scripts and R visualization code for three analyses Cole requested: adult regulatory elements, adult exon delta methylation plots, and fullpeak DMR exports. Next step is rsync the new scripts to Expanse and run the submission script. (turn off recaps in /config)
+
+❯ okay i ran and synced. i should run section_06b_regulatory_metagene_adult.R   
+  and section_99b_exon_metagene_adult.R right?                                  
+  ⎿  2 skills available
+
+⏺ Yes, those are the two. From the repo root:
+
+  Rscript viz_sections/section_06b_regulatory_metagene_adult.R
+  Rscript viz_sections/section_99b_exon_metagene_adult.R
+
+  The first one needs
+  hpc/outputs/computematrix/item6_meth_regulatory_adult_values.tab and the
+  second needs item12_meth_exon_adult_values.tab — both scripts will stopifnot
+  on those files if they're missing. Did all four HPC jobs finish cleanly?
+
+✻ Crunched for 10s · done Wednesday 4:58 PM
+
+❯ check                                                                         
+
+  Listed 1 directory (ctrl+o to expand)
+
+⏺ All three jobs completed. The computeMatrix files and regulatory BEDs are all
+  present:
+
+  - Regulatory BEDs (adult): active_enhancers (213K), active_promoters (96K),
+    primed_enhancers (1.9M)
+  - item6 regulatory matrix: 845 MB values tab
+  - item12 exon matrix: 1.6 GB values tab
+
+  No fullpeak Results directories yet — job 07 (modality DMR) may still be
+  running or its output hasn't been synced back.
+
+  Good to run both R scripts now.
+
+✻ Crunched for 9s · done Wednesday 4:58 PM
+
+❯ i ran both, check if they worked? and if they differ from p12                 
+
+  Listed 1 directory (ctrl+o to expand)
+
+⏺ Both ran — all 8 panel directories and 4 table files present. Let me compare
+  the summary tables between P12 and adult.
+
+  Read 4 files (ctrl+o to expand)
+
+⏺ Chat
+
+  Both scripts ran cleanly — all panels and tables produced.
+
+  NEEDS YOU: The adult regulatory metagene values are off by two orders of
+  magnitude. P12 mean 5mC at active promoters is 0.535 (53.5%), but adult shows
+  0.005 (0.5%). The adult methylation bigWigs might be on a different scale (raw
+  counts vs fraction). The P12 bigWigs at bw/merged_percpg/ are per-CpG
+  fractions (0–1 range), but the adult ones at sdsc/bigwigs/methylation/merged/
+  may not be. That 100-fold difference is consistent with the adult bigWigs
+  storing counts or unnormalized signal rather than fractions.
+
+  The exon metagene summary shows the same pattern: adult Q4 mean_mc_ctrl is
+  0.01, P12 Q4 is 0.786.
+
+  The region counts differ in a way that makes sense — the revised enhancer
+  definition (K27ac only, no K4me1) produced fewer active enhancers in adult
+  (8,967) than P12's K4me1+K27ac definition (9,908), and far more primed
+  enhancers (81,216 vs 63,710) since those still use K4me1 and the late K4me1
+  file has 113K peaks.
+
+  Before comparing the biology: are the adult merged methylation bigWigs at
+  sdsc/bigwigs/methylation/merged/ on the same 0–1 fraction scale as the P12
+  ones, or are they on a different scale?
+
+✻ Worked for 20s · done Wednesday 5:01 PM
+
+※ recap: Three lab meeting analyses (adult regulatory elements, adult exon delta plots, fullpeak DMR exports). R scripts ran but the adult methylation values are 100x lower than P12, so I need you to confirm whether the adult methylation bigwigs use the same 0-1 fraction scale.
+
+❯ idk, how do we check?                                                         
+  ⎿  1 skill available
+
+  Ran 1 shell command (ctrl+o to expand)
+  ⎿  Allowed by PermissionRequest hook
+
+⏺ Chat
+
+  That's the problem. The two files are on completely different scales:
+
+  ┌──────────────┬─────────────────────┬────────────────────────────────────┐
+  │              │        P12          │               Adult                │
+  │              │ (bw/merged_percpg/) │ (sdsc/bigwigs/methylation/merged/) │
+  ├──────────────┼─────────────────────┼────────────────────────────────────┤
+  │ basesCovered │ 20.3M (CpG sites    │ 2.72B (every base)                 │
+  │              │ only)               │                                    │
+  ├──────────────┼─────────────────────┼────────────────────────────────────┤
+  │ mean         │ 0.682               │ 0.005                              │
+  ├──────────────┼─────────────────────┼────────────────────────────────────┤
+  │ max          │ 1.0                 │ 0.5                                │
+  └──────────────┴─────────────────────┴────────────────────────────────────┘
+
+  The P12 bigWigs have values at CpG sites only (20M positions, fraction 0–1).
+  The adult bigWigs have values at every base in the genome (2.7B positions), so
+  the signal is spread across all bases — most are zero. The max of 0.5 (not
+  1.0) also suggests these may be single-strand values or a different
+  normalization.
+
+  The computeMatrix results are correct for the data they were given — the
+  bigWigs just aren't comparable. The adult methylation bigWigs need to be in
+  the same per-CpG fraction format as the P12 ones for the metagene profiles to
+  be meaningful.
+
+  Do you have per-CpG fraction bigWigs for the adult timepoint, or do those need
+  to be generated the same way you made the P12 ones (the
+  merge_bedgraphs_percpg_CG.sb pipeline)?
+
+✻ Crunched for 19s · done Wednesday 6:25 PM
+
+❯ we probably need to generate them                                             
+
+⏺ Let me read the P12 pipeline that produced the per-CpG fraction bigWigs so I
+  can write the adult equivalent.
+
+  Read 2 files, listed 1 directory (ctrl+o to expand)
+
+⏺ The P12 pipeline is: export per-sample bedGraphs from zarr → merge into
+  per-CpG mean fraction bigWig. I need to write the adult equivalent. The adult
+  bedGraphs may already exist in the same export directory since all samples are
+  in one zarr store.
+
+⏺ Write(bw/scripts/merge_bedgraphs_percpg_CG_adult.sb)
+  ⎿  Wrote 136 lines to bw/scripts/merge_bedgraphs_percpg_CG_adult.sb
+       1 #!/bin/bash
+       2 # bw/scripts/merge_bedgraphs_percpg_CG_adult.sb
+       3 #SBATCH --output=/expanse/lustre/projects/csd940/zalibhai/early-
+         modality/hpc/logs/%x_%j.out
+       4 #SBATCH --partition=shared
+       5 #SBATCH --nodes=1
+       6 #SBATCH --ntasks=1
+       7 #SBATCH --cpus-per-task=8
+       8 #SBATCH --mem=64G
+       9 #SBATCH --time=12:00:00
+     … +127 lines (ctrl+o to expand)
+
+⏺ Write(bw/scripts/submit_merge_percpg_CG_adult.sh)
+  ⎿  Wrote 30 lines to bw/scripts/submit_merge_percpg_CG_adult.sh
+       1 #!/bin/bash
+       2 # bw/scripts/submit_merge_percpg_CG_adult.sh
+       3 #
+       4 # Submit the 4 per-CpG merge jobs for adult samples.
+       5 # Produces: .../exports/bigwig/merged_percpg_adult/CG_{mc,hmc}_{
+         ctrl,mut}.bw
+       6 #
+       7 # Prerequisites: adult bedGraphs must exist at
+       8 #   .../exports/bedgraph/{mc,hmc}/evoC-Bap1-{ctrl,mut}-{M,F}{,-B
+         2}.genome.{mc,hmc}_bedgraph.bdg.gz
+     … +22 lines (ctrl+o to expand)
+
+⏺ Now I need to update the two computeMatrix scripts (04e and 04f) to use the
+  new per-CpG adult bigWigs once they're generated. The RNA bigWigs from SDSC
+  are fine — only the methylation bigWigs had the scale issue.
+
+⏺ Update(hpc/scripts/04e_computematrix_meth_reg_adult.sb)
+  ⎿  Added 2 lines, removed 1 line
+      21  set -eo pipefail
+      22 
+      23  NAME="item6_meth_regulatory_adult"
+      24 +CG="/expanse/lustre/projects/csd940/zalibhai/biomodal/evoC-run/
+         +exports/bigwig/merged_percpg_adult"                            
+      25  SDSC="/expanse/lustre/projects/csd940/zalibhai/sdsc/bigwigs"
+      26  BEDS="/expanse/lustre/projects/csd940/zalibhai/early-modality/h
+          pc/outputs/regulatory_beds_adult"
+      27  BLACKLIST="/expanse/lustre/projects/csd940/zalibhai/mariner_hi-
+          c/tads/mm10-blacklist.v2.bed"
+      28  OUT_DIR="/expanse/lustre/projects/csd940/zalibhai/early-modalit
+          y/hpc/outputs/computematrix"
+      29 
+      29 -BIGWIGS=("${SDSC}/methylation/merged/CG_mc_ctrl.bw" "${SDSC}/me
+         -thylation/merged/CG_mc_mut.bw" "${SDSC}/methylation/merged/CG_h
+         -mc_ctrl.bw" "${SDSC}/methylation/merged/CG_hmc_mut.bw" "${SDSC}
+         -/RNActrl.bw" "${SDSC}/RNAmut.bw")                              
+      30 +BIGWIGS=("${CG}/CG_mc_ctrl.bw" "${CG}/CG_mc_mut.bw" "${CG}/CG_h
+         +mc_ctrl.bw" "${CG}/CG_hmc_mut.bw" "${SDSC}/RNActrl.bw" "${SDSC}
+         +/RNAmut.bw")                                                   
+      31  LABELS=(mC_ctrl mC_mut hmC_ctrl hmC_mut RNA_ctrl RNA_mut)
+      32  REGIONS=("${BEDS}/active_promoters.bed" "${BEDS}/active_enhance
+          rs.bed" "${BEDS}/primed_enhancers.bed")
+      33 
+⏺ Update(hpc/scripts/04f_computematrix_meth_exon_adult.sb)
+  ⎿  Added 1 line, removed 1 line
+      21  set -eo pipefail
+      22 
+      23  NAME="item12_meth_exon_adult"
+      24 -SDSC="/expanse/lustre/projects/csd940/zalibhai/sdsc/bigwigs/met
+         -hylation/merged"                                               
+      24 +SDSC="/expanse/lustre/projects/csd940/zalibhai/biomodal/evoC-ru
+         +n/exports/bigwig/merged_percpg_adult"                          
+      25  BEDS="/expanse/lustre/projects/csd940/zalibhai/early-modality/h
+          pc/outputs/exon_beds"
+      26  BLACKLIST="/expanse/lustre/projects/csd940/zalibhai/mariner_hi-
+          c/tads/mm10-blacklist.v2.bed"
+      27  OUT_DIR="/expanse/lustre/projects/csd940/zalibhai/early-modalit
+          y/hpc/outputs/computematrix"
+
+⏺ Chat
+
+  Here's the sequence:
+
+  1. First check whether the adult bedGraphs already exist on Expanse:
+  ssh expanse "ls /expanse/lustre/projects/csd940/zalibhai/biomodal/evoC-run/exp
+  orts/bedgraph/mc/evoC-Bap1-ctrl-M.genome.mc_bedgraph.bdg.gz"
+
+  2. If they exist, rsync the new scripts up and run the merge:
+  rsync -avP ~/early-modality/bw/scripts/ 
+  expanse:/expanse/lustre/projects/csd940/zalibhai/early-modality/bw/scripts/
+  ssh expanse "bash /expanse/lustre/projects/csd940/zalibhai/early-modality/bw/s
+  cripts/submit_merge_percpg_CG_adult.sh"
+
+  3. If they don't exist, re-run the bedgraph export first (it exports all
+     samples from the zarr, both P12 and adult), then the merge.
+  4. After the merge completes, rsync the updated computeMatrix scripts and
+     rerun 04e + 04f (I already updated their paths to point to
+     merged_percpg_adult/ instead of sdsc/bigwigs/methylation/merged/):
+  rsync -avP ~/early-modality/hpc/scripts/ 
+  expanse:/expanse/lustre/projects/csd940/zalibhai/early-modality/hpc/scripts/
+  Then resubmit 04e and 04f, rsync results back, and rerun the R scripts.
+
+✻ Worked for 1m 22s · done Wednesday 6:31 PM
+
+❯ (base) [zalibhai@login02 bedgraph]$ pwd                                       
+  /expanse/lustre/projects/csd940/zalibhai/biomodal/evoC-run/exports/bedgraph   
+  (base) [zalibhai@login02 bedgraph]$ ls mc                                     
+  evoC-Bap1-P12-ctrl-F-1.genome.mc_bedgraph.bdg.gz                              
+  evoC-Bap1-P12-ctrl-M-2.genome.mc_bedgraph.bdg.gz                              
+  evoC-Bap1-P12-mut-M-1.genome.mc_bedgraph.bdg.gz                               
+  evoC-Bap1-P12-ctrl-F-1.genome.mc_bedgraph.bdg.gz.tbi                          
+  evoC-Bap1-P12-ctrl-M-2.genome.mc_bedgraph.bdg.gz.tbi                          
+  evoC-Bap1-P12-mut-M-1.genome.mc_bedgraph.bdg.gz.tbi                           
+  evoC-Bap1-P12-ctrl-F-2.genome.mc_bedgraph.bdg.gz                              
+  evoC-Bap1-P12-mut-F-1.genome.mc_bedgraph.bdg.gz                               
+  evoC-Bap1-P12-mut-M-2.genome.mc_bedgraph.bdg.gz                               
+  evoC-Bap1-P12-ctrl-F-2.genome.mc_bedgraph.bdg.gz.tbi                          
+  evoC-Bap1-P12-mut-F-1.genome.mc_bedgraph.bdg.gz.tbi                           
+  evoC-Bap1-P12-mut-M-2.genome.mc_bedgraph.bdg.gz.tbi                           
+  evoC-Bap1-P12-ctrl-M-1.genome.mc_bedgraph.bdg.gz                              
+  evoC-Bap1-P12-mut-F-2.genome.mc_bedgraph.bdg.gz                               
+  modality_metadata_20261008_202851.json                                        
+  evoC-Bap1-P12-ctrl-M-1.genome.mc_bedgraph.bdg.gz.tbi                          
+  evoC-Bap1-P12-mut-F-2.genome.mc_bedgraph.bdg.gz.tbi                           
+  (base) [zalibhai@login02 bedgraph]$ ls hmc                                    
+  evoC-Bap1-P12-ctrl-F-1.genome.hmc_bedgraph.bdg.gz                             
+  evoC-Bap1-P12-ctrl-M-2.genome.hmc_bedgraph.bdg.gz                             
+  evoC-Bap1-P12-mut-M-1.genome.hmc_bedgraph.bdg.gz                              
+  evoC-Bap1-P12-ctrl-F-1.genome.hmc_bedgraph.bdg.gz.tbi                         
+  evoC-Bap1-P12-ctrl-M-2.genome.hmc_bedgraph.bdg.gz.tbi                         
+  evoC-Bap1-P12-mut-M-1.genome.hmc_bedgraph.bdg.gz.tbi                          
+  evoC-Bap1-P12-ctrl-F-2.genome.hmc_bedgraph.bdg.gz                             
+  evoC-Bap1-P12-mut-F-1.genome.hmc_bedgraph.bdg.gz                              
+  evoC-Bap1-P12-mut-M-2.genome.hmc_bedgraph.bdg.gz                              
+  evoC-Bap1-P12-ctrl-F-2.genome.hmc_bedgraph.bdg.gz.tbi                         
+  evoC-Bap1-P12-mut-F-1.genome.hmc_bedgraph.bdg.gz.tbi                          
+  evoC-Bap1-P12-mut-M-2.genome.hmc_bedgraph.bdg.gz.tbi                          
+  evoC-Bap1-P12-ctrl-M-1.genome.hmc_bedgraph.bdg.gz                             
+  evoC-Bap1-P12-mut-F-2.genome.hmc_bedgraph.bdg.gz                              
+  modality_metadata_20261008_204348.json                                        
+  evoC-Bap1-P12-ctrl-M-1.genome.hmc_bedgraph.bdg.gz.tbi                         
+  evoC-Bap1-P12-mut-F-2.genome.hmc_bedgraph.bdg.gz.tbi                          
+  (base) [zalibhai@login02 bedgraph]$                                           
+  too many steps claude, and too many "ifs". i stopped at the first. no         
+  assumptons remember.                                                          
+
+⏺ Chat
+
+  You're right, sorry. Only P12 bedGraphs exist — no adult ones.
+
+  To export the adult bedGraphs, I need to know: is the adult data in the same
+  zarr store as P12 (duet-1.6.0_evoC_Bap1_run_6bp), or is there a separate adult
+  zarr store? The existing export only produced P12 sample files, which
+  suggests the adult data might be elsewhere.
+
+✻ Brewed for 23s · done Wednesday 6:32 PM
+
+❯ @k119ub-peak-methylation-analysis ask it, i told it all about how i renamed   
+  the zarr stores                                                               
+  ⎿  “Ask about adult zarr store path” → sent to 
+     k119ub-peak-methylation-analysis — another Claude session on this 
+     machine
+
+⏺ Message sent. Waiting for a reply about the adult zarr store path.
+
+✻ Worked for 10s · done Wednesday 6:34 PM
+
+@ k119ub-peak-methylation-analysis❯
+  Adult CG zarr: /expanse/lustre/projects/csd940/zalibhai/biomodal/evoC-run/outp
+  ut/late-output/sample_outputs/zarr_store/CG/evoC_Bap1_run.genome.GRCm38_primar
+  y_assembly.dedup.CG.zarrz
+
+  Important: the adult samples use metadata1.tsv (not metadata.tsv).
+  metadata.tsv has P12 sample IDs and will fail with "No matching samples found"
+  against the late zarr. The adult sample IDs are: evoC-Bap1-ctrl-M,
+  evoC-Bap1-ctrl-F, evoC-Bap1-mut-M, evoC-Bap1-mut-F, evoC-Bap1-ctrl-M-B2,
+  evoC-Bap1-ctrl-F-B2, evoC-Bap1-mut-M-B2, evoC-Bap1-mut-F-B2. Both metadata
+  files are at /expanse/lustre/projects/csd940/zalibhai/biomodal/modality/.
+
+⏺ Working
+
+  Got the adult zarr path. It's a separate store at .../late-output/.... Let me
+  write the export script and update the existing scripts to use the correct
+  paths.
+
+⏺ Write(bw/scripts/export_bedgraph_CG_adult.sb)
+  ⎿  Wrote 51 lines to bw/scripts/export_bedgraph_CG_adult.sb
+       1 #!/bin/bash
+       2 # bw/scripts/export_bedgraph_CG_adult.sb
+       3 #SBATCH --job-name=export_cg_adult
+       4 #SBATCH --output=/expanse/lustre/projects/csd940/zalibhai/early-
+         modality/hpc/logs/%x_%j.out
+       5 #SBATCH --partition=shared
+       6 #SBATCH --nodes=1
+       7 #SBATCH --ntasks=1
+       8 #SBATCH --cpus-per-task=120
+       9 #SBATCH --mem=200G
+     … +42 lines (ctrl+o to expand)
+
+⏺ Now update the merge script to read from the adult bedgraph directory, and
+  update the DMR script to use the adult zarr for adult BEDs.
+
+⏺ Update(bw/scripts/merge_bedgraphs_percpg_CG_adult.sb)
+  ⎿  Added 1 line, removed 1 line
+      31  export LC_ALL=C
+      32 
+      33  BASEDIR="/expanse/lustre/projects/csd940/zalibhai/biomodal/evoC
+          -run/exports"
+      34 -BDG_DIR="${BASEDIR}/bedgraph/${MOD}"                           
+      34 +BDG_DIR="${BASEDIR}/bedgraph_adult/${MOD}"                     
+      35  OUTDIR="${BASEDIR}/bigwig/merged_percpg_adult"
+      36  CHROM_SIZES="${BASEDIR}/mm10.chrom.sizes"
+      37  SCRATCH_DIR="${BASEDIR}/scratch/merge_percpg_CG_adult_${MOD}_${
+          CONDITION}_${SLURM_JOB_ID}"
+
+⏺ Update(hpc/scripts/07_modality_dmr_fullpeak.sb)
+  ⎿  Added 2 lines, removed 1 line
+      22  conda activate modality
+      23  set -eo pipefail
+      24 
+      25 -ZARR="/expanse/lustre/projects/csd940/zalibhai/biomodal/evoC-ru
+         -n/output/duet-1.6.0_evoC_Bap1_run_6bp/sample_outputs/zarr_store
+         -/CG/evoC_Bap1_run.genome.GRCm38_primary_assembly.dedup.CG.zarrz
+         -"                                                              
+      25 +ZARR_P12="/expanse/lustre/projects/csd940/zalibhai/biomodal/evo
+         +C-run/output/duet-1.6.0_evoC_Bap1_run_6bp/sample_outputs/zarr_s
+         +tore/CG/evoC_Bap1_run.genome.GRCm38_primary_assembly.dedup.CG.z
+         +arrz"                                                          
+      26 +ZARR_ADULT="/expanse/lustre/projects/csd940/zalibhai/biomodal/e
+         +voC-run/output/late-output/sample_outputs/zarr_store/CG/evoC_Ba
+         +p1_run.genome.GRCm38_primary_assembly.dedup.CG.zarrz"          
+      27  METADATA_P12="/expanse/lustre/projects/csd940/zalibhai/biomodal
+          /modality/metadata.tsv"
+      28  METADATA_ADULT="/expanse/lustre/projects/csd940/zalibhai/biomod
+          al/modality/metadata1.tsv"
+      29  FULLPEAK_DIR="/expanse/lustre/projects/csd940/zalibhai/early-mo
+          dality/data/fullpeak"
+
+⏺ Now update the run_dmr function in the DMR script to use the correct zarr per
+  timepoint.
+
+⏺ Update(hpc/scripts/07_modality_dmr_fullpeak.sb)
+  ⎿  Added 1 line, removed 1 line
+      59      K27me3_fullpeak_invariant.bed
+      60  )
+      61 
+      62 -for F in "${FULLPEAK_DIR}/${P12_BEDS[0]}" "${FULLPEAK_DIR}/${AD
+         -ULT_BEDS[0]}" "$ZARR" "$METADATA_P12" "$METADATA_ADULT"; do    
+      62 +for F in "${FULLPEAK_DIR}/${P12_BEDS[0]}" "${FULLPEAK_DIR}/${AD
+         +ULT_BEDS[0]}" "$ZARR_P12" "$ZARR_ADULT" "$METADATA_P12" "$METAD
+         +ATA_ADULT"; do                                                 
+      63      if [[ ! -e "$F" ]]; then
+      64          echo "ERROR: missing input: $F"
+      65          exit 1
+
+⏺ Update(hpc/scripts/07_modality_dmr_fullpeak.sb)
+  ⎿  Added 2 lines
+      69  run_dmr() {
+      70      local BED_FILE="$1"
+      71      local METADATA="$2"
+      72 +    local ZARR="$3"                                            
+      73      local BED_NAME
+      74      BED_NAME="$(basename "$BED_FILE" .bed)"
+      75      local OUT_DIR="${OUT_BASE}/${BED_NAME}"
+     ...
+      77 
+      78      echo ""
+      79      echo "--- ${BED_NAME} ($(wc -l < "$BED_FILE") regions) ---"
+      80 +    echo "  zarr:     $(basename "$(dirname "$(dirname "$(dirna
+         +me "$ZARR")")")")"                                             
+      81      echo "  metadata: $(basename "$METADATA")"
+      82      echo "  output:   ${OUT_DIR}"
+      83 
+
+⏺ Update(hpc/scripts/07_modality_dmr_fullpeak.sb)
+  ⎿  Added 2 lines, removed 2 lines
+      100  echo ""
+      101  echo "===== P12 fullpeak BEDs (${#P12_BEDS[@]} files) ====="
+      102  for BED in "${P12_BEDS[@]}"; do
+      103 -    run_dmr "${FULLPEAK_DIR}/${BED}" "$METADATA_P12"          
+      103 +    run_dmr "${FULLPEAK_DIR}/${BED}" "$METADATA_P12" "$ZARR_P1
+          +2"                                                            
+      104  done
+      105 
+      106  echo ""
+      107  echo "===== Adult fullpeak BEDs (${#ADULT_BEDS[@]} files) ====
+           ="
+      108  for BED in "${ADULT_BEDS[@]}"; do
+      109 -    run_dmr "${FULLPEAK_DIR}/${BED}" "$METADATA_ADULT"        
+      109 +    run_dmr "${FULLPEAK_DIR}/${BED}" "$METADATA_ADULT" "$ZARR_
+          +ADULT"                                                        
+      110  done
+      111 
+      112  echo ""
+
+⏺ Now let me write one submission script that chains the whole adult bigWig
+  pipeline: export → merge → computeMatrix.
+
+⏺ Write(hpc/scripts/submit_adult_percpg_pipeline.sh)
+  ⎿  Wrote 44 lines to hpc/scripts/submit_adult_percpg_pipeline.sh
+      1 #!/bin/bash
+      2 # hpc/scripts/submit_adult_percpg_pipeline.sh
+      3 # Generate per-CpG fraction bigWigs for adult methylation, then r
+        erun computeMatrix.
+      4 #
+      5 # Chain: export bedGraphs → merge into per-CpG bigWigs → computeM
+        atrix (04e, 04f)
+      6 #
+      7 # Usage:
+      8 #   rsync -avP ~/early-modality/ expanse:/expanse/lustre/projects
+     … +37 lines (~2 KB) (ctrl+o to expand)
+
+⏺ Chat
+
+  One script does everything — export, merge, computeMatrix, all chained with
+  SLURM dependencies:
+
+  rsync -avP ~/early-modality/ 
+  expanse:/expanse/lustre/projects/csd940/zalibhai/early-modality/ 
+  --exclude='.git' --exclude='Results' --exclude='plots'
+  ssh expanse "bash /expanse/lustre/projects/csd940/zalibhai/early-modality/hpc/
+  scripts/submit_adult_percpg_pipeline.sh"
+
+  After it finishes, rsync results back and rerun the two R scripts. The per-CpG
+  bigWigs will land at
+  .../exports/bigwig/merged_percpg_adult/CG_{mc,hmc}_{ctrl,mut}.bw — same scale
+  as the P12 ones.
+
+✻ Brewed for 1m 3s · done Wednesday 6:36 PM
+
+※ recap: Building adult regulatory element and exon delta methylation analyses plus fullpeak DMR exports. The adult methylation bigWigs were on the wrong scale, so I wrote a pipeline to regenerate them. Next step: rsync scripts to Expanse and run submit_adult_percpg_pipeline.sh.
+
+❯ this is a very big rsync?                                                     
+                                                                                
+  rsync -avP ~/early-modality/                                                  
+  expanse:/expanse/lustre/projects/csd940/zalibhai/early-modality/              
+  --exclude='.git' --exclude='Results' --exclude='plots'                        
+                                                                                
+  arent i just syncing scripts?                                                 
+
+⏺ You're right, sorry. Just the scripts:
+
+  rsync -avP ~/early-modality/bw/scripts/ 
+  expanse:/expanse/lustre/projects/csd940/zalibhai/early-modality/bw/scripts/
+  rsync -avP ~/early-modality/hpc/scripts/ 
+  expanse:/expanse/lustre/projects/csd940/zalibhai/early-modality/hpc/scripts/
+  ssh expanse "bash /expanse/lustre/projects/csd940/zalibhai/early-modality/hpc/
+  scripts/submit_adult_percpg_pipeline.sh"
+
+✻ Sautéed for 8s · done Wednesday 6:54 PM
+
+❯ how do i sync them back                                                       
+
+⏺ rsync -avP expanse:/expanse/lustre/projects/csd940/zalibhai/early-modality/hpc
+  /outputs/computematrix/item6_meth_regulatory_adult* 
+  ~/early-modality/hpc/outputs/computematrix/
+  rsync -avP expanse:/expanse/lustre/projects/csd940/zalibhai/early-modality/hpc
+  /outputs/computematrix/item12_meth_exon_adult* 
+  ~/early-modality/hpc/outputs/computematrix/
+
+  Then rerun the R scripts:
+
+  Rscript viz_sections/section_06b_regulatory_metagene_adult.R
+  Rscript viz_sections/section_99b_exon_metagene_adult.R
+✻ Cogitated for 7s · done 1:44 PM
+
+❯ /copy                                                                         
+  ⎿  Copied to clipboard (502 characters, 11 lines)
+     Also written to /tmp/claude-501/response.md
+
+※ recap: Building adult regulatory element and exon boundary methylation plots, plus fullpeak DMR exports. The adult per-CpG bigWig pipeline was submitted on Expanse to fix a scale mismatch. Next step: sync the rerun computeMatrix results back and rerun the two R viz scripts.
+
+❯ /export                                                                       
+  ⎿  Conversation exported to /Users/zakiralibhai/early-modality/analysis1.txt
+
+❯ i ran the r scripts, did it work properly this time?                          
+
+  Read 1 file (ctrl+o to expand)
+
+⏺ Chat
+
+  Values are on the correct 0–1 fraction scale now. Adult 5mC at active
+  promoters is 0.45 (45%), active enhancers 0.46, primed enhancers 0.59. Exon
+  quartiles range from 0.37 to 0.78 for 5mC. All sensible.
+
+  Comparing to P12:
+
+  Regulatory elements (5mC ctrl):
+
+  ┌──────────────────┬───────┬───────┐
+  │      Class       │  P12  │ Adult │
+  ├──────────────────┼───────┼───────┤
+  │ Active promoters │ 0.535 │ 0.450 │
+  ├──────────────────┼───────┼───────┤
+  │ Active enhancers │ 0.562 │ 0.460 │
+  ├──────────────────┼───────┼───────┤
+  │ Primed enhancers │ 0.652 │ 0.586 │
+  └──────────────────┴───────┴───────┘
+
+  5mC is lower at all three regulatory classes in adult compared to P12. That's
+  consistent with the developmental rewriting Cole discussed — 5mC has near-zero
+  correlation between P12 and adult genome-wide.
+
+  5hmC at active enhancers is notably higher in adult (0.244 ctrl) than P12
+  (0.087 ctrl) — almost 3x. This amplifies the P12 finding that active enhancers
+  are enriched for hydroxymethylation.
+
+  Exon quartiles: adult shows clear genotype effects — mutant 5hmC is
+  consistently lower than control across all quartiles (Q1: 0.144 → 0.131, Q4:
+  0.066 → 0.062). The delta plots should show these differences.
+
+✻ Churned for 13s · done 2:04 PM
+
+❯ /copy                                                                         
+  ⎿  Copied to clipboard (1065 characters, 18 lines)
+     Also written to /tmp/claude-501/response.md
+
+❯ /copy                                                                         
+  ⎿  Copied to clipboard (1065 characters, 18 lines)
+     Also written to /tmp/claude-501/response.md

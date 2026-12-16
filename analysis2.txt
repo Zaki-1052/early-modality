@@ -1,0 +1,1808 @@
+ ▐▛███▛█   Claude Code v2.1.340
+▝▜██████▀  Opus 4.6 · Claude Max
+ ▝▝   ▝▝   ~/early-modality
+
+
+❯ /effort max                                                                   
+  ⎿  Set effort level to max (this session only): Maximum capability with
+     deepest reasoning. May use excessive tokens resulting in long response
+     times or overthinking. Use sparingly for the hardest tasks.
+
+❯ /add-dir /Users/zakiralibhai/Documents/GitHub/mariner_hi-c/biomodal           
+  ⎿  Added /Users/zakiralibhai/Documents/GitHub/mariner_hi-c/biomodal as a
+     working directory and saved to local settings · /permissions to manage
+
+❯ 1. Differential methylation at ubiquitinated histone peaks (Nov 25) — combine 
+  the 3 BED files (ubi up, ubi down, invariant) with BEDtools, run              
+  differential methylation across all ~40K peak regions. Then measure overall   
+  methylation separately within up vs down sites. Cole's main point: gene-level 
+  is "the wrong lens," peak-region level is what he wants. - per the            
+  documentation/scripts in the biomodal folder i just added, especially how     
+  modality exports work, lets plan out this analysis (i think we'll want the    
+  zarr stores on hpc for this?) to export/do modality on those ub regions, we   
+  can take things step by step                                                  
+
+⏺ Chat
+
+  Planning differential methylation at ubiquitinated histone peaks. Let me
+  explore the biomodal pipeline and the ubiquitin BED files in parallel.
+
+⏺ 3 background agents launched (↓ to manage)
+   ├ biomodal-pipeline: Explore biomodal pipeline scripts and exports
+   ├ ubiquitin-beds: Find ubiquitin BED files and existing analyses
+   └ existing-diff-meth: Explore existing differential methylation pipeline
+
+⏺ Three exploration agents are running in parallel — examining the biomodal
+  pipeline, the ubiquitin BED files, and the existing differential methylation
+  patterns. I'll put the plan together once all three report back.
+
+✻ Crunched for 30s · done Tuesday 10:19 PM
+
+⏺ Agent "Find ubiquitin BED files and existing analyses" finished · 2m 42s
+
+✻ Sautéed for 5s · done Tuesday 10:22 PM
+
+⏺ Agent "Explore existing differential methylation pipeline" finished · 2m 45s
+
+✻ Cogitated for 2s · done Tuesday 10:22 PM
+
+⏺ Agent "Explore biomodal pipeline scripts and exports" finished · 3m 14s
+
+⏺ All three agents are back. I have a thorough picture now. Let me read a few
+  critical template files to verify the details before designing the plan.
+
+  Read 3 files (ctrl+o to expand)
+
+⏺ Good — I can see the exact template. Let me also check the MeCP2 SLURM
+  script's --methylation-contexts flag. For CG context, it should be mc hmc (the
+  MeCP2 script used just mc because it was CHG/CHH only). Let me also check the
+  main CG run script to confirm the DMR call flags for CG context.
+
+  Read 4 files (ctrl+o to expand)
+
+⏺ Now I have all the detail I need. The key finding: for CG context, the core
+  workflow uses --methylation-contexts num_mc num_hmc (line 538), while the
+  MeCP2 script (CHG/CHH only) uses --methylation-contexts mc. Let me now launch
+  a Plan agent.
+
+⏺ Plan(Design differential methylation at K119ub peaks)
+  ⎿  Backgrounded agent (↓ to manage · ctrl+o to expand)
+
+⏺ Design agent is working. Waiting on its plan before I write the final version.
+
+✻ Sautéed for 1m 49s · done Tuesday 10:24 PM
+
+⏺ Agent "Design differential methylation at K119ub peaks" finished · 4m 6s
+
+⏺ Good, the design agent returned a thorough plan. Let me verify a few claims
+  before writing the final plan — checking the BED files for the NA/non-standard
+  chromosome issue, and confirming the shared config's load function.
+
+  Searched for 7 patterns, read 1 file (ctrl+o to expand)
+
+⏺ Confirmed: the load_dmr_bed() function maps column 14 to gene, and the
+  annotation column (column 13) holds the Annotation value from the input BED.
+  For peak-level data, gene will contain the chr:start-end Name string, and
+  annotation will hold K119ub_Up/K119ub_Down/K119ub_Invariant.
+
+  Let me check one more thing — the existing section numbering to confirm 102 is
+  next.
+
+  Listed 1 directory (ctrl+o to expand)
+
+⏺ Good — section 102 is indeed the next available number. Now I have everything
+  I need. Let me write the final plan.
+
+⏺ Updated plan
+  ⎿  /plan to preview
+
+⏺ Chat
+
+  NEEDS YOU: One question before I finalize.
+
+⏺ Answered Claude's questions:
+  ⎿  · The P12 BED files have 21 non-standard chromosome rows (chrUn_JH584304, 
+     chrUn_GL456239) and 21 NA rows in the invariant and up files. These will 
+     get filtered out during BED prep, dropping the total from 39,337 to 
+     ~39,295. These chromosomes are absent from the zarr store. Anything else 
+     you want handled during BED prep, or is filter-and-proceed correct? → 
+     Filter and proceed
+
+⏺ Good. The plan is complete — four phases:
+
+  1. BED prep script (R, local) — combines the three P12 K119ub BED files into
+     one modality-compatible BED with Annotation column, filters junk rows,
+     strips chr prefix
+  2. SLURM script (HPC) — runs modality count → mean → regional-frac → DMR call
+     on the CG zarr, producing per-peak mC and hmC differential tests
+  3. Deploy and run — git push, pull on HPC, sbatch, rsync results back
+  4. R analysis (section 102) — loads DMR results, stratifies by K119ub
+     category, produces volcanos, methylation level comparisons, enrichment
+     tests, direction concordance
+
+  The key adaptation from the MeCP2 template: --methylation-contexts num_mc 
+  num_hmc for CG context (not just mc), which produces separate mC and hmC DMR
+  output files.
+
+⏺ Approved Claude's plan
+  ⎿  Plan saved to: ~/.claude/plans/1-differential-methylation-at-tingly-bentley
+     -of-78eae44d-afd9-4813-9c61-106d0066cb8c.md · /plan to edit
+     Differential CG Methylation at H2AK119ub DiffBind Peak Regions
+
+     Context
+
+     Cole asked for peak-region-level differential methylation at all H2AK119ub
+     DiffBind peaks — not gene-level. The question: at each of ~39K ubiquitin
+     peak regions, does mC or hmC differ between Control and Mutant (P12
+     timepoint)? Then separately: compare overall methylation levels within
+     K119ub-up vs K119ub-down vs invariant regions.
+
+     The modality XPLR pipeline on HPC reads from the CG zarr store and runs
+     binomial logistic regression for DMR calling. We have an exact template for
+     custom-region modality runs (the MeCP2 peak analysis). This plan adapts
+     that template for K119ub regions.
+
+     Deliverables
+
+     Three scripts:
+
+     1. BED preparation — biomodal/downstream/scripts/prepare_k119ub_regions.R
+     2. SLURM job — biomodal/downstream/modality/scripts/run_modality_k119ub.sb
+     3. R analysis —
+        early-modality/viz_sections/section_102_k119ub_peak_methylation.R
+
+     Phase 1: BED Preparation Script
+
+     File: mariner_hi-c/biomodal/downstream/scripts/prepare_k119ub_regions.R
+     Template: downstream/scripts/prepare_mecp2_regions.R
+
+     Reads the three P12 BED files from early-modality/data/PI/p12/:
+
+     File: P12_H2AK119ub_up.bed
+     Raw lines: 2,568
+     Filter: 1 NA row
+     Valid: 2,567
+     ────────────────────────────────────────
+     File: P12_H2AK119ub_down.bed
+     Raw lines: 270
+     Filter: none
+     Valid: 270
+     ────────────────────────────────────────
+     File: P12_H2AK119ub_invariant.bed
+     Raw lines: 36,499
+     Filter: 20 NA rows, 21 non-standard chroms (chrUn_JH584304,
+       chrUn_GL456239)
+     Valid: 36,458
+     ────────────────────────────────────────
+     File: Total
+     Raw lines: 39,337
+     Filter:
+     Valid: ~39,295
+
+     All regions are 400bp fixed windows (DiffBind summit ±200bp). Format:
+     3-column headerless BED with chr prefix.
+
+     The script:
+     1. Reads all three files
+     2. Filters NA rows and non-standard chromosomes (keeps only chr[0-9]+,
+        chrX, chrY)
+     3. Adds Annotation column: K119ub_Up, K119ub_Down, K119ub_Invariant
+     4. Adds Name column: chr:start-end (original coordinates, for traceability)
+     5. Strips chr prefix into bare Chromosome column (zarr store requirement)
+     6. Sorts by Chromosome, Start
+     7. Writes gzipped 5-column TSV with header to
+        downstream/modality/k119ub/k119ub_peaks.annotation.bed.gz
+
+     Phase 2: SLURM Submission Script
+
+     File:
+     mariner_hi-c/biomodal/downstream/modality/scripts/run_modality_k119ub.sb
+     Template: downstream/modality/scripts/run_modality_mecp2.sb
+
+     Key differences from MeCP2 template:
+
+     ┌──────────────────────┬──────────────────────┬──────────────────────┐
+     │      Parameter       │        MeCP2         │        K119ub        │
+     ├──────────────────────┼──────────────────────┼──────────────────────┤
+     │ Context              │ $1 (CHG/CHH)         │ Hardcoded CG         │
+     ├──────────────────────┼──────────────────────┼──────────────────────┤
+     │ Zarr                 │ .../${CONTEXT}/...${ │ .../CG/...CG.zarrz   │
+     │                      │ CONTEXT}.zarrz       │                      │
+     ├──────────────────────┼──────────────────────┼──────────────────────┤
+     │ BED source           │ mecp2/mecp2_peaks.an │ k119ub/k119ub_peaks. │
+     │                      │ notation.bed.gz      │ annotation.bed.gz    │
+     ├──────────────────────┼──────────────────────┼──────────────────────┤
+     │ Output dir           │ outputs_${CONTEXT}_m │ outputs_CG_k119ub    │
+     │                      │ ecp2                 │                      │
+     ├──────────────────────┼──────────────────────┼──────────────────────┤
+     │                      │                      │ num_mc num_hmc (CG   │
+     │ DMR --methylation-co │ mc (non-CG only)     │ standard, from       │
+     │ ntexts               │                      │ core-workflow line   │
+     │                      │                      │ 538)                 │
+     ├──────────────────────┼──────────────────────┼──────────────────────┤
+     │ Job name             │ modality_mecp2       │ modality_k119ub      │
+     └──────────────────────┴──────────────────────┴──────────────────────┘
+
+     The four pipeline steps:
+     1. modality get count --fields total_c
+     2. modality get mean --fields total_c --order-by-group condition
+     3. modality get regional-frac --fields mc hmc --min-coverage 10 
+        --order-by-group condition
+     4. modality dmr call --methylation-contexts num_mc num_hmc --covariates sex
+        --min-coverage 10 --condition-order control mutant
+
+     Resources: 128G RAM, 16 CPUs, shared partition, 6-hour wall time, csd940
+     account. The MeCP2 run used these for ~8.9K regions. With ~39K regions at
+     CG (smaller zarr than CHG/CHH), 6 hours should be sufficient. If the job
+     OOMs, the fix is --mem=256G on large-shared.
+
+     Output on HPC:
+     outputs_CG_k119ub/Results/k119ub_peaks.annotation/
+       Extract_<ts>/
+         Extract_mc_regional-frac_<ts>.tsv.gz     # per-sample mC fractions at 
+     each peak
+         Extract_hmc_regional-frac_<ts>.tsv.gz    # per-sample hmC fractions at 
+     each peak
+         Extract_total_c_count_<ts>.tsv.gz
+         Extract_total_c_mean_<ts>.tsv.gz
+       DMR_<ts>/
+         DMR_mc_control__mutant_<ts>.bed          # per-peak mC differential 
+     test (14-col)
+         DMR_hmc_control__mutant_<ts>.bed         # per-peak hmC differential 
+     test (14-col)
+
+     Phase 3: Deploy to HPC and Run
+
+     Commands for Zara:
+
+     # 1. Run BED prep locally
+     cd /Users/zakiralibhai/Documents/GitHub/mariner_hi-c/biomodal/downstream
+     Rscript scripts/prepare_k119ub_regions.R
+
+     # 2. Commit and push
+     git add modality/k119ub/k119ub_peaks.annotation.bed.gz
+     git add scripts/prepare_k119ub_regions.R
+     git add modality/scripts/run_modality_k119ub.sb
+     git commit -m "Add K119ub peak-level CG methylation pipeline"
+     git push
+
+     # 3. On HPC: pull and submit
+     cd /expanse/lustre/projects/csd940/zalibhai/mariner_hi-c/biomodal/downstrea
+     m/modality
+     git pull
+     sbatch scripts/run_modality_k119ub.sb 2>&1 | tee logs/submit_k119ub.txt
+
+     # 4. Monitor
+     squeue -u zalibhai
+     tail -f logs/modality_k119ub_<jobid>.out
+
+     After the job completes, rsync results back:
+     rsync -avP expanse:/expanse/lustre/projects/csd940/zalibhai/biomodal/modali
+     ty/outputs_CG_k119ub/Results/k119ub_peaks.annotation/ \
+       /Users/zakiralibhai/early-modality/Results/k119ub_peaks.annotation/
+
+     Phase 4: Downstream R Analysis
+
+     File: early-modality/viz_sections/section_102_k119ub_peak_methylation.R
+
+     Sources _shared_config.R. Loads the K119ub DMR and Extract files. All
+     analysis stays at peak level (no dedup_by_gene()).
+
+     The load_dmr_bed() function maps column 13 → annotation (preserves
+     K119ub_Up/K119ub_Down/K119ub_Invariant) and column 14 → gene (will contain
+     the chr:start-end Name string — not a gene name, but the function still
+     works).
+
+     Subsections:
+
+     102a — DMR summary by K119ub category. Bar chart of significant DMRs (q <
+     0.05) per category, faceted by mC/hmC. Table with counts and percentages.
+
+     102b — Volcano plots. One per methylation type (mC, hmC), points colored by
+     K119ub category. Map: K119ub_Up → K119ub Gained (purple, #756BB1),
+     K119ub_Down → K119ub Lost (green, #74C476), K119ub_Invariant → grey.
+
+     102c — Methylation levels by category. From the regional-frac Extract TSVs:
+     per-sample mean mC and hmC within each K119ub category. Boxplot of control
+     vs mutant, faceted by category. Wilcoxon tests for condition differences
+     within each category.
+
+     102d — Effect size distribution. Density or violin of mod_difference for
+     significant peaks, stratified by K119ub category. Separate panels for mC
+     and hmC.
+
+     102e — Enrichment analysis. Fisher's exact test for whether DMRs are
+     enriched in K119ub_Up vs K119ub_Down vs Invariant. Separate tests for mC
+     hyper, mC hypo, hmC hyper, hmC hypo. Forest plot of odds ratios.
+
+     102f — Direction concordance. For peaks tested in both mC and hmC: scatter
+     of mC mod_difference vs hmC mod_difference, colored by K119ub category.
+     Quadrant analysis.
+
+     Output: plots/visualizations/102_k119ub_peak_methylation/
+
+     Verification
+
+     1. After BED prep: confirm line counts match expectations (~39,295 valid
+        regions), no chr prefix in Chromosome column, no NA rows, header present
+     2. After HPC run: check both DMR BED files have ~39,295 rows, check Extract
+        TSVs have 8 sample columns
+     3. After R analysis: spot-check that annotation column stratification
+        works, volcano plots show three categories, Fisher tests have reasonable
+        contingency table sizes
+
+     Critical Files
+
+     ┌───────────┬─────────────────────────────────────────────────────────┐
+     │   Role    │                          Path                           │
+     ├───────────┼─────────────────────────────────────────────────────────┤
+     │ BED prep  │ mariner_hi-c/biomodal/downstream/scripts/prepare_mecp2_ │
+     │ template  │ regions.R                                               │
+     ├───────────┼─────────────────────────────────────────────────────────┤
+     │ SLURM     │ mariner_hi-c/biomodal/downstream/modality/scripts/run_m │
+     │ template  │ odality_mecp2.sb                                        │
+     ├───────────┼─────────────────────────────────────────────────────────┤
+     │ Source    │ early-modality/data/PI/p12/P12_H2AK119ub_{up,down,invar │
+     │ BEDs      │ iant}.bed                                               │
+     ├───────────┼─────────────────────────────────────────────────────────┤
+     │ CG config │                                                         │
+     │           │ mariner_hi-c/biomodal/downstream/modality/config_CG.txt │
+     │ reference │                                                         │
+     ├───────────┼─────────────────────────────────────────────────────────┤
+     │ Core      │                                                         │
+     │ workflow  │ mariner_hi-c/biomodal/downstream/modality/core-workflow │
+     │ (DMR      │ -v1.3.sh (line 538)                                     │
+     │ flags)    │                                                         │
+     ├───────────┼─────────────────────────────────────────────────────────┤
+     │ R shared  │ early-modality/viz_sections/_shared_config.R            │
+     │ config    │ (load_dmr_bed() at line 315)                            │
+     ├───────────┼─────────────────────────────────────────────────────────┤
+     │ Metadata  │ mariner_hi-c/biomodal/downstream/modality/metadata.tsv  │
+     └───────────┴─────────────────────────────────────────────────────────┘
+⏺ Working
+
+  Plan approved. Starting Phase 1: the BED preparation script.
+
+  Read 1 file (ctrl+o to expand)
+
+⏺ Write(~/Documents/GitHub/mariner_hi-c/biomodal/downstream/scripts/prepare_k119
+       ub_regions.R)
+  ⎿  Wrote 90 lines to ~/Documents/GitHub/mariner_hi-c/biomodal/downstream/
+     scripts/prepare_k119ub_regions.R
+       1 # biomodal/downstream/scripts/prepare_k119ub_regions.R
+       2 # Prepare H2AK119ub DiffBind peaks as a modality-compatible regi
+         ons BED file
+       3 # for running CG methylation extraction and DMR calling at peak 
+         regions.
+       4 #
+       5 # Combines three P12 DiffBind categories (up, down, invariant) i
+         nto one BED
+       6 # with Annotation column preserving the category.
+       7 #
+     … +83 lines (ctrl+o to expand)
+
+⏺ Now Phase 2: the SLURM script.
+
+⏺ Write(~/Documents/GitHub/mariner_hi-c/biomodal/downstream/modality/scripts/run
+       _modality_k119ub.sb)
+  ⎿  Wrote 202 lines to ~/Documents/GitHub/mariner_hi-c/biomodal/downstream
+     /modality/scripts/run_modality_k119ub.sb
+       1 #!/bin/bash
+       2 #SBATCH --job-name=modality_k119ub
+       3 #SBATCH --output=logs/modality_k119ub_%j.out
+       4 #SBATCH --partition=shared
+       5 #SBATCH --nodes=1
+       6 #SBATCH --ntasks=1
+       7 #SBATCH --cpus-per-task=16
+       8 #SBATCH --mem=128G
+       9 #SBATCH --time=06:00:00
+      10 #SBATCH --account=csd940
+     … +192 lines (ctrl+o to expand)
+
+⏺ Phase 1 and 2 done. Now Phase 4: the downstream R analysis script. Let me read
+  a couple of existing section scripts to match the patterns exactly —
+  particularly one that loads custom DMR data and one that loads regional-frac
+  extracts.
+
+  Read 2 files (ctrl+o to expand)
+
+⏺ Good — the K119ub color palette is already defined at line 252. Now let me
+  also check how the save_multiformat_ggplot function is called, and what the
+  TABLE_DIR is.
+
+  Searched for 2 patterns (ctrl+o to expand)
+
+⏺ Now I have all the patterns. Let me also check how the existing extract
+  loading works — looking at a section that reads regional-frac data.
+
+  Searched for 3 patterns, read 1 file (ctrl+o to expand)
+
+⏺ Now I have the full pattern for loading extracts. The extract files have
+  columns like Name, Annotation, plus per-sample columns with suffix
+  _num_mc_region_frac and _num_hmc_region_frac. Let me check the exact column
+  names in one of the existing extracts to confirm.
+
+  Searched for 1 pattern, ran 3 shell commands (ctrl+o to expand)
+
+⏺ The extract file has: Chromosome, Start, End, <8 sample columns>, Annotation, 
+  Name. The sample columns have suffix _num_mc_region_frac (or
+  _num_hmc_region_frac for hmC). The K119ub extract will follow the same format
+  but with the K119ub sample IDs from metadata.tsv (which use different names
+  than the P12 early-modality SAMPLES).
+
+  Let me check what sample IDs the modality metadata uses — these are the ones
+  that will appear in the K119ub extract columns.
+
+  Read 1 file (ctrl+o to expand)
+
+⏺ Important detail: the modality metadata uses different sample IDs than the
+  early-modality SAMPLES data frame. The extract columns will contain names like
+  evoC-Bap1-ctrl-M_num_mc_region_frac, not the P12-prefixed names. The R
+  analysis script needs its own sample metadata matching these IDs. Let me also
+  check how the existing biomodal downstream shared config handles this.
+
+  Searched for 2 patterns, read 1 file (ctrl+o to expand)
+
+⏺ Important: the biomodal downstream shared config uses the same sample IDs as
+  metadata.tsv (evoC-Bap1-ctrl-F, etc.), while the early-modality shared config
+  uses P12-prefixed IDs (evoC-Bap1-P12-ctrl-F-1, etc.). The K119ub run uses the
+  biomodal metadata sample IDs. So the section 102 script needs its own sample
+  metadata that matches the modality output.
+
+  Now I have all the pieces. Let me write the R analysis script. This script
+  lives in early-modality but loads data from the K119ub modality run, so it
+  needs to handle the sample ID mapping internally.
+
+⏺ Write(viz_sections/section_102_k119ub_peak_methylation.R)
+  ⎿  Wrote 497 lines to viz_sections/section_102_k119ub_peak_methylation.R
+       1 # early-modality/viz_sections/section_102_k119ub_peak_methylatio
+         n.R
+       2 # Section 102: Differential CG Methylation at H2AK119ub DiffBind
+          Peak Regions
+       3 #
+       4 # Peak-level (not gene-level) differential methylation analysis 
+         at ~39K
+       5 # H2AK119ub peaks classified by DiffBind as gained (up), lost (d
+         own),
+       6 # or invariant between Control and Mutant at P12.
+     … +491 lines (ctrl+o to expand)
+
+⏺ Chat
+
+  All three scripts are written:
+
+  1. biomodal/downstream/scripts/prepare_k119ub_regions.R — combines the three
+     P12 K119ub BED files, filters NA/non-standard chroms, strips chr prefix,
+     writes modality-compatible gzipped BED with Annotation column
+  2. biomodal/downstream/modality/scripts/run_modality_k119ub.sb — SLURM script
+     that runs the full modality pipeline on CG context: count → mean →
+     regional-frac → DMR call with --methylation-contexts num_mc num_hmc
+  3. early-modality/viz_sections/section_102_k119ub_peak_methylation.R —
+     downstream analysis with six subsections (summary stats, volcanos,
+     methylation levels by category, effect sizes, Fisher enrichment, mC/hmC
+     concordance)
+
+  NEEDS YOU: The next steps are commands for you to run. Here's the sequence:
+
+  # 1. BED prep (from biomodal/downstream/)
+  cd ~/Documents/GitHub/mariner_hi-c/biomodal/downstream
+  Rscript scripts/prepare_k119ub_regions.R 2>&1 | tee /tmp/prepare_k119ub.log
+
+  That should report ~39,295 valid regions. Then commit and push to get it on
+  HPC. After the HPC run completes and you rsync the results back to
+  early-modality/Results/k119ub_peaks.annotation/, the section 102 script will
+  find the files by pattern matching.
+
+  One thing to note: the section 102 script uses the biomodal metadata sample
+  IDs (evoC-Bap1-ctrl-F, etc.) rather than the P12-prefixed IDs from
+  _shared_config.R, because those are the column names in the modality extract
+  output.
+
+✻ Cooked for 20m 5s · done Tuesday 10:39 PM
+
+※ recap: We're setting up peak-level differential methylation at ~39K H2AK119ub regions using the modality pipeline on HPC. All three scripts are written. Next step: run the BED prep script locally from the biomodal/downstream directory. (turn off recaps in /config)
+
+❯  just making sure do you kno where the zarr stores are if we're using them    
+
+⏺ Chat
+
+  Yes. The CG zarr store is on HPC at:
+
+  /expanse/lustre/projects/csd940/zalibhai/biomodal/evoC-run/output/duet-1.5.0_e
+  voC_Bap1_run_6bp/sample_outputs/zarr_store/CG/evoC_Bap1_run.genome.GRCm38_prim
+  ary_assembly.dedup.CG.zarrz
+
+  That's the path already hardcoded in the SLURM script, matching config_CG.txt
+  and the existing run_modality_mecp2.sb. The CHG and CHH zarrz files sit in
+  sibling directories (/CHG/ and /CHH/) but we only need CG for this analysis
+  since hmC is only distinguishable in CG context.
+
+  The zarr stays on HPC — the modality CLI reads it directly. Nothing needs to
+  come local. Only the output files (DMR BEDs and Extract TSVs) get rsync'd back
+  after the job finishes.
+
+✻ Worked for 10s · done Tuesday 10:59 PM
+
+❯ nooo claude i renamed it                                                      
+  (base) [zalibhai@login01 output]$ ls late-output                              
+  controls  diagnostics  reports  sample_outputs                                
+  (base) [zalibhai@login01 output]$ pwd                                         
+  /expanse/lustre/projects/csd940/zalibhai/biomodal/evoC-run/output             
+  (base) [zalibhai@login01 output]$                                             
+
+⏺ Chat
+
+  NEEDS YOU: Two things here.
+
+  First, the rename — the directory I hardcoded is now late-output instead of
+  duet-1.5.0_evoC_Bap1_run_6bp. Easy fix.
+
+  But second, and more important: that directory is called late-output, which
+  means it holds the late/adult timepoint zarr. The K119ub peaks are P12 peaks,
+  and the methylation data should come from P12 samples. The metadata.tsv I used
+  (evoC-Bap1-ctrl-M, etc.) has the late sample IDs, not the P12 sample IDs
+  (which are evoC-Bap1-P12-ctrl-F-1, etc. in the early-modality config).
+
+  Where is the P12 zarr store on HPC? Is there a separate output/ directory for
+  the P12 run, with its own zarr and metadata?
+
+✻ Cooked for 39s · done Tuesday 11:00 PM
+
+❯ (base) [zalibhai@login01 output]$ ls early-output                             
+  controls  diagnostics  reports  sample_outputs                                
+  (base) [zalibhai@login01 output]$                                             
+
+⏺ Good — early-output is the P12 zarr. I need to find the exact zarrz filename
+  and the P12 metadata path. Let me check what exists locally.
+
+  Searched for 2 patterns (ctrl+o to expand)
+
+⏺ Found it. The P12 zarr path is confirmed from your existing HPC logs and
+  scripts:
+
+  /expanse/lustre/projects/csd940/zalibhai/biomodal/evoC-run/output/early-output
+  /sample_outputs/zarr_store/CG/evoC_Bap1_run.genome.GRCm38_primary_assembly.ded
+  up.CG.zarrz
+
+  The zarrz filename is the same, just under early-output instead of
+  late-output. Now I also need to confirm the P12 metadata and sample IDs. The
+  logs show sample IDs like evoC-Bap1-P12-ctrl-F-1.
+
+  Searched for 3 patterns, read 1 file (ctrl+o to expand)
+
+⏺ Interesting. The modality metadata JSON in the existing Results shows the P12
+  run originally used a zarr at path duet-1.6.0_evoC_Bap1_run_6bp (now renamed
+  to early-output). But it referenced the same metadata.tsv path. The extract
+  columns have P12-prefixed sample IDs (evoC-Bap1-P12-ctrl-F-1), which don't
+  match the metadata.tsv in the git repo (which has evoC-Bap1-ctrl-F).
+
+  Searched for 1 pattern (ctrl+o to expand)
+  ⎿  Interrupted · What should Claude do instead?
+
+❯ OK stop claude. what do you need to know. i can tell youre about to churn.    
+  sometimes i get lazy with syncing things between hpc and local. just because  
+  i edited the metadata on hpc doesnt mean i did on local. you can assume if i  
+  ran something previously i did it properly....                                
+  and wait claude. why are you asking about early stuff. i think we told you    
+  this in respect to @docs/bw-summary.md @docs/12-2-summary.md but we're doing  
+  adult right? since my PI says P12 is rather opaque and doesnt want to start   
+  with those analyses/focus on them (still have them too i just want to make    
+  sure you understand and didnt get confused just because i named the folder    
+  early.                                                                        
+  ⎿  Read docs/bw-summary.md (61 lines)  ⎿  Read docs/12-2-summary.md (61 lines)
+
+⏺ Chat
+
+  You're right, I got confused. The Dec 2 notes say explicitly: "Cole's
+  direction: prioritize adult time point first, then revisit P12." I assumed
+  early-output = P12 and ran with it. Sorry for the churn.
+
+  So to fix the scripts, I need two things confirmed:
+
+  1. Which zarr — late-output has the adult data, correct? So the zarr path is:
+  .../evoC-run/output/late-output/sample_outputs/zarr_store/CG/evoC_Bap1_run.gen
+  ome.GRCm38_primary_assembly.dedup.CG.zarrz
+  2. Which BED files — the adult K119ub peaks at
+     data/PI/adult/K119ub_fullpeak_{up,down,invariant}.bed (41,354 total,
+     variable width), not the P12 400bp fixed windows?
+
+  If both yes, I'll update the three scripts. The metadata.tsv on HPC is fine
+  as-is — I won't second-guess it.
+
+✻ Baked for 33s · done Tuesday 11:05 PM
+
+❯ yes and yes, update the scripts. if you separately also want to analyze early 
+  as well thats fine, itll be good to see while we're working anyways.          
+  remember my original request was 1. Differential methylation at ubiquitinated 
+  histone peaks (Nov 25) — combine the 3 BED files (ubi up, ubi down,           
+  invariant) with BEDtools, run differential methylation across all ~40K peak   
+  regions. Then measure overall methylation separately within up vs down sites. 
+  Cole's main point: gene-level is "the wrong lens," peak-region level is what  
+  he wants. - maybe save a memory about preferring late since this was a        
+  problem with exon level analysis too and i dont want you getting confused     
+  because of poor naming scheme on my part                                      
+
+⏺ Working
+
+  Saving the memory, checking the adult BED files, then updating all three
+  scripts.
+
+  Searched for 1 pattern, read 1 file, wrote 1 memory (ctrl+o to expand)
+
+⏺ Adult BEDs are clean — no NAs, no non-standard chroms, 41,354 total regions,
+  variable width (full DiffBind peaks). Now updating the memory index and all
+  three scripts.
+
+  Recalled 1 memory, wrote 2 memories · 1 failed (ctrl+o to expand)
+
+⏺ Now updating the BED prep script for adult (primary) + P12 (secondary).
+
+  Read 1 file (ctrl+o to expand)
+
+⏺ Write(~/Documents/GitHub/mariner_hi-c/biomodal/downstream/scripts/prepare_k119
+       ub_regions.R)
+  ⎿  Added 87 lines, removed 57 lines
+      1  # biomodal/downstream/scripts/prepare_k119ub_regions.R
+      2 -# Prepare H2AK119ub DiffBind peaks as a modality-compatible regi
+        -ons BED file                                                    
+      2 +# Prepare H2AK119ub DiffBind peaks as modality-compatible region
+        +s BED files                                                     
+      3  # for running CG methylation extraction and DMR calling at peak 
+         regions.
+      4  #
+      5 -# Combines three P12 DiffBind categories (up, down, invariant) i
+        -nto one BED                                                     
+      6 -# with Annotation column preserving the category.               
+      5 +# Produces two BEDs: adult (primary) and P12 (secondary), each c
+        +ombining                                                        
+      6 +# the three DiffBind categories (up, down, invariant) with Annot
+        +ation column.                                                   
+      7  #
+      8  # Modality Regions_Directory format:
+      9  #   Chromosome\tStart\tEnd\tAnnotation\tName (no chr prefix, gzi
+         pped)
+     ...
+       11  # Run from downstream/ directory:
+       12  #   Rscript scripts/prepare_k119ub_regions.R
+       13  #
+       14 -# Then: git push → HPC git pull → sbatch scripts/run_modality_
+          -k119ub.sb                                                     
+       14 +# Then: git push → HPC git pull → sbatch scripts/run_modality_
+          +k119ub.sb adult                                               
+       15 
+       16  EARLY_MODALITY <- normalizePath("~/early-modality")
+       17 
+       18 -up_path <- file.path(EARLY_MODALITY, "data/PI/p12/P12_H2AK119u
+          -b_up.bed")                                                    
+       19 -down_path <- file.path(EARLY_MODALITY, "data/PI/p12/P12_H2AK11
+          -9ub_down.bed")                                                
+       20 -inv_path <- file.path(EARLY_MODALITY, "data/PI/p12/P12_H2AK119
+          -ub_invariant.bed")                                            
+       18 +# ------------------------------------------------------------
+          +-----------------                                             
+       19 +# Helper: read three BED files, combine, clean, write modality
+          +-format BED                                                   
+       20 +# ------------------------------------------------------------
+          +-----------------                                             
+       21 +prepare_one_timepoint <- function(up_path, down_path, inv_path
+          +, label, out_name) {                                          
+       22 +  cat(sprintf("\n=== %s ===\n", label))                       
+       23 
+       22 -stopifnot(file.exists(up_path))                               
+       23 -stopifnot(file.exists(down_path))                             
+       24 -stopifnot(file.exists(inv_path))                              
+       24 +  stopifnot(file.exists(up_path))                             
+       25 +  stopifnot(file.exists(down_path))                           
+       26 +  stopifnot(file.exists(inv_path))                            
+       27 
+       26 -cat("Reading P12 H2AK119ub DiffBind peak files...\n")         
+       27 -up <- read.table(up_path, sep = "\t", header = FALSE, stringsA
+          -sFactors = FALSE)                                             
+       28 -down <- read.table(down_path, sep = "\t", header = FALSE, stri
+          -ngsAsFactors = FALSE)                                         
+       29 -inv <- read.table(inv_path, sep = "\t", header = FALSE, string
+          -sAsFactors = FALSE)                                           
+       30 -colnames(up) <- c("chr", "start", "end")                      
+       31 -colnames(down) <- c("chr", "start", "end")                    
+       32 -colnames(inv) <- c("chr", "start", "end")                     
+       28 +  up <- read.table(up_path, sep = "\t", header = FALSE, string
+          +sAsFactors = FALSE)                                           
+       29 +  down <- read.table(down_path, sep = "\t", header = FALSE, st
+          +ringsAsFactors = FALSE)                                       
+       30 +  inv <- read.table(inv_path, sep = "\t", header = FALSE, stri
+          +ngsAsFactors = FALSE)                                         
+       31 +  colnames(up) <- c("chr", "start", "end")                    
+       32 +  colnames(down) <- c("chr", "start", "end")                  
+       33 +  colnames(inv) <- c("chr", "start", "end")                   
+       34 
+       34 -cat(sprintf("  Raw counts — Up: %d, Down: %d, Invariant: %d, T
+          -otal: %d\n",                                                  
+       35 -            nrow(up), nrow(down), nrow(inv), nrow(up) + nrow(d
+          -own) + nrow(inv)))                                            
+       35 +  cat(sprintf("  Raw counts — Up: %d, Down: %d, Invariant: %d,
+          + Total: %d\n",                                                
+       36 +              nrow(up), nrow(down), nrow(inv), nrow(up) + nrow
+          +(down) + nrow(inv)))                                          
+       37 
+       37 -up$Annotation <- "K119ub_Up"                                  
+       38 -down$Annotation <- "K119ub_Down"                              
+       39 -inv$Annotation <- "K119ub_Invariant"                          
+       38 +  up$Annotation <- "K119ub_Up"                                
+       39 +  down$Annotation <- "K119ub_Down"                            
+       40 +  inv$Annotation <- "K119ub_Invariant"                        
+       41 
+       41 -combined <- rbind(up, down, inv)                              
+       42 +  combined <- rbind(up, down, inv)                            
+       43 
+       43 -# Filter NA rows                                              
+       44 -na_mask <- is.na(combined$chr) | is.na(combined$start) | is.na
+          -(combined$end)                                                
+       45 -n_na <- sum(na_mask)                                          
+       46 -combined <- combined[!na_mask, ]                              
+       44 +  # Filter NA rows                                            
+       45 +  na_mask <- is.na(combined$chr) | is.na(combined$start) | is.
+          +na(combined$end)                                              
+       46 +  n_na <- sum(na_mask)                                        
+       47 +  combined <- combined[!na_mask, ]                            
+       48 
+       48 -# Filter non-standard chromosomes (keep chr1-chr19, chrX, chrY
+          -)                                                             
+       49 -standard_mask <- grepl("^chr([0-9]+|X|Y)$", combined$chr)     
+       50 -n_nonstandard <- sum(!standard_mask)                          
+       51 -combined <- combined[standard_mask, ]                         
+       49 +  # Filter non-standard chromosomes (keep chr1-chr19, chrX, ch
+          +rY)                                                           
+       50 +  standard_mask <- grepl("^chr([0-9]+|X|Y)$", combined$chr)   
+       51 +  n_nonstandard <- sum(!standard_mask)                        
+       52 +  combined <- combined[standard_mask, ]                       
+       53 
+       53 -cat(sprintf("  Filtered: %d NA rows, %d non-standard chromosom
+          -e rows\n", n_na, n_nonstandard))                              
+       54 +  if (n_na > 0 || n_nonstandard > 0) {                        
+       55 +    cat(sprintf("  Filtered: %d NA rows, %d non-standard chrom
+          +osome rows\n",                                                
+       56 +                n_na, n_nonstandard))                         
+       57 +  }                                                           
+       58 
+       55 -# Strip chr prefix for modality format                        
+       56 -combined$Chromosome <- gsub("^chr", "", combined$chr)         
+       57 -combined$Name <- paste0(combined$chr, ":", combined$start, "-"
+          -, combined$end)                                               
+       59 +  # Strip chr prefix for modality format                      
+       60 +  combined$Chromosome <- gsub("^chr", "", combined$chr)       
+       61 +  combined$Name <- paste0(combined$chr, ":", combined$start, "
+          +-", combined$end)                                             
+       62 
+       59 -out_df <- combined[, c("Chromosome", "start", "end", "Annotati
+          -on", "Name")]                                                 
+       60 -colnames(out_df) <- c("Chromosome", "Start", "End", "Annotatio
+          -n", "Name")                                                   
+       63 +  out_df <- combined[, c("Chromosome", "start", "end", "Annota
+          +tion", "Name")]                                               
+       64 +  colnames(out_df) <- c("Chromosome", "Start", "End", "Annotat
+          +ion", "Name")                                                 
+       65 
+       62 -# Sort by chromosome (numeric then X, Y) and start            
+       63 -chrom_order <- c(as.character(1:19), "X", "Y")                
+       64 -out_df$chrom_rank <- match(out_df$Chromosome, chrom_order)    
+       65 -out_df <- out_df[order(out_df$chrom_rank, out_df$Start), ]    
+       66 -out_df$chrom_rank <- NULL                                     
+       66 +  # Sort by chromosome (numeric then X, Y) and start          
+       67 +  chrom_order <- c(as.character(1:19), "X", "Y")              
+       68 +  out_df$chrom_rank <- match(out_df$Chromosome, chrom_order)  
+       69 +  out_df <- out_df[order(out_df$chrom_rank, out_df$Start), ]  
+       70 +  out_df$chrom_rank <- NULL                                   
+       71 
+       68 -n_up <- sum(out_df$Annotation == "K119ub_Up")                 
+       69 -n_down <- sum(out_df$Annotation == "K119ub_Down")             
+       70 -n_inv <- sum(out_df$Annotation == "K119ub_Invariant")         
+       72 +  n_up <- sum(out_df$Annotation == "K119ub_Up")               
+       73 +  n_down <- sum(out_df$Annotation == "K119ub_Down")           
+       74 +  n_inv <- sum(out_df$Annotation == "K119ub_Invariant")       
+       75 
+       72 -cat(sprintf("  Valid counts — Up: %d, Down: %d, Invariant: %d,
+          - Total: %d\n",                                                
+       73 -            n_up, n_down, n_inv, nrow(out_df)))               
+       76 +  cat(sprintf("  Valid counts — Up: %d, Down: %d, Invariant: %
+          +d, Total: %d\n",                                              
+       77 +              n_up, n_down, n_inv, nrow(out_df)))             
+       78 
+       75 -# Write to regions directory                                  
+       76 -out_dir <- file.path(getwd(), "modality/k119ub")              
+       77 -dir.create(out_dir, recursive = TRUE, showWarnings = FALSE)   
+       79 +  # Write to regions directory                                
+       80 +  out_dir <- file.path(getwd(), "modality/k119ub")            
+       81 +  dir.create(out_dir, recursive = TRUE, showWarnings = FALSE) 
+       82 
+       79 -out_path <- file.path(out_dir, "k119ub_peaks.annotation.bed.gz
+          -")                                                            
+       80 -gz <- gzfile(out_path, "w")                                   
+       81 -write.table(out_df, gz, sep = "\t", row.names = FALSE, quote =
+          - FALSE)                                                       
+       82 -close(gz)                                                     
+       83 +  out_path <- file.path(out_dir, out_name)                    
+       84 +  gz <- gzfile(out_path, "w")                                 
+       85 +  write.table(out_df, gz, sep = "\t", row.names = FALSE, quote
+          + = FALSE)                                                     
+       86 +  close(gz)                                                   
+       87 
+       84 -cat(sprintf("\nWrote: %s\n", out_path))                       
+       88 +  cat(sprintf("  Wrote: %s\n", out_path))                     
+       89 +  invisible(out_path)                                         
+       90 +}                                                             
+       91 +                                                              
+       92 +# ------------------------------------------------------------
+          +-----------------                                             
+       93 +# Adult (primary): full DiffBind peaks, variable width        
+       94 +# ------------------------------------------------------------
+          +-----------------                                             
+       95 +prepare_one_timepoint(                                        
+       96 +  up_path   = file.path(EARLY_MODALITY, "data/PI/adult/K119ub_
+          +fullpeak_up.bed"),                                            
+       97 +  down_path = file.path(EARLY_MODALITY, "data/PI/adult/K119ub_
+          +fullpeak_down.bed"),                                          
+       98 +  inv_path  = file.path(EARLY_MODALITY, "data/PI/adult/K119ub_
+          +fullpeak_invariant.bed"),                                     
+       99 +  label     = "Adult H2AK119ub (primary)",                    
+      100 +  out_name  = "k119ub_adult_peaks.annotation.bed.gz"          
+      101 +)                                                             
+      102 +                                                              
+      103 +# ------------------------------------------------------------
+          +-----------------                                             
+      104 +# P12 (secondary): DiffBind summit ±200bp, 400bp fixed windows
+      105 +# ------------------------------------------------------------
+          +-----------------                                             
+      106 +prepare_one_timepoint(                                        
+      107 +  up_path   = file.path(EARLY_MODALITY, "data/PI/p12/P12_H2AK1
+          +19ub_up.bed"),                                                
+      108 +  down_path = file.path(EARLY_MODALITY, "data/PI/p12/P12_H2AK1
+          +19ub_down.bed"),                                              
+      109 +  inv_path  = file.path(EARLY_MODALITY, "data/PI/p12/P12_H2AK1
+          +19ub_invariant.bed"),                                         
+      110 +  label     = "P12 H2AK119ub (secondary)",                    
+      111 +  out_name  = "k119ub_p12_peaks.annotation.bed.gz"            
+      112 +)                                                             
+      113 +                                                              
+      114  cat("\nNext steps:\n")
+       86 -cat("  1. git add modality/k119ub/k119ub_peaks.annotation.bed.
+          -gz\n")                                                        
+      115 +cat("  1. git add modality/k119ub/*.bed.gz\n")                
+      116  cat("     git add scripts/prepare_k119ub_regions.R\n")
+      117  cat("     git add modality/scripts/run_modality_k119ub.sb\n")
+      118  cat("     git push → HPC git pull\n")
+       90 -cat("  2. sbatch scripts/run_modality_k119ub.sb\n")           
+      119 +cat("  2. sbatch scripts/run_modality_k119ub.sb adult\n")     
+      120 +cat("  3. sbatch scripts/run_modality_k119ub.sb p12   (optiona
+          +l)\n")                                                        
+
+⏺ Now updating the SLURM script to take a timepoint argument and use the correct
+  zarr paths.
+
+  Read 1 file (ctrl+o to expand)
+
+⏺ Write(~/Documents/GitHub/mariner_hi-c/biomodal/downstream/modality/scripts/run
+       _modality_k119ub.sb)
+  ⎿  Added 36 lines, removed 9 lines
+      10  #SBATCH --account=csd940
+      11 
+      12  # H2AK119ub peak-level CG methylation extraction and DMR callin
+          g
+      13 -# Uses ~39K DiffBind peaks (up/down/invariant) as custom annota
+         -tion for CG context                                            
+      13 +# Uses DiffBind peaks (up/down/invariant) as custom annotation 
+         +for CG context                                                 
+      14  #
+      15 -# Usage: sbatch run_modality_k119ub.sb                         
+      15 +# Usage: sbatch run_modality_k119ub.sb adult                   
+      16 +#        sbatch run_modality_k119ub.sb p12                     
+      17 
+      18 +TIMEPOINT=$1                                                   
+      19 +                                                               
+      20 +if [ -z "$TIMEPOINT" ]; then                                   
+      21 +    echo "Error: No timepoint specified. Usage: sbatch run_moda
+         +lity_k119ub.sb [adult|p12]"                                    
+      22 +    exit 1                                                     
+      23 +fi                                                             
+      24 +                                                               
+      25 +case "$TIMEPOINT" in                                           
+      26 +    adult)                                                     
+      27 +        ZARR_DIR="late-output"                                 
+      28 +        BED_NAME="k119ub_adult_peaks.annotation"               
+      29 +        ;;                                                     
+      30 +    p12)                                                       
+      31 +        ZARR_DIR="early-output"                                
+      32 +        BED_NAME="k119ub_p12_peaks.annotation"                 
+      33 +        ;;                                                     
+      34 +    *)                                                         
+      35 +        echo "Error: Timepoint must be 'adult' or 'p12'. Got: $
+         +TIMEPOINT"                                                     
+      36 +        exit 1                                                 
+      37 +        ;;                                                     
+      38 +esac                                                           
+      39 +                                                               
+      40  start_time=$(date +%s)
+      41 
+      42  log_info()  { echo "[INFO] $(date '+%Y-%m-%d %H:%M:%S') - $1";
+          }
+      43  log_error() { echo "[ERROR] $(date '+%Y-%m-%d %H:%M:%S') - $1"
+          >&2; }
+      44 
+      45  echo "========================================="
+      23 -echo "Modality K119ub - CG Context"                            
+      46 +echo "Modality K119ub - CG Context - ${TIMEPOINT}"             
+      47  echo "========================================="
+      48  echo "Job ID:   $SLURM_JOB_ID"
+      49  echo "Node:     $HOSTNAME"
+     ...
+      62  WORK_DIR="/expanse/lustre/projects/csd940/zalibhai/biomodal/mod
+          ality"
+      63  REPO_DIR="/expanse/lustre/projects/csd940/zalibhai/mariner_hi-c
+          /biomodal/downstream/modality"
+      64 
+      42 -ZARR="/expanse/lustre/projects/csd940/zalibhai/biomodal/evoC-ru
+         -n/output/duet-1.5.0_evoC_Bap1_run_6bp/sample_outputs/zarr_store
+         -/CG/evoC_Bap1_run.genome.GRCm38_primary_assembly.dedup.CG.zarrz
+         -"                                                              
+      65 +ZARR="/expanse/lustre/projects/csd940/zalibhai/biomodal/evoC-ru
+         +n/output/${ZARR_DIR}/sample_outputs/zarr_store/CG/evoC_Bap1_run
+         +.genome.GRCm38_primary_assembly.dedup.CG.zarrz"                
+      66  METADATA="${WORK_DIR}/metadata.tsv"
+      67  GROUP_COLUMN="condition"
+      68  CONDITION_ORDER="control mutant"
+      69  MIN_COVERAGE=10
+      70 
+      48 -RAW_BED="${REPO_DIR}/k119ub/k119ub_peaks.annotation.bed.gz"    
+      49 -PROCESSED_BED="${WORK_DIR}/k119ub_peaks.annotation.bed"        
+      71 +RAW_BED="${REPO_DIR}/k119ub/${BED_NAME}.bed.gz"                
+      72 +PROCESSED_BED="${WORK_DIR}/${BED_NAME}.bed"                    
+      73 
+      51 -OUTPUT_BASE="${WORK_DIR}/outputs_CG_k119ub"                    
+      52 -REGION_RESULTS_DIR="${OUTPUT_BASE}/Results/k119ub_peaks.annotat
+         -ion"                                                           
+      53 -REGION_REPORTS_DIR="${OUTPUT_BASE}/Reports/k119ub_peaks.annotat
+         -ion"                                                           
+      74 +OUTPUT_BASE="${WORK_DIR}/outputs_CG_k119ub_${TIMEPOINT}"       
+      75 +REGION_RESULTS_DIR="${OUTPUT_BASE}/Results/${BED_NAME}"        
+      76 +REGION_REPORTS_DIR="${OUTPUT_BASE}/Reports/${BED_NAME}"        
+      77 
+      78  cd "${WORK_DIR}"
+      79 
+     ...
+      81  # Input validation
+      82  # -------------------------------------------------------------
+          --------------
+      83  log_info "Validating inputs..."
+      84 +log_info "Timepoint: ${TIMEPOINT}"                             
+      85 +log_info "Zarr: ${ZARR}"                                       
+      86 +log_info "BED: ${RAW_BED}"                                     
+      87 +log_info "Output: ${OUTPUT_BASE}"                              
+      88 
+      89  if [[ ! -f "${RAW_BED}" ]]; then
+      90      log_error "K119ub regions BED not found: ${RAW_BED}"
+
+⏺ Now updating the R analysis script. The main changes: results directory
+  includes the timepoint, and sample IDs depend on which zarr was used. The
+  adult run uses the late metadata sample IDs (evoC-Bap1-ctrl-F, etc.).
+
+  Read 1 file (ctrl+o to expand)
+
+⏺ The R script's sample metadata and results path need updating. The sample IDs
+  match the adult metadata (evoC-Bap1-ctrl-F, etc.) which is correct for the
+  adult run. The main change is the results directory name and the header
+  comment.
+
+⏺ Update(viz_sections/section_102_k119ub_peak_methylation.R)
+  ⎿  Added 3 lines, removed 3 lines
+       1  # early-modality/viz_sections/section_102_k119ub_peak_methylati
+          on.R
+       2  # Section 102: Differential CG Methylation at H2AK119ub DiffBin
+          d Peak Regions
+       3  #
+       4 -# Peak-level (not gene-level) differential methylation analysis
+         - at ~39K                                                       
+       4 +# Peak-level (not gene-level) differential methylation analysis
+         + at ~41K adult                                                 
+       5  # H2AK119ub peaks classified by DiffBind as gained (up), lost (
+          down),
+       6 -# or invariant between Control and Mutant at P12.              
+       6 +# or invariant between Control and Mutant.                     
+       7  #
+       8  # Data: modality CG DMR results and regional-frac extracts from
+           the
+       9 -# K119ub custom-region run on HPC (outputs_CG_k119ub).         
+       9 +# K119ub custom-region run on HPC (outputs_CG_k119ub_adult).   
+      10  #
+      11  # Run from early-modality/ directory:
+      12  #   Rscript viz_sections/section_102_k119ub_peak_methylation.R
+
+⏺ Update(viz_sections/section_102_k119ub_peak_methylation.R)
+  ⎿  Added 1 line, removed 1 line
+      32  # The DMR and Extract directories contain timestamped filenames
+          ; we use
+      33  # list.files() with pattern matching to find them.
+      34 
+      35 -K119UB_RESULTS_DIR <- file.path(BASE_DIR, "Results/k119ub_peaks
+         -.annotation")                                                  
+      35 +K119UB_RESULTS_DIR <- file.path(BASE_DIR, "Results/k119ub_adult
+         +_peaks.annotation")                                            
+      36  stopifnot("K119ub results directory not found — rsync from HPC 
+          first" =
+      37              dir.exists(K119UB_RESULTS_DIR))
+      38 
+
+⏺ Update(viz_sections/section_102_k119ub_peak_methylation.R)
+  ⎿  Added 3 lines, removed 3 lines
+      60  cat(sprintf("  hmC extract:%s\n", basename(HMC_EXTRACT_PATH)))
+      61 
+      62  # =============================================================
+          ================
+      63 -# SAMPLE METADATA (modality metadata.tsv IDs, not P12-prefixed)
+      63 +# SAMPLE METADATA (adult/late modality metadata.tsv IDs)       
+      64  # =============================================================
+          ================
+      65 -# The K119ub run uses the biomodal metadata sample IDs, not the
+         - early-modality                                                
+      66 -# P12 sample IDs. Extract column suffixes: _num_mc_region_frac 
+         -/ _num_hmc_region_frac                                         
+      65 +# The adult K119ub run uses the late-timepoint metadata sample 
+         +IDs.                                                           
+      66 +# Extract column suffixes: _num_mc_region_frac / _num_hmc_regio
+         +n_frac                                                         
+      67 
+      68  K119UB_SAMPLES <- data.frame(
+      69    sample_id = c("evoC-Bap1-ctrl-F", "evoC-Bap1-ctrl-M",
+
+⏺ Now let me also update the plan file to reflect the corrected timepoint.
+
+  Read 1 file (ctrl+o to expand)
+
+⏺ Updated plan
+  ⎿  /plan to preview
+
+⏺ Chat
+
+  All three scripts are updated:
+
+  1. BED prep — now produces both k119ub_adult_peaks.annotation.bed.gz (41,354
+     regions, primary) and k119ub_p12_peaks.annotation.bed.gz (39,337 regions,
+     secondary)
+  2. SLURM script — takes a timepoint argument that selects the zarr and BED:
+     - sbatch scripts/run_modality_k119ub.sb adult → late-output zarr + adult
+       BED → outputs_CG_k119ub_adult/
+     - sbatch scripts/run_modality_k119ub.sb p12 → early-output zarr + P12 BED →
+       outputs_CG_k119ub_p12/
+  3. R analysis — section 102 now points at
+     Results/k119ub_adult_peaks.annotation/ and uses the adult metadata sample
+     IDs
+
+  Ready for you to run. First step:
+
+  cd ~/Documents/GitHub/mariner_hi-c/biomodal/downstream
+  Rscript scripts/prepare_k119ub_regions.R 2>&1 | tee /tmp/prepare_k119ub.log
+
+✻ Cooked for 2m 18s · done Tuesday 11:09 PM
+
+❯ never use tmp. also claude just for early modality for the sake of my sanity  
+  with git, just give me the rsync cmd to sync over  your scripts and such      
+  necessary for this analysis                                                   
+
+⏺ Chat
+
+  Right, sorry. Here's the sequence:
+
+  # 1. BED prep
+  cd ~/Documents/GitHub/mariner_hi-c/biomodal/downstream
+  Rscript scripts/prepare_k119ub_regions.R 2>&1 | tee logs/prepare_k119ub.log
+
+  # 2. Sync scripts and BEDs to HPC
+  rsync -avP \
+    modality/k119ub/ \
+    modality/scripts/run_modality_k119ub.sb \
+    expanse:/expanse/lustre/projects/csd940/zalibhai/mariner_hi-c/biomodal/downs
+  tream/modality/ 2>&1 | tee logs/rsync_k119ub.log
+
+  Actually — rsync with mixed files and directories in one call gets messy with
+  the destination layout. Two calls is cleaner:
+
+  # 2a. BED files
+  rsync -avP modality/k119ub/ \
+    expanse:/expanse/lustre/projects/csd940/zalibhai/mariner_hi-c/biomodal/downs
+  tream/modality/k119ub/ 2>&1 | tee logs/rsync_k119ub.log
+
+  # 2b. SLURM script
+  rsync -avP modality/scripts/run_modality_k119ub.sb \
+    expanse:/expanse/lustre/projects/csd940/zalibhai/mariner_hi-c/biomodal/downs
+  tream/modality/scripts/ 2>&1 | tee -a logs/rsync_k119ub.log
+
+  # 3. On HPC
+  sbatch scripts/run_modality_k119ub.sb adult 2>&1 | tee logs/submit_k119ub.log
+
+✻ Sautéed for 10s · done Tuesday 11:13 PM
+
+❯ did this work?                                                                
+  (zalibhai@login.expanse.sdsc.edu) TOTP code for zalibhai: 110878              
+  Transfer starting: 5 files                                                    
+  ./                                                                            
+  k119ub_adult_peaks.annotation.bed.gz                                          
+           561924 100%   30.81MB/s   00:00:00 (xfer#1, to-check=1/5)            
+  k119ub_p12_peaks.annotation.bed.gz                                            
+           498155 100%   17.59MB/s   00:00:00 (xfer#2, to-check=2/5)            
+  k119ub_peaks.annotation.bed.gz                                                
+           498155 100%   18.49MB/s   00:00:00 (xfer#3, to-check=3/5)            
+  run_modality_k119ub.sb                                                        
+             7936 100%    7.35MB/s   00:00:00 (xfer#4, to-check=4/5)            
+                                                                                
+  sent 1566852 bytes  received 114 bytes  6665104 bytes/sec                     
+  total size is 1566170  speedup is 1.00                                        
+  (base) zakiralibhai@Zaras-MacBook-Air-2 downstream %                          
+
+⏺ Chat
+
+  The BED files transferred fine, but the SLURM script landed in the k119ub/
+  directory instead of scripts/. All four files went to the same destination. On
+  HPC, move it:
+
+  mv /expanse/lustre/projects/csd940/zalibhai/mariner_hi-c/biomodal/downstream/m
+  odality/k119ub/run_modality_k119ub.sb \
+     /expanse/lustre/projects/csd940/zalibhai/mariner_hi-c/biomodal/downstream/m
+  odality/scripts/
+
+  Also, k119ub_peaks.annotation.bed.gz is the stale file from before the update
+  — you can ignore it, the SLURM script references
+  k119ub_adult_peaks.annotation.bed.gz and k119ub_p12_peaks.annotation.bed.gz by
+  name.
+
+  After the move, from the modality working directory:
+
+  cd /expanse/lustre/projects/csd940/zalibhai/biomodal/modality
+  sbatch /expanse/lustre/projects/csd940/zalibhai/mariner_hi-c/biomodal/downstre
+  am/modality/scripts/run_modality_k119ub.sb adult 2>&1 | tee
+  logs/submit_k119ub.log
+
+✻ Churned for 13s · done Tuesday 11:14 PM
+
+❯ okay start over, tell me from scratch what to sync instead of bandaging.      
+  (base) [zalibhai@login01 modality]$ mv /expanse/lustre/projects/csd940/zalibh 
+  ai/mariner_hi-c/biomodal/downstream/modality/k119ub/run_modality_k119ub.sb \  
+  >    /expanse/lustre/projects/csd940/zalibhai/mariner_hi-c/biomodal/downstrea 
+  m/modality/scripts/                                                           
+  mv: cannot stat '/expanse/lustre/projects/csd940/zalibhai/mariner_hi-c/biomod 
+  al/downstream/modality/k119ub/run_modality_k119ub.sb': No such file or        
+  directory                                                                     
+  (base) [zalibhai@login01 modality]$                                           
+
+⏺ Chat
+
+  From your local machine, from
+  ~/Documents/GitHub/mariner_hi-c/biomodal/downstream:
+
+  # BED files → modality/k119ub/ on HPC
+  rsync -avP modality/k119ub/ \
+    expanse:/expanse/lustre/projects/csd940/zalibhai/mariner_hi-c/biomodal/downs
+  tream/modality/k119ub/
+
+  # SLURM script → modality/scripts/ on HPC
+  rsync -avP modality/scripts/run_modality_k119ub.sb \
+    expanse:/expanse/lustre/projects/csd940/zalibhai/mariner_hi-c/biomodal/downs
+  tream/modality/scripts/
+
+  Then on HPC:
+
+  cd /expanse/lustre/projects/csd940/zalibhai/biomodal/modality
+  sbatch /expanse/lustre/projects/csd940/zalibhai/mariner_hi-c/biomodal/downstre
+  am/modality/scripts/run_modality_k119ub.sb adult
+
+✻ Baked for 7s · done Tuesday 11:15 PM
+※ recap: Running differential CG methylation at adult H2AK119ub peaks via modality on HPC. Scripts are written locally. Next: rsync the BED files and SLURM script to HPC (two rsync commands above), then sbatch the adult run. (turn off recaps in /config)
+
+❯ you made a mistake for one of them                                            
+                                                                                
+  =====================================                                         
+  STEP 4: DMR CALLING                                                           
+  =====================================                                         
+  [INFO] 2026-12-09 05:17:18 - Running: modality dmr call (num_mc num_hmc,      
+  covariates sex)...                                                            
+  Logged in using stored credentials                                            
+  2026-12-09 05:17:22  Provenance information:                                  
+  2026-12-09 05:17:22                                                           
+  cmd='/home/zalibhai/miniforge3/envs/modality/bin/modality dmr call            
+  --zarr-path /expanse/lustre/projects/csd940/zalibhai/biomodal/evoC-run/output 
+  /late-output/sample_outputs/zarr_store/CG/evoC_Bap1_run.genome.GRCm38_primary 
+  _assembly.dedup.CG.zarrz --sample-sheet                                       
+  /expanse/lustre/projects/csd940/zalibhai/biomodal/modality/metadata.tsv       
+  --bedfile /expanse/lustre/projects/csd940/zalibhai/biomodal/modality/k119ub_a 
+  dult_peaks.annotation.bed --condition-array-name condition --condition-order  
+  control mutant --covariates sex --methylation-contexts num_mc num_hmc         
+  --min-coverage 10 --output-dir /expanse/lustre/projects/csd940/zalibhai/biomo 
+  dal/modality/outputs_CG_k119ub_adult/Results/k119ub_adult_peaks.annotation'   
+  timestamp=2026-12-09T05:17:22.108653                                          
+  version=1.0.0                                                                 
+  user=zalibhai                                                                 
+                                                                                
+                                                                                
+  2026-12-09 05:17:22  Starting differential methylation analysis:              
+  2026-12-09 05:17:22  Zarr path(s): ['/expanse/lustre/projects/csd940/zalibhai 
+  /biomodal/evoC-run/output/late-output/sample_outputs/zarr_store/CG/evoC_Bap1_ 
+  run.genome.GRCm38_primary_assembly.dedup.CG.zarrz']                           
+  2026-12-09 05:17:22  Sample Sheet:                                            
+  /expanse/lustre/projects/csd940/zalibhai/biomodal/modality/metadata.tsv       
+  2026-12-09 05:17:22  Bedfile: /expanse/lustre/projects/csd940/zalibhai/biomod 
+  al/modality/k119ub_adult_peaks.annotation.bed                                 
+  2026-12-09 05:17:22  Condition Array Name: condition                          
+  2026-12-09 05:17:22  Condition Order: ['control', 'mutant']                   
+  2026-12-09 05:17:22  Covariates: ['sex']                                      
+  2026-12-09 05:17:22  Methylation Contexts: ['num_mc', 'num_hmc']              
+  2026-12-09 05:17:22  Min Coverage: 10                                         
+  2026-12-09 05:17:22  Output Dir: /expanse/lustre/projects/csd940/zalibhai/bio 
+  modal/modality/outputs_CG_k119ub_adult/Results/k119ub_adult_peaks.annotation  
+  2026-12-09 05:17:22  Window Size: None                                        
+  2026-12-09 05:17:22  Num Contexts: 0                                          
+  2026-12-09 05:17:22  Region: None                                             
+  2026-12-09 05:17:22  Overdispersion: False                                    
+  2026-12-09 05:17:22  Statistical Test: wald                                   
+  2026-12-09 05:17:22  Disable Strand Merging: False                            
+  2026-12-09 05:17:22  Compress: False                                          
+  2026-12-09 05:17:33 | ERROR | Error calling DMRs: No matching samples found   
+  between the sample sheet and Zarr file.                                       
+  2026-12-09 05:17:33 | ERROR | An error occurred: unable to call DMRs: No      
+  matching samples found between the sample sheet and Zarr file.                
+  2026-12-09 05:17:33 | ERROR | Modality Error:  An unexpected error occurred.  
+  unable to call DMRs: No matching samples found between the sample sheet and   
+  Zarr file.                                                                    
+  Traceback (most recent call last):                                            
+    File "/home/zalibhai/miniforge3/envs/modality/lib/python3.11/site-packages/ 
+  modality/application/dmr_batch_workflow.py", line 124, in run                 
+      group_name = self._align_sample_sheet(group_name)                         
+                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^                         
+    File "/home/zalibhai/miniforge3/envs/modality/lib/python3.11/site-packages/ 
+  modality/application/dmr_batch_workflow.py", line 191, in _align_sample_sheet 
+      self._sample_sheet, self._ds = self._sample_sheet.merge_with_dataset(     
+                                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^     
+    File "/home/zalibhai/miniforge3/envs/modality/lib/python3.11/site-packages/ 
+  modality/core/sample_sheet.py", line 266, in merge_with_dataset               
+      comparison_results = self.compare_with_cds(ds)                            
+                           ^^^^^^^^^^^^^^^^^^^^^^^^^                            
+    File "/home/zalibhai/miniforge3/envs/modality/lib/python3.11/site-packages/ 
+  modality/core/sample_sheet.py", line 142, in compare_with_cds                 
+      raise ValueError(                                                         
+  ValueError: No matching samples found between the sample sheet and Zarr file. 
+                                                                                
+  The above exception was the direct cause of the following exception:          
+                                                                                
+  Traceback (most recent call last):                                            
+    File "/home/zalibhai/miniforge3/envs/modality/lib/python3.11/site-packages/ 
+  modality/interface/cli/dmr_cli.py", line 119, in call                         
+      dmr_file_paths = batch_workflow.run(group_name=condition_array_name)      
+                       ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^      
+    File "/home/zalibhai/miniforge3/envs/modality/lib/python3.11/site-packages/ 
+  modality/application/dmr_batch_workflow.py", line 143, in run                 
+      raise ModalityError(f"unable to call DMRs: {e}") from e                   
+  modality.shared.exceptions.ModalityError: unable to call DMRs: No matching    
+  samples found between the sample sheet and Zarr file.                         
+                                                                                
+  The above exception was the direct cause of the following exception:          
+                                                                                
+  Traceback (most recent call last):                                            
+    File "/home/zalibhai/miniforge3/envs/modality/lib/python3.11/site-packages/ 
+  modality/interface/cli/exceptions.py", line 56, in wrapper                    
+      return func(*args, **kwargs)                                              
+             ^^^^^^^^^^^^^^^^^^^^^                                              
+    File "/home/zalibhai/miniforge3/envs/modality/lib/python3.11/site-packages/ 
+  modality/infrastructure/auth/auth_service.py", line 128, in wrapper           
+      return func(*args, **kwargs)                                              
+             ^^^^^^^^^^^^^^^^^^^^^                                              
+    File "/home/zalibhai/miniforge3/envs/modality/lib/python3.11/site-packages/ 
+  modality/interface/cli/cli.py", line 114, in main                             
+      cli()                                                                     
+    File "/home/zalibhai/miniforge3/envs/modality/lib/python3.11/site-packages/ 
+  click/core.py", line 1157, in __call__                                        
+      return self.main(*args, **kwargs)                                         
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^                                         
+    File "/home/zalibhai/miniforge3/envs/modality/lib/python3.11/site-packages/ 
+  click/core.py", line 1078, in main                                            
+      rv = self.invoke(ctx)                                                     
+           ^^^^^^^^^^^^^^^^                                                     
+    File "/home/zalibhai/miniforge3/envs/modality/lib/python3.11/site-packages/ 
+  click/core.py", line 1688, in invoke                                          
+      return _process_result(sub_ctx.command.invoke(sub_ctx))                   
+                             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^                    
+    File "/home/zalibhai/miniforge3/envs/modality/lib/python3.11/site-packages/ 
+  click/core.py", line 1688, in invoke                                          
+      return _process_result(sub_ctx.command.invoke(sub_ctx))                   
+                             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^                    
+    File "/home/zalibhai/miniforge3/envs/modality/lib/python3.11/site-packages/ 
+  click/core.py", line 1434, in invoke                                          
+      return ctx.invoke(self.callback, **ctx.params)                            
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^                            
+    File "/home/zalibhai/miniforge3/envs/modality/lib/python3.11/site-packages/ 
+  click/core.py", line 783, in invoke                                           
+      return __callback(*args, **kwargs)                                        
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^                                        
+    File "/home/zalibhai/miniforge3/envs/modality/lib/python3.11/site-packages/ 
+  modality/interface/cli/log_params.py", line 134, in wrapper                   
+      return func(*args, **kwargs)                                              
+             ^^^^^^^^^^^^^^^^^^^^^                                              
+    File "/home/zalibhai/miniforge3/envs/modality/lib/python3.11/site-packages/ 
+  modality/interface/cli/dmr_cli.py", line 126, in call                         
+      raise ModalityError(f"{e}") from e                                        
+  modality.shared.exceptions.ModalityError: unable to call DMRs: No matching    
+  samples found between the sample sheet and Zarr file.                         
+  [INFO] 2026-12-09 05:17:34 - DMR calling complete.                            
+                                                                                
+  =========================================                                     
+  [INFO] 2026-12-09 05:17:34 - All steps completed successfully.                
+  [INFO] 2026-12-09 05:17:34 - Results:                                         
+  /expanse/lustre/projects/csd940/zalibhai/biomodal/modality/outputs_CG_k119ub_ 
+  adult/Results/k119ub_adult_peaks.annotation                                   
+  [INFO] 2026-12-09 05:17:34 - Reports:                                         
+  /expanse/lustre/projects/csd940/zalibhai/biomodal/modality/outputs_CG_k119ub_ 
+  adult/Reports/k119ub_adult_peaks.annotation                                   
+  [INFO] 2026-12-09 05:17:34 - Total runtime: 112 seconds                       
+  End: Wed Dec  9 05:17:34 PST 2026                                             
+  =========================================                                     
+  (base) [zalibhai@login02 ~]$ cat /expanse/lustre/projects/csd940/zalibhai/bio 
+  modal/modality/logs/modality_k119ub_56343384.out                              
+  ⎿  1 skill available
+
+⏺ Chat
+
+  The metadata.tsv on HPC doesn't match the sample IDs in the late zarr. You
+  mentioned earlier that you sometimes edit things on HPC without syncing — the
+  metadata was probably updated for the P12 run and now has P12-prefixed sample
+  IDs.
+
+  Can you show me what's in it now?
+
+  cat /expanse/lustre/projects/csd940/zalibhai/biomodal/modality/metadata.tsv
+
+✻ Cooked for 18s · done Wednesday 1:21 PM
+
+❯ (base) [zalibhai@login02 ~]$ cat                                              
+  /expanse/lustre/projects/csd940/zalibhai/biomodal/modality/metadata.tsv       
+  sample_id       condition       sex     batch                                 
+  evoC-Bap1-P12-ctrl-M-1  control male    3                                     
+  evoC-Bap1-P12-ctrl-M-2  control male    3                                     
+  evoC-Bap1-P12-ctrl-F-1  control female  3                                     
+  evoC-Bap1-P12-ctrl-F-2  control female  3                                     
+  evoC-Bap1-P12-mut-M-1   mutant  male    3                                     
+  evoC-Bap1-P12-mut-M-2   mutant  male    3                                     
+  evoC-Bap1-P12-mut-F-1   mutant  female  3                                     
+  evoC-Bap1-P12-mut-F-2   mutant  female  3                                     
+  (base) [zalibhai@login02 ~]$                                                  
+  i already showed you both this and metadata1, it's in chat history too        
+  (base) [zalibhai@login02 ~]$ cat                                              
+  /expanse/lustre/projects/csd940/zalibhai/biomodal/modality/metadata1.tsv      
+  sample_id       condition       sex     batch                                 
+  evoC-Bap1-ctrl-M        control male    1                                     
+  evoC-Bap1-mut-M mutant  male    1                                             
+  evoC-Bap1-ctrl-F        control female  1                                     
+  evoC-Bap1-mut-F mutant  female  1                                             
+  evoC-Bap1-ctrl-M-B2     control male    2                                     
+  evoC-Bap1-mut-M-B2      mutant  male    2                                     
+  evoC-Bap1-ctrl-F-B2     control female  2                                     
+  evoC-Bap1-mut-F-B2      mutant  female  2                                     
+  (base) [zalibhai@login02 ~]$                                                  
+
+⏺ Chat
+
+  Got it. metadata.tsv is P12, metadata1.tsv is adult. The SLURM script uses
+  metadata.tsv for both — that's the bug. Fixing now.
+
+⏺ Update(~/Documents/GitHub/mariner_hi-c/biomodal/downstream/modality/scripts/ru
+        n_modality_k119ub.sb)
+  ⎿  Added 2 lines
+      26      adult)
+      27          ZARR_DIR="late-output"
+      28          BED_NAME="k119ub_adult_peaks.annotation"
+      29 +        METADATA_FILE="metadata1.tsv"                          
+      30          ;;
+      31      p12)
+      32          ZARR_DIR="early-output"
+      33          BED_NAME="k119ub_p12_peaks.annotation"
+      34 +        METADATA_FILE="metadata.tsv"                           
+      35          ;;
+      36      *)
+      37          echo "Error: Timepoint must be 'adult' or 'p12'. Got: $
+          TIMEPOINT"
+
+⏺ Update(~/Documents/GitHub/mariner_hi-c/biomodal/downstream/modality/scripts/ru
+        n_modality_k119ub.sb)
+  ⎿  Added 1 line, removed 1 line
+      65  REPO_DIR="/expanse/lustre/projects/csd940/zalibhai/mariner_hi-c
+          /biomodal/downstream/modality"
+      66 
+      67  ZARR="/expanse/lustre/projects/csd940/zalibhai/biomodal/evoC-ru
+          n/output/${ZARR_DIR}/sample_outputs/zarr_store/CG/evoC_Bap1_run
+          .genome.GRCm38_primary_assembly.dedup.CG.zarrz"
+      68 -METADATA="${WORK_DIR}/metadata.tsv"                            
+      68 +METADATA="${WORK_DIR}/${METADATA_FILE}"                        
+      69  GROUP_COLUMN="condition"
+      70  CONDITION_ORDER="control mutant"
+      71  MIN_COVERAGE=10
+
+⏺ Also need to update the R script's sample metadata — the adult extract columns
+  will use metadata1.tsv IDs.
+
+⏺ Update(viz_sections/section_102_k119ub_peak_methylation.R)
+  ⎿  Added 8 lines, removed 8 lines
+      66  # Extract column suffixes: _num_mc_region_frac / _num_hmc_regio
+          n_frac
+      67 
+      68  K119UB_SAMPLES <- data.frame(
+      69 -  sample_id = c("evoC-Bap1-ctrl-F", "evoC-Bap1-ctrl-M",        
+      70 -                "evoC-Bap1-mut-F",  "evoC-Bap1-mut-M",         
+      71 -                "evoC-Bap1-ctrl-F-B2", "evoC-Bap1-ctrl-M-B2",  
+      72 -                "evoC-Bap1-mut-F-B2",  "evoC-Bap1-mut-M-B2"),  
+      69 +  sample_id = c("evoC-Bap1-ctrl-M", "evoC-Bap1-ctrl-F",        
+      70 +                "evoC-Bap1-mut-M",  "evoC-Bap1-mut-F",         
+      71 +                "evoC-Bap1-ctrl-M-B2", "evoC-Bap1-ctrl-F-B2",  
+      72 +                "evoC-Bap1-mut-M-B2",  "evoC-Bap1-mut-F-B2"),  
+      73    condition = c("Control", "Control", "Mutant", "Mutant",
+      74                  "Control", "Control", "Mutant", "Mutant"),
+      75 -  sex = c("Female", "Male", "Female", "Male",                  
+      76 -          "Female", "Male", "Female", "Male"),                 
+      77 -  short_name = c("ctrl-F", "ctrl-M", "mut-F", "mut-M",         
+      78 -                 "ctrl-F-B2", "ctrl-M-B2", "mut-F-B2", "mut-M-B
+         -2"),                                                           
+      75 +  sex = c("Male", "Female", "Male", "Female",                  
+      76 +          "Male", "Female", "Male", "Female"),                 
+      77 +  short_name = c("ctrl-M", "ctrl-F", "mut-M", "mut-F",         
+      78 +                 "ctrl-M-B2", "ctrl-F-B2", "mut-M-B2", "mut-F-B
+         +2"),                                                           
+      79    stringsAsFactors = FALSE
+      80  )
+      81 
+
+⏺ Sync the fixed SLURM script and resubmit:
+
+  # From local: sync the fixed script
+  rsync -avP ~/Documents/GitHub/mariner_hi-c/biomodal/downstream/modality/script
+  s/run_modality_k119ub.sb \
+    expanse:/expanse/lustre/projects/csd940/zalibhai/mariner_hi-c/biomodal/downs
+  tream/modality/scripts/
+
+  # On HPC: resubmit
+  cd /expanse/lustre/projects/csd940/zalibhai/biomodal/modality
+  sbatch /expanse/lustre/projects/csd940/zalibhai/mariner_hi-c/biomodal/downstre
+  am/modality/scripts/run_modality_k119ub.sb adult
+
+✻ Crunched for 25s · done Wednesday 1:22 PM
+
+❯ dammit claude. so adult failed rather than p12? not doing anything until i    
+  understand which got screwed up since i ran p12 and adult                     
+                                                                                
+  =====================================                                         
+  STEP 3: FEATURE EXTRACTION - REGIONAL-FRAC                                    
+  =====================================                                         
+  [INFO] 2026-12-09 05:17:48 - Running: modality get regional-frac (mc hmc,     
+  min-coverage 10)...                                                           
+  Logged in using stored credentials                                            
+  2026-12-09 05:17:52  Provenance information:                                  
+  2026-12-09 05:17:52                                                           
+  cmd='/home/zalibhai/miniforge3/envs/modality/bin/modality -v get              
+  regional-frac --zarr-path /expanse/lustre/projects/csd940/zalibhai/biomodal/e 
+  voC-run/output/early-output/sample_outputs/zarr_store/CG/evoC_Bap1_run.genome 
+  .GRCm38_primary_assembly.dedup.CG.zarrz --sample-sheet                        
+  /expanse/lustre/projects/csd940/zalibhai/biomodal/modality/metadata.tsv       
+  --bedfile /expanse/lustre/projects/csd940/zalibhai/biomodal/modality/k119ub_p 
+  12_peaks.annotation.bed --fields mc hmc --min-coverage 10 --order-by-group    
+  condition --output-dir /expanse/lustre/projects/csd940/zalibhai/biomodal/moda 
+  lity/outputs_CG_k119ub_p12/Results/k119ub_p12_peaks.annotation'               
+  timestamp=2026-12-09T05:17:52.746224                                          
+  version=1.0.0                                                                 
+  user=zalibhai                                                                 
+                                                                                
+                                                                                
+  2026-12-09 05:17:52  Extracting methylation features:                         
+  2026-12-09 05:17:52  Zarr path(s): ['/expanse/lustre/projects/csd940/zalibhai 
+  /biomodal/evoC-run/output/early-output/sample_outputs/zarr_store/CG/evoC_Bap1 
+  _run.genome.GRCm38_primary_assembly.dedup.CG.zarrz']                          
+  2026-12-09 05:17:52  Sample Sheet:                                            
+  /expanse/lustre/projects/csd940/zalibhai/biomodal/modality/metadata.tsv       
+  2026-12-09 05:17:52  Bedfile: /expanse/lustre/projects/csd940/zalibhai/biomod 
+  al/modality/k119ub_p12_peaks.annotation.bed                                   
+  2026-12-09 05:17:52  Fields: ['num_mc', 'num_hmc']                            
+  2026-12-09 05:17:52  Min Coverage: 10                                         
+  2026-12-09 05:17:52  Order By Group: condition                                
+  2026-12-09 05:17:52  Output Dir: /expanse/lustre/projects/csd940/zalibhai/bio 
+  modal/modality/outputs_CG_k119ub_p12/Results/k119ub_p12_peaks.annotation      
+  2026-12-09 05:17:52  Num Contexts: 0                                          
+  2026-12-09 05:17:52  Disable Strand Merging: False                            
+  2026-12-09 05:17:52  Window Size: None                                        
+  2026-12-09 05:17:52  Tabix: False                                             
+  2026-12-09 05:17:52  Region: None                                             
+  2026-12-09 05:17:52  Aggregate By Group: None                                 
+  2026-12-09 05:17:52  Case Sensitive: False                                    
+  2026-12-09 05:17:52  Heatmap: False                                           
+  2026-12-09 05:17:52 | INFO | Sample sheet:                                    
+  /expanse/lustre/projects/csd940/zalibhai/biomodal/modality/metadata.tsv       
+  2026-12-09 05:17:52 | INFO | Order samples by: condition, case-insensitive    
+  2026-12-09 05:17:52 | INFO | Loading Zarr dataset...                          
+  2026-12-09 05:17:55 | INFO | Merging CpG strands before extraction...         
+  2026-12-09 05:18:43 | INFO | Performing ['regional-frac'] on variables        
+  ['num_mc', 'num_hmc'] and min coverage 10.                                    
+  2026-12-09 05:18:43 | INFO | ['num_mc', 'num_hmc', 'num_total_c']             
+  2026-12-09 05:18:43 | INFO | Adding Ranges_ID column to validate merging.     
+  2026-12-09 05:18:56 | INFO | Summarized over 39294 regions.                   
+  2026-12-09 05:18:57 | INFO | Applying post-processor <lambda> to DataFrame.   
+  2026-12-09 05:18:57 | INFO | Dataframe has 39296 rows, processing large       
+  dataset                                                                       
+  2026-12-09 05:18:58 | INFO | Concatenating files without compression.         
+  2026-12-09 05:18:58 | INFO | Exported mc stats for regional-frac to           
+  <modality.infrastructure.file_name_service.ExtractDataFileName object at      
+  0x1554d6a1acd0>.                                                              
+  2026-12-09 05:18:59 | INFO | Applying post-processor <lambda> to DataFrame.   
+  2026-12-09 05:18:59 | INFO | Dataframe has 39296 rows, processing large       
+  dataset                                                                       
+  2026-12-09 05:19:01 | INFO | Concatenating files without compression.         
+  2026-12-09 05:19:01 | INFO | Exported hmc stats for regional-frac to          
+  <modality.infrastructure.file_name_service.ExtractDataFileName object at      
+  0x1554cf44f6d0>.                                                              
+  2026-12-09 05:19:01 | INFO | Results written to file                          
+  2026-12-09 05:19:01  39294 regions extracted.                                 
+  2026-12-09 05:19:01  Data extracted successfully to                           
+  /expanse/lustre/projects/csd940/zalibhai/biomodal/modality/outputs_CG_k119ub_ 
+  p12/Results/k119ub_p12_peaks.annotation/Extract_20261209_051857               
+  2026-12-09 05:19:01  Generating plots: correlation, violin                    
+  2026-12-09 05:19:06 | INFO | Feature report saved to                          
+  /expanse/lustre/projects/csd940/zalibhai/biomodal/modality/outputs_CG_k119ub_ 
+  p12/Results/k119ub_p12_peaks.annotation/Extract_20261209_051857/hmc-mc_region 
+  al-frac_extract_report_20261209_051857.html                                   
+  2026-12-09 05:19:06 | INFO | JSON report saved to                             
+  /expanse/lustre/projects/csd940/zalibhai/biomodal/modality/outputs_CG_k119ub_ 
+  p12/Results/k119ub_p12_peaks.annotation/Extract_20261209_051857/hmc-mc_region 
+  al-frac_extract_report_20261209_051857.json                                   
+  2026-12-09 05:19:06  Feature report with correlation, violin visualizations   
+  generated successfully at /expanse/lustre/projects/csd940/zalibhai/biomodal/m 
+  odality/outputs_CG_k119ub_p12/Results/k119ub_p12_peaks.annotation/Extract_202 
+  61209_051857/hmc-mc_regional-frac_extract_report_20261209_051857.html.        
+  2026-12-09 05:19:06  Wrote provenance sidecar file to                         
+  /expanse/lustre/projects/csd940/zalibhai/biomodal/modality/outputs_CG_k119ub_ 
+  p12/Results/k119ub_p12_peaks.annotation/Extract_20261209_051857/modality_meta 
+  data_20261209_051906.json                                                     
+  [INFO] 2026-12-09 05:19:08 - Regional-frac step complete.                     
+                                                                                
+  =====================================                                         
+  STEP 4: DMR CALLING                                                           
+  =====================================                                         
+  [INFO] 2026-12-09 05:19:08 - Running: modality dmr call (num_mc num_hmc,      
+  covariates sex)...                                                            
+  Logged in using stored credentials                                            
+  2026-12-09 05:19:12  Provenance information:                                  
+  2026-12-09 05:19:12                                                           
+  cmd='/home/zalibhai/miniforge3/envs/modality/bin/modality dmr call            
+  --zarr-path /expanse/lustre/projects/csd940/zalibhai/biomodal/evoC-run/output 
+  /early-output/sample_outputs/zarr_store/CG/evoC_Bap1_run.genome.GRCm38_primar 
+  y_assembly.dedup.CG.zarrz --sample-sheet                                      
+  /expanse/lustre/projects/csd940/zalibhai/biomodal/modality/metadata.tsv       
+  --bedfile /expanse/lustre/projects/csd940/zalibhai/biomodal/modality/k119ub_p 
+  12_peaks.annotation.bed --condition-array-name condition --condition-order    
+  control mutant --covariates sex --methylation-contexts num_mc num_hmc         
+  --min-coverage 10 --output-dir /expanse/lustre/projects/csd940/zalibhai/biomo 
+  dal/modality/outputs_CG_k119ub_p12/Results/k119ub_p12_peaks.annotation'       
+  timestamp=2026-12-09T05:19:12.289533                                          
+  version=1.0.0                                                                 
+  user=zalibhai                                                                 
+                                                                                
+                                                                                
+  2026-12-09 05:19:12  Starting differential methylation analysis:              
+  2026-12-09 05:19:12  Zarr path(s): ['/expanse/lustre/projects/csd940/zalibhai 
+  /biomodal/evoC-run/output/early-output/sample_outputs/zarr_store/CG/evoC_Bap1 
+  _run.genome.GRCm38_primary_assembly.dedup.CG.zarrz']                          
+  2026-12-09 05:19:12  Sample Sheet:                                            
+  /expanse/lustre/projects/csd940/zalibhai/biomodal/modality/metadata.tsv       
+  2026-12-09 05:19:12  Bedfile: /expanse/lustre/projects/csd940/zalibhai/biomod 
+  al/modality/k119ub_p12_peaks.annotation.bed                                   
+  2026-12-09 05:19:12  Condition Array Name: condition                          
+  2026-12-09 05:19:12  Condition Order: ['control', 'mutant']                   
+  2026-12-09 05:19:12  Covariates: ['sex']                                      
+  2026-12-09 05:19:12  Methylation Contexts: ['num_mc', 'num_hmc']              
+  2026-12-09 05:19:12  Min Coverage: 10                                         
+  2026-12-09 05:19:12  Output Dir: /expanse/lustre/projects/csd940/zalibhai/bio 
+  modal/modality/outputs_CG_k119ub_p12/Results/k119ub_p12_peaks.annotation      
+  2026-12-09 05:19:12  Window Size: None                                        
+  2026-12-09 05:19:12  Num Contexts: 0                                          
+  2026-12-09 05:19:12  Region: None                                             
+  2026-12-09 05:19:12  Overdispersion: False                                    
+  2026-12-09 05:19:12  Statistical Test: wald                                   
+  2026-12-09 05:19:12  Disable Strand Merging: False                            
+  2026-12-09 05:19:12  Compress: False                                          
+  2026-12-09 05:20:59 | WARNING | Extra columns detected: Index(['Annotation',  
+  'Name'], dtype='object'). These will be retained but are not validated.       
+  2026-12-09 05:21:53 | WARNING | Extra columns detected: Index(['Annotation',  
+  'Name'], dtype='object'). These will be retained but are not validated.       
+  2026-12-09 05:21:53  DMR calling completed successfully! Outputs saved to:    
+  /expanse/lustre/projects/csd940/zalibhai/biomodal/modality/outputs_CG_k119ub_ 
+  p12/Results/k119ub_p12_peaks.annotation                                       
+  2026-12-09 05:21:53  Wrote provenance sidecar file to /expanse/lustre/project 
+  s/csd940/zalibhai/biomodal/modality/outputs_CG_k119ub_p12/Results/k119ub_p12_ 
+  peaks.annotation/DMR_20261209_052059/modality_metadata_20261209_052153.json   
+  /expanse/lustre/projects/csd940/zalibhai/biomodal/modality/outputs_CG_k119ub_ 
+  p12/Results/k119ub_p12_peaks.annotation/DMR_20261209_052059/DMR_mc_control__m 
+  utant_20261209_052059.bed /expanse/lustre/projects/csd940/zalibhai/biomodal/m 
+  odality/outputs_CG_k119ub_p12/Results/k119ub_p12_peaks.annotation/DMR_2026120 
+  9_052059/DMR_hmc_control__mutant_20261209_052059.bed                          
+  [INFO] 2026-12-09 05:21:54 - DMR calling complete.                            
+                                                                                
+  =========================================                                     
+  [INFO] 2026-12-09 05:21:54 - All steps completed successfully.                
+  [INFO] 2026-12-09 05:21:54 - Results: /expanse/lustre/projects/csd940/zalibha 
+  i/biomodal/modality/outputs_CG_k119ub_p12/Results/k119ub_p12_peaks.annotation 
+  [INFO] 2026-12-09 05:21:54 - Reports: /expanse/lustre/projects/csd940/zalibha 
+  i/biomodal/modality/outputs_CG_k119ub_p12/Reports/k119ub_p12_peaks.annotation 
+  [INFO] 2026-12-09 05:21:54 - Total runtime: 308 seconds                       
+  End: Wed Dec  9 05:21:54 PST 2026                                             
+  =========================================                                     
+  (base) [zalibhai@login02 ~]$                                                  
+
+⏺ Chat
+
+  Here's what happened:
+
+  - P12 succeeded. metadata.tsv (P12 IDs) + early-output zarr (P12 data) =
+    match. All four steps completed. DMR files are at outputs_CG_k119ub_p12/.
+  - Adult failed at step 4. metadata.tsv (P12 IDs) + late-output zarr (adult
+    data) = mismatch. Steps 1-3 may have also produced garbage since the sample
+    IDs didn't match the zarr.
+
+  The fix I just made switches adult to use metadata1.tsv (adult IDs). You need
+  to:
+
+  1. Clear the bad adult output so steps 1-3 rerun cleanly:
+  rm -rf /expanse/lustre/projects/csd940/zalibhai/biomodal/modality/outputs_CG_k
+  119ub_adult
+  rm -f /expanse/lustre/projects/csd940/zalibhai/biomodal/modality/k119ub_adult_
+  peaks.annotation.bed
+
+  2. Sync the fixed script and resubmit:
+  # From local
+  rsync -avP ~/Documents/GitHub/mariner_hi-c/biomodal/downstream/modality/script
+  s/run_modality_k119ub.sb \
+    expanse:/expanse/lustre/projects/csd940/zalibhai/mariner_hi-c/biomodal/downs
+  tream/modality/scripts/
+
+  # On HPC
+  cd /expanse/lustre/projects/csd940/zalibhai/biomodal/modality
+  sbatch /expanse/lustre/projects/csd940/zalibhai/mariner_hi-c/biomodal/downstre
+  am/modality/scripts/run_modality_k119ub.sb adult
+
+✻ Crunched for 20s · done Wednesday 1:23 PM
+
+※ recap: Running differential CG methylation at H2AK119ub peaks via modality on HPC. P12 completed successfully. Adult failed because the script used the wrong metadata file, now fixed locally. Next step: rsync the fixed SLURM script to HPC and resubmit the adult job. (turn off recaps in /config)
+
+❯ alright done NOW how do i sync the results n stuff back?                      
+  ⎿  2 skills available
+
+⏺ Chat
+
+  Once the adult job finishes, from your local machine:
+
+  # Adult results
+  rsync -avP expanse:/expanse/lustre/projects/csd940/zalibhai/biomodal/modality/
+  outputs_CG_k119ub_adult/Results/k119ub_adult_peaks.annotation/ \
+    ~/early-modality/Results/k119ub_adult_peaks.annotation/
+
+  # P12 results (already done)
+  rsync -avP expanse:/expanse/lustre/projects/csd940/zalibhai/biomodal/modality/
+  outputs_CG_k119ub_p12/Results/k119ub_p12_peaks.annotation/ \
+    ~/early-modality/Results/k119ub_p12_peaks.annotation/
+
+  The section 102 R script looks for Results/k119ub_adult_peaks.annotation/ and
+  finds the DMR and Extract files by pattern matching inside it.
+
+✻ Worked for 8s · done Wednesday 6:10 PM
+
+❯ alright i synced! can you check on them pls?                                  
+
+  Searched for 2 patterns, read 2 files, ran 1 shell command (ctrl+o to expand)
+
+⏺ Chat
+
+  Both timepoints look good:
+
+  - Adult: 40,988 rows in each DMR BED (41,354 input minus header minus some
+    low-coverage drops). Extract has 41,355 rows. Sample columns use adult IDs
+    (evoC-Bap1-ctrl-M, etc.). Annotation column preserved (K119ub_Up,
+    K119ub_Down, K119ub_Invariant).
+  - P12: 31,769 rows in each DMR BED (more peaks dropped — the 400bp fixed
+    windows have fewer CpGs than the full adult peaks, so more fall below
+    min-coverage 10). Extract files present.
+
+  Everything the section 102 R script needs is in place. Want me to run through
+  it, or do you want to run it yourself?
+
+✻ Crunched for 18s · done Wednesday 6:23 PM
+
+❯ give me the cmds to run                                                       
+
+⏺ cd ~/early-modality
+  Rscript viz_sections/section_102_k119ub_peak_methylation.R 2>&1 | tee
+  logs/section_102_k119ub_peak_methylation.txt
+
+✻ Sautéed for 3s · done Wednesday 6:24 PM
+
+※ recap: Running differential CG methylation at H2AK119ub peaks for adult and P12 timepoints using modality on HPC. Both runs completed and results are synced locally. Next: run the section 102 R analysis script with the command I gave you above.
+
+@ plan-downstream-hpc-analyses❯
+  What is the Expanse HPC path for the adult (late timepoint) CG zarr store?
+  Zara mentioned renaming the zarr stores for organizational purposes. I need
+  the adult zarr path to export per-CpG bedGraphs for the adult samples — the
+  existing bedgraph exports at
+  /expanse/lustre/projects/csd940/zalibhai/biomodal/evoC-run/exports/bedgraph/
+  only have P12 samples.
+  ⎿  “Reply with adult zarr path and metadata” → 
+     uds:/tmp/cc-socks/21764.sock
+
+⏺ Sent the other session the adult zarr path and the metadata1.tsv detail so it
+  doesn't hit the same sample-mismatch error.
+
+✻ Churned for 18s · done Wednesday 6:34 PM
+
+※ recap: Running differential CG methylation at adult H2AK119ub peaks via the modality pipeline. Both adult and P12 HPC jobs completed and results are synced locally. Next step: run the section 102 R analysis script I gave you.
+
+❯ i ran this, r script btw, can u check if it worked and if it shows what we    
+  want?                                                                         
+  Searched for 2 patterns, read 1 file (ctrl+o to expand)
+
+⏺ Chat
+
+  All six panels ran cleanly. Here's what the numbers show:
+
+  The headline result: K119ub-gained peaks are strongly enriched for mC
+  hypermethylation (OR=3.12, p<2.2e-16) and depleted for mC hypomethylation
+  (OR=0.55). K119ub-lost peaks show the opposite — enriched for mC
+  hypomethylation (OR=1.37) and depleted for hypermethylation (OR=0.47). That's
+  a clear directional coupling between ubiquitin gain and mC gain at peak level.
+
+  By the numbers:
+  - 46.9% of K119ub-gained peaks are significant mC DMRs (vs 33.8% invariant,
+    31.7% lost)
+  - 27.0% of K119ub-gained peaks are significant hmC DMRs (vs 19.8% invariant,
+    16.9% lost)
+  - At gained peaks, the dominant mC direction is hypermethylated (5,936 hyper
+    vs 1,861 hypo)
+  - At lost peaks, the dominant mC direction flips to hypomethylated (1,200 hypo
+    vs 390 hyper)
+
+  Methylation levels (102c): Mean mC is higher in mutant than control at
+  K119ub-gained peaks (0.507 vs 0.482, p=0.029), lower at K119ub-lost peaks
+  (0.506 vs 0.517, p=0.029), and unchanged at invariant peaks (p=0.20).
+
+  Concordance (102f): At gained peaks where both mC and hmC are significant, the
+  most common pattern is mC_up/hmC_down (1,164 peaks), followed by mC_up/hmC_up
+  (945). At lost peaks: mC_down/hmC_up dominates (176).
+
+  All plots are at plots/visualizations/102_k119ub_peak_methylation/. Want to
+  look at any of the figures?
+
+✻ Baked for 16s · done Wednesday 7:03 PM
+
+❯ /copy                                                                         
+  ⎿  Copied to clipboard (1363 characters, 17 lines)
+     Also written to /tmp/claude-501/response.md
+
+❯ yes point me to which ones show the effects best                              
+
+⏺ Chat
+
+  Three figures, in order of impact:
+
+  1. 102e_enrichment_forest_plot — the clearest single figure. Shows the OR=3.12
+     for mC hypermethylation at K119ub-gained peaks vs the OR=0.47 at
+     K119ub-lost, with confidence intervals. The mirror-image pattern between
+     gained and lost is immediately visible.
+  2. 102a_dmr_summary_by_k119ub — the raw counts. The bar chart shows that
+     K119ub-gained peaks have far more hypermethylated than hypomethylated DMRs,
+     and K119ub-lost peaks flip that ratio. The asymmetry is starker than a
+     table conveys.
+  3. 102c_methylation_levels_by_category — the per-sample boxplots. Shows the
+     actual mC and hmC fractions in control vs mutant at each category. The
+     gained-peak mC shift is visible at the sample level, and the invariant
+     peaks are flat — which is the negative control Cole would want to see.
+
+  All JPGs are in plots/visualizations/102_k119ub_peak_methylation/. Each
+  subfolder has a .jpg for quick viewing.
+
+✻ Sautéed for 10s · done Wednesday 7:06 PM
+
+※ recap: We ran differential methylation at H2AK119ub peaks for adult and P12 timepoints using the modality pipeline on HPC. All plots and tables from the R analysis (section 102) are done. You were about to look at the figures showing the K119ub-methylation coupling.

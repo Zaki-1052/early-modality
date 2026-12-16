@@ -1,0 +1,125 @@
+
+================================================================================
+BIOMODAL DUET evoC DIFFERENTIAL METHYLATION VISUALIZATION
+================================================================================
+Date: 2026-12-02 17:02:51 
+Base directory: /Users/zakiralibhai/early-modality 
+Output directory: /Users/zakiralibhai/early-modality/plots/visualizations 
+
+Loading required packages...
+Loaded multi_format_output.R - Functions available:
+  - save_multiformat_ggplot(plot, base_path, width, height, dpi)
+  - save_multiformat_base(plot_expr, base_path, width, height, dpi)
+  - save_multiformat_pheatmap(pheatmap_call, base_path, width, height, dpi)
+Packages loaded successfully.
+
+================================================================================
+LOADING DATA
+================================================================================
+
+Loading gene body mC DMRs...
+  Loaded 20994 rows, deduplicated to 20972 unique genes
+Loading gene body hmC DMRs...
+  Loaded 20994 rows, deduplicated to 20972 unique genes
+Loading Biological QC data...
+  Loaded QC data successfully
+Loading upstream sequencing metrics...
+  Loaded 8 samples
+
+Loading regional DMR data for comparison...
+  CpG islands: 7626 rows, 7626 after removing 0 duplicate-coordinate rows
+  CpG shores: 32416 rows, 31474 after removing 942 duplicate-coordinate rows
+  CpG shelves: 29064 rows, 28608 after removing 456 duplicate-coordinate rows
+  Promoters: 20286 rows, 20273 after removing 13 duplicate-coordinate rows
+  TSS regions: 12999 rows, 12987 after removing 12 duplicate-coordinate rows
+  Gene bodies: 5080 significant / 20972 total (24.2%)
+  CpG islands: 155 significant / 7626 total (2.0%)
+  CpG shores: 1993 significant / 31474 total (6.3%)
+  CpG shelves: 715 significant / 28608 total (2.5%)
+  Promoters: 240 significant / 20273 total (1.2%)
+  TSS regions: 36 significant / 12987 total (0.3%)
+
+Data loading complete.
+
+Dominant pattern: mC decreases (4549 vs 531), hmC increases (252 vs 2516)
+Coordinated pattern: mC decreases + hmC increases
+
+Direction gene sets:
+  mc_hypo         4549 genes
+  mc_hyper        531 genes
+  hmc_hyper       2516 genes
+  hmc_hypo        252 genes
+  coord_dominant  1404 genes
+  coord_opposite  96 genes
+KEY_GENES_P12 (top 10 mC↓/hmC↑ by -log10(mC q) + -log10(hmC q)): Tenm4, Sgcz, Galnt2l, Ntn1, Fgfr2, Zfhx3, Agap1, Pard3, Wwox, Shb
+
+================================================================================
+SECTION 101: CpG ISLAND GENOTYPE COMPARISON (ADULT TIMEPOINT)
+  Control vs Mutant at CpG islands | CG context | biomodal DUET evoC | mm10
+================================================================================
+
+--- Loading adult CpG island DMRs ---
+
+  Adult CpG island mC: 8910 rows, 8910 after removing 0 duplicate-coordinate rows
+  Adult CpG island hmC: 8910 rows, 8910 after removing 0 duplicate-coordinate rows
+  mC: 8910 islands, 442 significant (5.0%)
+  hmC: 8910 islands, 172 significant (1.9%)
+
+--- Loading adult gene body DMRs ---
+
+  Gene body mC: 20969 genes, 10775 significant (51.4%)
+  Gene body hmC: 20969 genes, 11484 significant (54.8%)
+
+--- Annotating CpG islands with nearest TSS gene ---
+
+  66 genes were dropped because they have exons located on both strands of the
+  same reference sequence or on more than one reference sequence, so cannot be
+  represented by a single genomic range.
+  Use 'single.strand.genes.only=FALSE' to get all the genes in a GRangesList
+  object, or use suppressMessages() to suppress this message.
+'select()' returned 1:1 mapping between keys and columns
+  24528 Entrez IDs mapped to 24509 gene symbols
+  mC: 8906 / 8910 annotated (100.0%), 8297 within 2000 bp of TSS (93.1%)
+  hmC: 8906 / 8910 annotated (100.0%), 8297 within 2000 bp of TSS (93.1%)
+
+--- Merging mC and hmC per island ---
+
+  Dominant CpG island direction: mC decreases in mutant (320 vs 122), hmC decreases (146 vs 26)
+  Coordinated pattern label: mC↓/hmC↓
+  8910 islands merged
+  112 significant in both marks (1.3%)
+  45 coordinated mC↓/hmC↓ (40.2% of both-sig)
+  5 opposite pattern
+
+  CpG island mC: 442 sig — 320 decreased, 122 increased (72.4% decreased)
+  CpG island hmC: 172 sig — 146 decreased, 26 increased (84.9% decreased)
+
+  Gene body significance: mC 10775/20969 (51.4%), hmC 11484/20969 (54.8%)
+  CpG island significance: mC 442/8910 (5.0%), hmC 172/8910 (1.9%)
+
+--- Panel 101a: significance overview ---
+  Saved: 101a_significance_overview/{pdf,svg,jpg}
+
+--- Panel 101b: direction bars ---
+  Saved: 101b_direction_bars/{pdf,svg,jpg}
+
+--- Panel 101c: volcano plots ---
+  Saved: 101c_volcano_mc/{pdf,svg,jpg}
+  Saved: 101c_volcano_hmc/{pdf,svg,jpg}
+  Saved: 101c_volcano_combined/{pdf,svg,jpg}
+
+--- Panel 101d: coordinated changes scatter ---
+  Saved: 101d_coordinated_scatter/{pdf,svg,jpg}
+
+--- Panel 101e: top coordinated islands ---
+  Saved: 101e_top_coordinated_islands/{pdf,svg,jpg}
+
+--- Writing output tables ---
+  101_cpg_island_genotype_late_annotated.tsv: 8910 rows
+  101_cpg_island_genotype_late_significant_mc.tsv: 442 rows
+  101_cpg_island_genotype_late_significant_hmc.tsv: 172 rows
+  101_cpg_island_genotype_late_coordinated.tsv: 45 rows
+
+================================================================================
+SECTION 101 COMPLETE
+================================================================================

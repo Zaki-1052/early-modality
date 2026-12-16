@@ -1,0 +1,19 @@
+{
+  "command": "/home/zalibhai/miniforge3/envs/modality/bin/modality dmr call --zarr-path /expanse/lustre/projects/csd940/zalibhai/biomodal/evoC-run/output/late-output/sample_outputs/zarr_store/CG/evoC_Bap1_run.genome.GRCm38_primary_assembly.dedup.CG.zarrz --sample-sheet /expanse/lustre/projects/csd940/zalibhai/biomodal/modality/metadata1.tsv --bedfile /expanse/lustre/projects/csd940/zalibhai/biomodal/modality/k119ub_adult_peaks.annotation.bed --condition-array-name condition --condition-order control mutant --covariates sex --methylation-contexts num_mc num_hmc --min-coverage 10 --output-dir /expanse/lustre/projects/csd940/zalibhai/biomodal/modality/outputs_CG_k119ub_adult/Results/k119ub_adult_peaks.annotation",
+  "modality_version": "1.0.0",
+  "output_files": [
+    "/expanse/lustre/projects/csd940/zalibhai/biomodal/modality/outputs_CG_k119ub_adult/Results/k119ub_adult_peaks.annotation/DMR_20261209_173211/DMR_mc_control__mutant_20261209_173211.bed",
+    "/expanse/lustre/projects/csd940/zalibhai/biomodal/modality/outputs_CG_k119ub_adult/Results/k119ub_adult_peaks.annotation/DMR_20261209_173211/DMR_hmc_control__mutant_20261209_173211.bed",
+    "/expanse/lustre/projects/csd940/zalibhai/biomodal/modality/outputs_CG_k119ub_adult/Results/k119ub_adult_peaks.annotation/DMR_20261209_173211/DMR_mc_control__mutant_20261209_173211.ini",
+    "/expanse/lustre/projects/csd940/zalibhai/biomodal/modality/outputs_CG_k119ub_adult/Results/k119ub_adult_peaks.annotation/DMR_20261209_173211/DMR_hmc_control__mutant_20261209_173211.ini"
+  ],
+  "system_info": {
+    "architecture": "x86_64",
+    "os": "Linux",
+    "platform": "Linux-4.18.0-513.24.1.el8_9.x86_64-x86_64-with-glibc2.28",
+    "python_version": "3.11.14 | packaged by conda-forge | (main, Oct 22 2025, 22:46:25) [GCC 14.3.0]"
+  },
+  "timestamp": "2026-12-09T17:30:13.861826",
+  "user": "zalibhai",
+  "working_directory": "/expanse/lustre/projects/csd940/zalibhai/biomodal/modality"
+}

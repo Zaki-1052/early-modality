@@ -1,0 +1,667 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>CpG Island Genotype Comparison (Adult)</title>
+<style>
+/* --- Tokens --- */
+:root {
+  --surface: #F7F8FA;
+  --surface-raised: #FFFFFF;
+  --text: #1E2328;
+  --text-secondary: #4A5568;
+  --accent: #2E6B8A;
+  --accent-light: #E8F1F5;
+  --emphasis: #D4713B;
+  --emphasis-light: #FDF0E8;
+  --subtle: #8B95A2;
+  --border: #D8DCE2;
+  --loss: #2C7BB6;
+  --gain: #D7191C;
+  --warn-bg: #FFF3CD;
+  --warn-border: #E6C85C;
+  --warn-text: #6B5900;
+  --sidebar-bg: #EEF0F3;
+  --sidebar-active: #2E6B8A;
+  --row-alt: #F2F4F7;
+  --code-bg: #ECEEF2;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --surface: #1A1D23;
+    --surface-raised: #22262E;
+    --text: #E1E4E8;
+    --text-secondary: #9CA3AF;
+    --accent: #5BA3C9;
+    --accent-light: #1E3040;
+    --emphasis: #E8935A;
+    --emphasis-light: #3A2A1A;
+    --subtle: #6B7585;
+    --border: #353A44;
+    --loss: #5BA3C9;
+    --gain: #E07060;
+    --warn-bg: #3A3520;
+    --warn-border: #8A7A30;
+    --warn-text: #E6D88A;
+    --sidebar-bg: #16191F;
+    --sidebar-active: #5BA3C9;
+    --row-alt: #1E222A;
+    --code-bg: #282C34;
+  }
+}
+:root[data-theme="dark"] {
+  --surface: #1A1D23;
+  --surface-raised: #22262E;
+  --text: #E1E4E8;
+  --text-secondary: #9CA3AF;
+  --accent: #5BA3C9;
+  --accent-light: #1E3040;
+  --emphasis: #E8935A;
+  --emphasis-light: #3A2A1A;
+  --subtle: #6B7585;
+  --border: #353A44;
+  --loss: #5BA3C9;
+  --gain: #E07060;
+  --warn-bg: #3A3520;
+  --warn-border: #8A7A30;
+  --warn-text: #E6D88A;
+  --sidebar-bg: #16191F;
+  --sidebar-active: #5BA3C9;
+  --row-alt: #1E222A;
+  --code-bg: #282C34;
+}
+
+/* --- Reset --- */
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+body {
+  font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  font-size: 15px;
+  line-height: 1.6;
+  color: var(--text);
+  background: var(--surface);
+}
+
+/* --- Layout --- */
+.page { display: flex; min-height: 100vh; }
+
+nav.sidebar {
+  position: sticky;
+  top: 0;
+  height: 100vh;
+  width: 220px;
+  min-width: 220px;
+  background: var(--sidebar-bg);
+  border-right: 1px solid var(--border);
+  overflow-y: auto;
+  padding: 1.5rem 0;
+  font-size: 13px;
+  z-index: 10;
+}
+nav.sidebar .nav-title {
+  font-weight: 600;
+  font-size: 14px;
+  color: var(--accent);
+  padding: 0 1rem 0.75rem;
+  letter-spacing: -0.01em;
+}
+nav.sidebar a {
+  display: block;
+  padding: 0.35rem 1rem;
+  color: var(--text-secondary);
+  text-decoration: none;
+  border-left: 3px solid transparent;
+  transition: background 0.15s, border-color 0.15s;
+}
+nav.sidebar a:hover { background: var(--accent-light); }
+nav.sidebar a.active {
+  color: var(--sidebar-active);
+  border-left-color: var(--sidebar-active);
+  font-weight: 600;
+  background: var(--accent-light);
+}
+nav.sidebar .nav-group { margin-top: 1rem; }
+nav.sidebar .nav-group-label {
+  font-size: 10px;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: var(--subtle);
+  padding: 0 1rem 0.25rem;
+}
+
+main {
+  flex: 1;
+  max-width: 1100px;
+  margin: 0 auto;
+  padding: 2.5rem 2rem 4rem;
+}
+
+/* --- Typography --- */
+h1 {
+  font-size: 1.75rem;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  color: var(--text);
+  margin-bottom: 0.5rem;
+}
+h1 .subtitle {
+  display: block;
+  font-size: 0.9rem;
+  font-weight: 400;
+  color: var(--text-secondary);
+  margin-top: 0.25rem;
+}
+h2 {
+  font-size: 1.25rem;
+  font-weight: 600;
+  color: var(--accent);
+  margin: 3rem 0 1rem;
+  padding-bottom: 0.5rem;
+  border-bottom: 2px solid var(--accent);
+  letter-spacing: -0.01em;
+}
+h3 {
+  font-size: 1rem;
+  font-weight: 600;
+  color: var(--text);
+  margin: 1.5rem 0 0.75rem;
+}
+p { margin-bottom: 0.75rem; max-width: 65ch; }
+code {
+  font-family: ui-monospace, "SF Mono", "Cascadia Code", Menlo, monospace;
+  font-size: 0.85em;
+  background: var(--code-bg);
+  padding: 0.15em 0.35em;
+  border-radius: 3px;
+}
+
+/* --- Stat tiles --- */
+.stats {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1rem;
+  margin: 1rem 0 1.5rem;
+}
+.stat {
+  flex: 1;
+  min-width: 140px;
+  background: var(--surface-raised);
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  padding: 1rem 1.25rem;
+}
+.stat .value {
+  font-family: ui-monospace, "SF Mono", Menlo, monospace;
+  font-variant-numeric: tabular-nums;
+  font-size: 1.6rem;
+  font-weight: 700;
+  color: var(--emphasis);
+  line-height: 1.2;
+}
+.stat .label {
+  font-size: 0.8rem;
+  color: var(--text-secondary);
+  margin-top: 0.25rem;
+}
+.stat.highlight { border-color: var(--emphasis); background: var(--emphasis-light); }
+.stat.highlight .value { color: var(--emphasis); }
+
+/* --- Tables --- */
+.table-wrap { overflow-x: auto; margin: 1rem 0 1.5rem; }
+table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.875rem;
+  font-variant-numeric: tabular-nums;
+}
+thead th {
+  text-align: left;
+  padding: 0.6rem 0.75rem;
+  background: var(--accent);
+  color: #fff;
+  font-weight: 600;
+  font-size: 0.8rem;
+  position: sticky;
+  top: 0;
+}
+tbody td {
+  padding: 0.5rem 0.75rem;
+  border-bottom: 1px solid var(--border);
+}
+tbody tr:nth-child(even) { background: var(--row-alt); }
+td.num {
+  font-family: ui-monospace, "SF Mono", Menlo, monospace;
+  text-align: right;
+}
+
+/* --- Method/result boxes --- */
+.method {
+  background: var(--accent-light);
+  border-radius: 6px;
+  padding: 0.75rem 1rem;
+  margin: 0.75rem 0;
+  font-size: 0.875rem;
+}
+.method .tag {
+  display: inline-block;
+  background: var(--accent);
+  color: #fff;
+  font-size: 0.7rem;
+  font-weight: 700;
+  padding: 0.15em 0.5em;
+  border-radius: 3px;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  margin-right: 0.5rem;
+}
+
+/* --- Plots --- */
+.plot-wrap {
+  margin: 1.25rem 0;
+  background: var(--surface-raised);
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  overflow: hidden;
+}
+.plot-wrap img {
+  display: block;
+  width: 100%;
+  max-width: 100%;
+  height: auto;
+}
+.plot-caption {
+  padding: 0.5rem 1rem;
+  font-size: 0.8rem;
+  color: var(--text-secondary);
+  border-top: 1px solid var(--border);
+}
+
+/* --- Direction bar --- */
+.dir-bar {
+  display: flex;
+  height: 32px;
+  border-radius: 4px;
+  overflow: hidden;
+  margin: 0.75rem 0;
+  font-size: 0.8rem;
+  font-weight: 600;
+  color: #fff;
+}
+.dir-bar .loss { background: var(--loss); display: flex; align-items: center; justify-content: center; }
+.dir-bar .gain { background: var(--gain); display: flex; align-items: center; justify-content: center; }
+
+/* --- Warning banner --- */
+.warn {
+  background: var(--warn-bg);
+  border: 1px solid var(--warn-border);
+  color: var(--warn-text);
+  border-radius: 6px;
+  padding: 1rem 1.25rem;
+  margin: 1rem 0;
+  font-weight: 600;
+  font-size: 0.95rem;
+}
+
+/* --- Collapsible --- */
+details {
+  background: var(--surface-raised);
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  margin: 0.75rem 0;
+}
+details summary {
+  padding: 0.75rem 1rem;
+  font-weight: 600;
+  cursor: pointer;
+  color: var(--accent);
+  user-select: none;
+}
+details summary:hover { background: var(--accent-light); border-radius: 6px; }
+details[open] summary { border-bottom: 1px solid var(--border); border-radius: 6px 6px 0 0; }
+details .inner { padding: 1rem; }
+
+/* --- Responsive --- */
+@media (max-width: 1000px) {
+  nav.sidebar { display: none; }
+  main { padding: 1.5rem 1rem; }
+}
+
+/* --- Focus --- */
+a:focus-visible, summary:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+</style>
+</head>
+<body>
+<div class="page">
+
+<nav class="sidebar">
+  <div class="nav-title">CpG islands (adult)</div>
+
+  <div class="nav-group">
+    <div class="nav-group-label">Overview</div>
+    <a href="#intro">Introduction</a>
+    <a href="#significance">Significance rates</a>
+    <a href="#direction">Direction</a>
+  </div>
+  <div class="nav-group">
+    <div class="nav-group-label">Deep dive</div>
+    <a href="#volcanos">Volcanos</a>
+    <a href="#coordinated">Coordinated scatter</a>
+    <a href="#top-islands">Top islands</a>
+  </div>
+  <div class="nav-group">
+    <div class="nav-group-label">PCA and expression</div>
+    <a href="#pca">PCA</a>
+    <a href="#expression">Island meth vs RNA</a>
+    <a href="#comparison">Gene body vs island</a>
+  </div>
+</nav>
+
+<main>
+
+<!-- ============================================================ -->
+<!-- INTRODUCTION -->
+<!-- ============================================================ -->
+
+<h1 id="intro">CpG island genotype comparison (adult)
+  <span class="subtitle">Control vs Mutant | CG context | biomodal DUET evoC | GRCm38 (mm10)</span>
+</h1>
+
+<p>CpG island mC and hmC DMRs from the adult genotype comparison (run-5), Control vs Mutant. <code>mod_difference = Mutant - Control</code>. Each island annotated with its nearest TSS gene via <code>TxDb.Mmusculus.UCSC.mm10.knownGene</code> and <code>org.Mm.eg.db</code>. 93.1% of islands fall within 2 kb of a TSS.</p>
+
+<p>Gene bodies show widespread genotype differences at the adult timepoint (51-55% significant). CpG islands are far more resistant: only 2-5% reach significance. Both mC and hmC predominantly decrease in the mutant at significant islands.</p>
+
+<div class="method"><span class="tag">Method</span> Section 101. Adult CpG island DMR BEDs (13-column) from run-5 loaded via <code>load_dmr_bed()</code> + <code>dedup_by_coordinates()</code>. Adult gene body DMR BEDs from run-5 loaded via <code>load_dmr_bed()</code> + <code>dedup_by_gene()</code>. Nearest gene via <code>GenomicRanges::nearest()</code> against <code>GenomicFeatures::genes(TxDb)</code>, Entrez-to-symbol via <code>AnnotationDbi::select(org.Mm.eg.db)</code>. mC and hmC tables joined by island coordinates. Direction is data-driven from significant islands.</div>
+
+<div class="stats">
+  <div class="stat">
+    <div class="value">8,910</div>
+    <div class="label">Islands tested</div>
+  </div>
+  <div class="stat">
+    <div class="value">442</div>
+    <div class="label">mC significant (5.0%)</div>
+  </div>
+  <div class="stat">
+    <div class="value">172</div>
+    <div class="label">hmC significant (1.9%)</div>
+  </div>
+  <div class="stat highlight">
+    <div class="value">mC&#x2193;/hmC&#x2193;</div>
+    <div class="label">Dominant coordinated pattern</div>
+  </div>
+</div>
+
+<!-- ============================================================ -->
+<!-- SIGNIFICANCE OVERVIEW -->
+<!-- ============================================================ -->
+
+<h2 id="significance">Significance: CpG island vs gene body</h2>
+
+<div class="table-wrap">
+<table>
+<thead>
+  <tr><th>Region</th><th>5mC sig</th><th>5mC total</th><th>5mC %</th><th>5hmC sig</th><th>5hmC total</th><th>5hmC %</th></tr>
+</thead>
+<tbody>
+  <tr><td>Gene body</td><td class="num">10,775</td><td class="num">20,969</td><td class="num">51.4%</td><td class="num">11,484</td><td class="num">20,969</td><td class="num">54.8%</td></tr>
+  <tr><td>CpG island</td><td class="num">442</td><td class="num">8,910</td><td class="num">5.0%</td><td class="num">172</td><td class="num">8,910</td><td class="num">1.9%</td></tr>
+</tbody>
+</table>
+</div>
+
+<p>Half of all gene bodies reach significance for both marks. CpG islands are 10-fold less affected: 5.0% for mC, 1.9% for hmC.</p>
+
+<div class="plot-wrap">
+  <img src="../plots/visualizations/101_cpg_island_genotype_late/101a_significance_overview/101a_significance_overview.jpg" alt="101a significance overview">
+  <div class="plot-caption">Fraction significant at gene bodies vs CpG islands, adult genotype comparison.</div>
+</div>
+
+<!-- ============================================================ -->
+<!-- DIRECTION -->
+<!-- ============================================================ -->
+
+<h2 id="direction">Direction of CpG island changes</h2>
+
+<p>Among significant CpG islands, both marks predominantly decrease in the mutant. mC decreases in 72.4% of significant islands, hmC in 84.9%. This contrasts with the P12-to-P60 developmental pattern (mC&#x2193;/hmC&#x2191;) and instead reflects the genotype effect: reduced modification in mutant at both marks.</p>
+
+<div class="table-wrap">
+<table>
+<thead>
+  <tr><th>Mark</th><th>Decreased</th><th>Increased</th><th>% decreased</th></tr>
+</thead>
+<tbody>
+  <tr><td>5mC</td><td class="num">320</td><td class="num">122</td><td class="num">72.4%</td></tr>
+  <tr><td>5hmC</td><td class="num">146</td><td class="num">26</td><td class="num">84.9%</td></tr>
+</tbody>
+</table>
+</div>
+
+<h3>CpG island 5mC direction</h3>
+<div class="dir-bar">
+  <div class="loss" style="flex:72.4">320 decreased (72.4%)</div>
+  <div class="gain" style="flex:27.6">122 increased (27.6%)</div>
+</div>
+
+<h3>CpG island 5hmC direction</h3>
+<div class="dir-bar">
+  <div class="loss" style="flex:84.9">146 decreased (84.9%)</div>
+  <div class="gain" style="flex:15.1">26 increased (15.1%)</div>
+</div>
+
+<div class="plot-wrap">
+  <img src="../plots/visualizations/101_cpg_island_genotype_late/101b_direction_bars/101b_direction_bars.jpg" alt="101b direction bars">
+  <div class="plot-caption">Proportion of significant CpG islands with higher methylation in Control vs Mutant.</div>
+</div>
+
+<!-- ============================================================ -->
+<!-- VOLCANO PLOTS -->
+<!-- ============================================================ -->
+
+<h2 id="volcanos">Volcano plots</h2>
+
+<div class="method"><span class="tag">Method</span> x = methylation difference (Mutant minus Control, percent). y = -log10(q-value), capped at 300. Top 10 islands per direction labeled with nearest TSS gene. Source: adult CpG island mC and hmC DMR BEDs from run-5.</div>
+
+<div class="plot-wrap">
+  <img src="../plots/visualizations/101_cpg_island_genotype_late/101c_volcano_combined/101c_volcano_combined.jpg" alt="101c volcano combined">
+  <div class="plot-caption">Adult genotype comparison CpG island volcanos. mC shows the left tail dominant (lower in mutant); hmC is almost entirely leftward. Top mC genes include Tenm2, Nfix, Cntnap2, Otop2, Prdm8. Top hmC genes include Plekhh3, Pde10a, Tulp4, Bcor, Gabbr2.</div>
+</div>
+
+<details>
+  <summary>Individual volcano plots (larger)</summary>
+  <div class="inner">
+    <h3>5mC volcano</h3>
+    <div class="plot-wrap">
+      <img src="../plots/visualizations/101_cpg_island_genotype_late/101c_volcano_mc/101c_volcano_mc.jpg" alt="101c volcano mC">
+      <div class="plot-caption">442 significant mC islands. 320 lower in mutant, 122 higher.</div>
+    </div>
+    <h3>5hmC volcano</h3>
+    <div class="plot-wrap">
+      <img src="../plots/visualizations/101_cpg_island_genotype_late/101c_volcano_hmc/101c_volcano_hmc.jpg" alt="101c volcano hmC">
+      <div class="plot-caption">172 significant hmC islands. 146 lower in mutant, 26 higher.</div>
+    </div>
+  </div>
+</details>
+
+<!-- ============================================================ -->
+<!-- COORDINATED CHANGES -->
+<!-- ============================================================ -->
+
+<h2 id="coordinated">Coordinated mC/hmC changes at CpG islands</h2>
+
+<div class="method"><span class="tag">Method</span> Islands significant in both 5mC and 5hmC (q &lt; 0.05) classified by quadrant. <code>combined_effect = |mC change| + |hmC change|</code>. Direction is data-driven: the dominant pattern at adult CpG islands is mC&#x2193;/hmC&#x2193;.</div>
+
+<div class="stats">
+  <div class="stat">
+    <div class="value">112</div>
+    <div class="label">Both marks significant</div>
+  </div>
+  <div class="stat highlight">
+    <div class="value">45</div>
+    <div class="label">mC&#x2193;/hmC&#x2193; (40.2%)</div>
+  </div>
+  <div class="stat">
+    <div class="value">5</div>
+    <div class="label">Opposite pattern</div>
+  </div>
+</div>
+
+<p>112 islands reach significance in both marks. The dominant quadrant is mC&#x2193;/hmC&#x2193; (45 islands, 40.2%). This is a weaker coordinated pattern than at gene bodies (where 88.5% of both-sig genes follow the dominant direction at P12). The 40% coordination rate means the remaining both-sig islands split across the other three quadrants.</p>
+
+<div class="plot-wrap">
+  <img src="../plots/visualizations/101_cpg_island_genotype_late/101d_coordinated_scatter/101d_coordinated_scatter.jpg" alt="101d coordinated scatter">
+  <div class="plot-caption">mC vs hmC change for 112 islands significant in both marks. Purple shading marks the dominant mC&#x2193;/hmC&#x2193; quadrant.</div>
+</div>
+
+<!-- ============================================================ -->
+<!-- TOP ISLANDS -->
+<!-- ============================================================ -->
+
+<h2 id="top-islands">Top coordinated CpG islands</h2>
+
+<div class="method"><span class="tag">Method</span> Top 20 mC&#x2193;/hmC&#x2193; CpG islands ranked by <code>|mC change| + |hmC change|</code>. All 45 coordinated islands are promoter-associated (within 2 kb of TSS).</div>
+
+<div class="table-wrap">
+<table>
+<thead>
+  <tr><th>Gene</th><th>Chr</th><th>mC change</th><th>hmC change</th><th>Combined</th></tr>
+</thead>
+<tbody>
+  <tr><td>Nfix</td><td>chr8</td><td class="num">&minus;39.1%</td><td class="num">&minus;13.2%</td><td class="num">0.523</td></tr>
+  <tr><td>Prdm8</td><td>chr5</td><td class="num">&minus;34.2%</td><td class="num">&minus;11.1%</td><td class="num">0.452</td></tr>
+  <tr><td>Tenm2</td><td>chr11</td><td class="num">&minus;40.3%</td><td class="num">&minus;4.0%</td><td class="num">0.443</td></tr>
+  <tr><td>Zfp423</td><td>chr8</td><td class="num">&minus;27.3%</td><td class="num">&minus;9.5%</td><td class="num">0.368</td></tr>
+  <tr><td>Dhh</td><td>chr15</td><td class="num">&minus;27.4%</td><td class="num">&minus;9.3%</td><td class="num">0.366</td></tr>
+  <tr><td>Gabbr2</td><td>chr4</td><td class="num">&minus;15.5%</td><td class="num">&minus;20.3%</td><td class="num">0.358</td></tr>
+  <tr><td>Bcor</td><td>chrX</td><td class="num">&minus;13.6%</td><td class="num">&minus;20.4%</td><td class="num">0.340</td></tr>
+  <tr><td>Palld</td><td>chr8</td><td class="num">&minus;25.5%</td><td class="num">&minus;6.2%</td><td class="num">0.318</td></tr>
+  <tr><td>Kbtbd11</td><td>chr8</td><td class="num">&minus;20.9%</td><td class="num">&minus;9.5%</td><td class="num">0.304</td></tr>
+  <tr><td>Mir219a-2</td><td>chr2</td><td class="num">&minus;26.3%</td><td class="num">&minus;3.1%</td><td class="num">0.294</td></tr>
+  <tr><td>Trim2</td><td>chr3</td><td class="num">&minus;16.5%</td><td class="num">&minus;11.9%</td><td class="num">0.284</td></tr>
+  <tr><td>Pax6os1</td><td>chr2</td><td class="num">&minus;22.1%</td><td class="num">&minus;5.9%</td><td class="num">0.280</td></tr>
+  <tr><td>Pcsk9</td><td>chr4</td><td class="num">&minus;16.4%</td><td class="num">&minus;10.0%</td><td class="num">0.264</td></tr>
+  <tr><td>Celf4</td><td>chr18</td><td class="num">&minus;15.7%</td><td class="num">&minus;10.3%</td><td class="num">0.260</td></tr>
+  <tr><td>Hic1</td><td>chr11</td><td class="num">&minus;17.8%</td><td class="num">&minus;7.8%</td><td class="num">0.256</td></tr>
+  <tr><td>Rhbdf2</td><td>chr11</td><td class="num">&minus;15.3%</td><td class="num">&minus;9.8%</td><td class="num">0.252</td></tr>
+  <tr><td>Gm5089</td><td>chr14</td><td class="num">&minus;18.2%</td><td class="num">&minus;6.5%</td><td class="num">0.246</td></tr>
+  <tr><td>Prxl2c</td><td>chr13</td><td class="num">&minus;19.0%</td><td class="num">&minus;5.6%</td><td class="num">0.246</td></tr>
+  <tr><td>Bcl6b</td><td>chr11</td><td class="num">&minus;18.4%</td><td class="num">&minus;5.8%</td><td class="num">0.242</td></tr>
+  <tr><td>Mir9-3hg</td><td>chr7</td><td class="num">&minus;13.6%</td><td class="num">&minus;9.2%</td><td class="num">0.228</td></tr>
+</tbody>
+</table>
+</div>
+
+<p>Nfix is the top coordinated island (mC: &minus;39.1%, hmC: &minus;13.2%). Several Polycomb-associated genes appear: Hic1, Bcl6b, Bcor. Gabbr2 and Bcor are hmC-dominant (larger hmC than mC change).</p>
+
+<div class="plot-wrap">
+  <img src="../plots/visualizations/101_cpg_island_genotype_late/101e_top_coordinated_islands/101e_top_coordinated_islands.jpg" alt="101e top coordinated islands">
+  <div class="plot-caption">Top 20 mC&#x2193;/hmC&#x2193; CpG islands ranked by combined effect size.</div>
+</div>
+
+<!-- ============================================================ -->
+<!-- PCA -->
+<!-- ============================================================ -->
+
+<h2 id="pca">PCA on per-sample CpG island methylation</h2>
+
+<div class="method"><span class="tag">Method</span> Section 97. Per-sample CpG island regional fractions (8 samples per timepoint) from modality Extract files. PCA on islands with complete data across all 8 samples. Adult: 8,910 islands with complete data. P12: 7,625 islands.</div>
+
+<div class="stats">
+  <div class="stat">
+    <div class="value">19.1%</div>
+    <div class="label">Adult mC PC1</div>
+  </div>
+  <div class="stat">
+    <div class="value">18.8%</div>
+    <div class="label">Adult hmC PC1</div>
+  </div>
+  <div class="stat">
+    <div class="value">17.9%</div>
+    <div class="label">P12 mC PC1</div>
+  </div>
+  <div class="stat">
+    <div class="value">15.9%</div>
+    <div class="label">P12 hmC PC1</div>
+  </div>
+</div>
+
+<div class="plot-wrap">
+  <img src="../plots/visualizations/97_cpg_island_methylation/97a_cpg_island_pca/97a_cpg_island_pca.jpg" alt="97a PCA">
+  <div class="plot-caption">2x2 PCA grid: Adult/P12 x mC/hmC. PC1 explains 15-19% of variance at CpG islands.</div>
+</div>
+
+<!-- ============================================================ -->
+<!-- EXPRESSION CORRELATION -->
+<!-- ============================================================ -->
+
+<h2 id="expression">CpG island methylation vs expression</h2>
+
+<div class="method"><span class="tag">Method</span> Section 97. Promoter CpG islands (within 2 kb of TSS, one per gene by lowest mC q-value) matched to RNA-seq DESeq2 log2FC by gene symbol. Spearman correlation of CpG island <code>mod_difference</code> vs RNA <code>log2FC</code>. Adult: 6,187 matched genes. P12: 5,320 matched genes.</div>
+
+<div class="table-wrap">
+<table>
+<thead>
+  <tr><th>Comparison</th><th>Mark</th><th>Spearman rho</th><th>p</th><th>n</th></tr>
+</thead>
+<tbody>
+  <tr><td>Adult</td><td>CpG island mC</td><td class="num">&minus;0.058</td><td class="num">4.56e-6</td><td class="num">6,187</td></tr>
+  <tr><td>Adult</td><td>CpG island hmC</td><td class="num">&minus;0.000</td><td class="num">0.973</td><td class="num">6,187</td></tr>
+  <tr><td>P12</td><td>CpG island mC</td><td class="num">&minus;0.001</td><td class="num">0.954</td><td class="num">5,320</td></tr>
+  <tr><td>P12</td><td>CpG island hmC</td><td class="num">&minus;0.003</td><td class="num">0.836</td><td class="num">5,320</td></tr>
+</tbody>
+</table>
+</div>
+
+<p>CpG island methylation changes do not predict expression changes at either timepoint. Only the adult mC correlation reaches nominal significance (rho = &minus;0.058, p = 4.56e-6), and even that is negligible in magnitude.</p>
+
+<div class="plot-wrap">
+  <img src="../plots/visualizations/97_cpg_island_methylation/97b_cpg_island_vs_rna/97b_cpg_island_vs_rna.jpg" alt="97b island vs RNA">
+  <div class="plot-caption">CpG island methylation change vs RNA log2FC. Genome-wide (top) and escaper genes (bottom), adult and P12.</div>
+</div>
+
+<!-- ============================================================ -->
+<!-- GENE BODY vs ISLAND COMPARISON -->
+<!-- ============================================================ -->
+
+<h2 id="comparison">Gene body vs CpG island correlation with expression</h2>
+
+<div class="method"><span class="tag">Method</span> Section 97. Comparison of Spearman rho between methylation change and RNA log2FC at gene bodies (from section 95) vs CpG islands. Gene body adult mC: rho = &minus;0.407 (p &lt; 0.001, escapers); gene body adult hmC: rho = +0.535 (p &lt; 0.001, escapers).</div>
+
+<p>Gene body methylation correlates with expression far more strongly than CpG island methylation. This holds at both timepoints and for both marks. CpG island changes are largely uncoupled from transcriptional output.</p>
+
+<div class="plot-wrap">
+  <img src="../plots/visualizations/97_cpg_island_methylation/97c_genebody_vs_island_comparison/97c_genebody_vs_island_comparison.jpg" alt="97c comparison">
+  <div class="plot-caption">Bar comparison of gene body vs CpG island correlation with RNA expression.</div>
+</div>
+
+</main>
+</div>
+
+<script>
+(function() {
+  var links = document.querySelectorAll('nav.sidebar a');
+  var sections = [];
+  links.forEach(function(a) {
+    var id = a.getAttribute('href');
+    if (id && id.startsWith('#')) {
+      var el = document.getElementById(id.slice(1));
+      if (el) sections.push({ el: el, link: a });
+    }
+  });
+  function update() {
+    var scrollY = window.scrollY + 80;
+    var current = null;
+    for (var i = sections.length - 1; i >= 0; i--) {
+      if (sections[i].el.offsetTop <= scrollY) { current = sections[i]; break; }
+    }
+    links.forEach(function(a) { a.classList.remove('active'); });
+    if (current) current.link.classList.add('active');
+  }
+  window.addEventListener('scroll', update, { passive: true });
+  update();
+})();
+</script>
+</body>
+</html>

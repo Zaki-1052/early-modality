@@ -157,6 +157,26 @@ H3K27AC_FILES <- list(
   mut  = file.path(REPO_ROOT, "peaks/intersect/P60_K27ac_mut_intersect.bed")
 )
 
+# Full-width DiffBind peak BEDs (variable-width, from data/fullpeak/)
+# Replace 400bp summit-centered peaks for overlap analysis
+FULLPEAK_P12 <- list(
+  k27ac_up        = file.path(BASE_DIR, "data/fullpeak/P12_H3K27ac_fullpeak_up.bed"),
+  k27ac_down      = file.path(BASE_DIR, "data/fullpeak/P12_H3K27ac_fullpeak_down.bed"),
+  k27ac_invariant = file.path(BASE_DIR, "data/fullpeak/P12_H3K27ac_fullpeak_invariant.bed"),
+  k27me3_up        = file.path(BASE_DIR, "data/fullpeak/P12_H3K27me3_fullpeak_up.bed"),
+  k27me3_down      = file.path(BASE_DIR, "data/fullpeak/P12_H3K27me3_fullpeak_down.bed"),
+  k27me3_invariant = file.path(BASE_DIR, "data/fullpeak/P12_H3K27me3_fullpeak_invariant.bed")
+)
+
+FULLPEAK_ADULT <- list(
+  k27ac_up        = file.path(BASE_DIR, "data/fullpeak/K27ac_fullpeak_up.bed"),
+  k27ac_down      = file.path(BASE_DIR, "data/fullpeak/K27ac_fullpeak_down.bed"),
+  k27ac_invariant = file.path(BASE_DIR, "data/fullpeak/K27ac_fullpeak_invariant.bed"),
+  k27me3_up        = file.path(BASE_DIR, "data/fullpeak/K27me3_fullpeak_up.bed"),
+  k27me3_down      = file.path(BASE_DIR, "data/fullpeak/K27me3_fullpeak_down.bed"),
+  k27me3_invariant = file.path(BASE_DIR, "data/fullpeak/K27me3_fullpeak_invariant.bed")
+)
+
 # DiffBind quantitative differential binding results (4 marks)
 DIFFBIND_FILES <- list(
   atac   = file.path(REPO_ROOT, "peaks/diffbind/ATAC_allATAC_diffbind_results_summit_appended_ap.txt"),

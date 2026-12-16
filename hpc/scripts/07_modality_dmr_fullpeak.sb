@@ -1,0 +1,116 @@
+#!/bin/bash
+# hpc/scripts/07_modality_dmr_fullpeak.sb
+#SBATCH --job-name=dmr_fullpeak
+#SBATCH --output=/expanse/lustre/projects/csd940/zalibhai/early-modality/hpc/logs/%x_%j.out
+#SBATCH --partition=shared
+#SBATCH --nodes=1
+#SBATCH --ntasks=1
+#SBATCH --cpus-per-task=120
+#SBATCH --mem=200G
+#SBATCH --time=48:00:00
+#SBATCH --account=csd940
+
+# Run modality dmr call on the 12 fullpeak BED files (P12 and adult,
+# K27ac and K27me3, up/down/invariant). Each BED file is a separate
+# dmr call invocation. P12 and adult use different sample sheets.
+#
+# Parameters match existing config_CG.txt:
+#   group_column=condition, condition_order=control mutant,
+#   covariates=sex, depth_filter=10, overdispersion=False
+
+source ~/.bashrc
+conda activate modality
+set -eo pipefail
+
+ZARR_P12="/expanse/lustre/projects/csd940/zalibhai/biomodal/evoC-run/output/duet-1.6.0_evoC_Bap1_run_6bp/sample_outputs/zarr_store/CG/evoC_Bap1_run.genome.GRCm38_primary_assembly.dedup.CG.zarrz"
+ZARR_ADULT="/expanse/lustre/projects/csd940/zalibhai/biomodal/evoC-run/output/late-output/sample_outputs/zarr_store/CG/evoC_Bap1_run.genome.GRCm38_primary_assembly.dedup.CG.zarrz"
+METADATA_P12="/expanse/lustre/projects/csd940/zalibhai/biomodal/modality/metadata.tsv"
+METADATA_ADULT="/expanse/lustre/projects/csd940/zalibhai/biomodal/modality/metadata1.tsv"
+FULLPEAK_DIR="/expanse/lustre/projects/csd940/zalibhai/early-modality/data/fullpeak"
+OUT_BASE="/expanse/lustre/projects/csd940/zalibhai/early-modality/Results"
+
+GROUP_COL="condition"
+COND_ORDER="control mutant"
+COV="sex"
+DEPTH=10
+OVERDISP="False"
+
+echo "========================================="
+echo "modality dmr call — fullpeak BEDs"
+echo "Job ID: $SLURM_JOB_ID  Node: $HOSTNAME  Start: $(date)"
+modality --version
+echo "========================================="
+
+P12_BEDS=(
+    P12_H3K27ac_fullpeak_up.bed
+    P12_H3K27ac_fullpeak_down.bed
+    P12_H3K27ac_fullpeak_invariant.bed
+    P12_H3K27me3_fullpeak_up.bed
+    P12_H3K27me3_fullpeak_down.bed
+    P12_H3K27me3_fullpeak_invariant.bed
+)
+
+ADULT_BEDS=(
+    K27ac_fullpeak_up.bed
+    K27ac_fullpeak_down.bed
+    K27ac_fullpeak_invariant.bed
+    K27me3_fullpeak_up.bed
+    K27me3_fullpeak_down.bed
+    K27me3_fullpeak_invariant.bed
+)
+
+for F in "${FULLPEAK_DIR}/${P12_BEDS[0]}" "${FULLPEAK_DIR}/${ADULT_BEDS[0]}" "$ZARR_P12" "$ZARR_ADULT" "$METADATA_P12" "$METADATA_ADULT"; do
+    if [[ ! -e "$F" ]]; then
+        echo "ERROR: missing input: $F"
+        exit 1
+    fi
+done
+
+run_dmr() {
+    local BED_FILE="$1"
+    local METADATA="$2"
+    local ZARR="$3"
+    local BED_NAME
+    BED_NAME="$(basename "$BED_FILE" .bed)"
+    local OUT_DIR="${OUT_BASE}/${BED_NAME}"
+    mkdir -p "$OUT_DIR"
+
+    echo ""
+    echo "--- ${BED_NAME} ($(wc -l < "$BED_FILE") regions) ---"
+    echo "  zarr:     $(basename "$(dirname "$(dirname "$(dirname "$ZARR")")")")"
+    echo "  metadata: $(basename "$METADATA")"
+    echo "  output:   ${OUT_DIR}"
+
+    modality dmr call \
+        --zarr-path "$ZARR" \
+        --bedfile "$BED_FILE" \
+        --sample-sheet "$METADATA" \
+        --group-column "$GROUP_COL" \
+        --condition-order $COND_ORDER \
+        --covariates $COV \
+        --methylation-contexts mc hmc \
+        --min-coverage "$DEPTH" \
+        --overdispersion "$OVERDISP" \
+        -v \
+        --output-dir "$OUT_DIR"
+
+    echo "  done: $(ls "${OUT_DIR}"/DMR_* 2>/dev/null | wc -l) result files"
+}
+
+echo ""
+echo "===== P12 fullpeak BEDs (${#P12_BEDS[@]} files) ====="
+for BED in "${P12_BEDS[@]}"; do
+    run_dmr "${FULLPEAK_DIR}/${BED}" "$METADATA_P12" "$ZARR_P12"
+done
+
+echo ""
+echo "===== Adult fullpeak BEDs (${#ADULT_BEDS[@]} files) ====="
+for BED in "${ADULT_BEDS[@]}"; do
+    run_dmr "${FULLPEAK_DIR}/${BED}" "$METADATA_ADULT" "$ZARR_ADULT"
+done
+
+echo ""
+echo "========================================="
+echo "All 12 fullpeak DMR calls complete"
+echo "End: $(date)"
+echo "========================================="
