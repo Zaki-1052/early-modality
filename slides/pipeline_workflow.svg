@@ -1,33 +1,33 @@
 <!-- slides/pipeline_workflow.svg -->
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 620" width="1200" height="620">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 490" width="1200" height="490">
   <defs>
     <marker id="a" viewBox="0 0 10 10" refX="9" refY="5"
-            markerWidth="6" markerHeight="6" orient="auto-start-auto">
+            markerWidth="6" markerHeight="6" orient="auto">
       <path d="M0 1.5 L8 5 L0 8.5z" fill="#667085"/>
     </marker>
     <marker id="ab" viewBox="0 0 10 10" refX="9" refY="5"
-            markerWidth="6" markerHeight="6" orient="auto-start-auto">
+            markerWidth="6" markerHeight="6" orient="auto">
       <path d="M0 1.5 L8 5 L0 8.5z" fill="#0071BC"/>
     </marker>
     <marker id="at" viewBox="0 0 10 10" refX="9" refY="5"
-            markerWidth="6" markerHeight="6" orient="auto-start-auto">
+            markerWidth="6" markerHeight="6" orient="auto">
       <path d="M0 1.5 L8 5 L0 8.5z" fill="#008B73"/>
     </marker>
     <marker id="ap" viewBox="0 0 10 10" refX="9" refY="5"
-            markerWidth="6" markerHeight="6" orient="auto-start-auto">
-      <path d="M0 1.5 L8 5 L0 8.5z" fill="#6B4F8A"/>
+            markerWidth="6" markerHeight="6" orient="auto">
+      <path d="M0 1.5 L8 5 L0 8.5z" fill="#7C3AED"/>
     </marker>
   </defs>
   <style>
     text { font-family: -apple-system, 'Helvetica Neue', Arial, sans-serif; fill: #1D2939; }
   </style>
 
-  <rect width="1200" height="620" fill="white"/>
+  <rect width="1200" height="490" fill="white"/>
 
   <!-- ===== SECTION BACKGROUNDS ===== -->
-  <rect x="16" y="14" width="358" height="548" rx="8" fill="#F5F8FC"/>
-  <rect x="420" y="14" width="338" height="548" rx="8" fill="#F2FAF7"/>
-  <rect x="804" y="14" width="384" height="548" rx="8" fill="#F8F5FC"/>
+  <rect x="16" y="14" width="358" height="420" rx="8" fill="#F5F8FC"/>
+  <rect x="420" y="14" width="338" height="420" rx="8" fill="#F2FAF7"/>
+  <rect x="804" y="14" width="384" height="420" rx="8" fill="#F8F5FC"/>
 
   <!-- ===== SECTION HEADERS ===== -->
   <rect x="16" y="14" width="358" height="40" rx="8" fill="#0071BC"/>
@@ -38,8 +38,8 @@
   <rect x="420" y="34" width="338" height="20" fill="#008B73"/>
   <text x="589" y="40" text-anchor="middle" font-size="17" font-weight="700" fill="white">modality XPLR</text>
 
-  <rect x="804" y="14" width="384" height="40" rx="8" fill="#6B4F8A"/>
-  <rect x="804" y="34" width="384" height="20" fill="#6B4F8A"/>
+  <rect x="804" y="14" width="384" height="40" rx="8" fill="#7C3AED"/>
+  <rect x="804" y="34" width="384" height="20" fill="#7C3AED"/>
   <text x="996" y="40" text-anchor="middle" font-size="17" font-weight="700" fill="white">integrative analysis</text>
 
   <!-- ===== COLUMN 1: DUET ===== -->
@@ -93,14 +93,15 @@
   <g transform="translate(438, 70)">
     <!-- Inputs row -->
     <rect width="150" height="34" rx="5" fill="#D1FAE5" stroke="#6EE7B7"/>
-    <text x="75" y="22" text-anchor="middle" font-size="12" font-weight="600" fill="#065F46">Zarr stores</text>
+    <text x="75" y="16" text-anchor="middle" font-size="12" font-weight="600" fill="#065F46">Zarr stores</text>
+    <text x="75" y="29" text-anchor="middle" font-size="9" fill="#34D399">6bp resolution</text>
 
     <rect x="166" y="0" width="136" height="34" rx="5" fill="#ECFDF5" stroke="#A7F3D0"/>
     <text x="234" y="16" text-anchor="middle" font-size="11" font-weight="600" fill="#047857">Region BEDs</text>
     <text x="234" y="29" text-anchor="middle" font-size="9" fill="#34D399">GENCODE vM25</text>
 
     <line x1="120" y1="34" x2="150" y2="52" stroke="#008B73" stroke-width="1.2" marker-end="url(#at)"/>
-    <line x1="210" y1="34" x2="180" y2="52" stroke="#34D399" stroke-width="1" marker-end="url(#at)"/>
+    <line x1="210" y1="34" x2="180" y2="54" stroke="#34D399" stroke-width="1" marker-end="url(#at)"/>
 
     <!-- BioQC -->
     <rect y="56" width="302" height="42" rx="5" fill="white" stroke="#D0D5DD"/>
@@ -150,7 +151,7 @@
 
     <rect x="120" y="0" width="108" height="38" rx="5" fill="#F3E8FF" stroke="#C4B5FD"/>
     <text x="174" y="17" text-anchor="middle" font-size="11" font-weight="600" fill="#5B21B6">RNA-seq</text>
-    <text x="174" y="31" text-anchor="middle" font-size="9" fill="#8B5CF6">DESeq2, P12</text>
+    <text x="174" y="31" text-anchor="middle" font-size="9" fill="#8B5CF6">DESeq2</text>
 
     <rect x="240" y="0" width="108" height="38" rx="5" fill="#F3E8FF" stroke="#C4B5FD"/>
     <text x="294" y="17" text-anchor="middle" font-size="11" font-weight="600" fill="#5B21B6">Hi-C</text>
@@ -163,7 +164,7 @@
     <!-- Analysis 1 -->
     <rect y="60" width="348" height="42" rx="5" fill="white" stroke="#D0D5DD"/>
     <text x="174" y="78" text-anchor="middle" font-size="13" font-weight="600">Coordinated 5mC / 5hmC patterns</text>
-    <text x="174" y="93" text-anchor="middle" font-size="10" fill="#475467">genes with mC↓ + hmC↑ (or inverse)</text>
+    <text x="174" y="93" text-anchor="middle" font-size="10" fill="#475467">genes with mC↑ + hmC↓ (or inverse)</text>
 
     <line x1="174" y1="102" x2="174" y2="116" stroke="#6B4F8A" stroke-width="1.2" marker-end="url(#ap)"/>
 
@@ -191,11 +192,13 @@
     <!-- Output -->
     <rect y="300" width="348" height="34" rx="5" fill="#F3E8FF" stroke="#C4B5FD"/>
     <text x="174" y="322" text-anchor="middle" font-size="13" font-weight="600" fill="#5B21B6">Figures + tables</text>
+
+    <text x="174" y="354" text-anchor="middle" font-size="10" fill="#6B7280">mC↑ / hmC↓ at ~6600 genes (79%)</text>
   </g>
 
   <!-- ===== BOTTOM: TOOL LABELS ===== -->
-  <text x="195" y="596" text-anchor="middle" font-size="10" fill="#6B7280">biomodal (HPC, Nextflow)</text>
-  <text x="589" y="596" text-anchor="middle" font-size="10" fill="#6B7280">biomodal (local, Python)</text>
-  <text x="996" y="596" text-anchor="middle" font-size="10" fill="#6B7280">custom R pipeline</text>
+  <text x="195" y="460" text-anchor="middle" font-size="10" fill="#6B7280">Nextflow on SDSC</text>
+  <text x="589" y="460" text-anchor="middle" font-size="10" fill="#6B7280">Python CLI</text>
+  <text x="996" y="460" text-anchor="middle" font-size="10" fill="#6B7280">R Pipeline</text>
 
 </svg>
