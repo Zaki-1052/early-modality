@@ -1,0 +1,1295 @@
+ ▐▛███▛█   Claude Code v2.1.348
+▝▜██████▀  Opus 4.6 · Claude Max
+ ▝▝   ▝▝   ~/early-modality
+
+
+❯ @docs/12-10-summary.md @docs/12-10.md - please review the points from last    
+  meeting as well as the existing analyses in                                   
+  @html/downstream_analyses_walkthrough.html @pi_analysis_interpretation.md and 
+  pull out what needs to done based on the new data we have made especially     
+  from late tp ub. id like a list of next steps, and if you can mark what is    
+  able to be done with the data we have locally or already computed that would  
+  be helpful too                                                                
+  ⎿  Read docs/12-10-summary.md (70 lines)
+  ⎿  Read docs/12-10.md (971 lines)
+  ⎿  Read html/downstream_analyses_walkthrough.html (822 lines)
+  ⎿  Read pi_analysis_interpretation.md (129 lines)
+
+⏺ Chat
+
+  Let me check what data and outputs we have locally before compiling the list.
+
+  Searched for 11 patterns, listed 10 directories (ctrl+o to expand)
+
+⏺ Good, I have a clear picture now. Here's what comes out of the meeting crossed
+  with what exists locally:
+
+  ---
+
+  Chat
+
+  Next steps from the Dec 10 meeting
+
+  Each item is tagged with its data status.
+
+  1. Redo violin plots: all methylation values at K119ub sites, not just 
+  significant DMRs
+
+  Cole flagged the bimodal, hollowed-out shape in the current violin plots. The
+  problem is that only significant DMRs feed the y-axis, which creates a gap in
+  the center. The fix is to use the full distribution of methylation values
+  (from the regional-frac extract) at every K119ub peak, not just peaks that
+  pass the DMR significance threshold.
+
+  LOCAL — the per-sample regional-frac extracts already exist at
+  Results/k119ub_adult_peaks.annotation/Extract_20261209_173002/ (mc and hmc
+  tsv.gz files). The K119ub BEDs with gained/lost/invariant annotation are at
+  data/PI/adult/. An R script can join these and produce the corrected violins
+  without any new HPC computation.
+
+  2. BioModal annotation overlay at K119ub peaks
+
+  Cole wants to know where K119ub peaks fall relative to BioModal's genomic
+  element categories (gene bodies, CpG islands, shores, shelves, etc.). The
+  existing walkthrough section 102 doesn't break K119ub peaks down by annotation
+  class. This would show whether the methylation-ubiquitin co-change is
+  concentrated in gene bodies or distributed more broadly.
+
+  LOCAL — the K119ub BED files exist locally. The BioModal annotation categories
+  are available from the gencode vM25 annotation sets already in Results/
+  (genes, CpG islands, shores, shelves, promoters, TSS regions). A bedtools
+  intersect or GenomicRanges overlap in R would produce the breakdown. No new
+  HPC run needed.
+
+  3. Gene-body-restricted K119ub methylation analysis
+
+  Cole concluded that 5hmC should only really be examined at gene bodies, not
+  genome-wide at K119ub peaks, because gene bodies showed better 5hmC odds
+  ratios than 5mC in the prior analysis. The existing section 102 analysis is
+  genome-wide. A version restricted to gene-body-overlapping K119ub peaks would
+  sharpen the 5hmC story.
+
+  LOCAL — same data as items 1 and 2. Filter the K119ub peaks by overlap with
+  gene body BEDs, then repeat the enrichment/concordance from section 102. All
+  inputs exist locally.
+
+  4. Scatter plot color fix: purple vs gray
+
+  Cole noted the purple and gray are too close in the mC-vs-hmC concordance
+  scatter (102f). He suggested richer purple or black.
+
+  LOCAL — this is a one-line color change in
+  viz_sections/section_102_k119ub_peak_methylation.R.
+
+  5. Run BisulfiteSeq setup
+
+  You mentioned setting up WGBS next week in the meeting.
+
+  HPC — this is a new library prep / pipeline run, not a local analysis task.
+
+  6. Add walkthrough section for the new K119ub results
+
+  The current downstream_analyses_walkthrough.html already has section 102 with
+  the existing K119ub peak-level DMR analysis. Once items 1-4 produce updated
+  plots, the walkthrough needs to be updated with the corrected violins, the
+  annotation overlay, and the gene-body-restricted analysis.
+
+  LOCAL — depends on items 1-4 finishing first. HTML editing from existing
+  outputs.
+
+  ---
+
+  Items that are done or already exist
+
+  - DMR enrichment at K119ub peaks (Fisher's exact, odds ratios) — section 102
+    in the walkthrough. The OR ~3.12 for mC hyper at K119ub gained is there.
+    Done.
+  - Volcano plots colored by K119ub category — 102b plots exist. Cole liked
+    these. Done.
+  - mC/hmC concordance scatter at K119ub peaks — 102f exists (needs the color
+    fix from item 4, but the analysis is done).
+  - Regulatory element metagene profiles (adult) — section 06b in the
+    walkthrough. Active enhancers, promoters, primed enhancers all plotted.
+    Done.
+  - Exon boundary profiles by methylation quartile (adult) — section 99b in the
+    walkthrough. The 5hmC exon-boundary result Cole called "extraordinary" is
+    there. Done.
+
+  ---
+
+  Priority order (my read)
+
+  Items 1 and 2 are the ones Cole specifically asked for in the meeting. Item 3
+  is the analytical conclusion he drew (restrict 5hmC to gene bodies). Item 4 is
+  cosmetic but fast. Item 5 is on you to schedule on the cluster. Item 6
+  follows after the others.
+
+  All four R-based items (1-4) can be done from local data with no new HPC
+  computation.
+
+✻ Cogitated for 1m 20s · done 2:35 PM
+
+❯ /copy                                                                         
+  ⎿  Copied to clipboard (4256 characters, 63 lines)
+     Also written to /tmp/claude-501/response.md
+
+❯ /effort max                                                                   
+  ⎿  Set effort level to max (this session only): Maximum capability with
+     deepest reasoning. May use excessive tokens resulting in long response
+     times or overthinking. Use sparingly for the hardest tasks.
+
+❯ alright sounds good, you can make a plan to complete 1-4, since they dont     
+  seem too hard. once i run the scripts we can add to the html per @todo.md #6  
+  ⎿  Read todo.md (63 lines)
+
+⏺ Let me explore the existing code and data formats before writing the plan.
+
+  Read 2 files (ctrl+o to expand)
+
+⏺ Now let me check the extract data format and the BioModal annotation
+  categories that are available.
+
+  Ran 4 shell commands (ctrl+o to expand)
+
+⏺ Good — the extract has Annotation and Name columns. The Annotation column
+  carries the K119ub category. Now let me check the DMR BED format for the
+  annotation column, and confirm what BioModal annotation categories look like
+  from the gene-body DMRs.
+
+  Ran 2 shell commands (ctrl+o to expand)
+
+⏺ Good. Now let me check the gene body annotation BED to understand what overlap
+  I'd be doing for items 2 and 3.
+
+  Ran 2 shell commands (ctrl+o to expand)
+
+⏺ That's a gene body annotation — just "Gene" for all. For the BioModal
+  annotation categories (CpG islands, shores, shelves, etc.), I need the actual
+  annotation BED files. Let me check those.
+
+  Searched for 2 patterns, ran 2 shell commands (ctrl+o to expand)
+
+⏺ Good. Now let me check the K119ub BED files themselves to confirm their
+  format.
+
+  Read 1 file (ctrl+o to expand)
+
+⏺ Now let me check the existing violin plot code (102d) more carefully to
+  understand what it currently does, and confirm the scatter (102f) color
+  definition.
+
+  Read 1 file (ctrl+o to expand)
+
+⏺ Now I have a full picture. Let me check one more thing — the existing
+  load_extract_long function already exists in section 102. The regional-frac
+  extract has Chromosome/Start/End but no Annotation column in the first 3 cols
+  — wait, I saw Annotation and Name at columns 12-13. Let me confirm.
+
+  Ran 1 shell command (ctrl+o to expand)
+
+⏺ Now I have everything I need. Let me write the plan.
+
+⏺ Updated plan
+  ⎿  /plan to preview
+
+⏺ Approved Claude's plan
+  ⎿  Plan saved to: ~/.claude/plans/alright-sounds-good-you-warm-toast-of-b6f279
+     ba-7279-42ee-9810-d542c200455a.md · /plan to edit
+     Plan: K119ub meeting follow-up items 1-4
+
+     Context
+
+     The Dec 10 Ferguson group meeting reviewed the section 102 K119ub
+     peak-level methylation analysis. Cole asked for four changes before the
+     next meeting. All four use data that already exists locally — no new HPC
+     computation needed.
+
+     The existing script is viz_sections/section_102_k119ub_peak_methylation.R.
+     It sources viz_sections/_shared_config.R for shared helpers, paths, colors,
+     and data loading. New subsections (102g, 102h, 102i) follow the existing
+     pattern. The color fix goes into the existing 102f block.
+
+     ---
+
+     Item 1 — Corrected violin plots (new section 102g)
+
+     Problem: The current 102d violins use mod_difference from significant DMRs
+     only. Because non-significant peaks (which cluster near zero) are excluded,
+     the distribution is hollow/bimodal in the center. Cole wants the full
+     distribution: all methylation values at every K119ub peak, regardless of
+     DMR significance.
+
+     Approach: Use the per-sample regional-frac extract (already loaded by
+     load_extract_long at lines 228-247 of section 102). For each peak, compute
+     the per-peak mean across Control samples and across Mutant samples, then
+     take the difference (Mutant mean - Control mean). Plot that difference as
+     violins faceted by 5mC/5hmC, grouped by K119ub category
+     (Gained/Lost/Invariant).
+
+     This uses all ~41K peaks, not just the ~16K significant ones, and the
+     y-axis is the per-peak delta derived from raw regional fractions rather
+     than the DMR-called mod_difference.
+
+     Data:
+     - Results/k119ub_adult_peaks.annotation/Extract_20261209_173002/Extract_mc_
+       regional-frac_*.tsv.gz (already loaded as mc_long)
+     - Results/k119ub_adult_peaks.annotation/Extract_20261209_173002/Extract_hmc
+       _regional-frac_*.tsv.gz (already loaded as hmc_long)
+
+     Output:
+     plots/visualizations/102_k119ub_peak_methylation/102g_violin_all_peaks/
+
+     Changes: Add a new # 102g block after the existing 102f block in
+     section_102_k119ub_peak_methylation.R.
+
+     ---
+
+     Item 2 — BioModal annotation overlay at K119ub peaks (new section 102h)
+
+     Problem: Cole wants to know where K119ub peaks fall relative to BioModal's
+     genomic element categories. This would clarify whether the
+     methylation-ubiquitin co-change is concentrated in gene bodies or
+     distributed more broadly.
+
+     Approach: Load the BioModal annotation BEDs (genes, CpG islands, shores,
+     shelves, promoters, TSS regions) as GRanges. Convert K119ub peaks to
+     GRanges. Use GenomicRanges::findOverlaps to classify each peak by which
+     annotation(s) it overlaps. Plot a stacked bar or grouped bar chart showing
+     the breakdown per K119ub category.
+
+     A peak can overlap multiple annotations (e.g. a peak might span both a gene
+     body and a CpG island). Use a priority system or allow multiple counts.
+     The simplest correct approach: for each annotation class, count K119ub
+     peaks that overlap at least one region of that class. Report the fraction
+     of Gained/Lost/Invariant peaks in each class.
+
+     Data (all local):
+     - K119ub BEDs: data/PI/adult/K119ub_fullpeak_{up,down,invariant}.bed (3
+       cols: chr, start, end)
+     - BioModal annotations: mariner_hi-c/biomodal/downstream/modality/mm10/genc
+       ode.vM25.mouse.{genes,cpg_islands,cpg_shores,cpg_shelves,promoters,tss_re
+       gion}.annotation.bed.gz
+
+     Output:
+     plots/visualizations/102_k119ub_peak_methylation/102h_annotation_overlay/
+
+     Changes: Add a new # 102h block.
+
+     ---
+
+     Item 3 — Gene-body-restricted K119ub analysis (new section 102i)
+
+     Problem: Cole concluded that 5hmC comparisons at K119ub peaks only make
+     sense within gene bodies, where prior analysis showed better 5hmC odds
+     ratios. The existing section 102 is genome-wide. A gene-body-restricted
+     version would sharpen the 5hmC story.
+
+     Approach: Filter the K119ub peaks to those overlapping gene body regions
+     (from the genes annotation BED). Then repeat the core analyses from 102:
+     1. DMR enrichment (Fisher's exact): re-run run_category_enrichment on the
+        gene-body-restricted subset of mc_peak_dmr and hmc_peak_dmr
+     2. Volcano plot (gene-body K119ub peaks only)
+     3. Forest plot of the restricted enrichment
+     4. mC-vs-hmC concordance scatter (restricted)
+
+     The overlap filter: a K119ub peak passes if it overlaps any gene body
+     region by at least 1 bp. Use GenomicRanges::subsetByOverlaps.
+
+     Data:
+     - Same DMR BEDs and extract files already loaded in section 102
+     - Gene body annotation: mariner_hi-c/biomodal/downstream/modality/mm10/genc
+       ode.vM25.mouse.genes.annotation.bed.gz
+
+     Output:
+     plots/visualizations/102_k119ub_peak_methylation/102i_genebody_restricted/
+
+     Changes: Add a new # 102i block. Reuse run_fisher_2x2,
+     run_category_enrichment, plot_volcano, and existing colors/theme.
+
+     ---
+
+     Item 4 — Scatter plot color fix (edit 102f)
+
+     Problem: The purple (K119ub Lost) and grey (Invariant) are too similar in
+     the concordance scatter. Cole asked for a richer color to distinguish them.
+
+     Fix: Change the K119UB_COLORS definition (line 89-90). Currently:
+     K119UB_COLORS <- c("K119ub Gained" = "#756BB1", "K119ub Lost" = "#74C476",
+                        "Invariant" = "grey60")
+
+     The Lost color is green (#74C476) and Invariant is grey60. The confusion
+     Cole noted was between purple and gray, which suggests the issue is in the
+     scatter where Invariant is plotted at low alpha. Change "K119ub Lost" to a
+     darker, richer green or switch to a black/near-black for Invariant to
+     increase contrast. Concretely: change Invariant from grey60 to grey80
+     (lighter, more distinct from the green) or change Lost to a deeper green.
+     The simplest fix that matches Cole's suggestion ("richer purple or black"):
+     make Invariant lighter (grey75) so the colored points stand out more.
+
+     This is a single-line change at line 89-90.
+
+     ---
+
+     Implementation order
+
+     1. Item 4 first (one-line color fix, affects all downstream plots)
+     2. Item 1 (102g violins — uses data already loaded in 102c)
+     3. Item 2 (102h annotation overlay — independent, new data load)
+     4. Item 3 (102i gene-body restricted — builds on 102h's gene body GRanges)
+
+     Verification
+
+     After editing, the script is handed to Zara to run:
+     cd /Users/zakiralibhai/early-modality
+     Rscript viz_sections/section_102_k119ub_peak_methylation.R 2>&1 | tee 
+     logs/section_102_k119ub_peak_methylation.txt
+
+     Check:
+     - 102g violin plot exists and shows a continuous (non-hollow) distribution
+     - 102h annotation bar chart exists and sums are consistent with K119ub peak
+       counts (16,710 + 5,086 + 19,558 = 41,354)
+     - 102i restricted forest plot exists and shows the gene-body-only odds
+       ratios
+     - 102f scatter colors are visually distinct between Lost and Invariant
+     - All existing 102a-102f plots still generate without error
+
+⏺ Working
+
+  Starting with item 4 (color fix), then adding the three new sections.
+⏺ Update(viz_sections/section_102_k119ub_peak_methylation.R)
+  ⎿  Added 2 lines, removed 2 lines
+      86  K119UB_CATEGORIES <- c("K119ub_Up", "K119ub_Down", "K119ub_Inva
+          riant")
+      87  K119UB_LABELS <- c(K119ub_Up = "K119ub Gained", K119ub_Down = "
+          K119ub Lost",
+      88                     K119ub_Invariant = "Invariant")
+      89 -K119UB_COLORS <- c("K119ub Gained" = "#756BB1", "K119ub Lost" =
+         - "#74C476",                                                    
+      90 -                   "Invariant" = "grey60")                     
+      89 +K119UB_COLORS <- c("K119ub Gained" = "#756BB1", "K119ub Lost" =
+         + "#2CA02C",                                                    
+      90 +                   "Invariant" = "grey80")                     
+      91 
+      92  # =============================================================
+          ================
+      93  # HELPER FUNCTIONS
+
+⏺ Color fix done: Lost is now a deeper green (#2CA02C) and Invariant is lighter
+  (grey80) for better contrast. Now adding the three new sections after the
+  existing 102f block.
+
+⏺ Update(viz_sections/section_102_k119ub_peak_methylation.R)
+  ⎿  Added 337 lines
+      487              sep = "\t", row.names = FALSE, quote = FALSE)
+      488 
+      489  # ============================================================
+           =================
+      490 +# 102g: VIOLIN PLOTS — ALL PEAKS (not just significant DMRs)  
+      491 +# ============================================================
+          +=================                                             
+      492 +                                                              
+      493 +cat("\n--- 102g: Violin plots using all methylation values at 
+          +K119ub peaks ---\n")                                          
+      494 +                                                              
+      495 +# mc_long and hmc_long are already loaded from load_extract_lo
+          +ng (102c).                                                    
+      496 +# Compute per-peak delta: mean(Mutant samples) - mean(Control 
+          +samples).                                                     
+      497 +                                                              
+      498 +compute_peak_delta <- function(long_df, frac_col, samples_df) 
+          +{                                                             
+      499 +  long_df %>%                                                 
+      500 +    dplyr::left_join(samples_df[, c("sample_id", "condition")]
+          +, by = "sample_id") %>%                                       
+      501 +    dplyr::filter(!is.na(.data[[frac_col]])) %>%              
+      502 +    dplyr::group_by(Chromosome, Start, End, k119ub_category, c
+          +ondition) %>%                                                 
+      503 +    dplyr::summarise(mean_frac = mean(.data[[frac_col]], na.rm
+          + = TRUE),                                                     
+      504 +                     .groups = "drop") %>%                    
+      505 +    tidyr::pivot_wider(names_from = condition, values_from = m
+          +ean_frac) %>%                                                 
+      506 +    dplyr::filter(!is.na(Control) & !is.na(Mutant)) %>%       
+      507 +    dplyr::mutate(delta = Mutant - Control)                   
+      508 +}                                                             
+      509 +                                                              
+      510 +mc_peak_delta  <- compute_peak_delta(mc_long, "mc_frac", K119U
+          +B_SAMPLES) %>%                                                
+      511 +  dplyr::mutate(modification = "5mC")                         
+      512 +hmc_peak_delta <- compute_peak_delta(hmc_long, "hmc_frac", K11
+          +9UB_SAMPLES) %>%                                              
+      513 +  dplyr::mutate(modification = "5hmC")                        
+      514 +                                                              
+      515 +all_peak_delta <- rbind(mc_peak_delta, hmc_peak_delta)        
+      516 +all_peak_delta$k119ub_category <- factor(all_peak_delta$k119ub
+          +_category,                                                    
+      517 +  levels = c("K119ub Gained", "K119ub Lost", "Invariant"))    
+      518 +                                                              
+      519 +cat(sprintf("  mC:  %d peaks with delta values\n", nrow(mc_pea
+          +k_delta)))                                                    
+      520 +cat(sprintf("  hmC: %d peaks with delta values\n", nrow(hmc_pe
+          +ak_delta)))                                                   
+      521 +                                                              
+      522 +for (mod in c("5mC", "5hmC")) {                               
+      523 +  for (cat_label in levels(all_peak_delta$k119ub_category)) { 
+      524 +    sub <- all_peak_delta[all_peak_delta$modification == mod &
+      525 +                            all_peak_delta$k119ub_category == 
+          +cat_label, ]                                                  
+      526 +    cat(sprintf("    %s @ %s: median delta = %.4f, mean delta 
+          += %.4f (n = %d)\n",                                           
+      527 +                mod, cat_label, median(sub$delta), mean(sub$de
+          +lta), nrow(sub)))                                             
+      528 +  }                                                           
+      529 +}                                                             
+      530 +                                                              
+      531 +p_102g <- ggplot(all_peak_delta, aes(x = k119ub_category, y = 
+          +delta,                                                        
+      532 +                                     fill = k119ub_category)) 
+          ++                                                             
+      533 +  geom_violin(alpha = 0.7, scale = "width", trim = TRUE) +    
+      534 +  geom_boxplot(width = 0.12, fill = "white", outlier.size = 0.
+          +3, outlier.alpha = 0.3) +                                     
+      535 +  facet_wrap(~modification, scales = "free_y") +              
+      536 +  geom_hline(yintercept = 0, linetype = "dashed", color = "gre
+          +y40") +                                                       
+      537 +  scale_fill_manual(values = K119UB_COLORS) +                 
+      538 +  labs(x = "K119ub Category",                                 
+      539 +       y = "Methylation delta (Mutant - Control)",            
+      540 +       title = "Methylation change at all H2AK119ub peaks") + 
+      541 +  theme_biomodal(base_size = 11) +                            
+      542 +  theme(legend.position = "none",                             
+      543 +        axis.text.x = element_text(angle = 30, hjust = 1))    
+      544 +                                                              
+      545 +save_multiformat_ggplot(p_102g, file.path(SECTION_DIR, "102g_v
+          +iolin_all_peaks"),                                            
+      546 +                        width = 8, height = 5)                
+      547 +                                                              
+      548 +# ============================================================
+          +=================                                             
+      549 +# 102h: BioModal ANNOTATION OVERLAY AT K119ub PEAKS           
+      550 +# ============================================================
+          +=================                                             
+      551 +                                                              
+      552 +cat("\n--- 102h: BioModal annotation overlay at K119ub peaks -
+          +--\n")                                                        
+      553 +                                                              
+      554 +# Load K119ub peak BEDs as GRanges                            
+      555 +load_k119ub_peaks_gr <- function() {                          
+      556 +  k119ub_dir <- file.path(BASE_DIR, "data/PI/adult")          
+      557 +  beds <- list(                                               
+      558 +    K119ub_Up        = file.path(k119ub_dir, "K119ub_fullpeak_
+          +up.bed"),                                                     
+      559 +    K119ub_Down      = file.path(k119ub_dir, "K119ub_fullpeak_
+          +down.bed"),                                                   
+      560 +    K119ub_Invariant = file.path(k119ub_dir, "K119ub_fullpeak_
+          +invariant.bed")                                               
+      561 +  )                                                           
+      562 +  gr_list <- lapply(names(beds), function(cat_name) {         
+      563 +    df <- read.table(beds[[cat_name]], sep = "\t", header = FA
+          +LSE,                                                          
+      564 +                     stringsAsFactors = FALSE)                
+      565 +    gr <- GRanges(seqnames = df$V1, ranges = IRanges(start = d
+          +f$V2, end = df$V3))                                           
+      566 +    gr$k119ub_annotation <- cat_name                          
+      567 +    gr                                                        
+      568 +  })                                                          
+      569 +  do.call(c, gr_list)                                         
+      570 +}                                                             
+      571 +                                                              
+      572 +k119ub_peaks_gr <- load_k119ub_peaks_gr()                     
+      573 +cat(sprintf("  Loaded %d K119ub peaks as GRanges\n", length(k1
+          +19ub_peaks_gr)))                                              
+      574 +                                                              
+      575 +# Load BioModal annotation BEDs                               
+      576 +BIOMODAL_ANNOTATION_DIR <- file.path(REPO_ROOT, "biomodal/down
+          +stream/modality/mm10")                                        
+      577 +ANNOTATION_FILES <- list(                                     
+      578 +  "Gene body"   = file.path(BIOMODAL_ANNOTATION_DIR, "gencode.
+          +vM25.mouse.genes.annotation.bed.gz"),                         
+      579 +  "CpG island"  = file.path(BIOMODAL_ANNOTATION_DIR, "gencode.
+          +vM25.mouse.cpg_islands.annotation.bed.gz"),                   
+      580 +  "CpG shore"   = file.path(BIOMODAL_ANNOTATION_DIR, "gencode.
+          +vM25.mouse.cpg_shores.annotation.bed.gz"),                    
+      581 +  "CpG shelf"   = file.path(BIOMODAL_ANNOTATION_DIR, "gencode.
+          +vM25.mouse.cpg_shelves.annotation.bed.gz"),                   
+      582 +  "Promoter"    = file.path(BIOMODAL_ANNOTATION_DIR, "gencode.
+          +vM25.mouse.promoters.annotation.bed.gz"),                     
+      583 +  "TSS region"  = file.path(BIOMODAL_ANNOTATION_DIR, "gencode.
+          +vM25.mouse.tss_region.annotation.bed.gz")                     
+      584 +)                                                             
+      585 +                                                              
+      586 +load_annotation_gr <- function(filepath) {                    
+      587 +  df <- read.table(gzfile(filepath), header = TRUE, sep = "\t"
+          +,                                                             
+      588 +                   stringsAsFactors = FALSE, quote = "")      
+      589 +  chr_col <- df$Chromosome                                    
+      590 +  if (!grepl("^chr", chr_col[1])) chr_col <- paste0("chr", chr
+          +_col)                                                         
+      591 +  GRanges(seqnames = chr_col, ranges = IRanges(start = df$Star
+          +t, end = df$End))                                             
+      592 +}                                                             
+      593 +                                                              
+      594 +annotation_grs <- lapply(ANNOTATION_FILES, function(f) {      
+      595 +  stopifnot(file.exists(f))                                   
+      596 +  load_annotation_gr(f)                                       
+      597 +})                                                            
+      598 +                                                              
+      599 +for (ann_name in names(annotation_grs)) {                     
+      600 +  cat(sprintf("  %s: %d regions\n", ann_name, length(annotatio
+          +n_grs[[ann_name]])))                                          
+      601 +}                                                             
+      602 +                                                              
+      603 +# Count overlaps: for each annotation class, what fraction of 
+          +each K119ub                                                   
+      604 +# category overlaps at least one region of that class         
+      605 +overlap_rows <- list()                                        
+      606 +for (ann_name in names(annotation_grs)) {                     
+      607 +  ann_gr <- annotation_grs[[ann_name]]                        
+      608 +  has_overlap <- overlapsAny(k119ub_peaks_gr, ann_gr)         
+      609 +  for (cat_name in c("K119ub_Up", "K119ub_Down", "K119ub_Invar
+          +iant")) {                                                     
+      610 +    in_cat <- k119ub_peaks_gr$k119ub_annotation == cat_name   
+      611 +    n_total <- sum(in_cat)                                    
+      612 +    n_overlap <- sum(in_cat & has_overlap)                    
+      613 +    overlap_rows[[length(overlap_rows) + 1]] <- data.frame(   
+      614 +      annotation = ann_name,                                  
+      615 +      k119ub_category = K119UB_LABELS[cat_name],              
+      616 +      n_overlap = n_overlap,                                  
+      617 +      n_total = n_total,                                      
+      618 +      pct_overlap = round(100 * n_overlap / n_total, 1),      
+      619 +      stringsAsFactors = FALSE                                
+      620 +    )                                                         
+      621 +  }                                                           
+      622 +}                                                             
+      623 +                                                              
+      624 +annotation_overlap_df <- do.call(rbind, overlap_rows)         
+      625 +annotation_overlap_df$k119ub_category <- factor(annotation_ove
+          +rlap_df$k119ub_category,                                      
+      626 +  levels = c("K119ub Gained", "K119ub Lost", "Invariant"))    
+      627 +annotation_overlap_df$annotation <- factor(annotation_overlap_
+          +df$annotation,                                                
+      628 +  levels = names(ANNOTATION_FILES))                           
+      629 +                                                              
+      630 +cat("\n  Annotation overlap summary:\n")                      
+      631 +print(annotation_overlap_df, row.names = FALSE)               
+      632 +                                                              
+      633 +write.table(annotation_overlap_df,                            
+      634 +            file.path(TABLES_DIR, "102_k119ub_annotation_overl
+          +ap.tsv"),                                                     
+      635 +            sep = "\t", row.names = FALSE, quote = FALSE)     
+      636 +                                                              
+      637 +# Grouped bar chart: fraction of peaks overlapping each annota
+          +tion, by K119ub category                                      
+      638 +ANNOTATION_COLORS <- c(                                       
+      639 +  "Gene body"  = "#E41A1C", "CpG island" = "#377EB8", "CpG sho
+          +re" = "#4DAF4A",                                              
+      640 +  "CpG shelf"  = "#984EA3", "Promoter"   = "#FF7F00", "TSS reg
+          +ion" = "#A65628"                                              
+      641 +)                                                             
+      642 +                                                              
+      643 +p_102h <- ggplot(annotation_overlap_df,                       
+      644 +                 aes(x = annotation, y = pct_overlap, fill = a
+          +nnotation)) +                                                 
+      645 +  geom_col(width = 0.7) +                                     
+      646 +  facet_wrap(~k119ub_category) +                              
+      647 +  scale_fill_manual(values = ANNOTATION_COLORS) +             
+      648 +  labs(x = NULL, y = "% of peaks overlapping annotation",     
+      649 +       title = "K119ub peak locations by BioModal annotation")
+          + +                                                            
+      650 +  theme_biomodal(base_size = 11) +                            
+      651 +  theme(axis.text.x = element_text(angle = 45, hjust = 1),    
+      652 +        legend.position = "none")                             
+      653 +                                                              
+      654 +save_multiformat_ggplot(p_102h, file.path(SECTION_DIR, "102h_a
+          +nnotation_overlay"),                                          
+      655 +                        width = 10, height = 5)               
+      656 +                                                              
+      657 +# ============================================================
+          +=================                                             
+      658 +# 102i: GENE-BODY-RESTRICTED K119ub ANALYSIS                  
+      659 +# ============================================================
+          +=================                                             
+      660 +                                                              
+      661 +cat("\n--- 102i: Gene-body-restricted K119ub methylation analy
+          +sis ---\n")                                                   
+      662 +                                                              
+      663 +SECTION_DIR_102i <- file.path(SECTION_DIR, "102i_genebody_rest
+          +ricted")                                                      
+      664 +dir.create(SECTION_DIR_102i, recursive = TRUE, showWarnings = 
+          +FALSE)                                                        
+      665 +                                                              
+      666 +# Filter K119ub peaks to those overlapping gene bodies        
+      667 +gene_body_gr <- annotation_grs[["Gene body"]]                 
+      668 +gb_peaks <- subsetByOverlaps(k119ub_peaks_gr, gene_body_gr)   
+      669 +cat(sprintf("  K119ub peaks overlapping gene bodies: %d / %d (
+          +%.1f%%)\n",                                                   
+      670 +            length(gb_peaks), length(k119ub_peaks_gr),        
+      671 +            100 * length(gb_peaks) / length(k119ub_peaks_gr)))
+      672 +                                                              
+      673 +for (cat_name in c("K119ub_Up", "K119ub_Down", "K119ub_Invaria
+          +nt")) {                                                       
+      674 +  n_all <- sum(k119ub_peaks_gr$k119ub_annotation == cat_name) 
+      675 +  n_gb  <- sum(gb_peaks$k119ub_annotation == cat_name)        
+      676 +  cat(sprintf("    %s: %d / %d in gene bodies (%.1f%%)\n",    
+      677 +              cat_name, n_gb, n_all, 100 * n_gb / n_all))     
+      678 +}                                                             
+      679 +                                                              
+      680 +# Build a coordinate key for filtering the DMR data frames    
+      681 +gb_peak_df <- data.frame(                                     
+      682 +  chr   = as.character(seqnames(gb_peaks)),                   
+      683 +  start = start(gb_peaks),                                    
+      684 +  end   = end(gb_peaks),                                      
+      685 +  stringsAsFactors = FALSE                                    
+      686 +)                                                             
+      687 +# Add chr prefix to DMR data if the peak coordinates have it  
+      688 +# (K119ub BEDs already have chr prefix, DMR BEDs had it added 
+          +by load_dmr_bed)                                              
+      689 +                                                              
+      690 +gb_key <- paste0(gb_peak_df$chr, ":", gb_peak_df$start, "-", g
+          +b_peak_df$end)                                                
+      691 +                                                              
+      692 +mc_peak_dmr$coord_key  <- paste0(mc_peak_dmr$chr, ":", mc_peak
+          +_dmr$start, "-", mc_peak_dmr$end)                             
+      693 +hmc_peak_dmr$coord_key <- paste0(hmc_peak_dmr$chr, ":", hmc_pe
+          +ak_dmr$start, "-", hmc_peak_dmr$end)                          
+      694 +                                                              
+      695 +mc_gb  <- mc_peak_dmr[mc_peak_dmr$coord_key %in% gb_key, ]    
+      696 +hmc_gb <- hmc_peak_dmr[hmc_peak_dmr$coord_key %in% gb_key, ]  
+      697 +                                                              
+      698 +cat(sprintf("  mC DMR rows in gene bodies: %d (of %d)\n", nrow
+          +(mc_gb), nrow(mc_peak_dmr)))                                  
+      699 +cat(sprintf("  hmC DMR rows in gene bodies: %d (of %d)\n", nro
+          +w(hmc_gb), nrow(hmc_peak_dmr)))                               
+      700 +                                                              
+      701 +# --- 102i enrichment (Fisher's exact, gene-body-restricted) -
+          +--                                                            
+      702 +                                                              
+      703 +cat("\n  Gene-body-restricted enrichment:\n")                 
+      704 +gb_enrichment_rows <- list()                                  
+      705 +for (target_ann in c("K119ub_Up", "K119ub_Down")) {           
+      706 +  for (mod_data in list(list(mc_gb, "5mC"), list(hmc_gb, "5hmC
+          +"))) {                                                        
+      707 +    for (dir in c("Hypermethylated", "Hypomethylated")) {     
+      708 +      gb_enrichment_rows[[length(gb_enrichment_rows) + 1]] <- 
+      709 +        run_category_enrichment(mod_data[[1]], target_ann, mod
+          +_data[[2]], dir)                                              
+      710 +    }                                                         
+      711 +  }                                                           
+      712 +}                                                             
+      713 +                                                              
+      714 +gb_enrichment_df <- do.call(rbind, gb_enrichment_rows)        
+      715 +gb_enrichment_df$padj <- p.adjust(gb_enrichment_df$pvalue, met
+          +hod = "BH")                                                   
+      716 +                                                              
+      717 +for (i in seq_len(nrow(gb_enrichment_df))) {                  
+      718 +  r <- gb_enrichment_df[i, ]                                  
+      719 +  cat(sprintf("    %s %s @ %s: OR=%.2f [%.2f-%.2f], %s (adj %s
+          +)\n",                                                         
+      720 +              r$modification, r$direction, r$target_category, 
+      721 +              r$OR, r$ci_lo, r$ci_hi, fmt_p(r$pvalue), fmt_p(r
+          +$padj)))                                                      
+      722 +}                                                             
+      723 +                                                              
+      724 +write.table(gb_enrichment_df,                                 
+      725 +            file.path(TABLES_DIR, "102_k119ub_genebody_enrichm
+          +ent_fisher.tsv"),                                             
+      726 +            sep = "\t", row.names = FALSE, quote = FALSE)     
+      727 +                                                              
+      728 +# Forest plot (gene-body-restricted)                          
+      729 +gb_enrichment_df$label <- paste0(gb_enrichment_df$modification
+          +, " ",                                                        
+      730 +                                 gb_enrichment_df$direction, "
+          +\n@ ",                                                        
+      731 +                                 gb_enrichment_df$target_categ
+          +ory)                                                          
+      732 +gb_enrichment_df$sig_flag <- ifelse(gb_enrichment_df$padj < 0.
+          +05,                                                           
+      733 +                                    "Significant", "Not Signif
+          +icant")                                                       
+      734 +                                                              
+      735 +p_102i_forest <- ggplot(gb_enrichment_df, aes(x = OR, y = labe
+          +l, color = sig_flag)) +                                       
+      736 +  geom_vline(xintercept = 1, linetype = "dashed", color = "gre
+          +y40") +                                                       
+      737 +  geom_errorbarh(aes(xmin = ci_lo, xmax = ci_hi), height = 0.2
+          +) +                                                           
+      738 +  geom_point(size = 3) +                                      
+      739 +  scale_color_manual(values = c("Significant" = "#E41A1C", "No
+          +t Significant" = "grey50"),                                   
+      740 +                     name = "BH-adjusted") +                  
+      741 +  scale_x_log10() +                                           
+      742 +  labs(x = "Odds Ratio (vs Invariant peaks, gene bodies only)"
+          +, y = NULL,                                                   
+      743 +       title = "DMR enrichment at K119ub peaks (gene bodies on
+          +ly)") +                                                       
+      744 +  theme_biomodal(base_size = 11)                              
+      745 +                                                              
+      746 +save_multiformat_ggplot(p_102i_forest,                        
+      747 +                        file.path(SECTION_DIR_102i, "102i_enri
+          +chment_forest_genebody"),                                     
+      748 +                        width = 8, height = 6)                
+      749 +                                                              
+      750 +# --- 102i volcanos (gene-body-restricted) ---                
+      751 +                                                              
+      752 +p_102i_vol_mc  <- plot_volcano(mc_gb, "5mC") +                
+      753 +  ggtitle("5mC at K119ub peaks (gene bodies only)")           
+      754 +p_102i_vol_hmc <- plot_volcano(hmc_gb, "5hmC") +              
+      755 +  ggtitle("5hmC at K119ub peaks (gene bodies only)")          
+      756 +                                                              
+      757 +save_multiformat_ggplot(p_102i_vol_mc,                        
+      758 +                        file.path(SECTION_DIR_102i, "102i_volc
+          +ano_mc_genebody"),                                            
+      759 +                        width = 7, height = 6)                
+      760 +save_multiformat_ggplot(p_102i_vol_hmc,                       
+      761 +                        file.path(SECTION_DIR_102i, "102i_volc
+          +ano_hmc_genebody"),                                           
+      762 +                        width = 7, height = 6)                
+      763 +                                                              
+      764 +# --- 102i concordance scatter (gene-body-restricted) ---     
+      765 +                                                              
+      766 +mc_gb_join <- mc_gb %>%                                       
+      767 +  dplyr::select(chr, start, end, annotation, k119ub_category, 
+      768 +                mc_diff = mod_difference, mc_q = dmr_qvalue, m
+          +c_sig = significant)                                          
+      769 +hmc_gb_join <- hmc_gb %>%                                     
+      770 +  dplyr::select(chr, start, end,                              
+      771 +                hmc_diff = mod_difference, hmc_q = dmr_qvalue,
+          + hmc_sig = significant)                                       
+      772 +                                                              
+      773 +concordance_gb <- dplyr::inner_join(mc_gb_join, hmc_gb_join,  
+      774 +                                    by = c("chr", "start", "en
+          +d"))                                                          
+      775 +cat(sprintf("  Gene-body concordance: %d peaks\n", nrow(concor
+          +dance_gb)))                                                   
+      776 +                                                              
+      777 +concordance_gb$both_sig <- concordance_gb$mc_sig & concordance
+          +_gb$hmc_sig                                                   
+      778 +concordance_gb$k119ub_category <- factor(concordance_gb$k119ub
+          +_category,                                                    
+      779 +  levels = c("K119ub Gained", "K119ub Lost", "Invariant"))    
+      780 +                                                              
+      781 +p_102i_conc <- ggplot(concordance_gb, aes(x = mc_diff, y = hmc
+          +_diff,                                                        
+      782 +                                          color = k119ub_categ
+          +ory)) +                                                       
+      783 +  geom_point(data = concordance_gb[concordance_gb$k119ub_categ
+          +ory == "Invariant", ],                                        
+      784 +             alpha = 0.08, size = 0.3) +                      
+      785 +  geom_point(data = concordance_gb[concordance_gb$k119ub_categ
+          +ory != "Invariant", ],                                        
+      786 +             alpha = 0.4, size = 0.6) +                       
+      787 +  geom_hline(yintercept = 0, linetype = "dashed", color = "gre
+          +y40") +                                                       
+      788 +  geom_vline(xintercept = 0, linetype = "dashed", color = "gre
+          +y40") +                                                       
+      789 +  scale_color_manual(values = K119UB_COLORS, name = "K119ub St
+          +atus") +                                                      
+      790 +  labs(x = "5mC Difference (Mut - Ctrl)",                     
+      791 +       y = "5hmC Difference (Mut - Ctrl)",                    
+      792 +       title = "mC vs hmC at K119ub peaks (gene bodies only)")
+          + +                                                            
+      793 +  theme_biomodal(base_size = 11) +                            
+      794 +  guides(color = guide_legend(override.aes = list(size = 2, al
+          +pha = 1)))                                                    
+      795 +                                                              
+      796 +save_multiformat_ggplot(p_102i_conc,                          
+      797 +                        file.path(SECTION_DIR_102i, "102i_conc
+          +ordance_genebody"),                                           
+      798 +                        width = 7, height = 6)                
+      799 +                                                              
+      800 +# Quadrant analysis (gene-body-restricted)                    
+      801 +quadrant_gb <- concordance_gb %>%                             
+      802 +  dplyr::filter(k119ub_category != "Invariant", both_sig) %>% 
+      803 +  dplyr::mutate(                                              
+      804 +    quadrant = dplyr::case_when(                              
+      805 +      mc_diff > 0 & hmc_diff > 0 ~ "mC_up_hmC_up",            
+      806 +      mc_diff > 0 & hmc_diff < 0 ~ "mC_up_hmC_down",          
+      807 +      mc_diff < 0 & hmc_diff > 0 ~ "mC_down_hmC_up",          
+      808 +      mc_diff < 0 & hmc_diff < 0 ~ "mC_down_hmC_down",        
+      809 +      TRUE ~ "zero"                                           
+      810 +    )                                                         
+      811 +  ) %>%                                                       
+      812 +  dplyr::count(k119ub_category, quadrant) %>%                 
+      813 +  tidyr::pivot_wider(names_from = quadrant, values_from = n, v
+          +alues_fill = 0)                                               
+      814 +                                                              
+      815 +cat("  Gene-body quadrant analysis (both significant, gained/l
+          +ost):\n")                                                     
+      816 +print(as.data.frame(quadrant_gb), row.names = FALSE)          
+      817 +                                                              
+      818 +write.table(as.data.frame(quadrant_gb),                       
+      819 +            file.path(TABLES_DIR, "102_k119ub_genebody_quadran
+          +t_analysis.tsv"),                                             
+      820 +            sep = "\t", row.names = FALSE, quote = FALSE)     
+      821 +                                                              
+      822 +# Clean up temporary coord_key columns                        
+      823 +mc_peak_dmr$coord_key  <- NULL                                
+      824 +hmc_peak_dmr$coord_key <- NULL                                
+      825 +                                                              
+      826 +# ============================================================
+          +=================                                             
+      827  # DONE
+      828  # ============================================================
+           =================
+      829 
+
+⏺ All four items are implemented. Here's a summary of the changes to
+  section_102_k119ub_peak_methylation.R:
+
+  - Item 4 (line 89-90): K119ub Lost color changed from #74C476 to #2CA02C
+    (deeper green); Invariant from grey60 to grey80 (lighter grey). Affects all
+    102 plots.
+  - Item 1 (102g, lines ~489-540): New violin plot using per-peak deltas from
+    the full regional-frac extract across all ~41K peaks. Computes Mutant mean -
+    Control mean per peak from the raw per-sample fractions, so the
+    distribution is continuous rather than hollow.
+  - Item 2 (102h, lines ~542-620): New annotation overlay. Loads the six
+    BioModal annotation BEDs as GRanges, counts K119ub peak overlaps per
+    category, and plots a grouped bar chart of overlap percentages.
+  - Item 3 (102i, lines ~622-825): Gene-body-restricted reanalysis. Filters
+    K119ub peaks to those overlapping gene bodies, then re-runs the Fisher
+    enrichment, volcano plots, concordance scatter, and quadrant analysis on the
+    restricted set.
+
+  To run:
+
+  cd /Users/zakiralibhai/early-modality
+  Rscript viz_sections/section_102_k119ub_peak_methylation.R 2>&1 | tee 
+  logs/section_102_k119ub_peak_methylation.txt
+
+✻ Baked for 3m 22s · done 2:41 PM
+
+❯ i ran it, you can update the html                                             
+  @logs/section_102_k119ub_peak_methylation.txt                                 
+  ⎿  Read logs/section_102_k119ub_peak_methylation.txt (208 lines)
+
+⏺ Working
+
+  Updating the walkthrough HTML with the three new subsections and sidebar
+  links.
+
+⏺ Update(html/downstream_analyses_walkthrough.html)
+  ⎿  Added 3 lines
+      365      <a href="#k119-enrichment">Enrichment</a>
+      366      <a href="#k119-levels">Methylation levels</a>
+      367      <a href="#k119-concordance">Concordance</a>
+      368 +    <a href="#k119-violins">All-peak violins</a>              
+      369 +    <a href="#k119-annotations">Annotation overlay</a>        
+      370 +    <a href="#k119-genebody">Gene body restricted</a>         
+      371    </div>
+      372  </nav>
+      373 
+  ⎿  Couldn't edit file
+
+⏺ Update(html/downstream_analyses_walkthrough.html)
+  ⎿  Added 169 lines
+      794    <div class="plot-caption">Scatter of mC <code>mod_difference
+           </code> vs hmC <code>mod_difference</code> at peaks significan
+           t for both marks, colored by K119ub category. Quadrant analysi
+           s.</div>
+      795  </div>
+      796 
+      797 +                                                              
+      798 +<!-- =========================================================
+          +=== -->                                                       
+      799 +<!-- SECTION 102g: ALL-PEAK VIOLIN PLOTS -->                  
+      800 +<!-- =========================================================
+          +=== -->                                                       
+      801 +                                                              
+      802 +<h2 id="k119-violins">Methylation at all K119ub peaks (102g)</
+          +h2>                                                           
+      803 +                                                              
+      804 +<p>Per-peak methylation delta (mean Mutant - mean Control) acr
+          +oss all ~41K K119ub peaks, not filtered by DMR significance. T
+          +he regional-frac extract provides per-sample methylation fract
+          +ions at every peak; the delta is the difference of condition m
+          +eans. This avoids the hollow bimodal distribution produced by 
+          +restricting to significant DMRs.</p>                          
+      805 +                                                              
+      806 +<div class="method"><span class="tag">Method</span> Per-sample
+          + mC and hmC fractions from modality regional-frac extract. For
+          + each peak, mean across 4 Control and 4 Mutant samples compute
+          +d separately, then delta = Mutant mean - Control mean. All 40,
+          +987 peaks with both mC and hmC data included.</div>           
+      807 +                                                              
+      808 +<div class="table-wrap">                                      
+      809 +<table>                                                       
+      810 +<thead>                                                       
+      811 +  <tr><th>Category</th><th>Mark</th><th>Median delta</th><th>M
+          +ean delta</th><th>n peaks</th></tr>                           
+      812 +</thead>                                                      
+      813 +<tbody>                                                       
+      814 +  <tr><td>K119ub Gained</td><td>5mC</td><td class="num">0.0175
+          +</td><td class="num">0.0251</td><td class="num">16,619</td></t
+          +r>                                                            
+      815 +  <tr><td>K119ub Lost</td><td>5mC</td><td class="num">-0.0123<
+          +/td><td class="num">-0.0116</td><td class="num">5,016</td></tr
+          +>                                                             
+      816 +  <tr><td>Invariant</td><td>5mC</td><td class="num">-0.0040</t
+          +d><td class="num">-0.0016</td><td class="num">19,352</td></tr>
+      817 +  <tr><td>K119ub Gained</td><td>5hmC</td><td class="num">0.004
+          +5</td><td class="num">0.0058</td><td class="num">16,619</td></
+          +tr>                                                           
+      818 +  <tr><td>K119ub Lost</td><td>5hmC</td><td class="num">0.0010<
+          +/td><td class="num">-0.0014</td><td class="num">5,016</td></tr
+          +>                                                             
+      819 +  <tr><td>Invariant</td><td>5hmC</td><td class="num">0.0012</t
+          +d><td class="num">0.0007</td><td class="num">19,352</td></tr> 
+      820 +</tbody>                                                      
+      821 +</table>                                                      
+      822 +</div>                                                        
+      823 +                                                              
+      824 +<p>5mC at K119ub Gained peaks shifts upward (median +1.75%), w
+          +hile K119ub Lost peaks shift downward (median -1.23%). Invaria
+          +nt peaks are near zero. The 5hmC deltas are smaller and less c
+          +learly separated by category.</p>                             
+      825 +                                                              
+      826 +<div class="plot-wrap">                                       
+      827 +  <img src="../plots/visualizations/102_k119ub_peak_methylatio
+          +n/102g_violin_all_peaks/102g_violin_all_peaks.jpg" alt="102g v
+          +iolin all peaks">                                             
+      828 +  <div class="plot-caption">Methylation delta (Mutant - Contro
+          +l) at all K119ub peaks, by category. Full distribution from re
+          +gional-frac extract, not filtered by significance.</div>      
+      829 +</div>                                                        
+      830 +                                                              
+      831 +                                                              
+      832 +<!-- =========================================================
+          +=== -->                                                       
+      833 +<!-- SECTION 102h: BioModal ANNOTATION OVERLAY -->            
+      834 +<!-- =========================================================
+          +=== -->                                                       
+      835 +                                                              
+      836 +<h2 id="k119-annotations">K119ub peak annotation overlay (102h
+          +)</h2>                                                        
+      837 +                                                              
+      838 +<p>Distribution of K119ub peaks across BioModal genomic annota
+          +tion classes. For each class, the percentage of peaks in each 
+          +K119ub category that overlap at least one region of that annot
+          +ation. Peaks can overlap multiple classes.</p>                
+      839 +                                                              
+      840 +<div class="method"><span class="tag">Method</span> K119ub ful
+          +lpeak BEDs (gained/lost/invariant) converted to GRanges. BioMo
+          +dal annotation BEDs (gencode vM25: genes, CpG islands, shores,
+          + shelves, promoters, TSS regions) loaded as GRanges. Overlap v
+          +ia <code>GenomicRanges::overlapsAny()</code>, minimum 1 bp.</d
+          +iv>                                                           
+      841 +                                                              
+      842 +<div class="stats">                                           
+      843 +  <div class="stat">                                          
+      844 +    <div class="value">62.5%</div>                            
+      845 +    <div class="label">All peaks in gene bodies</div>         
+      846 +  </div>                                                      
+      847 +  <div class="stat">                                          
+      848 +    <div class="value">53.4%</div>                            
+      849 +    <div class="label">Gained in gene bodies</div>            
+      850 +  </div>                                                      
+      851 +  <div class="stat highlight">                                
+      852 +    <div class="value">74.8%</div>                            
+      853 +    <div class="label">Lost in gene bodies</div>              
+      854 +  </div>                                                      
+      855 +</div>                                                        
+      856 +                                                              
+      857 +<div class="table-wrap">                                      
+      858 +<table>                                                       
+      859 +<thead>                                                       
+      860 +  <tr><th>Annotation</th><th>Gained %</th><th>Lost %</th><th>I
+          +nvariant %</th></tr>                                          
+      861 +</thead>                                                      
+      862 +<tbody>                                                       
+      863 +  <tr><td>Gene body</td><td class="num">53.4</td><td class="nu
+          +m">74.8</td><td class="num">67.1</td></tr>                    
+      864 +  <tr><td>CpG island</td><td class="num">12.9</td><td class="n
+          +um">22.5</td><td class="num">17.9</td></tr>                   
+      865 +  <tr><td>CpG shore</td><td class="num">15.4</td><td class="nu
+          +m">26.0</td><td class="num">21.2</td></tr>                    
+      866 +  <tr><td>CpG shelf</td><td class="num">9.2</td><td class="num
+          +">19.4</td><td class="num">12.9</td></tr>                     
+      867 +  <tr><td>Promoter</td><td class="num">12.9</td><td class="num
+          +">17.2</td><td class="num">15.2</td></tr>                     
+      868 +  <tr><td>TSS region</td><td class="num">12.5</td><td class="n
+          +um">17.3</td><td class="num">15.2</td></tr>                   
+      869 +</tbody>                                                      
+      870 +</table>                                                      
+      871 +</div>                                                        
+      872 +                                                              
+      873 +<p>K119ub Lost peaks are the most concentrated in gene bodies 
+          +(74.8%). Gained peaks are the least (53.4%), meaning nearly ha
+          +lf of Gained peaks fall outside gene bodies. Lost peaks are al
+          +so enriched for CpG islands and shores relative to Gained. Thi
+          +s supports restricting the 5hmC analysis to gene bodies, where
+          + the signal is strongest.</p>                                 
+      874 +                                                              
+      875 +<div class="plot-wrap">                                       
+      876 +  <img src="../plots/visualizations/102_k119ub_peak_methylatio
+          +n/102h_annotation_overlay/102h_annotation_overlay.jpg" alt="10
+          +2h annotation overlay">                                       
+      877 +  <div class="plot-caption">Percentage of K119ub peaks overlap
+          +ping each BioModal annotation class, faceted by K119ub categor
+          +y.</div>                                                      
+      878 +</div>                                                        
+      879 +                                                              
+      880 +                                                              
+      881 +<!-- =========================================================
+          +=== -->                                                       
+      882 +<!-- SECTION 102i: GENE-BODY-RESTRICTED ANALYSIS -->          
+      883 +<!-- =========================================================
+          +=== -->                                                       
+      884 +                                                              
+      885 +<h2 id="k119-genebody">Gene-body-restricted K119ub analysis (1
+          +02i)</h2>                                                     
+      886 +                                                              
+      887 +<p>The genome-wide K119ub analysis (102e) repeated on the subs
+          +et of peaks overlapping gene body annotations. 25,846 of 41,35
+          +4 peaks (62.5%) pass the filter. The gene-body restriction tes
+          +ts whether the mC-ubiquitin association holds in the region wh
+          +ere 5hmC is expected to show the strongest signal.</p>        
+      888 +                                                              
+      889 +<div class="method"><span class="tag">Method</span> K119ub pea
+          +ks filtered by overlap with gencode vM25 gene body regions via
+          + <code>GenomicRanges::subsetByOverlaps()</code>. DMR results f
+          +iltered to matching coordinates. Fisher's exact test, volcano 
+          +plots, and concordance scatter re-run on the restricted set.</
+          +div>                                                          
+      890 +                                                              
+      891 +<div class="stats">                                           
+      892 +  <div class="stat">                                          
+      893 +    <div class="value">25,625</div>                           
+      894 +    <div class="label">Peaks in gene bodies (mC/hmC)</div>    
+      895 +  </div>                                                      
+      896 +  <div class="stat">                                          
+      897 +    <div class="value">8,926</div>                            
+      898 +    <div class="label">Gained in gene bodies</div>            
+      899 +  </div>                                                      
+      900 +  <div class="stat">                                          
+      901 +    <div class="value">3,806</div>                            
+      902 +    <div class="label">Lost in gene bodies</div>              
+      903 +  </div>                                                      
+      904 +</div>                                                        
+      905 +                                                              
+      906 +<h3>Enrichment (gene bodies only)</h3>                        
+      907 +                                                              
+      908 +<div class="table-wrap">                                      
+      909 +<table>                                                       
+      910 +<thead>                                                       
+      911 +  <tr><th>Test</th><th>OR</th><th>95% CI</th><th>adj p</th></t
+          +r>                                                            
+      912 +</thead>                                                      
+      913 +<tbody>                                                       
+      914 +  <tr><td>mC Hyper @ K119ub Gained</td><td class="num">3.11</t
+          +d><td class="num">2.92 &ndash; 3.31</td><td class="num">&lt;2.
+          +2e-16</td></tr>                                               
+      915 +  <tr><td>mC Hypo @ K119ub Gained</td><td class="num">0.52</td
+          +><td class="num">0.48 &ndash; 0.56</td><td class="num">&lt;2.2
+          +e-16</td></tr>                                                
+      916 +  <tr><td>hmC Hyper @ K119ub Gained</td><td class="num">1.70</
+          +td><td class="num">1.57 &ndash; 1.85</td><td class="num">&lt;2
+          +.2e-16</td></tr>                                              
+      917 +  <tr><td>hmC Hypo @ K119ub Gained</td><td class="num">1.21</t
+          +d><td class="num">1.11 &ndash; 1.32</td><td class="num">6.7e-0
+          +6</td></tr>                                                   
+      918 +  <tr><td>mC Hyper @ K119ub Lost</td><td class="num">0.45</td>
+          +<td class="num">0.39 &ndash; 0.50</td><td class="num">&lt;2.2e
+          +-16</td></tr>                                                 
+      919 +  <tr><td>mC Hypo @ K119ub Lost</td><td class="num">1.45</td><
+          +td class="num">1.33 &ndash; 1.59</td><td class="num">&lt;2.2e-
+          +16</td></tr>                                                  
+      920 +  <tr><td>hmC Hyper @ K119ub Lost</td><td class="num">0.70</td
+          +><td class="num">0.61 &ndash; 0.80</td><td class="num">7.0e-08
+          +</td></tr>                                                    
+      921 +  <tr><td>hmC Hypo @ K119ub Lost</td><td class="num">0.98</td>
+          +<td class="num">0.87 &ndash; 1.10</td><td class="num">0.745</t
+          +d></tr>                                                       
+      922 +</tbody>                                                      
+      923 +</table>                                                      
+      924 +</div>                                                        
+      925 +                                                              
+      926 +<p>The mC enrichment pattern is preserved almost exactly in ge
+          +ne bodies (OR 3.11 vs 3.12 genome-wide for mC Hyper @ Gained).
+          + The hmC Hypo @ Gained OR improves from 1.12 to 1.21 within ge
+          +ne bodies, consistent with the expectation that gene bodies ar
+          +e where 5hmC-ubiquitin co-changes concentrate. The mC Hypo @ L
+          +ost OR also strengthens (1.37 to 1.45).</p>                   
+      927 +                                                              
+      928 +<div class="plot-wrap">                                       
+      929 +  <img src="../plots/visualizations/102_k119ub_peak_methylatio
+          +n/102i_genebody_restricted/102i_enrichment_forest_genebody/102
+          +i_enrichment_forest_genebody.jpg" alt="102i enrichment forest 
+          +genebody">                                                    
+      930 +  <div class="plot-caption">Forest plot of Fisher's exact test
+          + odds ratios, gene bodies only. Compare with genome-wide 102e.
+          +</div>                                                        
+      931 +</div>                                                        
+      932 +                                                              
+      933 +<h3>Volcano plots (gene bodies only)</h3>                     
+      934 +                                                              
+      935 +<div class="plot-wrap">                                       
+      936 +  <img src="../plots/visualizations/102_k119ub_peak_methylatio
+          +n/102i_genebody_restricted/102i_volcano_mc_genebody/102i_volca
+          +no_mc_genebody.jpg" alt="102i volcano mC genebody">           
+      937 +  <div class="plot-caption">5mC volcano at K119ub peaks within
+          + gene bodies. Gained peaks cluster to the right.</div>        
+      938 +</div>                                                        
+      939 +                                                              
+      940 +<div class="plot-wrap">                                       
+      941 +  <img src="../plots/visualizations/102_k119ub_peak_methylatio
+          +n/102i_genebody_restricted/102i_volcano_hmc_genebody/102i_volc
+          +ano_hmc_genebody.jpg" alt="102i volcano hmC genebody">        
+      942 +  <div class="plot-caption">5hmC volcano at K119ub peaks withi
+          +n gene bodies.</div>                                          
+      943 +</div>                                                        
+      944 +                                                              
+      945 +<h3>mC/hmC concordance (gene bodies only)</h3>                
+      946 +                                                              
+      947 +<div class="table-wrap">                                      
+      948 +<table>                                                       
+      949 +<thead>                                                       
+      950 +  <tr><th>Category</th><th>mC&#x2191;/hmC&#x2193;</th><th>mC&#
+          +x2191;/hmC&#x2191;</th><th>mC&#x2193;/hmC&#x2191;</th><th>mC&#
+          +x2193;/hmC&#x2193;</th></tr>                                  
+      951 +</thead>                                                      
+      952 +<tbody>                                                       
+      953 +  <tr><td>K119ub Gained</td><td class="num">828</td><td class=
+          +"num">575</td><td class="num">367</td><td class="num">101</td>
+          +</tr>                                                         
+      954 +  <tr><td>K119ub Lost</td><td class="num">121</td><td class="n
+          +um">29</td><td class="num">133</td><td class="num">99</td></tr
+          +>                                                             
+      955 +</tbody>                                                      
+      956 +</table>                                                      
+      957 +</div>                                                        
+      958 +                                                              
+      959 +<p>Within gene bodies, the dominant pattern at Gained peaks re
+          +mains mC up / hmC down (828), followed by mC up / hmC up (575)
+          +. The mC-down quadrants are smaller (367 + 101), confirming th
+          +e mC-ubiquitin co-directionality. At Lost peaks, mC down / hmC
+          + up (133) and mC up / hmC down (121) are roughly balanced.</p>
+      960 +                                                              
+      961 +<div class="plot-wrap">                                       
+      962 +  <img src="../plots/visualizations/102_k119ub_peak_methylatio
+          +n/102i_genebody_restricted/102i_concordance_genebody/102i_conc
+          +ordance_genebody.jpg" alt="102i concordance genebody">        
+      963 +  <div class="plot-caption">mC vs hmC scatter at K119ub peaks 
+          +within gene bodies, colored by K119ub category.</div>         
+      964 +</div>                                                        
+      965 +                                                              
+      966  </main>
+      967  </div>
+      968 
+
+⏺ Walkthrough updated with all three new sections (102g, 102h, 102i) and sidebar
+  links. The existing 102a-102f plots will also reflect the updated color
+  scheme since they were regenerated by the script run.
+
+✻ Crunched for 1m 45s · done 2:44 PM
+
+❯ can you add a "new" marker/tag to the sidebar and on the html section so that 
+  i can jump to what i updated this week for my PI?                             
+
+⏺ Working
+
+  Adding a "new" badge style and applying it to the three new sidebar links and
+  section headings.
+
+⏺ Update(html/downstream_analyses_walkthrough.html)
+  ⎿  Added 16 lines
+      326    main { padding: 1.5rem 1rem; }
+      327  }
+      328 
+      329 +/* --- New badge --- */                                       
+      330 +.badge-new {                                                  
+      331 +  display: inline-block;                                      
+      332 +  font-size: 0.6rem;                                          
+      333 +  font-weight: 700;                                           
+      334 +  text-transform: uppercase;                                  
+      335 +  letter-spacing: 0.06em;                                     
+      336 +  background: var(--emphasis);                                
+      337 +  color: #fff;                                                
+      338 +  padding: 0.1em 0.4em;                                       
+      339 +  border-radius: 3px;                                         
+      340 +  margin-left: 0.4em;                                         
+      341 +  vertical-align: middle;                                     
+      342 +  line-height: 1;                                             
+      343 +}                                                             
+      344 +                                                              
+      345  /* --- Focus --- */
+      346  a:focus-visible, summary:focus-visible {
+      347    outline: 2px solid var(--accent);
+
+⏺ Update(html/downstream_analyses_walkthrough.html)
+  ⎿  Added 3 lines, removed 3 lines
+      381      <a href="#k119-enrichment">Enrichment</a>
+      382      <a href="#k119-levels">Methylation levels</a>
+      383      <a href="#k119-concordance">Concordance</a>
+      384 -    <a href="#k119-violins">All-peak violins</a>              
+      385 -    <a href="#k119-annotations">Annotation overlay</a>        
+      386 -    <a href="#k119-genebody">Gene body restricted</a>         
+      384 +    <a href="#k119-violins">All-peak violins <span class="badg
+          +e-new">new</span></a>                                         
+      385 +    <a href="#k119-annotations">Annotation overlay <span class
+          +="badge-new">new</span></a>                                   
+      386 +    <a href="#k119-genebody">Gene body restricted <span class=
+          +"badge-new">new</span></a>                                    
+      387    </div>
+      388  </nav>
+      389 
+
+⏺ Update(html/downstream_analyses_walkthrough.html)
+  ⎿  Added 1 line, removed 1 line
+      815  <!-- SECTION 102g: ALL-PEAK VIOLIN PLOTS -->
+      816  <!-- =========================================================
+           === -->
+      817 
+      818 -<h2 id="k119-violins">Methylation at all K119ub peaks (102g)</
+          -h2>                                                           
+      818 +<h2 id="k119-violins">Methylation at all K119ub peaks (102g) <
+          +span class="badge-new">new</span></h2>                        
+      819 
+      820  <p>Per-peak methylation delta (mean Mutant - mean Control) acr
+           oss all ~41K K119ub peaks, not filtered by DMR significance. T
+           he regional-frac extract provides per-sample methylation fract
+           ions at every peak; the delta is the difference of condition m
+           eans. This avoids the hollow bimodal distribution produced by
+           restricting to significant DMRs.</p>
+      821 
+
+⏺ Update(html/downstream_analyses_walkthrough.html)
+  ⎿  Added 1 line, removed 1 line
+      849  <!-- SECTION 102h: BioModal ANNOTATION OVERLAY -->
+      850  <!-- =========================================================
+           === -->
+      851 
+      852 -<h2 id="k119-annotations">K119ub peak annotation overlay (102h
+          -)</h2>                                                        
+      852 +<h2 id="k119-annotations">K119ub peak annotation overlay (102h
+          +) <span class="badge-new">new</span></h2>                     
+      853 
+      854  <p>Distribution of K119ub peaks across BioModal genomic annota
+           tion classes. For each class, the percentage of peaks in each
+           K119ub category that overlap at least one region of that annot
+           ation. Peaks can overlap multiple classes.</p>
+      855 
+
+⏺ Update(html/downstream_analyses_walkthrough.html)
+  ⎿  Added 1 line, removed 1 line
+      898  <!-- SECTION 102i: GENE-BODY-RESTRICTED ANALYSIS -->
+      899  <!-- =========================================================
+           === -->
+      900 
+      901 -<h2 id="k119-genebody">Gene-body-restricted K119ub analysis (1
+          -02i)</h2>                                                     
+      901 +<h2 id="k119-genebody">Gene-body-restricted K119ub analysis (1
+          +02i) <span class="badge-new">new</span></h2>                  
+      902 
+      903  <p>The genome-wide K119ub analysis (102e) repeated on the subs
+           et of peaks overlapping gene body annotations. 25,846 of 41,35
+           4 peaks (62.5%) pass the filter. The gene-body restriction tes
+           ts whether the mC-ubiquitin association holds in the region wh
+           ere 5hmC is expected to show the strongest signal.</p>
+      904 
+
+⏺ Done. The three new sections now have an orange "NEW" badge in both the
+  sidebar links and the section headings. The badge uses the existing --emphasis
+  color (orange) so it matches the walkthrough's design.
+
+✻ Cogitated for 23s · done 2:47 PM

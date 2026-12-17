@@ -528,10 +528,24 @@ for (mod in c("5mC", "5hmC")) {
   }
 }
 
+violin_stats <- all_peak_delta %>%
+  dplyr::group_by(k119ub_category, modification) %>%
+  dplyr::summarise(
+    median_delta = median(delta),
+    n = dplyr::n(),
+    .groups = "drop"
+  ) %>%
+  dplyr::mutate(label = sprintf("%.1f%%\nn=%s", median_delta * 100,
+                                formatC(n, format = "d", big.mark = ",")))
+
 p_102g <- ggplot(all_peak_delta, aes(x = k119ub_category, y = delta,
                                      fill = k119ub_category)) +
   geom_violin(alpha = 0.7, scale = "width", trim = TRUE) +
   geom_boxplot(width = 0.12, fill = "white", outlier.size = 0.3, outlier.alpha = 0.3) +
+  geom_text(data = violin_stats,
+            aes(x = k119ub_category, y = median_delta, label = label),
+            vjust = -0.8, size = 3, fontface = "bold", color = "grey20",
+            inherit.aes = FALSE) +
   facet_wrap(~modification, scales = "free_y") +
   geom_hline(yintercept = 0, linetype = "dashed", color = "grey40") +
   scale_fill_manual(values = K119UB_COLORS) +
@@ -544,6 +558,242 @@ p_102g <- ggplot(all_peak_delta, aes(x = k119ub_category, y = delta,
 
 save_multiformat_ggplot(p_102g, file.path(SECTION_DIR, "102g_violin_all_peaks"),
                         width = 8, height = 5)
+
+# =============================================================================
+# 102j: LOG2 FOLD CHANGE SCATTER (mC vs hmC at K119ub peaks)
+# =============================================================================
+
+cat("\n--- 102j: Log2 fold change scatter at K119ub peaks ---\n")
+
+mc_log2_join <- mc_peak_dmr %>%
+  dplyr::select(chr, start, end, annotation, k119ub_category,
+                mc_fc = mod_fold_change, mc_sig = significant)
+hmc_log2_join <- hmc_peak_dmr %>%
+  dplyr::select(chr, start, end,
+                hmc_fc = mod_fold_change, hmc_sig = significant)
+
+log2_df <- dplyr::inner_join(mc_log2_join, hmc_log2_join,
+                             by = c("chr", "start", "end"))
+
+# Remove peaks where either fold change is zero or NA (can't take log2)
+log2_df <- log2_df %>%
+  dplyr::filter(!is.na(mc_fc) & !is.na(hmc_fc) & mc_fc > 0 & hmc_fc > 0) %>%
+  dplyr::mutate(
+    mc_log2fc  = log2(mc_fc),
+    hmc_log2fc = log2(hmc_fc)
+  )
+
+log2_df$k119ub_category <- factor(log2_df$k119ub_category,
+  levels = c("K119ub Gained", "K119ub Lost", "Invariant"))
+
+cat(sprintf("  Peaks with valid log2FC for both marks: %d\n", nrow(log2_df)))
+
+# Quadrant counts
+for (cat_label in levels(log2_df$k119ub_category)) {
+  sub <- log2_df[log2_df$k119ub_category == cat_label, ]
+  q1 <- sum(sub$mc_log2fc > 0 & sub$hmc_log2fc > 0)
+  q2 <- sum(sub$mc_log2fc < 0 & sub$hmc_log2fc > 0)
+  q3 <- sum(sub$mc_log2fc < 0 & sub$hmc_log2fc < 0)
+  q4 <- sum(sub$mc_log2fc > 0 & sub$hmc_log2fc < 0)
+  cat(sprintf("    %s: mC+/hmC+ %d, mC-/hmC+ %d, mC-/hmC- %d, mC+/hmC- %d\n",
+              cat_label, q1, q2, q3, q4))
+}
+
+# Correlation per category
+for (cat_label in levels(log2_df$k119ub_category)) {
+  sub <- log2_df[log2_df$k119ub_category == cat_label, ]
+  rho <- cor(sub$mc_log2fc, sub$hmc_log2fc, method = "spearman")
+  cat(sprintf("    %s: Spearman rho = %.3f (n = %d)\n", cat_label, rho, nrow(sub)))
+}
+
+# Full scatter, all peaks
+p_102j <- ggplot(log2_df, aes(x = mc_log2fc, y = hmc_log2fc,
+                              color = k119ub_category)) +
+  geom_point(data = log2_df[log2_df$k119ub_category == "Invariant", ],
+             alpha = 0.06, size = 0.3) +
+  geom_point(data = log2_df[log2_df$k119ub_category != "Invariant", ],
+             alpha = 0.4, size = 0.6) +
+  geom_hline(yintercept = 0, linetype = "dashed", color = "grey40") +
+  geom_vline(xintercept = 0, linetype = "dashed", color = "grey40") +
+  scale_color_manual(values = K119UB_COLORS, name = "K119ub Status") +
+  labs(x = expression(log[2]~"5mC fold change (Mut / Ctrl)"),
+       y = expression(log[2]~"5hmC fold change (Mut / Ctrl)"),
+       title = expression(log[2]~"mC vs"~log[2]~"hmC at H2AK119ub peaks")) +
+  theme_biomodal(base_size = 11) +
+  guides(color = guide_legend(override.aes = list(size = 2, alpha = 1)))
+
+save_multiformat_ggplot(p_102j, file.path(SECTION_DIR, "102j_log2fc_scatter"),
+                        width = 7, height = 6)
+
+# Faceted by K119ub category for clearer separation
+p_102j_facet <- ggplot(log2_df, aes(x = mc_log2fc, y = hmc_log2fc,
+                                    color = k119ub_category)) +
+  geom_point(alpha = 0.25, size = 0.4) +
+  geom_hline(yintercept = 0, linetype = "dashed", color = "grey40") +
+  geom_vline(xintercept = 0, linetype = "dashed", color = "grey40") +
+  facet_wrap(~k119ub_category) +
+  scale_color_manual(values = K119UB_COLORS) +
+  labs(x = expression(log[2]~"5mC fold change (Mut / Ctrl)"),
+       y = expression(log[2]~"5hmC fold change (Mut / Ctrl)"),
+       title = expression(log[2]~"mC vs"~log[2]~"hmC at H2AK119ub peaks")) +
+  theme_biomodal(base_size = 11) +
+  theme(legend.position = "none")
+
+save_multiformat_ggplot(p_102j_facet, file.path(SECTION_DIR, "102j_log2fc_scatter_faceted"),
+                        width = 10, height = 4)
+
+# =============================================================================
+# 102k: 5mC vs K119ub SIGNAL SCATTER
+# =============================================================================
+
+cat("\n--- 102k: 5mC vs K119ub DiffBind fold scatter ---\n")
+
+K119UB_DIFFBIND_PATH <- file.path(REPO_ROOT,
+  "peaks/diffbind/K119ub_diffbind_results_summit_appended_ap.txt")
+stopifnot("K119ub DiffBind file not found" = file.exists(K119UB_DIFFBIND_PATH))
+
+k119ub_db <- read.table(K119UB_DIFFBIND_PATH, header = TRUE, sep = "\t",
+                        stringsAsFactors = FALSE, quote = "", fill = TRUE)
+cat(sprintf("  K119ub DiffBind: %d peaks\n", nrow(k119ub_db)))
+
+# Build join key from full-width peak coordinates
+k119ub_db$coord_key <- paste0(k119ub_db$Peak_Chr, ":",
+                              k119ub_db$Peak_Start, "-", k119ub_db$Peak_End)
+
+# Join to mC DMR data (which already has coord_key-compatible columns)
+mc_peak_dmr$coord_key <- paste0(mc_peak_dmr$chr, ":", mc_peak_dmr$start, "-", mc_peak_dmr$end)
+
+mc_ub_df <- mc_peak_dmr %>%
+  dplyr::select(coord_key, k119ub_category, mc_diff = mod_difference,
+                mc_fc = mod_fold_change, mc_sig = significant) %>%
+  dplyr::inner_join(
+    k119ub_db %>% dplyr::select(coord_key, ub_fold = Fold, ub_fdr = FDR),
+    by = "coord_key"
+  )
+
+mc_peak_dmr$coord_key <- NULL
+
+cat(sprintf("  Joined peaks: %d\n", nrow(mc_ub_df)))
+
+mc_ub_df$k119ub_category <- factor(mc_ub_df$k119ub_category,
+  levels = c("K119ub Gained", "K119ub Lost", "Invariant"))
+
+# Spearman correlation per category
+for (cat_label in levels(mc_ub_df$k119ub_category)) {
+  sub <- mc_ub_df[mc_ub_df$k119ub_category == cat_label, ]
+  rho <- cor(sub$ub_fold, sub$mc_diff, method = "spearman")
+  cat(sprintf("    %s: Spearman rho(ub_fold, mc_diff) = %.3f (n = %d)\n",
+              cat_label, rho, nrow(sub)))
+}
+
+# Overall correlation
+rho_all <- cor(mc_ub_df$ub_fold, mc_ub_df$mc_diff, method = "spearman")
+cat(sprintf("    All peaks: Spearman rho = %.3f (n = %d)\n", rho_all, nrow(mc_ub_df)))
+
+# Quadrant counts per K119ub category
+quadrant_102k <- mc_ub_df %>%
+  dplyr::mutate(
+    quadrant = dplyr::case_when(
+      ub_fold > 0 & mc_diff > 0 ~ "ub+/mC+",
+      ub_fold > 0 & mc_diff < 0 ~ "ub+/mC-",
+      ub_fold < 0 & mc_diff > 0 ~ "ub-/mC+",
+      ub_fold < 0 & mc_diff < 0 ~ "ub-/mC-",
+      TRUE ~ "zero"
+    )
+  ) %>%
+  dplyr::count(k119ub_category, quadrant) %>%
+  tidyr::pivot_wider(names_from = quadrant, values_from = n, values_fill = 0)
+
+cat("  Quadrant counts (K119ub fold vs mC diff):\n")
+print(as.data.frame(quadrant_102k), row.names = FALSE)
+
+# Quadrant labels for the combined scatter
+quadrant_labels <- mc_ub_df %>%
+  dplyr::filter(k119ub_category != "Invariant") %>%
+  dplyr::mutate(
+    quadrant = dplyr::case_when(
+      ub_fold > 0 & mc_diff > 0 ~ "ub+/mC+",
+      ub_fold > 0 & mc_diff < 0 ~ "ub+/mC-",
+      ub_fold < 0 & mc_diff > 0 ~ "ub-/mC+",
+      ub_fold < 0 & mc_diff < 0 ~ "ub-/mC-",
+      TRUE ~ "zero"
+    )
+  ) %>%
+  dplyr::count(quadrant) %>%
+  dplyr::filter(quadrant != "zero") %>%
+  dplyr::mutate(
+    label = formatC(n, format = "d", big.mark = ","),
+    x = ifelse(grepl("ub\\+", quadrant), Inf, -Inf),
+    y = ifelse(grepl("mC\\+", quadrant), Inf, -Inf),
+    hjust = ifelse(grepl("ub\\+", quadrant), 1.1, -0.1),
+    vjust = ifelse(grepl("mC\\+", quadrant), 1.3, -0.3)
+  )
+
+# Scatter: K119ub fold (x) vs 5mC difference (y) with quadrant counts
+p_102k <- ggplot(mc_ub_df, aes(x = ub_fold, y = mc_diff, color = k119ub_category)) +
+  geom_point(data = mc_ub_df[mc_ub_df$k119ub_category == "Invariant", ],
+             alpha = 0.06, size = 0.3) +
+  geom_point(data = mc_ub_df[mc_ub_df$k119ub_category != "Invariant", ],
+             alpha = 0.35, size = 0.6) +
+  geom_hline(yintercept = 0, linetype = "dashed", color = "grey40") +
+  geom_vline(xintercept = 0, linetype = "dashed", color = "grey40") +
+  geom_text(data = quadrant_labels,
+            aes(x = x, y = y, label = label, hjust = hjust, vjust = vjust),
+            inherit.aes = FALSE, size = 3.5, fontface = "bold", color = "grey30") +
+  scale_color_manual(values = K119UB_COLORS, name = "K119ub Status") +
+  labs(x = "K119ub DiffBind fold change (Mut - Ctrl)",
+       y = "5mC difference (Mut - Ctrl)",
+       title = "5mC vs H2AK119ub signal at K119ub peaks") +
+  theme_biomodal(base_size = 11) +
+  guides(color = guide_legend(override.aes = list(size = 2, alpha = 1)))
+
+save_multiformat_ggplot(p_102k, file.path(SECTION_DIR, "102k_mc_vs_k119ub_scatter"),
+                        width = 7, height = 6)
+
+# Compute R² and slope per category for facet labels
+lm_stats <- mc_ub_df %>%
+  dplyr::group_by(k119ub_category) %>%
+  dplyr::summarise(
+    rho   = cor(ub_fold, mc_diff, method = "spearman"),
+    r2    = summary(lm(mc_diff ~ ub_fold))$r.squared,
+    slope = coef(lm(mc_diff ~ ub_fold))[2],
+    n     = dplyr::n(),
+    .groups = "drop"
+  ) %>%
+  dplyr::mutate(
+    label = sprintf("rho = %.3f\nR² = %.3f\nslope = %.4f\nn = %s",
+                    rho, r2, slope, formatC(n, format = "d", big.mark = ","))
+  )
+
+cat("\n  Linear model stats per category:\n")
+for (i in seq_len(nrow(lm_stats))) {
+  r <- lm_stats[i, ]
+  cat(sprintf("    %s: rho=%.3f, R²=%.3f, slope=%.4f, n=%d\n",
+              r$k119ub_category, r$rho, r$r2, r$slope, r$n))
+}
+
+# Faceted version with R²/slope annotations
+p_102k_facet <- ggplot(mc_ub_df, aes(x = ub_fold, y = mc_diff,
+                                     color = k119ub_category)) +
+  geom_point(alpha = 0.2, size = 0.4) +
+  geom_hline(yintercept = 0, linetype = "dashed", color = "grey40") +
+  geom_vline(xintercept = 0, linetype = "dashed", color = "grey40") +
+  geom_smooth(method = "lm", se = FALSE, linewidth = 0.6, color = "black") +
+  geom_text(data = lm_stats,
+            aes(x = -Inf, y = Inf, label = label),
+            inherit.aes = FALSE, hjust = -0.05, vjust = 1.1,
+            size = 2.8, color = "grey20") +
+  facet_wrap(~k119ub_category) +
+  scale_color_manual(values = K119UB_COLORS) +
+  labs(x = "K119ub DiffBind fold change (Mut - Ctrl)",
+       y = "5mC difference (Mut - Ctrl)",
+       title = "5mC vs H2AK119ub signal at K119ub peaks") +
+  theme_biomodal(base_size = 11) +
+  theme(legend.position = "none")
+
+save_multiformat_ggplot(p_102k_facet,
+                        file.path(SECTION_DIR, "102k_mc_vs_k119ub_scatter_faceted"),
+                        width = 10, height = 4)
 
 # =============================================================================
 # 102h: BioModal ANNOTATION OVERLAY AT K119ub PEAKS
@@ -817,6 +1067,166 @@ print(as.data.frame(quadrant_gb), row.names = FALSE)
 
 write.table(as.data.frame(quadrant_gb),
             file.path(TABLES_DIR, "102_k119ub_genebody_quadrant_analysis.tsv"),
+            sep = "\t", row.names = FALSE, quote = FALSE)
+
+# =============================================================================
+# 102l: OUTSIDE-GENE-BODY K119ub ANALYSIS
+# =============================================================================
+
+cat("\n--- 102l: K119ub methylation outside gene bodies ---\n")
+
+SECTION_DIR_102l <- file.path(SECTION_DIR, "102l_outside_genebody")
+dir.create(SECTION_DIR_102l, recursive = TRUE, showWarnings = FALSE)
+
+# gb_peaks and k119ub_peaks_gr are still in scope from 102i/102h
+nogb_peaks <- k119ub_peaks_gr[!overlapsAny(k119ub_peaks_gr, gene_body_gr)]
+cat(sprintf("  K119ub peaks outside gene bodies: %d / %d (%.1f%%)\n",
+            length(nogb_peaks), length(k119ub_peaks_gr),
+            100 * length(nogb_peaks) / length(k119ub_peaks_gr)))
+
+for (cat_name in c("K119ub_Up", "K119ub_Down", "K119ub_Invariant")) {
+  n_all <- sum(k119ub_peaks_gr$k119ub_annotation == cat_name)
+  n_ng  <- sum(nogb_peaks$k119ub_annotation == cat_name)
+  cat(sprintf("    %s: %d / %d outside gene bodies (%.1f%%)\n",
+              cat_name, n_ng, n_all, 100 * n_ng / n_all))
+}
+
+nogb_peak_df <- data.frame(
+  chr   = as.character(seqnames(nogb_peaks)),
+  start = start(nogb_peaks),
+  end   = end(nogb_peaks),
+  stringsAsFactors = FALSE
+)
+nogb_key <- paste0(nogb_peak_df$chr, ":", nogb_peak_df$start, "-", nogb_peak_df$end)
+
+mc_peak_dmr$coord_key  <- paste0(mc_peak_dmr$chr, ":", mc_peak_dmr$start, "-", mc_peak_dmr$end)
+hmc_peak_dmr$coord_key <- paste0(hmc_peak_dmr$chr, ":", hmc_peak_dmr$start, "-", hmc_peak_dmr$end)
+
+mc_nogb  <- mc_peak_dmr[mc_peak_dmr$coord_key %in% nogb_key, ]
+hmc_nogb <- hmc_peak_dmr[hmc_peak_dmr$coord_key %in% nogb_key, ]
+
+cat(sprintf("  mC DMR rows outside gene bodies: %d (of %d)\n", nrow(mc_nogb), nrow(mc_peak_dmr)))
+cat(sprintf("  hmC DMR rows outside gene bodies: %d (of %d)\n", nrow(hmc_nogb), nrow(hmc_peak_dmr)))
+
+# --- 102l enrichment ---
+
+cat("\n  Outside-gene-body enrichment:\n")
+nogb_enrichment_rows <- list()
+for (target_ann in c("K119ub_Up", "K119ub_Down")) {
+  for (mod_data in list(list(mc_nogb, "5mC"), list(hmc_nogb, "5hmC"))) {
+    for (dir in c("Hypermethylated", "Hypomethylated")) {
+      nogb_enrichment_rows[[length(nogb_enrichment_rows) + 1]] <-
+        run_category_enrichment(mod_data[[1]], target_ann, mod_data[[2]], dir)
+    }
+  }
+}
+
+nogb_enrichment_df <- do.call(rbind, nogb_enrichment_rows)
+nogb_enrichment_df$padj <- p.adjust(nogb_enrichment_df$pvalue, method = "BH")
+
+for (i in seq_len(nrow(nogb_enrichment_df))) {
+  r <- nogb_enrichment_df[i, ]
+  cat(sprintf("    %s %s @ %s: OR=%.2f [%.2f-%.2f], %s (adj %s)\n",
+              r$modification, r$direction, r$target_category,
+              r$OR, r$ci_lo, r$ci_hi, fmt_p(r$pvalue), fmt_p(r$padj)))
+}
+
+write.table(nogb_enrichment_df,
+            file.path(TABLES_DIR, "102_k119ub_outside_genebody_enrichment_fisher.tsv"),
+            sep = "\t", row.names = FALSE, quote = FALSE)
+
+# Forest plot
+nogb_enrichment_df$label <- paste0(nogb_enrichment_df$modification, " ",
+                                   nogb_enrichment_df$direction, "\n@ ",
+                                   nogb_enrichment_df$target_category)
+nogb_enrichment_df$sig_flag <- ifelse(nogb_enrichment_df$padj < 0.05,
+                                      "Significant", "Not Significant")
+
+p_102l_forest <- ggplot(nogb_enrichment_df, aes(x = OR, y = label, color = sig_flag)) +
+  geom_vline(xintercept = 1, linetype = "dashed", color = "grey40") +
+  geom_errorbarh(aes(xmin = ci_lo, xmax = ci_hi), height = 0.2) +
+  geom_point(size = 3) +
+  scale_color_manual(values = c("Significant" = "#E41A1C", "Not Significant" = "grey50"),
+                     name = "BH-adjusted") +
+  scale_x_log10() +
+  labs(x = "Odds Ratio (vs Invariant peaks, outside gene bodies)", y = NULL,
+       title = "DMR enrichment at K119ub peaks (outside gene bodies)") +
+  theme_biomodal(base_size = 11)
+
+save_multiformat_ggplot(p_102l_forest,
+                        file.path(SECTION_DIR_102l, "102l_enrichment_forest_outside_genebody"),
+                        width = 8, height = 6)
+
+# --- 102l volcanos ---
+
+p_102l_vol_mc  <- plot_volcano(mc_nogb, "5mC") +
+  ggtitle("5mC at K119ub peaks (outside gene bodies)")
+p_102l_vol_hmc <- plot_volcano(hmc_nogb, "5hmC") +
+  ggtitle("5hmC at K119ub peaks (outside gene bodies)")
+
+save_multiformat_ggplot(p_102l_vol_mc,
+                        file.path(SECTION_DIR_102l, "102l_volcano_mc_outside_genebody"),
+                        width = 7, height = 6)
+save_multiformat_ggplot(p_102l_vol_hmc,
+                        file.path(SECTION_DIR_102l, "102l_volcano_hmc_outside_genebody"),
+                        width = 7, height = 6)
+
+# --- 102l concordance scatter ---
+
+mc_nogb_join <- mc_nogb %>%
+  dplyr::select(chr, start, end, annotation, k119ub_category,
+                mc_diff = mod_difference, mc_q = dmr_qvalue, mc_sig = significant)
+hmc_nogb_join <- hmc_nogb %>%
+  dplyr::select(chr, start, end,
+                hmc_diff = mod_difference, hmc_q = dmr_qvalue, hmc_sig = significant)
+
+concordance_nogb <- dplyr::inner_join(mc_nogb_join, hmc_nogb_join,
+                                      by = c("chr", "start", "end"))
+cat(sprintf("  Outside-gene-body concordance: %d peaks\n", nrow(concordance_nogb)))
+
+concordance_nogb$both_sig <- concordance_nogb$mc_sig & concordance_nogb$hmc_sig
+concordance_nogb$k119ub_category <- factor(concordance_nogb$k119ub_category,
+  levels = c("K119ub Gained", "K119ub Lost", "Invariant"))
+
+p_102l_conc <- ggplot(concordance_nogb, aes(x = mc_diff, y = hmc_diff,
+                                            color = k119ub_category)) +
+  geom_point(data = concordance_nogb[concordance_nogb$k119ub_category == "Invariant", ],
+             alpha = 0.08, size = 0.3) +
+  geom_point(data = concordance_nogb[concordance_nogb$k119ub_category != "Invariant", ],
+             alpha = 0.4, size = 0.6) +
+  geom_hline(yintercept = 0, linetype = "dashed", color = "grey40") +
+  geom_vline(xintercept = 0, linetype = "dashed", color = "grey40") +
+  scale_color_manual(values = K119UB_COLORS, name = "K119ub Status") +
+  labs(x = "5mC Difference (Mut - Ctrl)",
+       y = "5hmC Difference (Mut - Ctrl)",
+       title = "mC vs hmC at K119ub peaks (outside gene bodies)") +
+  theme_biomodal(base_size = 11) +
+  guides(color = guide_legend(override.aes = list(size = 2, alpha = 1)))
+
+save_multiformat_ggplot(p_102l_conc,
+                        file.path(SECTION_DIR_102l, "102l_concordance_outside_genebody"),
+                        width = 7, height = 6)
+
+# Quadrant analysis
+quadrant_nogb <- concordance_nogb %>%
+  dplyr::filter(k119ub_category != "Invariant", both_sig) %>%
+  dplyr::mutate(
+    quadrant = dplyr::case_when(
+      mc_diff > 0 & hmc_diff > 0 ~ "mC_up_hmC_up",
+      mc_diff > 0 & hmc_diff < 0 ~ "mC_up_hmC_down",
+      mc_diff < 0 & hmc_diff > 0 ~ "mC_down_hmC_up",
+      mc_diff < 0 & hmc_diff < 0 ~ "mC_down_hmC_down",
+      TRUE ~ "zero"
+    )
+  ) %>%
+  dplyr::count(k119ub_category, quadrant) %>%
+  tidyr::pivot_wider(names_from = quadrant, values_from = n, values_fill = 0)
+
+cat("  Outside-gene-body quadrant analysis (both significant, gained/lost):\n")
+print(as.data.frame(quadrant_nogb), row.names = FALSE)
+
+write.table(as.data.frame(quadrant_nogb),
+            file.path(TABLES_DIR, "102_k119ub_outside_genebody_quadrant_analysis.tsv"),
             sep = "\t", row.names = FALSE, quote = FALSE)
 
 # Clean up temporary coord_key columns

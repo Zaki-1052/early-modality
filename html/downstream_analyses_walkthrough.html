@@ -384,6 +384,9 @@ a:focus-visible, summary:focus-visible {
     <a href="#k119-violins">All-peak violins <span class="badge-new">new</span></a>
     <a href="#k119-annotations">Annotation overlay <span class="badge-new">new</span></a>
     <a href="#k119-genebody">Gene body restricted <span class="badge-new">new</span></a>
+    <a href="#k119-log2">Log2 FC scatter <span class="badge-new">new</span></a>
+    <a href="#k119-mc-ub">mC vs K119ub <span class="badge-new">new</span></a>
+    <a href="#k119-outside-gb">Outside gene bodies <span class="badge-new">new</span></a>
   </div>
 </nav>
 
@@ -815,6 +818,40 @@ a:focus-visible, summary:focus-visible {
 <!-- SECTION 102g: ALL-PEAK VIOLIN PLOTS -->
 <!-- ============================================================ -->
 
+<h2 id="k119-mc-ub">5mC vs K119ub signal (102k) <span class="badge-new">new</span></h2>
+
+<p>5mC methylation difference plotted against quantitative H2AK119ub DiffBind fold change at every K119ub peak. This directly tests the mC-ubiquitin co-directionality: peaks where ubiquitination increases should show increased 5mC (top-right quadrant), and vice versa.</p>
+
+<div class="method"><span class="tag">Method</span> K119ub DiffBind results (<code>K119ub_diffbind_results_summit_appended_ap.txt</code>) joined to mC DMR data by peak coordinates. DiffBind <code>Fold</code> column is log2-scale concentration fold change (Mut - Ctrl). Faceted version includes a linear fit per category.</div>
+
+<div class="plot-wrap">
+  <img src="../plots/visualizations/102_k119ub_peak_methylation/102k_mc_vs_k119ub_scatter/102k_mc_vs_k119ub_scatter.jpg" alt="102k mC vs K119ub scatter">
+  <div class="plot-caption">5mC difference vs K119ub DiffBind fold change. Gained (purple) and Lost (green) segregate into opposite quadrants.</div>
+</div>
+
+<div class="plot-wrap">
+  <img src="../plots/visualizations/102_k119ub_peak_methylation/102k_mc_vs_k119ub_scatter_faceted/102k_mc_vs_k119ub_scatter_faceted.jpg" alt="102k mC vs K119ub scatter faceted">
+  <div class="plot-caption">Same data faceted by K119ub category with linear trend lines.</div>
+</div>
+
+
+<h2 id="k119-log2">Log2 fold change scatter (102j) <span class="badge-new">new</span></h2>
+
+<p>Log2 fold change of 5mC (Mutant/Control) plotted against log2 fold change of 5hmC at every K119ub peak. This transforms the linear concordance scatter (102f) onto a symmetric log scale where gains and losses are visually balanced.</p>
+
+<div class="method"><span class="tag">Method</span> <code>mod_fold_change</code> from DMR BED files (Mutant mean / Control mean per peak). Log2 transformation applied. Peaks with zero or NA fold change excluded. Spearman correlation computed per K119ub category.</div>
+
+<div class="plot-wrap">
+  <img src="../plots/visualizations/102_k119ub_peak_methylation/102j_log2fc_scatter/102j_log2fc_scatter.jpg" alt="102j log2 FC scatter">
+  <div class="plot-caption">Log2 mC fold change vs log2 hmC fold change at K119ub peaks, colored by category. Gained (purple) and Lost (green) are layered above Invariant (grey).</div>
+</div>
+
+<div class="plot-wrap">
+  <img src="../plots/visualizations/102_k119ub_peak_methylation/102j_log2fc_scatter_faceted/102j_log2fc_scatter_faceted.jpg" alt="102j log2 FC scatter faceted">
+  <div class="plot-caption">Same data faceted by K119ub category for clearer separation of quadrant distributions.</div>
+</div>
+
+
 <h2 id="k119-violins">Methylation at all K119ub peaks (102g) <span class="badge-new">new</span></h2>
 
 <p>Per-peak methylation delta (mean Mutant - mean Control) across all ~41K K119ub peaks, not filtered by DMR significance. The regional-frac extract provides per-sample methylation fractions at every peak; the delta is the difference of condition means. This avoids the hollow bimodal distribution produced by restricting to significant DMRs.</p>
@@ -977,6 +1014,43 @@ a:focus-visible, summary:focus-visible {
 <div class="plot-wrap">
   <img src="../plots/visualizations/102_k119ub_peak_methylation/102i_genebody_restricted/102i_concordance_genebody/102i_concordance_genebody.jpg" alt="102i concordance genebody">
   <div class="plot-caption">mC vs hmC scatter at K119ub peaks within gene bodies, colored by K119ub category.</div>
+</div>
+
+
+<!-- ============================================================ -->
+<!-- SECTION 102l: OUTSIDE GENE BODY ANALYSIS -->
+<!-- ============================================================ -->
+
+<h2 id="k119-outside-gb">K119ub analysis outside gene bodies (102l) <span class="badge-new">new</span></h2>
+
+<p>The complement of 102i: K119ub peaks that do not overlap any gene body region. 15,508 of 41,354 peaks (37.5%) fall outside gene bodies. This tests whether the mC-ubiquitin association extends to intergenic and regulatory regions, or is confined to gene bodies.</p>
+
+<div class="method"><span class="tag">Method</span> K119ub peaks not overlapping gencode vM25 gene body regions (inverse of 102i filter). Same analyses: Fisher enrichment, volcano plots, concordance scatter, and quadrant counts.</div>
+
+<h3>Enrichment (outside gene bodies)</h3>
+
+<div class="plot-wrap">
+  <img src="../plots/visualizations/102_k119ub_peak_methylation/102l_outside_genebody/102l_enrichment_forest_outside_genebody/102l_enrichment_forest_outside_genebody.jpg" alt="102l enrichment forest outside genebody">
+  <div class="plot-caption">Forest plot of Fisher's exact test odds ratios, outside gene bodies. Compare with gene-body 102i and genome-wide 102e.</div>
+</div>
+
+<h3>Volcano plots (outside gene bodies)</h3>
+
+<div class="plot-wrap">
+  <img src="../plots/visualizations/102_k119ub_peak_methylation/102l_outside_genebody/102l_volcano_mc_outside_genebody/102l_volcano_mc_outside_genebody.jpg" alt="102l volcano mC outside genebody">
+  <div class="plot-caption">5mC volcano at K119ub peaks outside gene bodies.</div>
+</div>
+
+<div class="plot-wrap">
+  <img src="../plots/visualizations/102_k119ub_peak_methylation/102l_outside_genebody/102l_volcano_hmc_outside_genebody/102l_volcano_hmc_outside_genebody.jpg" alt="102l volcano hmC outside genebody">
+  <div class="plot-caption">5hmC volcano at K119ub peaks outside gene bodies.</div>
+</div>
+
+<h3>mC/hmC concordance (outside gene bodies)</h3>
+
+<div class="plot-wrap">
+  <img src="../plots/visualizations/102_k119ub_peak_methylation/102l_outside_genebody/102l_concordance_outside_genebody/102l_concordance_outside_genebody.jpg" alt="102l concordance outside genebody">
+  <div class="plot-caption">mC vs hmC scatter at K119ub peaks outside gene bodies, colored by K119ub category.</div>
 </div>
 
 </main>

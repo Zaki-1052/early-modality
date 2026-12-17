@@ -1988,6 +1988,12 @@
 <line x1='244.25' y1='189.19' x2='244.25' y2='209.27' style='stroke-width: 1.07; stroke: #333333; stroke-linecap: butt;' />
 <polygon points='239.50,175.74 239.50,189.19 248.99,189.19 248.99,175.74 239.50,175.74 ' style='stroke-width: 1.07; stroke: #333333; stroke-linecap: butt; stroke-linejoin: miter; fill: #FFFFFF;' />
 <line x1='239.50' y1='182.25' x2='248.99' y2='182.25' style='stroke-width: 2.13; stroke: #333333; stroke-linecap: butt; stroke-linejoin: miter;' />
+<text x='85.97' y='153.87' text-anchor='middle' style='font-size: 8.54px; font-weight: bold;fill: #333333; font-family: "Arial";' textLength='19.45px' lengthAdjust='spacingAndGlyphs'>0.5%</text>
+<text x='85.97' y='166.16' text-anchor='middle' style='font-size: 8.54px; font-weight: bold;fill: #333333; font-family: "Arial";' textLength='36.33px' lengthAdjust='spacingAndGlyphs'>n=16,619</text>
+<text x='165.11' y='155.34' text-anchor='middle' style='font-size: 8.54px; font-weight: bold;fill: #333333; font-family: "Arial";' textLength='19.45px' lengthAdjust='spacingAndGlyphs'>0.1%</text>
+<text x='165.11' y='167.64' text-anchor='middle' style='font-size: 8.54px; font-weight: bold;fill: #333333; font-family: "Arial";' textLength='31.58px' lengthAdjust='spacingAndGlyphs'>n=5,016</text>
+<text x='244.25' y='155.24' text-anchor='middle' style='font-size: 8.54px; font-weight: bold;fill: #333333; font-family: "Arial";' textLength='19.45px' lengthAdjust='spacingAndGlyphs'>0.1%</text>
+<text x='244.25' y='167.53' text-anchor='middle' style='font-size: 8.54px; font-weight: bold;fill: #333333; font-family: "Arial";' textLength='36.33px' lengthAdjust='spacingAndGlyphs'>n=19,352</text>
 <line x1='38.49' y1='182.78' x2='291.73' y2='182.78' style='stroke-width: 1.07; stroke: #666666; stroke-dasharray: 5.69,5.69; stroke-linecap: butt;' />
 <rect x='38.49' y='39.92' width='253.24' height='259.44' style='stroke-width: 1.07; stroke: #333333;' />
 </g>
@@ -3647,6 +3653,12 @@
 <line x1='523.04' y1='216.60' x2='523.04' y2='237.43' style='stroke-width: 1.07; stroke: #333333; stroke-linecap: butt;' />
 <polygon points='518.29,202.69 518.29,216.60 527.79,216.60 527.79,202.69 518.29,202.69 ' style='stroke-width: 1.07; stroke: #333333; stroke-linecap: butt; stroke-linejoin: miter; fill: #FFFFFF;' />
 <line x1='518.29' y1='209.75' x2='527.79' y2='209.75' style='stroke-width: 2.13; stroke: #333333; stroke-linecap: butt; stroke-linejoin: miter;' />
+<text x='364.76' y='176.66' text-anchor='middle' style='font-size: 8.54px; font-weight: bold;fill: #333333; font-family: "Arial";' textLength='19.45px' lengthAdjust='spacingAndGlyphs'>1.7%</text>
+<text x='364.76' y='188.95' text-anchor='middle' style='font-size: 8.54px; font-weight: bold;fill: #333333; font-family: "Arial";' textLength='36.33px' lengthAdjust='spacingAndGlyphs'>n=16,619</text>
+<text x='443.90' y='185.07' text-anchor='middle' style='font-size: 8.54px; font-weight: bold;fill: #333333; font-family: "Arial";' textLength='22.30px' lengthAdjust='spacingAndGlyphs'>-1.2%</text>
+<text x='443.90' y='197.36' text-anchor='middle' style='font-size: 8.54px; font-weight: bold;fill: #333333; font-family: "Arial";' textLength='31.58px' lengthAdjust='spacingAndGlyphs'>n=5,016</text>
+<text x='523.04' y='182.74' text-anchor='middle' style='font-size: 8.54px; font-weight: bold;fill: #333333; font-family: "Arial";' textLength='22.30px' lengthAdjust='spacingAndGlyphs'>-0.4%</text>
+<text x='523.04' y='195.03' text-anchor='middle' style='font-size: 8.54px; font-weight: bold;fill: #333333; font-family: "Arial";' textLength='36.33px' lengthAdjust='spacingAndGlyphs'>n=19,352</text>
 <line x1='317.28' y1='208.62' x2='570.52' y2='208.62' style='stroke-width: 1.07; stroke: #666666; stroke-dasharray: 5.69,5.69; stroke-linecap: butt;' />
 <rect x='317.28' y='39.92' width='253.24' height='259.44' style='stroke-width: 1.07; stroke: #333333;' />
 </g>

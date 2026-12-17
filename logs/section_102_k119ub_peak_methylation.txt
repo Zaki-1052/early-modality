@@ -2,7 +2,7 @@
 ================================================================================
 BIOMODAL DUET evoC DIFFERENTIAL METHYLATION VISUALIZATION
 ================================================================================
-Date: 2026-12-16 14:42:19 
+Date: 2026-12-16 15:15:29 
 Base directory: /Users/zakiralibhai/early-modality 
 Output directory: /Users/zakiralibhai/early-modality/plots/visualizations 
 
@@ -140,6 +140,40 @@ Warning message:
     5hmC @ Invariant: median delta = 0.0012, mean delta = 0.0007 (n = 19352)
   Saved: 102g_violin_all_peaks/{pdf,svg,jpg}
 
+--- 102j: Log2 fold change scatter at K119ub peaks ---
+  Peaks with valid log2FC for both marks: 40874
+    K119ub Gained: mC+/hmC+ 5240, mC-/hmC+ 4172, mC-/hmC- 1572, mC+/hmC- 5624
+    K119ub Lost: mC+/hmC+ 587, mC-/hmC+ 2055, mC-/hmC- 1354, mC+/hmC- 1013
+    Invariant: mC+/hmC+ 3510, mC-/hmC+ 6577, mC-/hmC- 4001, mC+/hmC- 5169
+    K119ub Gained: Spearman rho = -0.152 (n = 16608)
+    K119ub Lost: Spearman rho = -0.089 (n = 5009)
+    Invariant: Spearman rho = -0.111 (n = 19257)
+  Saved: 102j_log2fc_scatter/{pdf,svg,jpg}
+  Saved: 102j_log2fc_scatter_faceted/{pdf,svg,jpg}
+
+--- 102k: 5mC vs K119ub DiffBind fold scatter ---
+  K119ub DiffBind: 41392 peaks
+  Joined peaks: 40987
+    K119ub Gained: Spearman rho(ub_fold, mc_diff) = 0.278 (n = 16619)
+    K119ub Lost: Spearman rho(ub_fold, mc_diff) = -0.032 (n = 5016)
+    Invariant: Spearman rho(ub_fold, mc_diff) = 0.131 (n = 19352)
+    All peaks: Spearman rho = 0.322 (n = 40987)
+  Quadrant counts (K119ub fold vs mC diff):
+ k119ub_category ub+/mC+ ub+/mC- zero ub-/mC+ ub-/mC-
+   K119ub Gained   10866    5749    4       0       0
+     K119ub Lost       0       0    0    1601    3415
+       Invariant    4530    4460   56    4163    6143
+  Saved: 102k_mc_vs_k119ub_scatter/{pdf,svg,jpg}
+
+  Linear model stats per category:
+    K119ub Gained: rho=0.278, R²=0.083, slope=0.0476, n=16619
+    K119ub Lost: rho=-0.032, R²=0.001, slope=-0.0060, n=5016
+    Invariant: rho=0.131, R²=0.017, slope=0.0338, n=19352
+`geom_smooth()` using formula = 'y ~ x'
+`geom_smooth()` using formula = 'y ~ x'
+`geom_smooth()` using formula = 'y ~ x'
+  Saved: 102k_mc_vs_k119ub_scatter_faceted/{pdf,svg,jpg}
+
 --- 102h: BioModal annotation overlay at K119ub peaks ---
   Loaded 41354 K119ub peaks as GRanges
   Gene body: 21673 regions
@@ -200,6 +234,36 @@ Warning message:
  k119ub_category mC_down_hmC_down mC_down_hmC_up mC_up_hmC_down mC_up_hmC_up
    K119ub Gained              101            367            828          575
      K119ub Lost               99            133            121           29
+
+--- 102l: K119ub methylation outside gene bodies ---
+  K119ub peaks outside gene bodies: 15508 / 41354 (37.5%)
+    K119ub_Up: 7784 / 16710 outside gene bodies (46.6%)
+    K119ub_Down: 1280 / 5086 outside gene bodies (25.2%)
+    K119ub_Invariant: 6444 / 19558 outside gene bodies (32.9%)
+  mC DMR rows outside gene bodies: 15362 (of 40987)
+  hmC DMR rows outside gene bodies: 15362 (of 40987)
+
+  Outside-gene-body enrichment:
+    5mC Hypermethylated @ K119ub Gained: OR=4.55 [4.11-5.04], p < 2.2e-16 (adj p < 2.2e-16)
+    5mC Hypomethylated @ K119ub Gained: OR=0.58 [0.53-0.64], p < 2.2e-16 (adj p < 2.2e-16)
+    5hmC Hypermethylated @ K119ub Gained: OR=1.72 [1.55-1.90], p < 2.2e-16 (adj p < 2.2e-16)
+    5hmC Hypomethylated @ K119ub Gained: OR=1.26 [1.10-1.45], p = 1.03e-03 (adj p = 1.66e-03)
+    5mC Hypermethylated @ K119ub Lost: OR=0.42 [0.30-0.57], p = 6.74e-10 (adj p = 1.35e-09)
+    5mC Hypomethylated @ K119ub Lost: OR=1.12 [0.96-1.30], p = 1.45e-01 (adj p = 1.45e-01)
+    5hmC Hypermethylated @ K119ub Lost: OR=0.83 [0.67-1.03], p = 8.61e-02 (adj p = 9.84e-02)
+    5hmC Hypomethylated @ K119ub Lost: OR=0.62 [0.44-0.85], p = 1.94e-03 (adj p = 2.59e-03)
+`height` was translated to `width`.
+`height` was translated to `width`.
+`height` was translated to `width`.
+  Saved: 102l_enrichment_forest_outside_genebody/{pdf,svg,jpg}
+  Saved: 102l_volcano_mc_outside_genebody/{pdf,svg,jpg}
+  Saved: 102l_volcano_hmc_outside_genebody/{pdf,svg,jpg}
+  Outside-gene-body concordance: 15362 peaks
+  Saved: 102l_concordance_outside_genebody/{pdf,svg,jpg}
+  Outside-gene-body quadrant analysis (both significant, gained/lost):
+ k119ub_category mC_down_hmC_down mC_down_hmC_up mC_up_hmC_down mC_up_hmC_up
+   K119ub Gained               85            361            336          370
+     K119ub Lost               16             43              8            8
 
 ================================================================================
 Section 102 complete.
